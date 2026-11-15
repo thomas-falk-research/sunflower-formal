@@ -110,7 +110,10 @@ python3 tools/chain_budget.py --depth 5 --self-test --graphs
 ```
 
 The complete output of this command is retained in `results.jsonl` beside
-this note, including all chain counts and selected point labels.
+this note, including all chain counts and selected point labels. With Coq
+8.18, Python 3 and Cargo on PATH, `make chain-budget-test` checks the
+research proof and replays both experiment programs against their stored
+outputs. CI runs the proof and experiment targets in its Coq and Rust jobs.
 
 The sum/product circuit conditions on selected leaves and calculates exact
 integer counts. A node sums over allowed seed triples and multiplies

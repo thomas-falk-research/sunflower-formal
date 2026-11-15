@@ -330,6 +330,17 @@ lpport-test: coq
 lrat-test: coq
 	python3 tools/lrat/test_lrat.py --coq
 
+# Standalone research proof: keep it out of the 66-module theory, but build
+# it against that theory and check assumptions and kernel safety in CI.
+.PHONY: chain-budget-coq chain-budget-experiments chain-budget-test
+chain-budget-coq: coq
+	python3 tools/check_chain_budget.py --coq-only
+
+chain-budget-experiments:
+	python3 tools/check_chain_budget.py --experiments-only
+
+chain-budget-test: chain-budget-coq chain-budget-experiments
+
 mutants: manifest
 	python3 tools/mutate.py --jobs $(MUTANT_JOBS)
 

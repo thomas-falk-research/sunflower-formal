@@ -77,7 +77,7 @@ costs reported `Closed under the global context`.
 Commands, from the repository root:
 
 ```sh
-. /workspace/.sunflower-tools/activate.sh
+make coq
 coqc -Q coq Sunflower -Q 'research_notes/Amortized greedy links' ChainResearch \
   'research_notes/Amortized greedy links/TieWitness.v'
 coqchk -Q coq Sunflower -Q 'research_notes/Amortized greedy links' ChainResearch \
@@ -92,6 +92,12 @@ positivity was reported. The separate `Print Assumptions` checks above
 are the evidence for the four new results being closed. Existing library
 statements, `_CoqProject`, and the conjecture definitions are unchanged.
 The new file is a standalone research module, outside the main audit list.
+It is nevertheless checked on every applicable CI run: `make chain-budget-coq`
+builds the main library, compiles a fresh copy of the research proof in a
+temporary directory, requires all four assumption checks to be closed,
+then independently checks the module and rejects project axioms and kernel
+escape hatches. This keeps it covered when a library dependency changes
+without incorporating the research module into the main theory's counts.
 
 ## 3. A loss-only potential cannot prove the additive budget
 
@@ -150,9 +156,15 @@ chain is a different proposal.
 Run from `rust/`:
 
 ```sh
-. /workspace/.sunflower-tools/activate.sh
 cargo run --release --example chain_budget_search
 ```
+
+These commands require stock Coq 8.18, Python 3 and Cargo on PATH; no
+cloud-specific activation script is needed. From the repository root,
+`make chain-budget-test` checks the proof and compares both experiment
+programs' outputs byte for byte with the stored JSONL files. CI runs
+`make chain-budget-experiments` in its Rust job; a failed command or changed
+output fails the check.
 
 Complete output is retained in `search_results.jsonl`.
 
@@ -202,6 +214,14 @@ missing structural inequality nor argues that finding one is impossible.
 
 Prior-art status remains the one in `notes.md`: partial local reading,
 no complete current-literature search, and no novelty claim for the
-lemmas or the potential obstruction. Research-source access was saved
-as an environment draft in the previous turn; publication or runtime
-application has not been performed by this work.
+lemmas or the potential obstruction.
+
+For completeness, the external environment change mentioned in the initial
+version of this note was a proposed restricted-network allowlist addition
+for `arxiv.org`, `export.arxiv.org`, `doi.org`, `api.crossref.org` and
+`api.openalex.org`. It was saved as a cloud-environment configuration draft
+to enable primary-paper retrieval and bibliographic searches. Saving it
+neither applied runtime access nor published the environment; this work
+did neither. It is not a repository dependency, a completed literature
+search, or a prerequisite for reproducing these results. No configuration
+or credentials from that environment are included here.

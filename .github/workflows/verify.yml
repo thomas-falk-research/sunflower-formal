@@ -133,6 +133,8 @@ jobs:
           names=$(sed -n 's/^  \[axiom-dep\] \([A-Za-z_][A-Za-z_0-9]*\)$/\1/p' /tmp/verify.log | wc -l)
           echo "axioms used by the modern bound: $names (expected 1)"
           test "$names" -eq 1
+      - name: Greedy-link research proof and independent module check
+        run: make chain-budget-coq
 
   coqchk:
     name: Independent re-check (coqchk)
@@ -199,6 +201,8 @@ jobs:
           cd rust
           cargo test --release --test small_cases
           cargo test --release --lib
+      - name: Greedy-link experiments reproduce their stored results
+        run: make chain-budget-experiments
       # Compression against sunflower-freeness: the controls that say
       # the shift implemented is the textbook one, the exhaustive
       # smallest counterexample, and the m+1 bound that coq/Compression.v
