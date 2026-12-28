@@ -6,13 +6,13 @@ Definition fresh_label w x y z :=
 Definition offer w a b c x y z i j k :=
  if fresh_label w x y z then novelRate a b c x y z i j k
  else ordinaryRate a b c x y z i j k.
-Definition debit k : Z := ((if (8<=?k)%nat then 6000 else if (7<=?k)%nat then 8000 else
- if (6<=?k)%nat then 10285 else 12923)-6)%Z.
+Definition debit k : Z := ((if (8<=?k)%nat then 60 else if (7<=?k)%nat then 72 else
+ if (6<=?k)%nat then 117 else 159)-0)%Z.
 Definition special z p :=
  ne0 (za z) && N.eqb (za z) (zb z) && N.eqb (za z) (zc z) &&
- (Profiles.k p =? 2) && (u p =? 2) && (v p =? 2).
+ (Profiles.k p <=? 2) && (u p <=? 2) && (v p <=? 2) && (5<=?Profiles.k p+u p+v p).
 Definition bonus z p (a b c d:bool) :=
- if a && b && c && negb d && special z p then 12%Z else 0%Z.
+ if a && b && c && negb d && special z p then 60%Z else 0%Z.
 Definition bill4 z p (a b c d:bool) :=
  ((if a then offer (za z) b c d (zb z) (zc z) (zd z) (i p) (j p) (Profiles.k p) else -debit (ka z p))+
   ((if b then offer (zb z) a c d (za z) (zc z) (zd z) (i p) (l p) (u p) else -debit (kb z p))+

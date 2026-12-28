@@ -4,7 +4,8 @@ Import ListNotations. Local Open Scope nat_scope.
 Definition shape4 F R x a b c :=
  ne0 (pigment F R a) && N.eqb (pigment F R a) (pigment F R b) &&
  N.eqb (pigment F R a) (pigment F R c) &&
- (pair F R a x =? 2) && (pair F R b x =? 2) && (pair F R c x =? 2).
+ (pair F R a x <=? 2) && (pair F R b x <=? 2) && (pair F R c x <=? 2) &&
+ (5<=?pair F R a x+pair F R b x+pair F R c x).
 Definition qualifies F R x :=
  match strip x (sorted_by (splitb F) R) with
  | [a;b;c]=>shape4 F R x a b c
@@ -42,33 +43,33 @@ Lemma tone_one F R a t : Regular 4 F -> In R F -> In a R ->
  tone F R a=[t] -> ht F R a=1.
 Proof. intros U I A W. rewrite <- (tone_size _ _ _ U I A),W;auto. Qed.
 Lemma degree_in_face F R x a b c : Regular 4 F -> In R F ->
- Frame R x a b c -> pair F R a x=2 -> length (starF a (Lx x F))<=5.
+ Frame R x a b c -> pair F R a x<=2 -> length (starF a (Lx x F))<=5.
 Proof.
  intros U I H P. frame_split H. rewrite Lx_eq,through_map.
  rewrite (proj2 (Nat.eqb_neq x a) ltac:(congruence)),(codegree _ _ _ _ _ _ H),
-   (full_ct _ _ U I),pair_flip,P.
+   (full_ct _ _ U I),pair_flip.
  pose proof (ht_cap F R b U I ltac:(apply inside;auto)).
  pose proof (ht_cap F R c U I ltac:(apply inside;auto)). lia.
 Qed.
 Lemma shape_facts F R x : Regular 4 F -> In R F -> In x R ->
- qualifies F R x=true -> k F R x=10 /\
+ qualifies F R x=true -> 9<=k F R x<=10 /\
  (15<=length (starF x F) -> tight_face (Lx x F) (strip x R)).
 Proof.
  intros U I X E. destruct (shape_frame _ _ _ U I X E) as (a&b&c&H&V).
- unfold shape4 in V. rewrite !andb_true_iff,!Nat.eqb_eq in V.
- destruct V as [[[[[N AB] AC] P] Q] W]. frame_split H.
+ unfold shape4 in V. rewrite !andb_true_iff,!Nat.leb_le in V.
+ destruct V as [[[[[[N AB] AC] P] Q] W] Sum]. frame_split H.
  assert (A:In a R) by (apply inside;auto). assert (B:In b R) by (apply inside;auto).
  assert (C:In c R) by (apply inside;auto).
  destruct (alive _ _ _ U I A N) as (t&T&D).
  pose proof (tone_eq F R a b t U I B T AB) as T1.
  pose proof (tone_eq F R a c t U I C T AC) as T2.
- assert (K:k F R x=10).
+ assert (K:9<=k F R x<=10).
  { rewrite (k_count _ _ _ _ _ _ U I H),(pair_flip F R x a),(pair_flip F R x b),
-    (pair_flip F R x c),P,Q,W,(tone_one _ _ _ _ U I A T),
-    (tone_one _ _ _ _ U I B T1),(tone_one _ _ _ _ U I C T2);auto. }
+    (pair_flip F R x c),(tone_one _ _ _ _ U I A T),
+    (tone_one _ _ _ _ U I B T1),(tone_one _ _ _ _ U I C T2);lia. }
  split;auto. intro L. split;[apply link_in;auto|]. split.
  - pose proof (dec_sum (strip x R) (Lx x F)) as G. unfold k in K.
-   rewrite K,Lx_eq,map_length in G. rewrite Lx_eq;lia.
+   rewrite Lx_eq in K. rewrite Lx_eq,map_length in G. rewrite Lx_eq;lia.
  - split.
    + intros y M. apply in_strip in M. rewrite inside in M.
      destruct M as [[J|[<-|[<-|<-]]] D1];[congruence| | |].

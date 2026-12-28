@@ -21,7 +21,7 @@ Definition quote_at D b c d :=
     Y u v w then Z.min hi lo else hi.
 Definition read_quote D A :=
  match A with [b;c;d]=>quote_at D b c d | _=>fun _:nat->bool=> -6000 end.
-Definition target_block n := 24000*(Z.of_nat n-7).
+Definition target_block n := 360*(Z.of_nat n-7).
 Definition audit_quotes K :=
  let D:=fam K in
  let V:=map (read_quote D) D in

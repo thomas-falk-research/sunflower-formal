@@ -12,7 +12,7 @@ modules=(
   Rates JointTable Ledger PairRows SplitLinks Across Increments MarkedTable
   Correction Balance MarkedRows OverlapBound OverlapTests
   ColourRates ColourBook ColourTable ColourPay ColourRows ColourBound
-  PairMultiplicity NeighbourControl ExteriorRates ExteriorBook ExteriorTable ExteriorPay Tetra TightRows ExteriorRows Five
+  PairMultiplicity NeighbourControl ExteriorRates ExteriorBook ExteriorTable ExteriorPay Tetra TightRows ExteriorRows ShadowCap TetraCap Six Five
 )
 for name in "${modules[@]}"; do
   echo "Compiling $name"

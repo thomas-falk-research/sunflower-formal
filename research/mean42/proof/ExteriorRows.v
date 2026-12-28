@@ -3,7 +3,7 @@
 Require Export TightRows.
 Import ListNotations. Local Open Scope Z_scope.
 Definition discount F R x :=
- if splitb F x then 0 else if qualifies F R x then 12 else 0.
+ if splitb F x then 0 else if qualifies F R x then 60 else 0.
 Definition net F R x := pay4 F R x-discount F R x.
 Lemma discount_ok F R x : 0<=discount F R x.
 Proof. unfold discount;destruct (splitb F x),(qualifies F R x);lia. Qed.

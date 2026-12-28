@@ -133,7 +133,7 @@ Proof.
 Qed.
 Definition ext_account F x := tally (fun R=>pay4 F R x) (starF x F).
 Theorem ext_account_split F x : Regular 4 F -> In x (points F) -> splitb F x=true ->
- 24000*(Energy.deg F x-14)<=ext_account F x.
+ 360*(Energy.deg F x-14)<=ext_account F x.
 Proof.
  intros U I E. apply in_points in I as (A&I&J).
  pose proof (link_in _ _ _ I J) as K. pose proof (Lx_reg x F U) as T.
