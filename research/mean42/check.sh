@@ -13,14 +13,14 @@ modules=(
   Correction Balance MarkedRows OverlapBound OverlapTests
   ColourRates ColourBook ColourTable ColourPay ColourRows ColourBound
   PairMultiplicity NeighbourControl ExteriorRates ExteriorBook ExteriorTable ExteriorPay
-  Tetra TightRows ExteriorRows ShadowCap TetraCap Six Five Identities Records
+  Tetra TightRows ExteriorRows ShadowCap TetraCap Six Five Identities Records SixEdges
 )
 for name in "${modules[@]}"; do
   echo "Compiling $name"
   coqc -Q ../../../coq Sunflower "$name.v"
 done
 echo "Recursive check including the upstream and the standard library"
-coqchk -bytecode-compiler yes -Q ../../../coq Sunflower PairMultiplicity NeighbourControl Five Identities Records >../results/recursive.log 2>&1
+coqchk -bytecode-compiler yes -Q ../../../coq Sunflower PairMultiplicity NeighbourControl Five Identities Records SixEdges >../results/recursive.log 2>&1
 tail -n 1 ../results/recursive.log
 grep -q 'Modules were successfully checked' ../results/recursive.log
 for src in *.v; do
