@@ -41,6 +41,7 @@ MixBook.paintable MixBook.quote_book MixBook.ext_account_split MixRows.exterior_
 MixRows.mix_incidence MixRows.mix_row MixRows.mix_total Eight.mix_bound Eight.mix_max
 Eight.eight_bound Eight.at_least_eight Eight.no_seven Eight.eight_full_limit
 Eight.mean_with_seven Eight.eight_reduction Eight.conditional_eight68
+Rooted.rooted_nonextension Rooted.seventeen_nonextension
 Records.score_check Records.directed_identity Records.first_mock Records.second_mock
 """.split()
 
@@ -58,7 +59,7 @@ def run():
     print('Recursive coverage',len(local),'local sources,',len(checked),'distinct libraries')
     with TemporaryDirectory() as tmp:
         source = Path(tmp)/'Closed.v'
-        source.write_text('Require Import Five Records SixEdges. Require Seven Eight.\n' +
+        source.write_text('Require Import Five Records SixEdges. Require Seven Eight Rooted.\n' +
                           ''.join(f'Check {t}. Print Assumptions {t}.\n' for t in THEOREMS))
         r = subprocess.run(['coqc','-Q','../../../coq','Sunflower',str(source)],
                            cwd=proof,capture_output=True,text=True,check=True)
