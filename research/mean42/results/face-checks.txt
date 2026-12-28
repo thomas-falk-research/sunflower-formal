@@ -1,0 +1,24 @@
+REJECT unit corruption at tight block 2 exceptional labels []
+PASS 5785 colourings. Removing exterior test breaks 143
+PASS row profiles by split count [168209, 176188, 152308, 119077, 91866] maxima [-144, 0, 0, 0, 0]
+Failures without edge rule, shared cut, k=5 premium 4709 77 322
+e 0 total 19 remaining 0
+e 1 total 61 remaining 0
+e 2 total 122 remaining 0
+e 3 total 191 remaining 0
+e 4 total 257 remaining 0
+e 5 total 310 remaining 0
+e 6 total 349 remaining 63
+e 7 total 373 remaining 199
+e 8 total 387 remaining 354
+e 9 total 391 remaining 391
+e 10 total 387 remaining 387
+e 11 total 373 remaining 373
+e 12 total 349 remaining 349
+e 13 total 310 remaining 310
+e 14 total 257 remaining 257
+e 15 total 191 remaining 191
+e 16 total 122 remaining 122
+e 17 total 61 remaining 61
+e 18 total 19 remaining 19
+Additional exclusions 493 remaining 3076

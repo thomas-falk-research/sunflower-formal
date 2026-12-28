@@ -1,0 +1,2 @@
+NumPy 2.3.5 SciPy 1.17.0 blocks 2631 keys 566 rows 15105 scale 4 time limit 60 s
+Optimization terminated successfully. (HiGHS Status 7: Optimal) objective 911.9999999999998 bound 912.0 elapsed 35.739 maxrss KiB 109392
