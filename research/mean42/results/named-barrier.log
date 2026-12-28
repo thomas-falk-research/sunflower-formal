@@ -1,0 +1,5 @@
+PASS catalogue 71 and two row tests imply 5 loss >= 22 scale for this template
+m 2 ambient labels 16 cell choices [1, 1, 220] valid neighbourhoods by maximum size {12: 45, 14: 120}
+attained triple masks (7, 14, 13, 19, 41, 49, 42, 50, 196, 324, 388, 208, 336, 400)
+m 1 ambient labels 17 cell choices [1, 12, 12] valid neighbourhoods by maximum size {12: 32}
+attained triple masks (7, 14, 21, 35, 81, 97, 26, 50, 76, 84, 56, 104)
