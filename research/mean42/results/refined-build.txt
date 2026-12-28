@@ -1,0 +1,279 @@
+Combined build and recursive verification with the refinement.
+SHA-256 of unnormalized recursive output
+5e8eae65d8e4f4afa3dcb435b54f610e33fd23caf6c9659587796a9207e95869
+Recursive check covered 401 libraries, including 127 original local, 25 supplemental, 34 upstream and 215 Coq libraries.
+The fresh clone was fast-forwarded in stages. See eight-build.txt for
+the original 127 modules. All 25 new inputs were generated before fa634741
+and checked against its committed sources. The 127 original and 25 further
+sources and compiled objects matched the second build byte for byte.
+The three series of compiler commands ran concurrently. The final check
+covered the complete dependency closure including the earlier roots.
+Python 3.12.14, OCaml 4.14.1 and Coq 8.18.0. Working directory proof/.
+Compile each extra module using
+coqc -Q ../../../coq Sunflower -Q REFINED '' REFINED/<module>.v
+coqchk -bytecode-compiler yes -Q ../../../coq Sunflower -Q REFINED '' PairMultiplicity NeighbourControl Five Identities Records SixEdges Seven Eight Rooted Refined
+
+Compiling Price208Rates
+
+real	0m11.289s
+user	0m8.223s
+sys	0m2.971s
+Compiling Price208Defs
+
+real	0m1.286s
+user	0m0.918s
+sys	0m0.365s
+Compiling Price208Blocks
+
+real	1m51.461s
+user	1m45.993s
+sys	0m0.737s
+Compiling Price208Check
+
+real	1m42.312s
+user	1m37.747s
+sys	0m0.947s
+Compiling Price208Order
+
+real	0m3.442s
+user	0m2.206s
+sys	0m0.536s
+Compiling Price208Book
+
+real	0m3.557s
+user	0m2.285s
+sys	0m0.512s
+Compiling Price208Rows
+
+real	0m5.633s
+user	0m4.097s
+sys	0m0.671s
+Compiling Price208Bound
+
+real	0m1.233s
+user	0m0.767s
+sys	0m0.464s
+
+Compiling Price358Rates
+
+real	0m11.234s
+user	0m8.344s
+sys	0m2.793s
+Compiling Price358Defs
+
+real	0m0.936s
+user	0m0.601s
+sys	0m0.315s
+Compiling Price358Blocks
+
+real	1m46.416s
+user	1m40.775s
+sys	0m0.514s
+Compiling Price358Check
+
+real	1m40.419s
+user	1m37.374s
+sys	0m0.680s
+Compiling Price358Order
+
+real	0m6.018s
+user	0m2.924s
+sys	0m1.862s
+Compiling Price358Book
+
+real	0m4.060s
+user	0m2.708s
+sys	0m0.532s
+Compiling Price358Rows
+
+real	0m6.308s
+user	0m4.602s
+sys	0m0.494s
+Compiling Price358Bound
+
+real	0m2.490s
+user	0m1.099s
+sys	0m0.871s
+
+Compiling Price816Rates
+
+real	0m12.446s
+user	0m9.548s
+sys	0m2.807s
+Compiling Price816Defs
+
+real	0m1.333s
+user	0m0.824s
+sys	0m0.491s
+Compiling Price816Blocks
+
+real	1m51.704s
+user	1m46.382s
+sys	0m0.539s
+Compiling Price816Check
+
+real	1m41.865s
+user	1m37.394s
+sys	0m0.752s
+Compiling Price816Order
+
+real	0m3.933s
+user	0m2.306s
+sys	0m0.823s
+Compiling Price816Book
+
+real	0m3.935s
+user	0m2.691s
+sys	0m0.485s
+Compiling Price816Rows
+
+real	0m4.971s
+user	0m3.959s
+sys	0m0.472s
+Compiling Price816Bound
+
+real	0m1.403s
+user	0m0.934s
+sys	0m0.465s
+
+Compiling Refined and running recursive check
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+
+real	0m17.171s
+user	0m16.201s
+sys	0m0.924s
+
+real	19m46.254s
+user	19m32.993s
+sys	0m2.562s
+Modules were successfully checked
+401
+
+Second build
+PASS 25 input sources exactly matched the fresh clone
+Compiling Price208Rates
+Compiling Price208Defs
+Compiling Price208Blocks
+Compiling Price208Check
+Compiling Price208Order
+Compiling Price208Book
+Compiling Price208Rows
+Compiling Price208Bound
+Compiling Price358Rates
+Compiling Price358Defs
+Compiling Price358Blocks
+Compiling Price358Check
+Compiling Price358Order
+Compiling Price358Book
+Compiling Price358Rows
+Compiling Price358Bound
+Compiling Price816Rates
+Compiling Price816Defs
+Compiling Price816Blocks
+Compiling Price816Check
+Compiling Price816Order
+Compiling Price816Book
+Compiling Price816Rows
+Compiling Price816Bound
+Compiling Refined
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+PASS 25 compiled objects exactly matched the fresh clone
+
+Clean replay of new controls and discovery
+## research/mean42-global...origin/research/mean42-global
+fa6347418d61a1aeb0dd570f75bf6c792e211527
+PASS three specializations and Refined.v, all 25 source files
+PASS both five-cycle source files
+python3 search/eight/replay.py
+
+real	0m24.849s
+user	0m24.435s
+sys	0m0.158s
+PASS exact archived output
+python3 search/eight/refined_coverage.py --rates
+
+real	1m51.726s
+user	1m51.132s
+sys	0m0.063s
+PASS exact archived output
+python3 search/eight/refined_coverage.py
+
+real	0m0.168s
+user	0m0.132s
+sys	0m0.040s
+PASS exact archived output
+python3 search/eight/prospects.py
+
+real	0m20.582s
+user	0m20.283s
+sys	0m0.064s
+PASS exact archived output
+
+real	2m7.560s
+user	2m4.754s
+sys	0m1.849s
+LP suggestions only, histograms and profile pairs 21 63
+matches checked file book.json
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0
+blocks 16465 1046
+rows 44817
+row inequalities 14238
+continuous discovery only Optimization terminated successfully. (HiGHS Status 7: Optimal) 3.4193548387096775 [0.33870968 0.33995037 0.24423963 0.16129032 0.08870968 3.41935484]
+208 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+integers 208 [  34   40   40   26   26 1248] -624 1248
+matches checked file refine-208.json
+wall_s 7.214 maxrss_KiB 147028
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0
+blocks 16465 1046
+rows 44817
+row inequalities 14238
+continuous discovery only Optimization terminated successfully. (HiGHS Status 7: Optimal) 3.4193548387096775 [0.33870968 0.33995037 0.24423963 0.16129032 0.08870968 3.41935484]
+358 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+integers 358 [  54   68   68   68   34 2148] -1074 2148
+matches checked file refine-358.json
+wall_s 5.438 maxrss_KiB 157532
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0
+blocks 16465 1046
+rows 44817
+row inequalities 14238
+continuous discovery only Optimization terminated successfully. (HiGHS Status 7: Optimal) 3.4193548387096775 [0.33870968 0.33995037 0.24423963 0.16129032 0.08870968 3.41935484]
+816 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+integers 816 [ 408  186  186  186   68 4896] -2448 4896
+matches checked file refine-816.json
+wall_s 6.787 maxrss_KiB 158756
+
+real	0m20.584s
+user	0m20.566s
+sys	0m0.730s
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0
+blocks 16465 1046
+rows 41961
+row inequalities 12633
+continuous discovery only Optimization terminated successfully. (HiGHS Status 7: Optimal) 3.4193548387096775 [0.         0.33995037 0.24423963 0.16129032 0.08870968 3.41935484]
+1200 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+integers 1200 [   0  320  320  320   56 8400] -3600 8400
+matches checked file trial-two.json
+wall_s 11.287 maxrss_KiB 178764
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0
+blocks 16465 1046
+rows 35255
+row inequalities 9973
+continuous discovery only Optimization terminated successfully. (HiGHS Status 7: Optimal) 3.4193548387096775 [0.         0.33995037 0.24423963 0.16129032 0.08870968 3.41935484]
+1200 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+integers 1200 [   0  320  320  320    0 8400] -3600 8400
+matches checked file trial-five.json
+wall_s 7.401 maxrss_KiB 178764
+
+real	0m20.076s
+user	0m19.986s
+sys	0m0.684s
+## research/mean42-global...origin/research/mean42-global
+PASS clean replay of the additional material
