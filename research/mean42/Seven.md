@@ -108,3 +108,121 @@ max(0, Σ Δ + max(0, −Δa, −Δb, −Δc, −Δd)).
 Comparing the star and row sums yields `saturated_bound`, since each saturated exception loses 2 · 1000 + 16 · 124 = 3984. At six exceptions it would imply **24,000 + 496 A ≤ 23,904**. This contradicts A ≥ 0. At seven saturated exceptions the same inequality leaves A ≤ 7.
 
 The [literal replay](search/seven/replay.py) tests 5,785 painted blocks and 707,648 row profiles passing the initial guards, including all five split counts. It uses all 52 normalized replacement words and 4,096 count tuples, and enumerates all 16 flag assignments with caching. [Ablations](results/seven-checks.txt) give 15 failed row tests with independent signals, 120 without the shared cut and 232 without the failed-edge adjustment. Removing the correction breaks 13 block tests. Allowing the fresh price everywhere breaks 1,914. A one-unit alteration to a tight block is detected. These are failures of inequalities on local inputs.
+
+## Labelled integer searches and falsification
+
+The search tests feasibility at **M ≥ 2,899**. The 69 diagonal pairs and symmetry off the diagonal make M odd. The [model](search/named/model.py) indexes all 3,060 four-subsets on 18 labels. Each genuine family gives an assignment by choosing any bijection from its support to these labels, selecting its rows and setting each link flag to the actual obstruction predicate. All named exceptional subsets are allowed. No canonical labeling or ordering of exceptional degrees is imposed. A degree is the sum of incident row bits. The same construction defines each of the 153 pair counts q and 816 triple counts r. This includes every zero. A pair completion {u,v} at x,y is precisely the bit of {x,y,u,v}, whichever link is used to read it.
+
+In the sums below, pairs and triples are unordered. The implementation uses one-hot selectors for squares and every neighbour multiplicity 0 through 6. [Identities.v](proof/Identities.v) proves the shared completions, named counts, budgets, caps q ≤ 6 and r ≤ 2, and both expansions. Coq clears the denominators of the ordered lifts in the meeting identity.
+
+```text
+Σ_{y≠x} q(x,y) = 3d(x)                 Σ_{z outside x,y} r(x,y,z) = 2q(x,y)
+M = Σ d² − Σ q² + Σ r² − |F|
+k(a) = q(a,b) + q(a,c) + q(a,d) − r(a,b,c) − r(a,b,d) − r(a,c,d) + 1
+```
+
+The meeting expression counts each ordered pair by inclusion–exclusion on its common points. Only diagonal pairs contribute the rank-four subtraction. The last identity applies inclusion–exclusion to the other three points of a selected row, whose joint occurrence in that link is unique.
+
+The solver separates all detected sunflowers including empty cores. An observed obstruction forces the link flag if its three rows stay selected. An incorrectly claimed exception excludes exactly that star assignment with that flag. [SixEdges](proof/SixEdges.v) supplies the two-triangle test at q = 6. [The strengthened model](search/faces/model_cut.py) also separates pair cuts with five crossing edges and adds the proven degree inequalities. [The residual model](search/seven/solve.py) imposes e ≥ 7, applies the last inequality conditionally on saturation, and adds a cut for each selected incidence violating k ≥ d − 8 at a proposed exception. This cut is conditional on both that row and the named exception. All-exceptional rows remain available within the proved limits.
+
+[The independent verifier](search/named/audit.py) rebuilds literal sets, links, neighbourhoods, completions, named multiplicities, replacement lists and M. It checks all 52,394 triples of original rows for each 69-row assignment. [Graph replay](search/faces/check_cuts.py) enumerates cuts directly. [Residual replay](search/seven/examine.py) counts link meetings directly and checks them against the expansion, including the number of missing peak constraints. The Python and CP-SAT implementations are experimental. The family theorems use neither solver completeness nor a formalization of the Python implementation.
+
+| Batch | Settings | Time per trial | Assignments rejected |
+|---|---|---:|---:|
+| [Initial](results/face-runs.txt) | Four six-exception histograms at D = 94, 95, 96, then seven, eight and variable e | 80 s | 2 |
+| [After rigidity](results/face-runs.txt) | Six and variable e | 180 s | 2 |
+| [After exclusion](results/seven-runs.txt) | Seven with degree 16, seven allowing mixed degrees, eight allowing mixed degrees | 150 s | 1 |
+| [After exclusion](results/seven-free.json) | Variable e and all degrees | 180 s | 2 |
+
+All 13 searches ended `RELAXATION_UNKNOWN`. All seven intermediate assignments had actual exceptional count 18 and contained sunflowers. For instance the [proposed saturated seven](results/seven-all16.json) scored 3,151 but had 2,848 sunflowers, 13 pairs violating the cut and 52 proposed exceptional incidences below the peak floor. The free run found an assignment with proposed e = 7, D = 108 and M = 3,117. It contained 2,859 sunflowers. No family survived. No infeasibility conclusion is drawn from any search status. The JSON files save the initial model hash, solver version, seeds, workers, time limits, elapsed time, peak process memory, per-round statistics and all returned row masks. The threshold is a feasibility floor. A round marked OPTIMAL can still be a relaxed assignment.
+
+### Earlier controls and mutations
+
+The [baseline replay](results/seven-baseline.txt) reproduces both failures. At 2,899 the anonymous accounting balances, but the exceptional pair hit counts 6 and 10 fail divisibility by 5 and 6 respectively. At 2,903 the adjusted counts 10 and 6 pass that test but give two directed six-neighbours against at least twelve. [Records.first_mock and second_mock](proof/Records.v) give the corresponding Coq contradictions for the encoded demands. The [previous note](Named.md#counterexamples-to-weaker-tests) spells out the hypotheses.
+
+The controls enumerate all 32,802 subfamilies on four through six labels. Brute force and the solver with symmetry disabled agree on all 5,789 valid six-label families. The examples f15, f16, crossed and W50 are checked under their actual hypotheses. W50 has M = 1,640 despite a row meeting 44 members. Other controls include 40 permutations and relabelings, twelve targeted corruptions, all 436,009 six-edge graphs on six through eight labels and the new five-edge tests. The [residual mutations](results/seven-runs.txt) additionally reject a dropped peak cut, a dropped graph cut, an altered link list, a wrong score and a missed empty-core sunflower.
+
+## Exact remaining problem
+
+[Seven.seven_frontier](proof/Seven.v) retains the actual violation, regularity, length and every bound of [Bounds.residual](proof/Bounds.v) and [Final.frontier69](proof/Final.v). It retains the conditional band restrictions of [Six](proof/Six.v), [FaceBound](proof/FaceBound.v) and [PeakBound](proof/PeakBound.v), adding e ≥ 7 and the saturated inequality in the band. All the price inequalities above can be applied as necessary tests, including those not written into the predicate. Outside the band the earlier restrictions remain. In particular, points below 13 and maximum degrees 17 through 20 have not been disposed of by this argument.
+
+The [case ledger](results/seven-coverage.json) lists all pairs of exceptional and split degree histograms, each in order 13,14,15,16. Their total count is 18 and their total deficit from 16 is 12. Each entry is `[exceptional, split, cap]`, where cap is the minimum of the rounded upper bounds on A from the three general bounds, the earlier 36 + A ≤ 7e, and A ≤ 69. A negative cap excludes the profile. A nonnegative cap makes no assertion about realizability or even that all other necessary tests pass. The field `before` counts survivors of the immediately preceding stage.
+
+| Exceptional count | Initial | After Six | After face bound | After peak bounds | After Seven |
+|---|---:|---:|---:|---:|---:|
+| 0–5 | 960 | 0 | 0 | 0 | 0 |
+| 6 | 349 | 349 | 63 | 19 | 0 |
+| 7 | 373 | 373 | 199 | 199 | 199 |
+| 8 | 387 | 387 | 354 | 354 | 354 |
+| 9–18 | 2,460 | 2,460 | 2,460 | 2,460 | 2,460 |
+| **Total** | **4,529** | **3,569** | **3,076** | **3,032** | **3,013** |
+
+The latest argument excludes 556 additional profiles, including all 349 with six exceptions. The independent [census](search/seven/census.py) enumerates sorted degree lists, decreases the trial value of A until every inequality holds, and verifies the profiles one by one. Weighting by multinomial counts gives [8,740,529,504,256 labelled assignments of degree and class, of which 7,437,407,537,952 remain](results/seven-labelled.json). Before exclusions, at fixed e, a separate dynamic program checks the coefficient of t^12 in (1+t+t²+t³)^18 times the binomial coefficient choosing the e labels. The counts concern assignments of degrees and classes only. [Mutations](results/seven-census.txt) detect a weaker cap, a duplicate entry, an omitted entry and a class swap.
+
+## Why a lower uniform debit stalls at seven
+
+Keep the same tests, a positive integer scale S for the block target S(b − 7) with no shift at b = 9, and a uniform exceptional debit p at saturation. [limit.py](search/seven/limit.py) reconstructs catalogue entry 70 (zero-based), marking points 2 through 6 in its one-based vertex notation. All nine visible signals are on. Choose the ordinary offer where required, the fresh offer where available. Since the block test takes minima, these chosen prices must sum to at least the target. Denote the four offers by U,V,W,X as in the [printed keys and row witnesses](results/seven-limit.txt). Four local row tests give
+
+```text
+2 S ≤ 4 U + 2 V + W + 2 X
+2 U ≤ 2 p      U + W ≤ 2 p       V ≤ 3 p       X ≤ 3 p.
+```
+
+Use 3 U ≤ 3 p together with the last three tests to get 2 S ≤ 17 p. With seven degree-16 exceptions the 11 split points have total degree 164. With no full rows the uniform comparison alone would need 10 S > 112 p to force a contradiction. Instead 10 S < 112 p. [PriceLimit.uniform_debit_limit](search/seven/PriceLimit.v) proves this arithmetic implication, checked separately by recursive coqchk and Print Assumptions. The input matching is an executable diagnostic. The argument concerns the specified five tests only and makes no assumption that they occur together in a real family.
+
+### A proposed way past the obstruction
+
+[stars.py](search/seven/stars.py) finds 123 normalized row profiles with the four indicated multisets of split offers and all their visible signals active. The initial guards are the split edge rule, k′ ≥ 8 at exceptional positions and the prescribed offers. There are 8 UU, 4 UW, 69 V and 42 X. For each profile it picks one exceptional centre with a present replacement and a split neighbour whose singleton cell has size two. Permuting within the two classes and renaming present labels gives 17 distinct local tests.
+
+In that centre's triple link, call the root Y = {0,1,2}. Include the exact replacements in Y and enumerate the three singleton cells. In each cell belonging to a split point, force every triple to contain the replacement of the deleted centre. Test every possible completion to degree 16 by triples on the other 14 vertices of this 17-label link. No other characteristics of the remaining links are required. The enumeration renames newly used exterior labels consecutively at their first cell, fixing the prescribed labels. Reversing the cell order gives the same canonical starts up to all permutations of the free labels.
+
+The [diagnostic run](results/seven-stars.txt) has 485 starts, or 388 classes under those free-label permutations within each test. The recursive bitset search finds no extension. An independent literal-set CP-SAT check on every retained start agrees, with no cutoff. It uses pair and triple incompatibilities among all potential additions. Dropping tests of sunflowers entirely among the additions produces 118 false positives. An unrestricted exterior control has an explicit size-16 extension.
+
+**Next step.** Prove a sound checker for these exceptional-centre extensions, including the projection from a real row, coverage under renaming, and the test on triples entirely among new additions. Then re-optimize the saturated price inequalities using only certified impossible rows, and branch on named exceptional degrees in the 199 remaining seven-exception profiles. Keep the same outside point across all its affected links. The current extension computations are local experimental evidence. Neither their coverage nor their nonextension result is used for a Coq family exclusion, and removal of this one pricing obstruction need not suffice.
+
+## Reproduction and audit
+
+Start from a clean copy of the active branch. The tested environment used Ubuntu noble Coq packages `8.18.0+dfsg-1build2`, OCaml 4.14.1, Python 3.12.14, Bash and GNU Make. The main replay requires only the Python standard library with assertions enabled. Allow tens of minutes for compilation and recursive kernel checking.
+
+```sh
+git clone --single-branch --branch research/mean42-global https://github.com/thomas-falk-research/sunflower-formal.git
+cd sunflower-formal/research/mean42
+sha256sum -c --quiet SHA256SUMS
+bash check.sh
+```
+
+The [baseline results](results/seven-baseline.txt) cover the incoming 88 local modules, 337 libraries and 37 named assumption checks. The [clean build transcript](results/seven-build.txt) for the seven-link result records a staged run of the checks. A clean build of the unchanged prefix continued through the new proof sources as they were completed. The six final modules were compiled on an additional load path. Their dependencies and all 109 local modules were checked in a single recursive run. All source and compiled object bytes used for replay were compared with those builds, including upstream sources and objects. The checkout used for the model and local diagnostics was [945ba117](https://github.com/thomas-falk-research/sunflower-formal/commit/945ba1175b764b5355a7672622b0f2de438fd42f), which corrected a manifest mismatch for README.md and Named.md at a5e077e4. Use 945ba117 or a later revision for a complete replay. The single checkout command above uses one ordinary proof directory.
+
+* [Recursive transcript](results/seven-kernel.log.gz) covers 109 local modules, 34 upstream modules and 215 Coq libraries, 358 distinct libraries in all. Only load paths were normalized for storage. The final message is `Modules were successfully checked`.
+* [Named audit](results/seven-assumptions.txt) records the full statements of 84 results and their `Print Assumptions` reports. The separate [arithmetic diagnostic](results/seven-limit.txt) has its own closure check and recursive run. Its library count overlaps the main run.
+* [Compiler mutations](search/mutations.py) accept the originals and reject 29 single-value changes. The new cases include the twin test, both sides of the shared cut boundary, the narrow debit, failed edges, all three price lists, the common maximum, replacement visibility and a linked row bill. The [build log](results/seven-build.txt) includes every outcome.
+* Integer certificates are [face prices](search/faces/prices.json), [peak prices](search/faces/peak.jsonl) and [replacement prices](search/seven/rates.json). Replays check generated Coq sources and exact inequalities. The [face](results/face-fit.txt), [peak](results/peak-fit.txt) and [replacement](results/seven-fit.txt) optimization logs describe discovery. No optimality of a floating point solution is required for the proof.
+
+Optional solver-backed replays and new price searches use the following packages. The solver commands below verify the stored hashes and assignments without rerunning timed searches.
+
+```sh
+python3 -m pip install numpy==2.3.5 scipy==1.17.0 ortools==9.15.6755
+python3 search/named/solver_controls.py
+python3 search/named/saturated.py
+python3 search/named/extensions.py --compare
+python3 search/faces/cut_controls.py
+python3 search/faces/model_cut.py
+python3 search/seven/solve.py
+python3 search/seven/stars.py --compare
+```
+
+For fresh optimization runs use a disposable copy. The first command below replaces the nine face trial files. The second writes separate rerun files. Timed trials may end at different rounds on different machines. The last three commands run the numerical price discovery programs. Use `bash check.sh` on the original committed certificates to reproduce the proof independently of these searches.
+
+```sh
+python3 search/faces/model_cut.py --search
+python3 search/seven/solve.py --search
+python3 search/faces/fit_faces.py 4
+python3 search/faces/fit_peak.py
+python3 search/seven/discover.py
+```
+
+### Checkpoints
+
+[Face packing and eight misses](https://github.com/thomas-falk-research/sunflower-formal/commit/0847eb681dbe72916f8db67bb5a0daf116284774) · [Shared cut and degree bound](https://github.com/thomas-falk-research/sunflower-formal/commit/f6c2b91f3e45eb9f7d3a48eb1854a4d4e0c64352) · [Rigidity at six](https://github.com/thomas-falk-research/sunflower-formal/commit/c85d0273086330435dacf93f17191e7fcbb0e0cd) · [Nine labelled searches](https://github.com/thomas-falk-research/sunflower-formal/commit/26fa91c0c94ae95f666b1ae704448e8624852748) · [Seven-link theorem](https://github.com/thomas-falk-research/sunflower-formal/commit/e3a7806b5d4114e6e41f2960c357db8bf32f8ba9) · [Residual trials and diagnostics](https://github.com/thomas-falk-research/sunflower-formal/commit/a5e077e48e16001bb9b74720d68ee9025eaf894f)
+
+The independent implementations are checks within this project. There has been no independent peer review.
