@@ -1,0 +1,74 @@
+Coq 8.18.0 with OCaml 4.14.1
+Clean build against daee186ad4f28b7ee6006cdca1749c5b76534dad
+All 53 local Coq files matched the recorded sources byte for byte.
+Command from proof/
+coqchk -bytecode-compiler yes -Q ../../../coq Sunflower Final
+Libraries checked including dependencies = 302
+Local modules = 53
+The compressed transcript replaces absolute build and standard-library prefixes with REPO and COQLIB.
+
+Checking library: WeightedRoot
+Checking library: Cut
+Checking library: TripleCensus
+Checking library: Views
+Checking library: Profiles
+Checking library: Bridge
+Checking library: Core
+Checking library: Trace
+Checking library: Plans
+Checking library: Selected
+Checking library: Links
+Checking library: Weights
+Checking library: Frame
+Checking library: Book
+Checking library: Cells
+Checking library: Transport
+Checking library: Templates
+Checking library: Atlas
+Checking library: Force
+Checking library: Caps
+Checking library: Colors
+Checking library: Tips
+Checking library: Block
+Checking library: Three
+Checking library: Special
+Checking library: Accept
+Checking library: Order
+Checking library: Encoding
+Checking library: Transfer48
+Checking library: HeavyTable
+Checking library: Concrete
+Checking library: Controls
+Checking library: Sharp
+Checking library: Tables
+Checking library: Parity
+Checking library: Pressure
+Checking library: Energy
+Checking library: Lift
+Checking library: Dual
+Checking library: Blocks
+Checking library: SplitCost
+Checking library: Rebate
+Checking library: Mean15
+Checking library: Spectrum
+Checking library: Integer
+Checking library: Bounds
+Checking library: Tests
+Checking library: Matching
+Checking library: Gluing
+Checking library: Band
+Checking library: Dense
+Checking library: Heavy
+Checking library: Final
+  checking cst:Final.extra
+  checking cst:Final.extreme_bound
+  checking cst:Final.pass_entry
+  checking cst:Final.entries
+  checking cst:Final.lookup_bound
+  checking cst:Final.low_pack
+  checking cst:Final.support_refined
+  checking cst:Final.minimum_support
+  checking cst:Final.frontier69
+  checking cst:Final.reduction
+  checking cst:Final.conditional68
+Modules were successfully checked

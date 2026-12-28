@@ -17,3 +17,4 @@ grep -q 'Modules were successfully checked' ../results/recursive.log
 cd ..
 python3 search/test.py
 python3 search/mutations.py
+(cd proof; python3 ../search/witness.py)

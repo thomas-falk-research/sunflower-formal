@@ -1,0 +1,8 @@
+Additional masks [24588, 40972, 49164, 24624, 41008, 49200, 24656, 41040, 49232]
+Size 41 triples 10660 ordered meetings 1217 mean 29.682926829268293
+Root 15 s [10, 10, 3, 3] peak [10, 10, 5, 5] pairs [2, 2, 2, 2, 2, 0] labels [[16], [16], [32], [64]] meetings 41
+Size 50 triples 19600 ordered meetings 1640 mean 32.8
+Root 15 s [10, 10, 3, 3] peak [10, 10, 6, 6] pairs [2, 2, 2, 2, 2, 3] labels [[16], [16], [32], [64]] meetings 44
+One-row additions to 50 []
+Coq input matches
+CSV input matches

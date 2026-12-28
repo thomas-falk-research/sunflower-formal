@@ -1,0 +1,59 @@
+# The mean meeting problem at 69 rows
+
+**Status.** The bound of 42 is proved when every point occurs in at most 15 rows. It also holds when all point degrees are between 13 and 16 and at least 19 points occur. The unrestricted theorem remains open in this work. The exact statement of what is left is [Final.reduction](proof/Final.v). No computer-assisted upper bound on intersecting four-families is assumed for these results.
+
+Let F consist of 69 distinct four-element sets, with no three distinct members having equal pairwise intersections. The empty common intersection is allowed in the definition of a sunflower. The support consists only of points appearing in some member. Write d(x) for the number of members containing x, Δ for the maximum degree, and M for the number of **ordered** meeting pairs including the diagonal. There are 276 point incidences. M is odd because the 69 diagonal entries contribute 69 and the rest occur in symmetric pairs. The first violation of the mean bound would be M = 2,899.
+
+## What a violation would require
+
+The following simultaneous necessary conditions follow from [Bounds.v](proof/Bounds.v), [Heavy.v](proof/Heavy.v) and [Final.v](proof/Final.v). The upper endpoints describe relaxations. Attainability by an actual family is unknown.
+
+| Δ | Maximum support of a violation | Maximum M established here |
+|---:|---:|---:|
+| ≤ 15 | No violation | 2,897 |
+| 16 | 36 | 3,105 |
+| 17 | 48 | 3,295 |
+| 18 | 60 | 3,311 |
+| 19 | 67 | 3,311 |
+| 20 | 72 | 3,311 |
+
+Every violation needs at least 15 support points. Every row has at most two points of degree at least 19. Those points together use at most 138 incidences, so there are at most seven. No point can have degree above 20. The 3,311 entries use the earlier [weighted theorem](Weighted-proof.md) and parity. In the band 13 ≤ d(x) ≤ 16, a violation needs exactly 18 support points and fails at least one of the two incidence conditions in [Band.v](proof/Band.v).
+
+The new reduction is an equivalence between the mean theorem and exclusion of the remaining families. The predicate retains the numerical violation and the original family requirements. It gives a bounded search domain, with no claim that the search has been exhausted. [Parity.v](proof/Parity.v) and [Final.v](proof/Final.v) keep the two hypotheses for a family-size bound of 68 explicit. Those are exclusion of the remaining families and the intersecting-family bound `IotaAtMost 4 27`. No unconditional family-size bound of 68 follows from this run.
+
+## How the search and proof interact
+
+1. **Price each link.** For point x, remove x from every row containing it. This gives a family L of d triples. For each ordered pair in L whose intersection has size j = 0, 1, 2, 3, assign respectively 18, 9, 6, 5. Call the sum V(x). A meeting pair of distinct original rows with intersection size i contributes i times the price at j = i−1, always 18. A diagonal pair contributes 20. Thus the global sum is 18M + 2|F|. [Lift.v](proof/Lift.v) and [Dual.v](proof/Dual.v) formalize the counting used for its lower bound. [Rebate.v](proof/Rebate.v) exposes the inequality in the direction needed by the optimizer.
+2. **Bound each price.** The disjointness graph in every positive-rank link is triangle-free. If m is its maximum degree, its ordered edge count is at most both 2m(d−m) and 2⌊dm/2⌋. A second application one rank lower gives V(x) ≤ 8d² + 10 min(2m(d−m), 2⌊dm/2⌋) ≤ 13d². [Pressure.v](proof/Pressure.v) and [Energy.v](proof/Energy.v) also give a direct inequality tracking triple intersections. These are upper bounds for arbitrary finite supports.
+3. **Use the triple catalogue.** At m ≥ 8 the link partitions into two intersecting blocks. The catalogue controls each block price, including an additional charge 3c(3−c) for one chosen point of multiplicity c. This charge is subadditive on nonnegative inputs. Cross-block ordered pairs contribute at most 36 per unordered pair. [Blocks.v](proof/Blocks.v) proves transfer through relabeling and set equality. [SplitCost.v](proof/SplitCost.v) gives V(x) + 3c(3−c) ≤ 2,883 at d = 15. [Spectrum.v](proof/Spectrum.v) handles larger degrees including links with m below eight.
+4. **Optimize integer counts of degrees.** The 276 incidence slots are split into point degrees. For the degree-15 problem the maximizing histogram before the last cut is eighteen points of degree 15 and one of degree 6. The successive numerical ceilings on M are 2,943, 2,937, 2,901 and 2,897. The stages use the quadratic bound, parity of link disjoint counts, the block bounds and a degree-six pivot. The [experiment log](results/experiment.log) records both independent dynamic programs.
+5. **Transfer the charge through a shared pair.** Fix a point y of degree six. For each other point x use c equal to the number of rows containing both x and y. The diagonal charge is zero. The codegree is the same in either direction. Charge every other point and subtract the same sum at y. The price left at y is at most 15·6² − 25·6 = 390. Every other point has charged price at most 2,883 d(x)/15. This gives 18M + 138 ≤ 18·2,883 + 390 = 52,284. If there is no degree-six point, two affine inequalities and integrality of the count of points of degree at least seven give the same ceiling. See [Mean15.v](proof/Mean15.v). Increasing the charge coefficient to four fails on catalogue entries 59, 61, 64 and 67, numbered from zero.
+6. **Certify the unrestricted search.** [Integer.v](proof/Integer.v) verifies all transitions of tables generated by [certificates.py](search/certificates.py). A support bound uses one reserved incidence per point, leaving 276 minus the support size to optimize. The price is reduced by five per incidence so a singleton has zero residual cost and reward. The final calculation splits out degree-19 and degree-20 points. [Dense.v](proof/Dense.v) excludes a low-peak link at degree 19 because its 57 point incidences would have to occur in groups of six. [HeavyTable.v](proof/HeavyTable.v) checks the local multiplicity constraint against the compatible profiles. [Final.v](proof/Final.v) combines these facts with the degree-18 table and verifies every allowed high-count pair. This last step improves the earlier support ceilings 69 and 80 to 67 and 72.
+
+## A false lead that generated a new cut
+
+The aggregate equations admit 12 degree-15 points and six degree-16 points at M = 3,009. There are actual small sunflower-free stars achieving each of the two separate prices, 2,883 and 3,284. They are constructed in [Tests.v](proof/Tests.v). Combining their local records into a single 69-row family fails.
+
+For a row R containing x, count an incidence when the meeting part of the x-link at R has size at least eight and each of the three other points of R can be replaced to obtain a different member. The two example centers have three and six counted incidences. Both pass two local checks. Their meeting parts are intersecting, and distinct nonempty replacement labels in the other positions have distinct exterior points.
+
+If all point records pass the checks, at most one incidence per row can be counted. Two would force all four replacements to exist. Then a row meeting R at just two points would have to include both corresponding exterior labels. This allows at most one row for each pair, and leaves the meeting part of each link at size at most seven. The proposed records demand 12·3 + 6·6 = 72 incidences in just 69 rows. [Matching.v](proof/Matching.v) and [Gluing.v](proof/Gluing.v) prove this obstruction. It rules out the specified simultaneous records. Other records with those degrees or that meeting total remain possible in the relaxation.
+
+The next useful search is to track which pairs of points can support the same replacement labels and codegrees across both links. In particular, find a realizable witness or a proof of infeasibility for the 18-point case in the 13–16 band that evades the matching cut. Its two outstanding possibilities are a failed local check or too few counted incidences at a high-degree point.
+
+## Reproduction
+
+The sources are self-contained in this repository against the upstream Coq modules at base commit `daee186ad4f28b7ee6006cdca1749c5b76534dad`. Verified with Coq 8.18.0, OCaml 4.14.1, GNU Make, Bash and Python 3.12.14. No Python packages or remote data are required. From this directory run
+
+```sh
+bash check.sh
+```
+
+The script builds the upstream dependencies and the 53 local modules, checks the full dependency closure of `Final` with `coqchk -bytecode-compiler yes`, runs the independent exact tests and compiles both sides of five mutation tests. Allow several minutes for computation of the finite tables and kernel replay. The experiment only can be repeated with `python3 search/test.py`. To regenerate numerical data deliberately, use `python3 search/certificates.py` and then rerun the full check.
+
+- [Clean compilation and assumption reports](results/build-verified.log)
+- [Recursive kernel check summary](results/kernel-verified.log) and [compressed transcript](results/recursive.log.gz)
+- [Search and direct bitset controls](results/experiment.log)
+- [Paired compiler mutation tests](results/mutations.log)
+- [Local profile search](results/profile-probe.log), [50-row data](results/Family50.csv) and [exhaustive witness replay](results/witness.log)
+
+The tests include a real 50-row family with a row meeting 44 members. Its mean is 32.8, which illustrates the distinction between a pointwise claim and the mean. The tests also check 128 deterministically sampled subfamilies and their relabelings. Sampling provides implementation checks only. The Coq proofs use universal arguments and checked finite tables. This project has not undergone independent peer review.
