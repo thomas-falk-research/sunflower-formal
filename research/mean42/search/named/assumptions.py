@@ -35,6 +35,8 @@ Packing.pack_mono Packing.pack_offered SearchSound.run_complete
 ExtCert.no_failed_16 TwinCert.no_twins_16 Projection.seeds Projection.root_cells
 Projection.forced_slot Obstruction.extension_obstruction Obstruction.strong_edge Obstruction.twin_obstruction
 SecondCert.no_failed_15 Second.second_obstruction Second.second_edge
+MixBlocks.cert_blocks MixCheck.cert_rows MixOrder.order_four MixOrder.high_consistent
+MixOrder.actual_ceiling MixOrder.actual_estimate
 Records.score_check Records.directed_identity Records.first_mock Records.second_mock
 """.split()
 
@@ -52,7 +54,7 @@ def run():
     print('Recursive coverage',len(local),'local sources,',len(checked),'distinct libraries')
     with TemporaryDirectory() as tmp:
         source = Path(tmp)/'Closed.v'
-        source.write_text('Require Import Five Records SixEdges. Require Seven Second.\n' +
+        source.write_text('Require Import Five Records SixEdges. Require Seven MixBlocks MixCheck MixOrder.\n' +
                           ''.join(f'Check {t}. Print Assumptions {t}.\n' for t in THEOREMS))
         r = subprocess.run(['coqc','-Q','../../../coq','Sunflower',str(source)],
                            cwd=proof,capture_output=True,text=True,check=True)

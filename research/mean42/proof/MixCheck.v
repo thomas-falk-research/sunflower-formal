@@ -1,0 +1,3 @@
+Require Export MixDefs.
+Lemma cert_rows : table_ok labels tuples=true.
+Proof. exact (eq_refl true <: table_ok labels tuples=true). Qed.
