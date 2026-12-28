@@ -1,0 +1,62 @@
+Coq 8.18.0 with OCaml 4.14.1, Python 3.12.14
+The 21 additional modules were compiled in stages against the verified 53-module baseline.
+All 74 sources occur once in the build scripts, in coqdep dependency order.
+Recursive kernel checks from proof/ on the final objects follow.
+
+coqchk -bytecode-compiler yes -Q ../../../coq Sunflower PairMultiplicity
+322 libraries in the closure
+Modules were successfully checked
+
+coqchk -bytecode-compiler yes -Q ../../../coq Sunflower NeighbourControl
+287 libraries in the closure
+Modules were successfully checked
+
+323 distinct libraries across both checks, including all 74 local modules.
+Paths in compressed transcripts are normalized to REPO and COQLIB.
+The following statement and assumption checks loaded the final objects.
+
+colour_compatibility
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       4000 * mass F - 14282 * mass (points F) <= 5738 * mass (exceptions F)
+Closed under the global context
+at_least_four
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> 4 <= mass (exceptions F)
+Closed under the global context
+mean_with_three
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (exceptions F) <= 3 -> total_meetings F <= 42 * mass F
+Closed under the global context
+colour_reduction
+     : mean42_at69 <-> (forall F : Family, ~ colour_frontier F)
+Closed under the global context
+conditional_colour68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Family, ~ colour_frontier F) -> IotaRate.GAtMost 4 68
+Closed under the global context
+pair_integrality
+     : forall (F : Family) (q : nat),
+       tally (pair_hits F q) F = Z.of_nat q * mass (pair_class F q)
+Closed under the global context
+ten_sixes_impossible
+     : forall F : Family, tally (pair_hits F 6) F <> 10
+Closed under the global context
+three_sixes
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       deg F x = 16 -> five_or_six F x -> 3 <= six_neighbours F x
+Closed under the global context
+two_directed_impossible
+     : forall (F : Family) (X : list nat),
+       Regular 4 F ->
+       mass X = 4 ->
+       (forall x : nat, In x X -> deg F x = 16 /\ five_or_six F x) ->
+       tally (six_neighbours F) X <> 2
+Closed under the global context

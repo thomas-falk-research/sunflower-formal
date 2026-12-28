@@ -13,10 +13,12 @@ CASES=[
     ('crossed star', 'splitb crossed 0 = false','false','true'),
     ('uniform penalty', 'three_price boundary_lab boundary_counts = 174%Z','174','173'),
     ('corrected penalty', 'let z:=lab 0 0 1 2 in (three_price z boundary_counts + raise3 z boundary_counts)%Z = 149%Z','149','148'),
-    ('same neighbour','forallb audit_fix catalogue = true','true','false')]
+    ('same neighbour','forallb audit_fix catalogue = true','true','false'),
+    ('minimum coloured cost', 'due 8 = 250%Z','250','249'),
+    ('six-neighbour test', 'six_neighbours crossed 0 = 0%Z','0%Z','1%Z')]
 
 def compile_one(out,claim):
-    out.write_text('Require Import OverlapTests Sharp.\nExample probe : '+claim+'.\nProof. vm_compute. reflexivity. Qed.\n')
+    out.write_text('Require Import PairMultiplicity NeighbourControl Sharp.\nExample probe : '+claim+'.\nProof. vm_compute. reflexivity. Qed.\n')
     return subprocess.run(['coqc','-Q','../../../coq','Sunflower',str(out)],
                           cwd='proof',text=True,capture_output=True,timeout=180)
 

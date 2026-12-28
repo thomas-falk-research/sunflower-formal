@@ -6,16 +6,25 @@ coqc --version
 python3 --version
 bash build-base.sh
 cd proof
-for name in Parity Pressure Energy Lift Dual Blocks SplitCost Rebate Mean15 Spectrum Tables Integer Bounds Tests Matching Gluing Band HeavyTable Dense Heavy Final Rates JointTable Ledger PairRows SplitLinks Across Increments MarkedTable Correction Balance MarkedRows OverlapBound OverlapTests; do
+modules=(
+  Parity Pressure Energy Lift Dual Blocks SplitCost Rebate Mean15 Spectrum
+  Tables Integer Bounds Tests Matching Gluing Band HeavyTable Dense Heavy Final
+  Rates JointTable Ledger PairRows SplitLinks Across Increments MarkedTable
+  Correction Balance MarkedRows OverlapBound OverlapTests
+  ColourRates ColourBook ColourTable ColourPay ColourRows ColourBound
+  PairMultiplicity NeighbourControl
+)
+for name in "${modules[@]}"; do
   echo "Compiling $name"
   coqc -Q ../../../coq Sunflower "$name.v"
 done
 echo "Recursive check including the upstream and the standard library"
-coqchk -bytecode-compiler yes -Q ../../../coq Sunflower OverlapTests >../results/recursive.log 2>&1
+coqchk -bytecode-compiler yes -Q ../../../coq Sunflower PairMultiplicity NeighbourControl >../results/recursive.log 2>&1
 tail -n 1 ../results/recursive.log
 grep -q 'Modules were successfully checked' ../results/recursive.log
 cd ..
 python3 search/test.py
 python3 search/overlap/verify.py
+python3 search/overlap/check_colours.py
 python3 search/mutations.py
 (cd proof; python3 ../search/witness.py)

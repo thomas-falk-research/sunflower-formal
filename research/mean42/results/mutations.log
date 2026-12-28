@@ -7,3 +7,5 @@ PASS crossed star Coq accepted original, rejected false changed to true
 PASS uniform penalty Coq accepted original, rejected 174 changed to 173
 PASS corrected penalty Coq accepted original, rejected 149 changed to 148
 PASS same neighbour Coq accepted original, rejected true changed to false
+PASS minimum coloured cost Coq accepted original, rejected 250 changed to 249
+PASS six-neighbour test Coq accepted original, rejected 0%Z changed to 1%Z

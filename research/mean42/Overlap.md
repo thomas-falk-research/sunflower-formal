@@ -28,7 +28,7 @@ The corrected three-position ceiling is 149 at the seven-triple minimum. With tw
 
     240(4|F| − 14|support|) ≤ 389D − 3360e
 
-For two exceptional links the right side is at most 5,728. Thus **at least three exceptional links are necessary**. The mean bound follows in the degree band with at most two exceptions. The remaining families are retained explicitly in the reduction. The additional intersecting-family hypothesis for the bound of 68 remains in the statement.
+For two exceptional links the right side is at most 5,728. Thus **at least three exceptional links are necessary**. The mean bound follows in the degree band with at most two exceptions. [The next certificate](Colour.md) strengthens this result to at most three. The remaining families are retained explicitly in the reduction. The additional intersecting-family hypothesis for the bound of 68 remains in the statement.
 
 ## Verification and controls
 
