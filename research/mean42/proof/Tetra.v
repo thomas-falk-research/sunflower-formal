@@ -71,6 +71,9 @@ Qed.
 
 (** A face with five occurrences at each of its vertices cannot touch a
     different tetrahedron there. Three rows from each side must overlap. *)
+Definition bounded_face L A := In A L /\
+ (forall x,In x A -> length (starF x L)<=5) /\
+ exists Q f,tetra L Q f /\ In A (map f Q).
 Definition tight_face L A := In A L /\ 5<=num A L /\
  (forall x,In x A -> length (starF x L)<=5) /\
  exists Q f,tetra L Q f /\ In A (map f Q).
@@ -86,10 +89,10 @@ Proof.
    apply memb_true_iff,W. apply in_strip in B;intuition congruence.
  - intros A H. apply in_map_iff in H as (i&<-&B). apply in_map,J,B.
 Qed.
-Lemma joined_face L A Q f x : Regular 3 L -> tight_face L A -> tetra L Q f ->
+Lemma joined_bounded L A Q f x : Regular 3 L -> bounded_face L A -> tetra L Q f ->
  In x A -> In x Q -> In A (map f Q).
 Proof.
- intros U (I&_&D&P&g&T&E) V X Y.
+ intros U (I&D&P&g&T&E) V X Y.
  apply in_map_iff in E as (a&<-&G).
  pose proof (proj2 (proj2 (proj2 T) _ G)) as M.
  destruct (three_at _ _ _ _ T (proj1 (proj1 (M x) X))) as (W&N&K&B&H).
@@ -120,6 +123,10 @@ Proof.
  destruct F as ([|y [|z R]]&N2&L2&O&P1);try (cbn in L2;lia).
  inversion N2 as [|? ? Ny ?]. apply (pair_locks _ _ _ _ y z U V I);[apply Z,O|apply Z,O|apply P1|apply P1|];simpl;try tauto. intro D1;apply Ny;simpl;auto.
 Qed.
+
+Lemma joined_face L A Q f x : Regular 3 L -> tight_face L A -> tetra L Q f ->
+ In x A -> In x Q -> In A (map f Q).
+Proof. intros U (I&_&B). apply joined_bounded;auto. split;auto. Qed.
 
 Lemma tight_in_one L A B Q f : Regular 3 L -> tight_face L A ->
  In B L -> tetra L Q f -> In B (map f Q) -> In A (map f Q).

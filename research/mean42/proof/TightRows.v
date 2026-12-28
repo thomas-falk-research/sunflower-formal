@@ -51,9 +51,9 @@ Proof.
  pose proof (ht_cap F R b U I ltac:(apply inside;auto)).
  pose proof (ht_cap F R c U I ltac:(apply inside;auto)). lia.
 Qed.
-Lemma shape_facts F R x : Regular 4 F -> In R F -> In x R ->
+Lemma bounded_shape F R x : Regular 4 F -> In R F -> In x R ->
  qualifies F R x=true -> 9<=k F R x<=10 /\
- (15<=length (starF x F) -> tight_face (Lx x F) (strip x R)).
+ bounded_face (Lx x F) (strip x R).
 Proof.
  intros U I X E. destruct (shape_frame _ _ _ U I X E) as (a&b&c&H&V).
  unfold shape4 in V. rewrite !andb_true_iff,!Nat.leb_le in V.
@@ -67,9 +67,7 @@ Proof.
  { rewrite (k_count _ _ _ _ _ _ U I H),(pair_flip F R x a),(pair_flip F R x b),
     (pair_flip F R x c),(tone_one _ _ _ _ U I A T),
     (tone_one _ _ _ _ U I B T1),(tone_one _ _ _ _ U I C T2);lia. }
- split;auto. intro L. split;[apply link_in;auto|]. split.
- - pose proof (dec_sum (strip x R) (Lx x F)) as G. unfold k in K.
-   rewrite Lx_eq in K. rewrite Lx_eq,map_length in G. rewrite Lx_eq;lia.
+ split;auto. split;[apply link_in;auto|].
  - split.
    + intros y M. apply in_strip in M. rewrite inside in M.
      destruct M as [[J|[<-|[<-|<-]]] D1];[congruence| | |].
@@ -95,6 +93,15 @@ Proof.
      { apply (@SetNoDup_setEq_eq _ _ _ (proj1 (proj2 (Lx_reg x F U))) J (link_in _ _ _ I X)).
        split;intros z G0;[rewrite Z in G0|rewrite Z];cbn [In] in *;intuition congruence. }
      apply in_map_iff. exists t;split;auto;left;auto.
+Qed.
+Lemma shape_facts F R x : Regular 4 F -> In R F -> In x R ->
+ qualifies F R x=true -> 9<=k F R x<=10 /\
+ (15<=length (starF x F) -> tight_face (Lx x F) (strip x R)).
+Proof.
+ intros U I X E. destruct (bounded_shape _ _ _ U I X E) as [K [J T]].
+ split;auto. intro L. split;auto. split;auto.
+ pose proof (dec_sum (strip x R) (Lx x F)) as G. unfold k in K.
+ rewrite Lx_eq in K. rewrite Lx_eq,map_length in G. rewrite Lx_eq;lia.
 Qed.
 Definition chosen F x := filter (fun R=>qualifies F R x) (starF x F).
 Theorem four_special F x : Regular 4 F -> 15<=length (starF x F) ->
