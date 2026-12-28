@@ -124,8 +124,10 @@ def coverage():
                 if de+ds == 12:
                     states.append([exc, split])
         by_e.append(dict(e=e, status='excluded by Six.at_least_six' if e < 6 else 'unresolved',
-                         histograms=len(states), profiles=states))
+                         max_full_rows_by_Six=7*e-36, histograms=len(states), profiles=states))
     assert sum(v['histograms'] for v in by_e) == 4529
+    assert sum(v['histograms'] for v in by_e[:6]) == 960
+    assert all(0 <= a[0] <= 4 for v in by_e for a,b in v['profiles'])
     for v in by_e:
         print('e', v['e'], v['histograms'], v['status'])
     return json.dumps(dict(labels=18, rows=69, degrees=[13,14,15,16],

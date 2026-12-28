@@ -1,0 +1,6 @@
+REJECT one-unit rate corruption at tight block 1 marks []
+PASS 5785 painted blocks, minimum slack 0
+ABLATE common exterior test, failing blocks 133
+PASS row profiles by split count [168209, 176188, 152308, 119077, 91866] maximum net [-240, 0, 0, 0, 0]
+ABLATE special debit, violations 4 or split edge rule, violations 3129
+PASS losses [1707, 1680, 1680, 1680] 8640 > 8535

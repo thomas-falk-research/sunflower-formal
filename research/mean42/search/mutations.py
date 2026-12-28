@@ -15,10 +15,16 @@ CASES=[
     ('corrected penalty', 'let z:=lab 0 0 1 2 in (three_price z boundary_counts + raise3 z boundary_counts)%Z = 149%Z','149','148'),
     ('same neighbour','forallb audit_fix catalogue = true','true','false'),
     ('minimum coloured cost', 'due 8 = 250%Z','250','249'),
+    ('exterior debit','debit 8 = 60%Z','60','59'),
+    ('charged row', 'bill4 (lab 1 1 1 2) (cnt 1 1 2 1 2 2) true true true false = 60%Z','60','59'),
+    ('tetrahedral test','ExteriorTable.special (lab 1 1 1 2) (cnt 1 1 2 1 2 2) = true','true','false'),
+    ('routes','forallb test_routes catalogue = true','true','false'),
+    ('historical repair','mock_M 10 6 = 2903%nat','2903','2902'),
+    ('meeting expansion','(6*square_sum W50-3*Q2 W50+R2 W50-6*50)%Z = (6*1640)%Z','1640','1641'),
     ('six-neighbour test', 'six_neighbours crossed 0 = 0%Z','0%Z','1%Z')]
 
 def compile_one(out,claim):
-    out.write_text('Require Import PairMultiplicity NeighbourControl Sharp.\nExample probe : '+claim+'.\nProof. vm_compute. reflexivity. Qed.\n')
+    out.write_text('Require Import PairMultiplicity NeighbourControl Sharp Five Records.\nExample probe : '+claim+'.\nProof. vm_compute. reflexivity. Qed.\n')
     return subprocess.run(['coqc','-Q','../../../coq','Sunflower',str(out)],
                           cwd='proof',text=True,capture_output=True,timeout=180)
 

@@ -20,27 +20,29 @@ Proof.
  unfold k in A;lia.
 Qed.
 Definition reserve d := if (15=?d)%nat then 240 else 0.
-Lemma net_exception F x : Regular 4 F -> in_band F -> In x (points F) ->
- splitb F x=false -> 360*Energy.deg F x-6747<=net_account F x.
+Definition short d := (d=?13)%nat.
+Definition expense d := 6720+(if short d then 27 else 0).
+Lemma net_exception_exact F x : Regular 4 F -> in_band F -> In x (points F) ->
+ splitb F x=false -> 360*Energy.deg F x-expense (length (starF x F))<=net_account F x.
 Proof.
  intros U B I H. specialize (B _ I). set (d:=length (starF x F)).
  change (13<=Z.of_nat d<=16) in B.
  set (extra:=fun R=>if (15=?d)%nat && qualifies F R x then 60 else 0).
- assert (K:forall R,In R (starF x F) -> 360*Z.of_nat d-6747+reserve d<=
+ assert (K:forall R,In R (starF x F) -> 360*Z.of_nat d-expense d+reserve d<=
     Z.of_nat d*(net F R x+extra R)).
  { intros R P. apply filter_In in P as [M X]. apply memb_true_iff in X.
    pose proof (cost_floor _ _ _ U M X H) as L. fold d in L.
-   unfold net,pay4,discount,extra,reserve. rewrite H.
+   unfold net,pay4,discount,extra,reserve,expense,short. rewrite H.
    destruct (qualifies F R x) eqn:Q.
    - pose proof (high_impossible _ _ _ U M X Q) as V. fold d in V.
      pose proof (proj1 (shape_facts _ _ _ U M X Q)) as A.
      unfold debit. rewrite (proj2 (Nat.leb_le 8 (k F R x)) ltac:(lia) : (8<=?k F R x)%nat=true).
-     destruct (Nat.eqb_spec 15 d);cbn [andb];lia.
+     destruct (Nat.eqb_spec d 13),(Nat.eqb_spec 15 d);cbn [andb];lia.
    - rewrite andb_false_r. unfold debit.
-     destruct (Nat.eqb_spec 15 d), (Nat.leb_spec 8 (k F R x)),
+     destruct (Nat.eqb_spec d 13),(Nat.eqb_spec 15 d), (Nat.leb_spec 8 (k F R x)),
        (Nat.leb_spec 7 (k F R x)),(Nat.leb_spec 6 (k F R x));lia. }
  assert (G:forall L,incl L (starF x F) ->
- (360*Z.of_nat d-6747+reserve d)*mass L<=
+ (360*Z.of_nat d-expense d+reserve d)*mass L<=
  Z.of_nat d*(tally (fun R=>net F R x) L+tally extra L)).
  { induction L as [|R L IH];intro P;[unfold mass;cbn [length tally];nia|].
    specialize (IH (fun a I=>P _ (or_intror I))). specialize (K _ (P R (in_eq _ _))).
@@ -53,11 +55,31 @@ Proof.
      + generalize (starF x F). intro L. induction L;auto. }
  specialize (G _ (incl_refl _)).
  change (mass (starF x F)) with (Z.of_nat d) in G.
- change (360*Z.of_nat d-6747<=tally (fun R=>net F R x) (starF x F)).
+ change (360*Z.of_nat d-expense d<=tally (fun R=>net F R x) (starF x F)).
  nia.
 Qed.
-Lemma net_total F : Regular 4 F -> in_band F ->
- tally (net_account F) (points F)<=0.
+Lemma net_exception F x : Regular 4 F -> in_band F -> In x (points F) ->
+ splitb F x=false -> 360*Energy.deg F x-6747<=net_account F x.
+Proof.
+ intros U B I H. pose proof (net_exception_exact _ _ U B I H).
+ unfold expense in *. destruct (short _);lia.
+Qed.
+Definition whole F := forallb (fun x=>negb (splitb F x)).
+Definition full_rows F := filter (whole F) F.
+Definition low_exception F := filter (fun x=>short (length (starF x F))) (exceptions F).
+Lemma whole_cost F R : Regular 4 F -> In R F -> whole F R=true ->
+ tally (net F R) R<= -240.
+Proof.
+ intros U I H. unfold whole in H. rewrite forallb_forall in H.
+ assert (G:tally (net F R) R<=mass R*(-60)).
+ { apply sum_below. intros x J. specialize (H _ J). apply negb_true_iff in H.
+   pose proof (discount_ok F R x). unfold net,pay4. rewrite H. unfold debit.
+   destruct (Nat.leb_spec 8 (k F R x)),(Nat.leb_spec 7 (k F R x)),
+    (Nat.leb_spec 6 (k F R x));lia. }
+ unfold mass in G. rewrite (proj1 (member_size _ _ U _ I)) in G. lia.
+Qed.
+Lemma net_total_exact F : Regular 4 F -> in_band F ->
+ tally (net_account F) (points F)<= -240*mass (full_rows F).
 Proof.
  intros U B. set (w:=fun x R=>if memb x R then net F R x else 0).
  assert (A:tally (net_account F) (points F)=tally (fun x=>tally (w x) F) (points F)).
@@ -66,9 +88,39 @@ Proof.
    { induction L as [|R L IH];[reflexivity|]. cbn [filter tally]. unfold w in *.
      destruct (memb x R);cbn [tally];lia. }
    apply T. }
- rewrite A,tally_exchange. replace 0 with (mass F*0) by ring. apply sum_below.
+ rewrite A,tally_exchange. unfold full_rows. rewrite <-sum_mark. apply sum_lte.
  intros R I. unfold w. rewrite (incidence_tally 4 F R (net F R)) by auto.
- apply net_row;auto.
+ destruct (whole F R) eqn:E;[apply whole_cost|apply net_row];auto.
+Qed.
+Lemma net_total F : Regular 4 F -> in_band F ->
+ tally (net_account F) (points F)<=0.
+Proof. intros U B. pose proof (net_total_exact _ U B). unfold mass in *;lia. Qed.
+Theorem distribution_bound F : Regular 4 F -> in_band F ->
+ 1440*mass F-5040*mass (points F)+240*mass (full_rows F)<=
+ 1680*mass (exceptions F)+27*mass (low_exception F).
+Proof.
+ intros U B.
+ assert (G:forall X,incl X (points F) ->
+  let Y:=filter (fun x=>negb (splitb F x)) X in
+  360*tally (Energy.deg F) X-5040*mass X<=
+  tally (net_account F) X+1680*mass Y+
+  27*mass (filter (fun x=>short (length (starF x F))) Y)).
+ { induction X as [|x X IH];intro J;[reflexivity|].
+   specialize (IH (fun a I=>J _ (or_intror I))). specialize (J _ (in_eq _ _)).
+   cbv zeta in *. cbn [tally filter]. destruct (splitb F x) eqn:E;cbn [negb filter].
+   - pose proof (net_split _ _ U J E). unfold mass in *. cbn [length]. lia.
+   - pose proof (net_exception_exact _ _ U B J E) as K. unfold expense in K.
+     destruct (short (length (starF x F)));unfold mass in *;cbn [length];lia. }
+ specialize (G _ (incl_refl _)). cbv zeta in G. fold (exceptions F) in G. fold (low_exception F) in G.
+ rewrite (incidence_budget _ _ U) in G. pose proof (net_total_exact _ U B). lia.
+Qed.
+Theorem six_full_limit F : Regular 4 F -> length F=69%nat -> in_band F ->
+ mass (points F)=18 -> mass (exceptions F)=6 -> mass (full_rows F)<=6.
+Proof.
+ intros U L B S E. pose proof (distribution_bound _ U B).
+ assert (G:mass (low_exception F)<=mass (exceptions F)).
+ { unfold mass,low_exception. apply Nat2Z.inj_le,filter_length_le. }
+ assert (mass F=69) by (unfold mass;rewrite L;auto). lia.
 Qed.
 Theorem exterior_compatibility F : Regular 4 F -> in_band F ->
  1440*mass F-5040*mass (points F)<=1707*mass (exceptions F).
@@ -127,3 +179,25 @@ Check no_four. Print Assumptions no_four.
 Check mean_with_five. Print Assumptions mean_with_five.
 Check six_reduction. Print Assumptions six_reduction.
 Check conditional_six68. Print Assumptions conditional_six68.
+Check distribution_bound. Print Assumptions distribution_bound.
+Check six_full_limit. Print Assumptions six_full_limit.
+
+(** Only twelve incidences can be missing from the degree-16 ceiling.
+    The 27-unit premium for degree 13 cannot pay for one more full row. *)
+Theorem full_row_budget F : Regular 4 F -> length F=69%nat -> in_band F ->
+ mass (points F)=18 -> 36+mass (full_rows F)<=7*mass (exceptions F).
+Proof.
+ intros U L B S.
+ assert (G:forall X,incl X (points F) ->
+  let Y:=filter (fun x=>negb (splitb F x)) X in
+  tally (Energy.deg F) X+3*mass (filter (fun x=>short (length (starF x F))) Y)<=16*mass X).
+ { induction X as [|x X IH];intro J;[reflexivity|].
+   specialize (IH (fun a I=>J _ (or_intror I))). specialize (J _ (in_eq _ _)).
+   pose proof (B _ J) as E. cbv zeta in *. cbn [tally filter].
+   destruct (splitb F x);cbn [negb filter];unfold short,Energy.deg,mass in *;
+    destruct (Nat.eqb_spec (length (starF x F)) 13);cbn [length];lia. }
+ specialize (G _ (incl_refl _)). cbv zeta in G. fold (exceptions F) in G. fold (low_exception F) in G.
+ rewrite (incidence_budget _ _ U) in G. pose proof (distribution_bound _ U B).
+ assert (mass F=69) by (unfold mass;rewrite L;auto). lia.
+Qed.
+Check full_row_budget. Print Assumptions full_row_budget.
