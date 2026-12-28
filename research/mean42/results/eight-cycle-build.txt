@@ -1,0 +1,71 @@
+Independent five-cycle build and recursive verification in a fresh clone.
+SHA-256 of unnormalized recursive output
+461b99fa3f9e0add81fc2ade0c937b94d5a52310bbe3e71d4a4e1cb033463be2
+Recursive check covered 306 libraries, including 55 original local, 2 supplemental, 34 upstream and 215 Coq libraries.
+Both sources and compiled objects matched the working build byte for byte.
+The two audit and mutation runs gave identical transcripts.
+The new sources were copied to CYCLE/ from the working tree before commit
+bd75ded4. Dependencies matched f51a8226. Python 3.12.14, Coq 8.18.0.
+From proof/ after building the main modules, compile each file using
+coqc -Q ../../../coq Sunflower -Q CYCLE '' CYCLE/<module>.v
+coqchk -bytecode-compiler yes -Q ../../../coq Sunflower -Q CYCLE '' Cycle
+
+Compiling CycleTest
+
+real	18m42.081s
+user	18m24.798s
+sys	0m3.302s
+Compiling Cycle
+Closed under the global context
+Closed under the global context
+
+real	0m5.031s
+user	0m4.130s
+sys	0m0.869s
+
+real	13m46.369s
+user	13m23.895s
+sys	0m1.615s
+Modules were successfully checked
+306
+Checking library: CycleTest
+Checking library: Cycle
+
+cycles_closed
+     : survey cycle_test = true
+Closed under the global context
+cycle_limits
+     : limited (3, [1; 2]) 2 && limited (3, [1]) 4 && limited (3, [2]) 4 =
+       true
+Closed under the global context
+at_end
+     : forall (L : Family) (D : row),
+       Regular 3 L ->
+       length L = 16 ->
+       (exists Y B C : list nat,
+          In Y L /\ In B (touch Y L) /\ In C (touch Y L) /\ Disjoint B C) ->
+       continues L D complete_cycle
+Closed under the global context
+cycle_split
+     : forall (F : Family) (x a b c d e f : nat),
+       Regular 4 F ->
+       length (Lx x F) = 16 ->
+       NoDup [a; b; c; d; e; f] ->
+       length (filter (memb a) (Lx x F)) = 5 ->
+       stored (Lx x F) [a; b; c; d; e; f] cycle -> splitb F x = true
+Closed under the global context
+five_cycle
+     : forall (F : Family) (x a b c d e f : nat),
+       Regular 4 F ->
+       length (Lx x F) = 16 ->
+       NoDup [a; b; c; d; e; f] ->
+       length (filter (memb a) (Lx x F)) = 5 ->
+       (forall T : list nat,
+        In T [[a; b; c]; [a; c; e]; [a; b; f]; [a; d; e]; [a; d; f]] ->
+        exists Y : list nat, In Y (Lx x F) /\ SetEq Y T) ->
+       splitb F x = true
+Closed under the global context
+PASS 5 explicit cycle audits
+PASS pair limit Coq accepted original and rejected mutation
+PASS distinct count Coq accepted original and rejected mutation
+PASS intersection test Coq accepted original and rejected mutation

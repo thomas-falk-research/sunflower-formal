@@ -1,5 +1,7 @@
 # Eight exceptional links are necessary in the 18-point band
 
+[Later refinements](Refined.md) exclude another 64 profiles. The counts below refer to the first eight-exception bound.
+
 **Theorem.** If a sunflower-free family has 69 distinct four-element sets on exactly 18 support points and every degree lies between 13 and 16 inclusive, then at least eight points have exceptional links. There is no meeting-count hypothesis. [Eight.at_least_eight](proof/Eight.v) proves this from the original family definitions.
 
 Consequently **all 199** previously open seven-exception profiles are excluded. These comprise 18 profiles with all seven exceptional degrees equal to 16 and 181 with at least one lower degree. [The CSV](results/eight-seven.csv) gives the two histograms, labelled count, previous bound, new loss and exact shortfall for each. Reported counts refer to degree and class assignments, with no assertion of realizability.
@@ -85,7 +87,7 @@ The [integer book](search/eight/book.json) contains two arrays of 1,046 integers
 * [Build](results/eight-build.txt) and [recursive transcript](results/eight-kernel.log.gz) document a staged end-to-end build in a fresh clone, fast-forwarded as the proof grew. The earlier recursive run was restarted to include Rooted. The combined run passed on 127 local modules, 34 upstream modules and 215 Coq libraries. Compiled local objects matched the working build byte for byte. [All 122 selected assumption audits](results/eight-assumptions.txt) closed under the global context. [Control logs](results/eight-checks.txt) include all 42 paired compiler tests and the earlier family, identity, multiplicity and relabelling controls.
 * [Coverage](results/eight-coverage.json) intersects the new bound with the old limits on A for all 4,529 histogram pairs. The 199 newly excluded pairs cover 803,209,818,528 assignments of degree and class to distinct labels. [Counts](results/eight-census.txt) leave 2,814 histogram pairs at e = 8 through 18, including 354 at eight. Bounds on A improve on 286 surviving pairs, including 136 at eight.
 
-Run from `research/mean42/` with Coq 8.18.0 and Python 3.12.14. The main proof and checks use the Python standard library. Allow tens of minutes.
+Run from `research/mean42/` with Coq 8.18.0 and Python 3.12.14. The main proof and checks use the Python standard library. Allow about two hours for the current full replay with the supplemental proofs.
 
 ```sh
 sha256sum -c --quiet SHA256SUMS
