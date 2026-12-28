@@ -31,6 +31,9 @@ SignalBook.quote_book SignalBook.ext_account_split SignalRows.worst_ok
 SignalRows.signal_incidence SignalRows.signal_row SignalRows.signal_total
 Seven.signal_budget Seven.saturated_bound Seven.at_least_seven Seven.no_six
 Seven.mean_with_six Seven.seven_reduction Seven.conditional_seven68
+Packing.pack_mono Packing.pack_offered SearchSound.run_complete
+ExtCert.no_failed_16 TwinCert.no_twins_16 Projection.seeds Projection.root_cells
+Projection.forced_slot Obstruction.extension_obstruction Obstruction.strong_edge Obstruction.twin_obstruction
 Records.score_check Records.directed_identity Records.first_mock Records.second_mock
 """.split()
 
@@ -48,7 +51,7 @@ def run():
     print('Recursive coverage',len(local),'local sources,',len(checked),'distinct libraries')
     with TemporaryDirectory() as tmp:
         source = Path(tmp)/'Closed.v'
-        source.write_text('Require Import Five Records SixEdges. Require Seven.\n' +
+        source.write_text('Require Import Five Records SixEdges. Require Seven Obstruction.\n' +
                           ''.join(f'Check {t}. Print Assumptions {t}.\n' for t in THEOREMS))
         r = subprocess.run(['coqc','-Q','../../../coq','Sunflower',str(source)],
                            cwd=proof,capture_output=True,text=True,check=True)

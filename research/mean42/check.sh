@@ -17,14 +17,14 @@ modules=(
   FacePacking FacePeak FaceDebit CrossBudget SharedCut FaceRates FacePrice FaceRows FaceBound
   PeakRates PeakDefs PeakCheck PeakPrice PeakRows PeakBound
   SignalRates SignalDefs SignalCheck SignalBook SignalRows Seven
-  Extend Packing SearchSound ExtCert TwinCert
+  Extend Packing SearchSound ExtCert TwinCert Projection Obstruction
 )
 for name in "${modules[@]}"; do
   echo "Compiling $name"
   coqc -Q ../../../coq Sunflower "$name.v"
 done
 echo "Recursive check including the upstream and the standard library"
-coqchk -bytecode-compiler yes -Q ../../../coq Sunflower PairMultiplicity NeighbourControl Five Identities Records SixEdges Seven SearchSound ExtCert TwinCert >../results/recursive.log 2>&1
+coqchk -bytecode-compiler yes -Q ../../../coq Sunflower PairMultiplicity NeighbourControl Five Identities Records SixEdges Seven Obstruction >../results/recursive.log 2>&1
 tail -n 1 ../results/recursive.log
 grep -q 'Modules were successfully checked' ../results/recursive.log
 for src in *.v; do
