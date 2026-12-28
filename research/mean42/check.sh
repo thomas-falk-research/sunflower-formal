@@ -49,6 +49,7 @@ python3 search/seven/stars.py
 python3 search/eight/roots.py
 python3 search/eight/replay.py
 python3 search/eight/coverage.py
+python3 search/eight/review.py
 python3 search/mutations.py
 (cd proof; python3 ../search/witness.py)
 python3 search/named/assumptions.py
