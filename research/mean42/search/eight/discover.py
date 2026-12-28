@@ -14,7 +14,7 @@ from fit import cat, labels, E, R, product, signature, np, scipy, milp, Bounds, 
 from scipy.optimize import linprog
 
 
-def build():
+def build(ceiling=None):
  dom = 3
  def key(p,u,q):
     return (signature(p,u,tuple(v>0 for v in q)),max(q))
@@ -59,6 +59,8 @@ def build():
                 # Two split neighbours, with the third replacement absent.
                 if m>=2 and z[0] and z[1] and not z[5-i] and counts[i][0]==counts[i][1]==3:
                     cap=min(cap,15)
+                if ceiling is not None:
+                    cap=min(cap,ceiling(z[:i]+z[i+1:],counts[i]))
                 ex.append((cap,bool(bad) and m>=2))
             for q in marked:
                 ids=tuple(sorted(maps[q][i][counts[i]]+n*(bool(z[i]) and z.count(z[i])==1) for i in range(m)))
@@ -66,10 +68,13 @@ def build():
  print('rows',len(rows),flush=True)
  return gs,sorted(keys),sorted(rows)
 
-def solve():
+def solve(ceiling=None,name='book.json',unit=1240,fees=(422,303,200,110),limit=4251):
+ # Optional trial ceilings are confined to the separate exploratory books.
+ assert (ceiling is None)==(name=='book.json') and len(fees)==4
+ fees=list(fees)
  start=time.monotonic()
  print('Python',sys.version.split()[0],'NumPy',np.__version__,'SciPy',scipy.__version__)
- gs,keys,rows=build()
+ gs,keys,rows=build(ceiling)
  n=len(keys);h=2*n;db=h+1;L=db+4
  X,Y,V,rhs,desc=[],[],[],[],[]
  def cut(t,b,d=None):
@@ -99,10 +104,9 @@ def solve():
  bds=[(-6,6)]*h+[(0,2)]+[(0,5)]*5
  r=linprog(C,A,rhs,bounds=bds,method='highs-ipm')
  print('continuous discovery only',r.message,r.fun,r.x[h:].round(8))
- unit,fees=1240,[422,303,200,110]
  b=np.array(rhs)*unit
- lo=np.array([-3*unit]*h+[0]+fees+[unit*24//7])
- hi=np.array([unit]*h+[unit]+fees+[unit*24//7])
+ lo=np.array([-3*unit]*h+[0]+fees+[limit])
+ hi=np.array([unit]*h+[unit]+fees+[limit])
  obj=np.zeros_like(lo); obj[h]=1
  r=milp(obj,integrality=1,bounds=Bounds(lo,hi),constraints=LinearConstraint(A,-np.inf,b),options={'time_limit':30,'mip_rel_gap':1})
  print(unit,r.message,flush=True)
@@ -110,10 +114,12 @@ def solve():
  w=r.x.round().astype(int)
  assert np.all(A@w<=b)
  print('integers',unit,w[h:],min(w),max(w))
- path=Path(__file__).with_name('book.json')
+ path=Path(__file__).with_name(name)
  doc=json.dumps([int(x) for x in w])+'\n'
  if '--write' in sys.argv:path.write_text(doc)
- else: print('matches checked file',doc==path.read_text())
+ else:
+    assert doc==path.read_text()
+    print('matches checked file',name)
  print('wall_s',round(time.monotonic()-start,3),'maxrss_KiB',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 
 

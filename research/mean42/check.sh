@@ -50,6 +50,10 @@ python3 search/eight/roots.py
 python3 search/eight/replay.py
 python3 search/eight/coverage.py
 python3 search/eight/review.py
+python3 search/eight/cycles.py
+python3 search/eight/frontier.py
+python3 search/eight/shapes16.py
+python3 search/eight/prospects.py
 python3 search/mutations.py
 (cd proof; python3 ../search/witness.py)
 python3 search/named/assumptions.py
