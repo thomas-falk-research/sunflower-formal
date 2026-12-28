@@ -130,13 +130,20 @@ def impact():
     data = json.loads(Path('results/eight-coverage.json').read_text())
     rows = [r for r in data['cases'][8]['profiles'] if r[4]>=0]
     assert len(rows)==354
+    later = json.loads(Path('results/refined-coverage.json').read_text())
+    residual = {(tuple(h),tuple(s)) for h,s,_,_,cap,_ in later['cases'][8]['profiles'] if cap>=0}
+    assert len(residual)==291
     for mode,high in zip(MODES,(56,0)):
         loss = [1200*(d-14)+d*(320 if d<16 else high) for d in range(13,17)]
         hits = Counter()
-        for h,*_ in rows:
+        extra = 0
+        for h,s,*_ in rows:
             if sum(a*b for a,b in zip(loss,h))<24*1200:
                 hits[tuple(h)] += 1
+                extra += (tuple(h),tuple(s)) in residual
         print(mode,'loss vector',loss,'prospective count',sum(hits.values()),'of',len(rows))
+        print('Additional prospective count after Refined',extra,'of',len(residual))
+        assert (sum(hits.values()),extra)==((99,81) if mode=='two' else (198,174))
         print('Prospective exceptional histograms and counts',sorted(hits.items()))
     print('These scenarios are unproved. The certified ledger is unchanged.')
 

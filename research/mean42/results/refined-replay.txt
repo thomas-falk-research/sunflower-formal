@@ -1,0 +1,42 @@
+Unit 208 debits [40, 40, 26, 26] losses [312, 560, 598, 832]
+REJECT decrement on tight block 36 marking (0, 0, 0, 0, 0, 0, 0, 0) position 0
+PASS 95770 block markings, tight 389
+ABLATE common exterior 23200 failures, independent low bits per incidence 946
+PASS 52 words x 4096 cell tuples. Admissible sorted classes, all low subsets
+split 1 has low 0 tests 176188 tight 6192 max excess 0
+split 1 has low 1 tests 1233316 tight 87915 max excess 0
+split 2 has low 0 tests 152308 tight 1472 max excess 0
+split 2 has low 1 tests 456924 tight 13027 max excess 0
+split 3 has low 0 tests 119077 tight 375 max excess 0
+split 3 has low 1 tests 119077 tight 1212 max excess 0
+split 4 has low 0 tests 91866 tight 3006 max excess 0
+ABLATE failures [('always plain', 22433), ('both extensions and twins', 2616), ('degree 15', 1374), ('degree 16', 2024), ('three-split cut', 104)]
+PASS all-exceptional rows at most -104 independently of colours and cells
+Unit 358 debits [68, 68, 68, 34] losses [526, 952, 1378, 1260]
+REJECT decrement on tight block 17 marking (0, 0, 0, 0, 0, 0, 0) position 0
+PASS 95770 block markings, tight 1703
+ABLATE common exterior 23154 failures, independent low bits per incidence 1514
+PASS 52 words x 4096 cell tuples. Admissible sorted classes, all low subsets
+split 1 has low 0 tests 176188 tight 6192 max excess 0
+split 1 has low 1 tests 1233316 tight 32492 max excess 0
+split 2 has low 0 tests 152308 tight 1268 max excess 0
+split 2 has low 1 tests 456924 tight 10041 max excess 0
+split 3 has low 0 tests 119077 tight 405 max excess 0
+split 3 has low 1 tests 119077 tight 2772 max excess 0
+split 4 has low 0 tests 91866 tight 3655 max excess 0
+ABLATE failures [('always plain', 21148), ('both extensions and twins', 660), ('degree 16', 564), ('three-split cut', 89), ('twin', 96)]
+PASS all-exceptional rows at most -136 independently of colours and cells
+Unit 816 debits [186, 186, 186, 68] losses [1602, 2604, 3606, 2720]
+REJECT decrement on tight block 10 marking (0, 1, 1, 1) position 2
+PASS 95770 block markings, tight 1003
+ABLATE common exterior 23824 failures, independent low bits per incidence 2092
+PASS 52 words x 4096 cell tuples. Admissible sorted classes, all low subsets
+split 1 has low 0 tests 176188 tight 6192 max excess 0
+split 1 has low 1 tests 1233316 tight 32492 max excess 0
+split 2 has low 0 tests 152308 tight 1042 max excess 0
+split 2 has low 1 tests 456924 tight 9021 max excess 0
+split 3 has low 0 tests 119077 tight 295 max excess 0
+split 3 has low 1 tests 119077 tight 2067 max excess 0
+split 4 has low 0 tests 91866 tight 2633 max excess 0
+ABLATE failures [('always plain', 19633), ('both extensions and twins', 888), ('degree 16', 792), ('three-split cut', 130), ('twin', 96)]
+PASS all-exceptional rows at most -272 independently of colours and cells

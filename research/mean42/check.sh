@@ -24,15 +24,9 @@ for name in "${modules[@]}"; do
   echo "Compiling $name"
   coqc -Q ../../../coq Sunflower "$name.v"
 done
-echo "Recursive check including the upstream and the standard library"
-coqchk -bytecode-compiler yes -Q ../../../coq Sunflower PairMultiplicity NeighbourControl Five Identities Records SixEdges Seven Eight Rooted >../results/recursive.log 2>&1
-tail -n 1 ../results/recursive.log
-grep -q 'Modules were successfully checked' ../results/recursive.log
-for src in *.v; do
-  grep -Fqx "Checking library: ${src%.v}" ../results/recursive.log
-done
-echo "Recursive coverage $(ls -1 *.v | wc -l) local modules, $(grep -c '^Checking library:' ../results/recursive.log) libraries"
+echo "Compiling three additional books and checking the complete dependency closure"
 cd ..
+python3 search/eight/check_refined.py
 python3 search/test.py
 python3 search/overlap/verify.py
 python3 search/overlap/check_colours.py
@@ -48,6 +42,8 @@ python3 search/seven/limit.py
 python3 search/seven/stars.py
 python3 search/eight/roots.py
 python3 search/eight/replay.py
+python3 search/eight/refined_coverage.py --rates
+python3 search/eight/refined_coverage.py
 python3 search/eight/coverage.py
 python3 search/eight/review.py
 python3 search/eight/cycles.py

@@ -1,0 +1,178 @@
+Price208Blocks.cert_blocks
+     : List.forallb Price208Defs.audit_quotes TripleCensus.catalogue = true
+Closed under the global context
+Price208Check.cert_rows
+     : Price208Defs.table_ok Profiles.labels Profiles.tuples = true
+Closed under the global context
+Price208Bound.mix_bound
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       BinInt.Z.le
+         (BinInt.Z.add
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO
+                              (BinNums.xI
+                                 (BinNums.xO (BinNums.xI BinNums.xH))))))))
+               (BinInt.Z.sub
+                  (BinInt.Z.mul
+                     (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+                     (WeightedRoot.mass F))
+                  (BinInt.Z.mul
+                     (BinNums.Zpos
+                        (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))
+                     (WeightedRoot.mass (LinkLP.points F)))))
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xI (BinNums.xO (BinNums.xI BinNums.xH)))))))
+               (WeightedRoot.mass (Six.full_rows F))))
+         (WeightedRoot.tally (Price208Bound.losses F) (Across.exceptions F))
+Closed under the global context
+Price358Blocks.cert_blocks
+     : List.forallb Price358Defs.audit_quotes TripleCensus.catalogue = true
+Closed under the global context
+Price358Check.cert_rows
+     : Price358Defs.table_ok Profiles.labels Profiles.tuples = true
+Closed under the global context
+Price358Bound.mix_bound
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       BinInt.Z.le
+         (BinInt.Z.add
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xI
+                        (BinNums.xI
+                           (BinNums.xO
+                              (BinNums.xO
+                                 (BinNums.xI
+                                    (BinNums.xI (BinNums.xO BinNums.xH)))))))))
+               (BinInt.Z.sub
+                  (BinInt.Z.mul
+                     (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+                     (WeightedRoot.mass F))
+                  (BinInt.Z.mul
+                     (BinNums.Zpos
+                        (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))
+                     (WeightedRoot.mass (LinkLP.points F)))))
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xI
+                              (BinNums.xO
+                                 (BinNums.xO (BinNums.xO BinNums.xH))))))))
+               (WeightedRoot.mass (Six.full_rows F))))
+         (WeightedRoot.tally (Price358Bound.losses F) (Across.exceptions F))
+Closed under the global context
+Price816Blocks.cert_blocks
+     : List.forallb Price816Defs.audit_quotes TripleCensus.catalogue = true
+Closed under the global context
+Price816Check.cert_rows
+     : Price816Defs.table_ok Profiles.labels Profiles.tuples = true
+Closed under the global context
+Price816Bound.mix_bound
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       BinInt.Z.le
+         (BinInt.Z.add
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO
+                              (BinNums.xI
+                                 (BinNums.xI
+                                    (BinNums.xO
+                                       (BinNums.xO (BinNums.xI BinNums.xH))))))))))
+               (BinInt.Z.sub
+                  (BinInt.Z.mul
+                     (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+                     (WeightedRoot.mass F))
+                  (BinInt.Z.mul
+                     (BinNums.Zpos
+                        (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))
+                     (WeightedRoot.mass (LinkLP.points F)))))
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO
+                              (BinNums.xI
+                                 (BinNums.xO
+                                    (BinNums.xO (BinNums.xO BinNums.xH)))))))))
+               (WeightedRoot.mass (Six.full_rows F))))
+         (WeightedRoot.tally (Price816Bound.losses F) (Across.exceptions F))
+Closed under the global context
+distribution
+     : forall (w : nat -> BinNums.Z) (F : Sunflower.Family) (X : list nat),
+       Band.in_band F ->
+       List.incl X (LinkLP.points F) ->
+       WeightedRoot.tally (fun x : nat => w (length (Weights.starF x F))) X =
+       score (w 13) (w 14) (w 15) (w 16) (hist F X)
+Closed under the global context
+three_bounds
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       bills
+         (BinInt.Z.sub
+            (BinInt.Z.mul (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+               (WeightedRoot.mass F))
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))
+               (WeightedRoot.mass (LinkLP.points F))))
+         (WeightedRoot.mass (Six.full_rows F)) (exceptional_hist F)
+Closed under the global context
+verified_list
+     : List.forallb short excluded = true
+Closed under the global context
+no_listed
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       WeightedRoot.mass (LinkLP.points F) =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       ~ List.In (exceptional_hist F) excluded
+Closed under the global context
+mean_listed
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       List.In (exceptional_hist F) excluded ->
+       BinInt.Z.le (Parity.total_meetings F)
+         (BinInt.Z.mul
+            (BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))))))
+            (WeightedRoot.mass F))
+Closed under the global context
+refined_reduction
+     : Parity.mean42_at69 <->
+       (forall F : Sunflower.Family, ~ refined_frontier F)
+Closed under the global context
+conditional_refined68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Sunflower.Family, ~ refined_frontier F) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
+PASS 16 explicit refinement audits
+PASS histogram Coq accepted original and rejected mutation

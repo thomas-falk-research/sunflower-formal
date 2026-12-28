@@ -2,7 +2,9 @@ PASS 95770 block markings per book. Tight {'two': 2463, 'five': 1526}
 two PASS row tests 763018 tight 33147 failures if the trial restriction is removed 5465
 five PASS row tests 505330 tight 43305 failures if the trial restriction is removed 75671
 two loss vector [2960, 4480, 6000, 3296] prospective count 99 of 354
+Additional prospective count after Refined 81 of 291
 Prospective exceptional histograms and counts [((0, 0, 0, 8), 17), ((0, 1, 0, 7), 14), ((0, 2, 0, 6), 10), ((1, 0, 0, 7), 12), ((1, 0, 1, 6), 10), ((1, 1, 0, 6), 8), ((1, 2, 0, 5), 5), ((2, 0, 0, 6), 7), ((2, 0, 1, 5), 5), ((2, 1, 0, 5), 4), ((2, 2, 0, 4), 2), ((3, 0, 0, 5), 3), ((3, 0, 1, 4), 2)]
 five loss vector [2960, 4480, 6000, 2400] prospective count 198 of 354
+Additional prospective count after Refined 174 of 291
 Prospective exceptional histograms and counts [((0, 0, 0, 8), 17), ((0, 0, 1, 7), 15), ((0, 0, 2, 6), 14), ((0, 1, 0, 7), 14), ((0, 1, 1, 6), 12), ((0, 1, 2, 5), 10), ((0, 2, 0, 6), 10), ((0, 2, 1, 5), 8), ((0, 3, 0, 5), 7), ((0, 4, 0, 4), 4), ((1, 0, 0, 7), 12), ((1, 0, 1, 6), 10), ((1, 0, 2, 5), 8), ((1, 1, 0, 6), 8), ((1, 1, 1, 5), 7), ((1, 2, 0, 5), 5), ((1, 2, 1, 4), 4), ((1, 3, 0, 4), 3), ((2, 0, 0, 6), 7), ((2, 0, 1, 5), 5), ((2, 0, 2, 4), 4), ((2, 1, 0, 5), 4), ((2, 1, 1, 4), 3), ((2, 2, 0, 4), 2), ((3, 0, 0, 5), 3), ((3, 0, 1, 4), 2)]
 These scenarios are unproved. The certified ledger is unchanged.

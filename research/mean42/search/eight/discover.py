@@ -68,9 +68,28 @@ def build(ceiling=None):
  print('rows',len(rows),flush=True)
  return gs,sorted(keys),sorted(rows)
 
+def scan_eight(A,rhs,bds,h,db,L):
+ from collections import Counter
+ data=json.loads(Path('results/eight-coverage.json').read_text())
+ cases=Counter(tuple(v) for v,_,_,_,limit,_ in data['cases'][8]['profiles'] if limit>=0)
+ hits=[]
+ for profile,count in sorted(cases.items(),reverse=True):
+    C=np.zeros(L+1)
+    C[db:L]=np.array(profile)*np.arange(13,17)
+    r=linprog(C,A,rhs,bounds=bds,method='highs-ipm')
+    if not r.success:
+        print(profile,count,r.message)
+        continue
+    loss=sum(n*(i-1) for i,n in enumerate(profile))+r.fun
+    print(profile,count,round(loss,6),r.x[h:].round(6),flush=True)
+    if loss<23.999999:
+        hits.append(count)
+ print('LP suggestions only, histograms and profile pairs',len(hits),sum(hits))
+
+
 def solve(ceiling=None,name='book.json',unit=1240,fees=(422,303,200,110),limit=4251):
  # Optional trial ceilings are confined to the separate exploratory books.
- assert (ceiling is None)==(name=='book.json') and len(fees)==4
+ assert (ceiling is None)==(not name.startswith('trial-')) and len(fees)==4
  fees=list(fees)
  start=time.monotonic()
  print('Python',sys.version.split()[0],'NumPy',np.__version__,'SciPy',scipy.__version__)
@@ -104,6 +123,8 @@ def solve(ceiling=None,name='book.json',unit=1240,fees=(422,303,200,110),limit=4
  bds=[(-6,6)]*h+[(0,2)]+[(0,5)]*5
  r=linprog(C,A,rhs,bounds=bds,method='highs-ipm')
  print('continuous discovery only',r.message,r.fun,r.x[h:].round(8))
+ if '--scan-eight' in sys.argv and name=='book.json':
+    scan_eight(A,rhs,bds,h,db,L)
  b=np.array(rhs)*unit
  lo=np.array([-3*unit]*h+[0]+fees+[limit])
  hi=np.array([unit]*h+[unit]+fees+[limit])

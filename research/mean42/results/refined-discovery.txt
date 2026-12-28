@@ -1,0 +1,27 @@
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0
+blocks 16465 1046
+rows 44817
+row inequalities 14238
+continuous discovery only Optimization terminated successfully. (HiGHS Status 7: Optimal) 3.4193548387096775 [0.33870968 0.33995037 0.24423963 0.16129032 0.08870968 3.41935484]
+208 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+integers 208 [  34   40   40   26   26 1248] -624 1248
+matches checked file refine-208.json
+wall_s 8.638 maxrss_KiB 147172
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0
+blocks 16465 1046
+rows 44817
+row inequalities 14238
+continuous discovery only Optimization terminated successfully. (HiGHS Status 7: Optimal) 3.4193548387096775 [0.33870968 0.33995037 0.24423963 0.16129032 0.08870968 3.41935484]
+358 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+integers 358 [  54   68   68   68   34 2148] -1074 2148
+matches checked file refine-358.json
+wall_s 8.214 maxrss_KiB 157560
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0
+blocks 16465 1046
+rows 44817
+row inequalities 14238
+continuous discovery only Optimization terminated successfully. (HiGHS Status 7: Optimal) 3.4193548387096775 [0.33870968 0.33995037 0.24423963 0.16129032 0.08870968 3.41935484]
+816 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+integers 816 [ 408  186  186  186   68 4896] -2448 4896
+matches checked file refine-816.json
+wall_s 7.856 maxrss_KiB 159176
