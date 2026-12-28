@@ -26,6 +26,11 @@ PeakCheck.cert_blocks PeakCheck.cert_rows PeakPrice.ext_account_split
 PeakRows.local_consistent PeakRows.peak_incidence PeakRows.peak_row PeakRows.peak_total
 PeakBound.peak_bound PeakBound.six_saturated PeakBound.six_rigid
 PeakBound.mean_with_mixed_six PeakBound.peak_reduction PeakBound.conditional_peak68
+SignalCheck.cert_blocks SignalCheck.cert_rows SignalBook.warned_tr
+SignalBook.quote_book SignalBook.ext_account_split SignalRows.worst_ok
+SignalRows.signal_incidence SignalRows.signal_row SignalRows.signal_total
+Seven.signal_budget Seven.saturated_bound Seven.at_least_seven Seven.no_six
+Seven.mean_with_six Seven.seven_reduction Seven.conditional_seven68
 Records.score_check Records.directed_identity Records.first_mock Records.second_mock
 """.split()
 
@@ -43,7 +48,7 @@ def run():
     print('Recursive coverage',len(local),'local sources,',len(checked),'distinct libraries')
     with TemporaryDirectory() as tmp:
         source = Path(tmp)/'Closed.v'
-        source.write_text('Require Import Five Records SixEdges. Require PeakBound.\n' +
+        source.write_text('Require Import Five Records SixEdges. Require Seven.\n' +
                           ''.join(f'Check {t}. Print Assumptions {t}.\n' for t in THEOREMS))
         r = subprocess.run(['coqc','-Q','../../../coq','Sunflower',str(source)],
                            cwd=proof,capture_output=True,text=True,check=True)

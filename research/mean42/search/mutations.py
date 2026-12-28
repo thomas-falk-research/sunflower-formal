@@ -29,10 +29,14 @@ CASES=[
     ('low tariff','PeakBound.loss PeakRates.LowBook 14 = 2100%Z','2100','2101'),
     ('middle tariff','PeakBound.loss PeakRates.MiddleBook 15 = 2040%Z','2040','2041'),
     ('top tariff','PeakBound.loss PeakRates.TopBook 16 = 2416%Z','2416','2415'),
+    ('common signal maximum','SignalDefs.worst 24 (-24) (-24) 0 = 0%Z','0%Z','24%Z'),
+    ('visible replacement','SignalRates.changeRate true true false 1 2 0 2 2 2 = 24%Z','24','23'),
+    ('other endpoint','SignalRates.changeRate true true false 0 2 0 2 0 2 = (-24)%Z','-24','-23'),
+    ('linked bill','SignalDefs.combined (lab 0 1 2 0) (cnt 2 2 2 0 2 2) true true true false = 0%Z','0%Z','24%Z'),
     ('six-neighbour test', 'six_neighbours crossed 0 = 0%Z','0%Z','1%Z')]
 
 def compile_one(out,claim):
-    out.write_text('Require Import PairMultiplicity NeighbourControl Sharp Five Records. Require PeakBound.\nExample probe : '+claim+'.\nProof. vm_compute. reflexivity. Qed.\n')
+    out.write_text('Require Import PairMultiplicity NeighbourControl Sharp Five Records. Require Seven.\nExample probe : '+claim+'.\nProof. vm_compute. reflexivity. Qed.\n')
     return subprocess.run(['coqc','-Q','../../../coq','Sunflower',str(out)],
                           cwd='proof',text=True,capture_output=True,timeout=180)
 
