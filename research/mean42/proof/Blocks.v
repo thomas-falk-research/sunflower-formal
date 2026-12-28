@@ -4,7 +4,7 @@ Definition toll c := 3*c*(3-c).
 Lemma toll_ub c : toll c<=6.
 Proof. unfold toll. destruct (Z_le_gt_dec c 1);nia. Qed.
 Definition block n := match n with
- | 6%nat=>288 | 7%nat=>377 | 8%nat=>490 | 9%nat=>621 | 10%nat=>770
+ | 5%nat=>225 | 6%nat=>288 | 7%nat=>377 | 8%nat=>490 | 9%nat=>621 | 10%nat=>770
  | _=>1000 end.
 Definition fits_block K :=
  let L:=fam K in let b:=pairsum token L in
