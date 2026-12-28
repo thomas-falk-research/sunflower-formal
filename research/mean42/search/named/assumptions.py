@@ -43,7 +43,7 @@ def run():
         for theorem, entry in zip(THEOREMS,entries):
             assert theorem.split('.')[1] in entry and 'Axioms:' not in entry
             print('\n'+theorem)
-            print(entry.strip())
+            print("\n".join(line.rstrip() for line in entry.strip().splitlines()))
             print('Closed under the global context')
         print('\nPASS',len(THEOREMS),'explicit assumption audits')
 

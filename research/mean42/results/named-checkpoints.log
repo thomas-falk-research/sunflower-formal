@@ -1,0 +1,27 @@
+Independent clean checkouts on research/mean42-global
+For each revision, bash check.sh completed successfully.
+Counts below are taken from recursive coqchk logs, checking every local source by name.
+
+79755dc9ece5704c809b85b9f492c9f6bc5b1d0f
+SHA256SUMS passed
+Modules were successfully checked
+Local proof modules 82
+Distinct libraries 331
+real	15m38.509s
+Paired mutation checks 11
+
+52ef16c6abf76f6024048f3b6a608f936dd08456
+SHA256SUMS passed
+Modules were successfully checked
+Local proof modules 86
+Distinct libraries 335
+real	16m34.277s
+Paired mutation checks 11
+
+f85e6534efb660719ff158974bfd2ecd3aeb9c61
+SHA256SUMS passed
+Modules were successfully checked
+Local proof modules 87
+Distinct libraries 336
+real	16m53.765s
+Paired mutation checks 17

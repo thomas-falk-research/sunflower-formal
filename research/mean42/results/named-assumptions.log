@@ -1,0 +1,303 @@
+Recursive coverage 88 local sources, 337 distinct libraries
+
+Six.distribution_bound
+distribution_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       1440 * mass F - 5040 * mass (points F) + 240 * mass (full_rows F) <=
+       1680 * mass (exceptions F) + 27 * mass (low_exception F)
+Closed under the global context
+
+Six.exterior_compatibility
+Six.exterior_compatibility
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       1440 * mass F - 5040 * mass (points F) <= 1707 * mass (exceptions F)
+Closed under the global context
+
+Six.full_row_budget
+full_row_budget
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       36 + mass (full_rows F) <= 7 * mass (exceptions F)
+Closed under the global context
+
+Six.at_least_six
+at_least_six
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> 6 <= mass (exceptions F)
+Closed under the global context
+
+Six.no_four
+Six.no_four
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> mass (exceptions F) = 4 -> False
+Closed under the global context
+
+Six.no_five
+no_five
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> mass (exceptions F) = 5 -> False
+Closed under the global context
+
+Six.six_full_limit
+six_full_limit
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 6 -> mass (full_rows F) <= 6
+Closed under the global context
+
+Six.mean_with_five
+mean_with_five
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (exceptions F) <= 5 -> total_meetings F <= 42 * mass F
+Closed under the global context
+
+Six.six_reduction
+six_reduction
+     : mean42_at69 <-> (forall F : Family, ~ six_frontier F)
+Closed under the global context
+
+Six.conditional_six68
+conditional_six68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Family, ~ six_frontier F) -> IotaRate.GAtMost 4 68
+Closed under the global context
+
+ExteriorBook.cert_blocks
+cert_blocks
+     : forallb audit_quotes catalogue = true
+Closed under the global context
+
+ExteriorTable.cert_rows
+cert_rows
+     : table_ok labels tuples = true
+Closed under the global context
+
+ExteriorPay.shared_exterior
+shared_exterior
+     : forall (F : Family) (R : list nat) (a b c d q : nat)
+         (D : list (list nat)) (g h : nat -> nat)
+         (Y : list nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       (forall z : nat, g (h z) = z) ->
+       chart F R a D h Y ->
+       tone F R a = [q] ->
+       forall A : list nat,
+       In A (selected_cells D Y (fun t : nat => splitb F (g t)) (h b)) ->
+       In (h q) (setminus A Y)
+Closed under the global context
+
+ExteriorPay.ext_account_split
+ext_account_split
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       In x (points F) ->
+       splitb F x = true -> 360 * (deg F x - 14) <= ext_account F x
+Closed under the global context
+
+ExteriorRows.net_row
+net_row
+     : forall (F : Family) (R : list nat),
+       Regular 4 F -> in_band F -> In R F -> tally (net F R) R <= 0
+Closed under the global context
+
+Tetra.four_tight_faces
+four_tight_faces
+     : forall (L : Family) (S0 : list (list nat)),
+       Regular 3 L ->
+       NoDup S0 ->
+       (forall A : list nat, In A S0 -> tight_face L A) ->
+       (length S0 <= 4)%nat
+Closed under the global context
+
+TightRows.shape_facts
+shape_facts
+     : forall (F : Family) (R : list nat) (x : nat),
+       Regular 4 F ->
+       In R F ->
+       In x R ->
+       qualifies F R x = true ->
+       (9 <= k F R x <= 10)%nat /\
+       ((15 <= length (starF x F))%nat -> tight_face (Lx x F) (strip x R))
+Closed under the global context
+
+TightRows.four_special
+four_special
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       (15 <= length (starF x F))%nat -> (length (chosen F x) <= 4)%nat
+Closed under the global context
+
+ShadowCap.all_routes
+all_routes
+     : forallb test_routes catalogue = true
+Closed under the global context
+
+TetraCap.tetra_ceiling
+tetra_ceiling
+     : forall (L : Family) (Y : list nat),
+       Regular 3 L ->
+       tight_face L Y -> (6 <= num Y L)%nat -> (length (touch Y L) <= 8)%nat
+Closed under the global context
+
+Six.high_impossible
+high_impossible
+     : forall (F : Family) (R : list nat) (x : nat),
+       Regular 4 F ->
+       In R F ->
+       In x R ->
+       qualifies F R x = true -> (16 <= length (starF x F))%nat -> False
+Closed under the global context
+
+Six.net_exception_exact
+net_exception_exact
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       in_band F ->
+       In x (points F) ->
+       splitb F x = false ->
+       360 * deg F x - expense (length (starF x F)) <= net_account F x
+Closed under the global context
+
+Six.net_total_exact
+net_total_exact
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       tally (net_account F) (points F) <= -240 * mass (full_rows F)
+Closed under the global context
+
+Identities.shared_completions
+shared_completions
+     : forall (F : Family) (x y : nat), completions F x y = completions F y x
+Closed under the global context
+
+Identities.named_pair
+named_pair
+     : forall (F : Family) (x y : nat),
+       x <> y -> qxy F x y = mass (starF y (starF x F))
+Closed under the global context
+
+Identities.named_triple
+named_triple
+     : forall (F : Family) (x y z : nat),
+       x <> y ->
+       x <> z ->
+       y <> z -> rxyz F x y z = mass (starF z (starF y (starF x F)))
+Closed under the global context
+
+Identities.pair_budget
+pair_budget
+     : forall (F : Family) (x : nat),
+       Regular 4 F -> tally (qxy F x) (points (Lx x F)) = 3 * deg F x
+Closed under the global context
+
+Identities.triple_budget
+triple_budget
+     : forall (F : Family) (x y : nat),
+       Regular 4 F ->
+       tally (rxyz F x y) (points (completions F x y)) = 2 * qxy F x y
+Closed under the global context
+
+Identities.multiplicity_caps
+multiplicity_caps
+     : forall (F : Family) (x y z : nat),
+       Regular 4 F -> qxy F x y <= 6 /\ rxyz F x y z <= 2
+Closed under the global context
+
+Identities.meeting_identity
+meeting_identity
+     : forall F : Family,
+       Regular 4 F ->
+       6 * total_meetings F = 6 * square_sum F - 3 * Q2 F + R2 F - 6 * mass F
+Closed under the global context
+
+Identities.incidence_identity
+incidence_identity
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       Z.of_nat (k F R a) =
+       qxy F a b + qxy F a c + qxy F a d -
+       (rxyz F a b c + rxyz F a b d + rxyz F a c d) + 1
+Closed under the global context
+
+SixEdges.six_completions
+six_completions
+     : forall (F : Family) (x y : nat),
+       Regular 4 F ->
+       let G := Lx y (Lx x F) in
+       length G = 6%nat ->
+       (forall z : nat, In z (points G) -> length (starF z G) = 2%nat) /\
+       (forall A : list nat,
+        In A G ->
+        length (miss A G) = 3%nat /\
+        length (touch A G) = 3%nat /\
+        Intersecting (miss A G) /\
+        Intersecting (touch A G) /\
+        (forall B C : list nat,
+         In B (miss A G) -> In C (touch A G) -> Disjoint B C))
+Closed under the global context
+
+SixEdges.triangle_partition
+triangle_partition
+     : forall (F : Family) (x y : nat),
+       Regular 4 F ->
+       let G := Lx y (Lx x F) in
+       length G = 6%nat ->
+       exists V : list nat,
+         length V = 3%nat /\
+         NoDup V /\
+         incl V (points G) /\
+         (forall A : list nat, In A G -> incl A V \/ Disjoint V A)
+Closed under the global context
+
+Records.score_check
+score_check
+     : mock_M 6 10 = 2899%nat /\ mock_M 10 6 = 2903%nat
+Closed under the global context
+
+Records.directed_identity
+directed_identity
+     : forall (F : Family) (w : Z -> Z),
+       Regular 4 F ->
+       tally (measured F w) F = tally (neighbour_bill F w) (exceptions F)
+Closed under the global context
+
+Records.first_mock
+first_mock
+     : forall F : Family, tally (pair_hits F 6) F <> tally ee6 (records 6 10)
+Closed under the global context
+
+Records.second_mock
+second_mock
+     : forall F : Family,
+       Regular 4 F ->
+       mass (exceptions F) = 4 ->
+       (forall x : nat, In x (exceptions F) -> deg F x = 16) ->
+       (forall w : Z -> Z, tally (measured F w) F = demands (records 10 6) w) ->
+       False
+Closed under the global context
+
+PASS 37 explicit assumption audits

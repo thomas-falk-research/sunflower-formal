@@ -196,4 +196,8 @@ python3 search/named/model.py
 python3 search/named/saturated.py --search
 ```
 
+### Audit artifacts
+
+The clean [build transcript](results/named-build.log) uses the final proof tree at [5e726bec](https://github.com/thomas-falk-research/sunflower-formal/commit/5e726becfcb451cd52abb0848833e02926410b2f). The [recursive kernel transcript](results/named-kernel.log.gz) records 337 distinct libraries and every one of the 88 local modules. The [named assumption reports](results/named-assumptions.log) give the types and closed-context results for 37 statements. [Additional clean replay](results/named-extra.log) at [6a3f838f](https://github.com/thomas-falk-research/sunflower-formal/commit/6a3f838f3f88ac5dc13acf199c8b5380c3f7ef6b) checked the added experiments against their frozen logs and confirmed the proof and build sources had not changed. [Intermediate clean runs](results/named-checkpoints.log) record three earlier proof checkpoints.
+
 The [baseline](results/exterior-baseline.log), [integer certificate checks](results/named-certificate.log), [solver controls](results/named-solver.log), [compiler countertests](results/named-mutations.log) and [graph checks](results/saturated.log) record separate stages. No claim of external peer review is made.

@@ -1,0 +1,750 @@
+Mon Dec 28 15:31:36 UTC 2026
+## research/mean42-global...origin/research/mean42-global
+5e726becfcb451cd52abb0848833e02926410b2f
+SHA256SUMS passed
+The Coq Proof Assistant, version 8.18.0
+compiled with OCaml 4.14.1
+Python 3.12.14
+COQDEP VFILES
+COQC coq/Sets.v
+COQC coq/LPCert.v
+COQC coq/CensusGen.v
+COQC coq/HallCore.v
+COQC coq/Sunflower.v
+COQC coq/Pigeonhole.v
+COQC coq/LowerBound.v
+COQC coq/ErdosRado.v
+COQC coq/Spread.v
+COQC coq/ProductLowerBound.v
+COQC coq/SmallCases.v
+COQC coq/Counting.v
+COQC coq/Reflect.v
+COQC coq/SpreadReduction.v
+COQC coq/TwoUniform.v
+COQC coq/Conjecture.v
+COQC coq/LinkCharacterisation.v
+COQC coq/F23.v
+COQC coq/CliqueLowerBound.v
+COQC coq/SliceRank.v
+COQC coq/DirectSum.v
+COQC coq/LinkCeiling.v
+COQC coq/Intersecting.v
+COQC coq/IotaRate.v
+COQC coq/Compression.v
+COQC coq/IotaGround.v
+COQC coq/Product.v
+COQC coq/Stability4.v
+COQC coq/PureLink.v
+COQC coq/LinkCombine.v
+make: 'coq/LinkCombine.vo' is up to date.
+COQC coq/LinkLP.v
+COQC coq/Link23.v
+COQC coq/CensusSearch.v
+COQC coq/CensusDemo.v
+Compiling Cut
+Closed under the global context
+Compiling WeightedRoot
+Closed under the global context
+Closed under the global context
+conditional_68
+     : CoversFour -> LinkDescent 4 21 54 -> GAtMost 4 68
+conditional_75
+     : CoversFour -> IotaAtMost 4 27 -> GAtMost 4 75
+Compiling TripleCensus
+Closed under the global context
+Closed under the global context
+Compiling Views
+Closed under the global context
+Compiling Profiles
+Closed under the global context
+Compiling Bridge
+Closed under the global context
+Closed under the global context
+Compiling Core
+Compiling Trace
+Compiling Plans
+Compiling Selected
+Closed under the global context
+Compiling Links
+Closed under the global context
+Closed under the global context
+Compiling Weights
+Closed under the global context
+Closed under the global context
+Compiling Frame
+Compiling Book
+Compiling Cells
+Compiling Transport
+Compiling Templates
+Compiling Atlas
+Closed under the global context
+Compiling Force
+Compiling Caps
+Compiling Colors
+Compiling Tips
+Closed under the global context
+Compiling Block
+Compiling Three
+Closed under the global context
+Compiling Special
+Closed under the global context
+Compiling Accept
+Closed under the global context
+Compiling Order
+Compiling Encoding
+Closed under the global context
+Compiling Transfer48
+transfer_proved
+     : Transfer
+Closed under the global context
+average48
+     : forall F : Family,
+       Uniform 4 F ->
+       Distinct F ->
+       ~ ContainsKSunflower 3 F ->
+       (tally (fun R : list nat => mass (Meeting R F)) F <= 48 * mass F)%Z
+Closed under the global context
+root48
+     : forall F : Family,
+       Uniform 4 F ->
+       Distinct F ->
+       ~ ContainsKSunflower 3 F ->
+       F <> [] -> exists R : list nat, In R F /\ length (Meeting R F) <= 48
+Closed under the global context
+with_descent
+     : LinkDescent 4 21 54 -> GAtMost 4 68
+Closed under the global context
+with_iota
+     : IotaAtMost 4 27 -> GAtMost 4 75
+Closed under the global context
+Compiling Concrete
+Closed under the global context
+Compiling Controls
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Sharp
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Parity
+force28_at75
+     : forall (F : Family) (R : list nat),
+       Regular 4 F -> win F R -> length F = 75 -> 28 <= num R F
+Closed under the global context
+conditional74
+     : IotaAtMost 4 27 -> GAtMost 4 74
+Closed under the global context
+threshold69
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       win F R ->
+       length F = 69 -> num R F <= 27 -> (2899 <= total_meetings F)%Z
+Closed under the global context
+mean42_at69 =
+forall F : Family,
+Regular 4 F -> length F = 69 -> (total_meetings F <= 42 * mass F)%Z
+     : Prop
+conditional68_via_mean
+     : IotaAtMost 4 27 -> mean42_at69 -> GAtMost 4 68
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Pressure
+Closed under the global context
+Compiling Energy
+Closed under the global context
+Compiling Lift
+Closed under the global context
+Closed under the global context
+Compiling Dual
+global_dual
+     : forall F : Family,
+       Regular 4 F ->
+       9 * total_meetings F + mass F <= tally (credit F) (points F)
+Closed under the global context
+Compiling Blocks
+Closed under the global context
+Compiling SplitCost
+Closed under the global context
+Closed under the global context
+Compiling Rebate
+Closed under the global context
+Closed under the global context
+Compiling Mean15
+bounded_total
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> capped F 15 -> total_meetings F <= 2897
+Closed under the global context
+mean42_bounded
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> capped F 15 -> total_meetings F <= 42 * mass F
+Closed under the global context
+necessary_high
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       42 * mass F < total_meetings F ->
+       exists x : nat, In x (points F) /\ 16 <= deg F x
+Closed under the global context
+Compiling Spectrum
+all_degrees
+     : forall F : Family, Regular 4 F -> capped F 20
+Closed under the global context
+value_bound
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       In x (points F) -> (value F x <= ceiling (length (starF x F)))%Z
+Closed under the global context
+Compiling Tables
+Compiling Integer
+Closed under the global context
+Compiling Bounds
+cap16
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> capped F 16 -> total_meetings F <= 3105
+Closed under the global context
+cap17
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> capped F 17 -> total_meetings F <= 3295
+Closed under the global context
+support16
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 16 -> 37 <= mass (points F) -> total_meetings F <= 2895
+Closed under the global context
+support17
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 17 -> 49 <= mass (points F) -> total_meetings F <= 2893
+Closed under the global context
+support18
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 18 -> 61 <= mass (points F) -> total_meetings F <= 2881
+Closed under the global context
+support19
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 19 -> 70 <= mass (points F) -> total_meetings F <= 2897
+Closed under the global context
+support20
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 20 -> 81 <= mass (points F) -> total_meetings F <= 2893
+Closed under the global context
+remaining_cases
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> 42 * mass F < total_meetings F -> residual F
+Closed under the global context
+exact_reduction
+     : mean42_at69 <-> (forall F : Family, ~ residual F)
+Closed under the global context
+Compiling Tests
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Matching
+matching_cut
+     : forall F : Family,
+       Regular 4 F ->
+       (forall R : list nat, In R F -> coherent F R) ->
+       tally (frequency F) (points F) <= mass F
+Closed under the global context
+cannot_glue
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       (forall R : list nat, In R F -> coherent F R) ->
+       tally (frequency F) (points F) = 12 * 3 + 6 * 6 -> False
+Closed under the global context
+Compiling Gluing
+Closed under the global context
+reject_assembly
+     : forall F : Family, Regular 4 F -> length F = 69 -> ~ candidate F
+Closed under the global context
+Compiling Band
+band_bound
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> 19 <= mass (points F) -> total_meetings F <= 2895
+Closed under the global context
+matching_band
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       (forall R : list nat, In R F -> coherent F R) ->
+       frequent F -> total_meetings F <= 2895
+Closed under the global context
+band_obstruction
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       42 * mass F < total_meetings F ->
+       mass (points F) = 18 /\
+       ~ ((forall R : list nat, In R F -> coherent F R) /\ frequent F)
+Closed under the global context
+Compiling HeavyTable
+Closed under the global context
+Compiling Dense
+Closed under the global context
+Compiling Heavy
+heavy_budget
+     : forall F : Family,
+       Regular 4 F -> tally (Energy.deg F) (above18 F) <= 2 * mass F
+Closed under the global context
+at_most_seven
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> mass (above18 F) <= 7
+Closed under the global context
+Compiling Final
+Closed under the global context
+support_refined
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       2899 <= total_meetings F ->
+       mass (points F) <= 72 /\ (capped F 19 -> mass (points F) <= 67)
+Closed under the global context
+frontier69 =
+fun F : Family =>
+residual F /\
+15 <= mass (points F) <= 72 /\
+(capped F 19 -> mass (points F) <= 67) /\
+mass (above18 F) <= 7 /\
+tally (Energy.deg F) (above18 F) <= 138 /\
+(in_band F ->
+ mass (points F) = 18 /\
+ ~ ((forall R : list nat, In R F -> coherent F R) /\ frequent F))
+     : Family -> Prop
+
+Arguments frontier69 F
+minimum_support
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> 15 <= mass (points F)
+Closed under the global context
+reduction
+     : mean42_at69 <-> (forall F : Family, ~ frontier69 F)
+Closed under the global context
+conditional68
+     : IotaAtMost 4 27 -> (forall F : Family, ~ frontier69 F) -> GAtMost 4 68
+Closed under the global context
+Compiling Rates
+Compiling JointTable
+Closed under the global context
+Compiling Ledger
+Closed under the global context
+Compiling PairRows
+Closed under the global context
+Compiling SplitLinks
+Closed under the global context
+Closed under the global context
+Compiling Across
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Increments
+Compiling MarkedTable
+Closed under the global context
+Compiling Correction
+Closed under the global context
+Compiling Balance
+Closed under the global context
+Compiling MarkedRows
+Closed under the global context
+Compiling OverlapBound
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling OverlapTests
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling ColourRates
+Compiling ColourBook
+Closed under the global context
+Compiling ColourTable
+Closed under the global context
+Compiling ColourPay
+Closed under the global context
+Compiling ColourRows
+Closed under the global context
+Compiling ColourBound
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling PairMultiplicity
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling NeighbourControl
+Closed under the global context
+Closed under the global context
+Compiling ExteriorRates
+Compiling ExteriorBook
+Closed under the global context
+Compiling ExteriorTable
+Closed under the global context
+Compiling ExteriorPay
+Closed under the global context
+Compiling Tetra
+Closed under the global context
+Compiling TightRows
+Closed under the global context
+Compiling ExteriorRows
+Closed under the global context
+Compiling ShadowCap
+Compiling TetraCap
+Closed under the global context
+Compiling Six
+exterior_compatibility
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       1440 * mass F - 5040 * mass (points F) <= 1707 * mass (exceptions F)
+Closed under the global context
+at_least_six
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> 6 <= mass (exceptions F)
+Closed under the global context
+no_five
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> mass (exceptions F) = 5 -> False
+Closed under the global context
+no_four
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> mass (exceptions F) = 4 -> False
+Closed under the global context
+mean_with_five
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (exceptions F) <= 5 -> total_meetings F <= 42 * mass F
+Closed under the global context
+six_reduction
+     : mean42_at69 <-> (forall F : Family, ~ six_frontier F)
+Closed under the global context
+conditional_six68
+     : IotaAtMost 4 27 ->
+       (forall F : Family, ~ six_frontier F) -> GAtMost 4 68
+Closed under the global context
+distribution_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       1440 * mass F - 5040 * mass (points F) + 240 * mass (full_rows F) <=
+       1680 * mass (exceptions F) + 27 * mass (low_exception F)
+Closed under the global context
+six_full_limit
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 6 -> mass (full_rows F) <= 6
+Closed under the global context
+full_row_budget
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       36 + mass (full_rows F) <= 7 * mass (exceptions F)
+Closed under the global context
+Compiling Five
+exterior_compatibility
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       96000 * mass F - 336000 * mass (points F) <=
+       143969 * mass (exceptions F)
+Closed under the global context
+at_least_five
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> 5 <= mass (exceptions F)
+Closed under the global context
+no_four
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> mass (exceptions F) = 4 -> False
+Closed under the global context
+mean_with_four
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (exceptions F) <= 4 -> total_meetings F <= 42 * mass F
+Closed under the global context
+five_reduction
+     : mean42_at69 <-> (forall F : Family, ~ five_frontier F)
+Closed under the global context
+conditional_five68
+     : IotaAtMost 4 27 ->
+       (forall F : Family, ~ five_frontier F) -> GAtMost 4 68
+Closed under the global context
+Compiling Identities
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+meeting_identity
+     : forall F : Family,
+       Regular 4 F ->
+       6 * total_meetings F = 6 * square_sum F - 3 * Q2 F + R2 F - 6 * mass F
+Closed under the global context
+incidence_identity
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       Z.of_nat (k F R a) =
+       qxy F a b + qxy F a c + qxy F a d -
+       (rxyz F a b c + rxyz F a b d + rxyz F a c d) + 1
+Closed under the global context
+Compiling Records
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling SixEdges
+six_completions
+     : forall (F : Family) (x y : nat),
+       Regular 4 F ->
+       let G := Lx y (Lx x F) in
+       length G = 6 ->
+       (forall z : nat, In z (points G) -> length (starF z G) = 2) /\
+       (forall A : list nat,
+        In A G ->
+        length (miss A G) = 3 /\
+        length (touch A G) = 3 /\
+        Intersecting (miss A G) /\
+        Intersecting (touch A G) /\
+        (forall B C : list nat,
+         In B (miss A G) -> In C (touch A G) -> Disjoint B C))
+Closed under the global context
+triangle_partition
+     : forall (F : Family) (x y : nat),
+       Regular 4 F ->
+       let G := Lx y (Lx x F) in
+       length G = 6 ->
+       exists V : list nat,
+         length V = 3 /\
+         NoDup V /\
+         incl V (points G) /\
+         (forall A : list nat, In A G -> incl A V \/ Disjoint V A)
+Closed under the global context
+Recursive check including the upstream and the standard library
+Modules were successfully checked
+Recursive coverage 88 local modules, 337 libraries
+Catalogue sizes and maxima, ordinary and after one charge
+5 193 199
+6 282 288
+7 377 377
+8 490 490
+9 621 621
+10 770 770
+Coefficient search using the concrete 7- and 8-blocks
+coefficient 1 distinct violating blocks []
+coefficient 2 distinct violating blocks []
+coefficient 3 distinct violating blocks []
+coefficient 4 distinct violating blocks [(59, 1), (61, 2), (64, 2), (67, 1)]
+coefficient 5 distinct violating blocks [(59, 1), (61, 2), (64, 2), (67, 1)]
+quadratic 53118 2943 {6: 1, 15: 18}
+even disjoint counts 53028 2937 {6: 1, 15: 18}
+block cuts 52362 2901 {6: 1, 15: 18}
+pivot cut 52284 2897 {6: 1, 15: 18}
+Limit, largest token total, M ceiling (incl. 48n and parity), maximizing degrees,
+largest support still allowing M >= 2899 before the pivot cut
+14 49712 2753 {10: 1, 14: 19} None
+15 52362 2901 {6: 1, 15: 18} 19
+16 56036 3105 {4: 1, 16: 17} 36
+17 59456 3295 {4: 1, 17: 16} 48
+18 62838 3311 {6: 1, 18: 15} 60
+19 66134 3311 {10: 1, 19: 14} 69
+20 70104 3311 {16: 1, 20: 13} 80
+degree <= 16, incidence <= 276, total <= 56036, M <= 3105
+degree <= 17, incidence <= 276, total <= 59456, M <= 3295
+degree <= 16, excess <= 239, support >= 37, total <= 52248, M <= 2895
+degree <= 17, excess <= 227, support >= 49, total <= 52220, M <= 2893
+degree <= 18, excess <= 215, support >= 61, total <= 52008, M <= 2881
+degree <= 19, excess <= 206, support >= 70, total <= 52284, M <= 2897
+degree <= 20, excess <= 195, support >= 81, total <= 52218, M <= 2893
+PASS table regeneration, target parity, all five support boundaries and band chord
+PASS actual center record (15, 2883, 3, True)
+PASS actual center record (16, 3284, 6, True)
+PASS 72 triple blocks, bad coefficients, duplicate and sunflower controls
+PASS W50, 128 induced families and 128 relabelings with seed 4269
+PASS checked high-incidence multiplicities {0: 349973, 1: 3925, 2: 110}
+PASS 29 old numerical profiles scoring 48
+PASS at degree limit 19 support upper 67 boundary scores 52608 52212
+PASS at degree limit 20 support upper 72 boundary scores 52398 52260
+All independent checks passed.
+PASS exact dual, 9 cuts out of 4053 imply penalty >= 29/40 * 240 = 174. Penalty 173 rejected.
+PASS 72 blocks, all triple orderings, all fixed neighbours. Maximum with exactly one coloured point per triple: 6
+PASS countertests rejected preliminary size-two rates and unbalanced corrections.
+PASS profiles [raw, triangle, all four, triangle with k_d>=7] [212992, 129690, 91866, 85432]
+PASS exact maxima [three, four, corrected three] [174, 0, 149]
+Negative controls: 1187 positive four-cost profiles without edge checks, 18 violations of 149 below the floor. Profiles are not families.
+PASS f15 size 15 [exceptions, multiple-exception rows] (0, 0)
+PASS f16 size 16 [exceptions, multiple-exception rows] (0, 0)
+PASS crossed size 16 [exceptions, multiple-exception rows] (1, 0)
+PASS W50 size 50 [exceptions, multiple-exception rows] (14, 50)
+PASS 48 fixed-seed subfamilies and relabelings (regression only).
+PASS 4529 degree and exception histograms. Minimum counts: 2 for the first inequality, 3 with the second. Relaxation only.
+PASS 5785 coloured catalogue blocks, minimum cost minus 1000r -7136
+PASS rows by number of split positions [(0, 168209), (1, 176188), (2, 152308), (3, 119077), (4, 91866)]
+PASS maximum costs by number of split positions [(0, -1000), (1, -3), (2, -2), (3, -1), (4, 0)]
+PASS degree losses [5738, 5738, 5713, 5718] and 18924 > 17214
+PASS mock assembly reaches 2899 and balances all 212 split incidences.
+REJECT as a family: pair hits {5: 6, 6: 10} are not divisible by their codegrees.
+PASS adjusted profile reaches 2903 and passes pair integrality.
+REJECT as a family: two directed six-neighbours, at least twelve required.
+REJECT one-unit rate corruption at tight block 1 marks []
+PASS 5785 painted blocks, minimum slack 0
+ABLATE common exterior test, failing blocks 133
+PASS row profiles by split count [168209, 176188, 152308, 119077, 91866] maximum net [-240, 0, 0, 0, 0]
+ABLATE special debit, violations 4 or split edge rule, violations 3129
+PASS losses [1707, 1680, 1680, 1680] 8640 > 8535
+PASS f15 size 15 M 225 exceptions 0
+PASS f16 size 16 M 256 exceptions 0
+PASS crossed size 16 M 256 exceptions 1
+PASS W50 size 50 M 1640 exceptions 14
+PASS 40 shuffled relabelings and 12 targeted rejections, originals rechecked
+PASS exhaustive n 4 tested 2 valid by size {0: 1, 1: 1}
+PASS exhaustive n 5 tested 32 valid by size {0: 1, 1: 5, 2: 10, 3: 10, 4: 5, 5: 1}
+PASS exhaustive n 6 tested 32768 valid by size {0: 1, 1: 15, 2: 105, 3: 435, 4: 1125, 5: 1773, 6: 1560, 7: 660, 8: 105, 9: 10}
+e 0 19 excluded by Six.at_least_six
+e 1 61 excluded by Six.at_least_six
+e 2 122 excluded by Six.at_least_six
+e 3 191 excluded by Six.at_least_six
+e 4 257 excluded by Six.at_least_six
+e 5 310 excluded by Six.at_least_six
+e 6 349 unresolved
+e 7 373 unresolved
+e 8 387 unresolved
+e 9 391 unresolved
+e 10 387 unresolved
+e 11 373 unresolved
+e 12 349 unresolved
+e 13 310 unresolved
+e 14 257 unresolved
+e 15 191 unresolved
+e 16 122 unresolved
+e 17 61 unresolved
+e 18 19 unresolved
+REPLAY four RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY absent RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY present RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY five RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY six RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY free RELAXATION_UNKNOWN 1 rejected assignments
+PASS coefficient Coq accepted original, rejected 3*1 changed to 4*1
+PASS center Coq accepted original, rejected 3284 changed to 2883
+PASS meeting Coq accepted original, rejected 44 changed to 42
+PASS table Coq accepted original, rejected 56036 changed to 56035
+PASS gluing Coq accepted original, rejected 3%Z changed to 2%Z
+PASS crossed star Coq accepted original, rejected false changed to true
+PASS uniform penalty Coq accepted original, rejected 174 changed to 173
+PASS corrected penalty Coq accepted original, rejected 149 changed to 148
+PASS same neighbour Coq accepted original, rejected true changed to false
+PASS minimum coloured cost Coq accepted original, rejected 250 changed to 249
+PASS exterior debit Coq accepted original, rejected 60 changed to 59
+PASS charged row Coq accepted original, rejected 60 changed to 59
+PASS tetrahedral test Coq accepted original, rejected true changed to false
+PASS routes Coq accepted original, rejected true changed to false
+PASS historical repair Coq accepted original, rejected 2903 changed to 2902
+PASS meeting expansion Coq accepted original, rejected 1640 changed to 1641
+PASS six-neighbour test Coq accepted original, rejected 0%Z changed to 1%Z
+Additional masks [24588, 40972, 49164, 24624, 41008, 49200, 24656, 41040, 49232]
+Size 41 triples 10660 ordered meetings 1217 mean 29.682926829268293
+Root 15 s [10, 10, 3, 3] peak [10, 10, 5, 5] pairs [2, 2, 2, 2, 2, 0] labels [[16], [16], [32], [64]] meetings 41
+Size 50 triples 19600 ordered meetings 1640 mean 32.8
+Root 15 s [10, 10, 3, 3] peak [10, 10, 6, 6] pairs [2, 2, 2, 2, 2, 3] labels [[16], [16], [32], [64]] meetings 44
+One-row additions to 50 []
+Coq input matches
+CSV input matches
+
+real	17m13.730s
+user	16m15.821s
+sys	1m11.023s
+OR-Tools 9.15.6755
+PASS six model hashes
+PASS fixed f15 225 all-exceptional row False
+PASS fixed f16 256 all-exceptional row False
+PASS fixed crossed 256 all-exceptional row False
+PASS fixed W50 1640 all-exceptional row True
+PASS floor+1, opposite presence, false split, false exception, empty core
+PASS exact labelled set equality n=6 size 0 families 1
+PASS exact labelled set equality n=6 size 1 families 15
+PASS exact labelled set equality n=6 size 2 families 105
+PASS exact labelled set equality n=6 size 3 families 435
+PASS exact labelled set equality n=6 size 4 families 1125
+PASS exact labelled set equality n=6 size 5 families 1773
+PASS exact labelled set equality n=6 size 6 families 1560
+PASS exact labelled set equality n=6 size 7 families 660
+PASS exact labelled set equality n=6 size 8 families 105
+PASS exact labelled set equality n=6 size 9 families 10
+PASS exact labelled set equality n=6 size 10 families 0
+PASS exact labelled set equality n=6 size 11 families 0
+PASS exact labelled set equality n=6 size 12 families 0
+PASS exact labelled set equality n=6 size 13 families 0
+PASS exact labelled set equality n=6 size 14 families 0
+PASS exact labelled set equality n=6 size 15 families 0
+
+real	0m6.064s
+user	0m6.259s
+sys	0m0.180s
+NumPy 2.3.5 SciPy 1.17.0 blocks 2631 keys 566 rows 15318 time limit 35 s
+Optimization terminated successfully. (HiGHS Status 7: Optimal) objective 1230.000000002933 bound 1230.0 elapsed 7.127 maxrss KiB 118368
+integer constraints passed, identical to frozen rates True
+
+real	0m7.798s
+user	0m8.390s
+sys	0m0.245s
+## research/mean42-global...origin/research/mean42-global
+Full replay passed
