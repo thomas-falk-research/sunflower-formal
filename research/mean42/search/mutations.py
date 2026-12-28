@@ -1,0 +1,28 @@
+"""Compile valid statements and then require Coq to reject single-value changes."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import subprocess
+
+CASES=[
+    ('coefficient', '(pairsum token (fam (representative 59)) + 3*1*(3-1))%Z = 377%Z',
+     '3*1', '4*1'),
+    ('center', 'value f16 0 = 3284%Z','3284','2883'),
+    ('meeting', 'length (Meeting baseRoot W50) = 44%nat','44','42'),
+    ('table', 'certified_table slots16 16 0 276 56036 = true','56036','56035'),
+    ('gluing', 'frequency f15 0 = 3%Z','3%Z','2%Z')]
+
+def compile_one(out,claim):
+    out.write_text('Require Import Final Sharp.\nExample probe : '+claim+'.\nProof. vm_compute. reflexivity. Qed.\n')
+    return subprocess.run(['coqc','-Q','../../../coq','Sunflower',str(out)],
+                          cwd='proof',text=True,capture_output=True,timeout=180)
+
+if __name__=='__main__':
+    with TemporaryDirectory() as tmp:
+        for name,correct,old,new in CASES:
+            a=compile_one(Path(tmp)/'Positive.v',correct)
+            if a.returncode:
+                raise RuntimeError(a.stderr)
+            b=compile_one(Path(tmp)/'Negative.v',correct.replace(old,new))
+            if b.returncode==0 or "Unable to unify" not in b.stderr:
+                raise RuntimeError(name+b.stderr)
+            print("PASS",name,"Coq accepted original, rejected",old,"changed to",new)

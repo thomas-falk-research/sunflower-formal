@@ -1,0 +1,7 @@
+# Local compiler logs. Checked run summaries are tracked separately.
+/results/*.log
+!/results/experiment.log
+!/results/mutations.log
+!/results/build-verified.log
+!/results/kernel-verified.log
+!/results/profile-probe.log

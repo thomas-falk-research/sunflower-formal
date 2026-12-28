@@ -1,0 +1,43 @@
+Catalogue sizes and maxima, ordinary and after one charge
+5 193 199
+6 282 288
+7 377 377
+8 490 490
+9 621 621
+10 770 770
+Coefficient search using the concrete 7- and 8-blocks
+coefficient 1 distinct violating blocks []
+coefficient 2 distinct violating blocks []
+coefficient 3 distinct violating blocks []
+coefficient 4 distinct violating blocks [(59, 1), (61, 2), (64, 2), (67, 1)]
+coefficient 5 distinct violating blocks [(59, 1), (61, 2), (64, 2), (67, 1)]
+quadratic 53118 2943 {6: 1, 15: 18}
+even disjoint counts 53028 2937 {6: 1, 15: 18}
+block cuts 52362 2901 {6: 1, 15: 18}
+pivot cut 52284 2897 {6: 1, 15: 18}
+Limit, largest token total, M ceiling (incl. 48n and parity), maximizing degrees,
+largest support still allowing M >= 2899 before the pivot cut
+14 49712 2753 {10: 1, 14: 19} None
+15 52362 2901 {6: 1, 15: 18} 19
+16 56036 3105 {4: 1, 16: 17} 36
+17 59456 3295 {4: 1, 17: 16} 48
+18 62838 3311 {6: 1, 18: 15} 60
+19 66134 3311 {10: 1, 19: 14} 69
+20 70104 3311 {16: 1, 20: 13} 80
+degree <= 16, incidence <= 276, total <= 56036, M <= 3105
+degree <= 17, incidence <= 276, total <= 59456, M <= 3295
+degree <= 16, excess <= 239, support >= 37, total <= 52248, M <= 2895
+degree <= 17, excess <= 227, support >= 49, total <= 52220, M <= 2893
+degree <= 18, excess <= 215, support >= 61, total <= 52008, M <= 2881
+degree <= 19, excess <= 206, support >= 70, total <= 52284, M <= 2897
+degree <= 20, excess <= 195, support >= 81, total <= 52218, M <= 2893
+PASS table regeneration, target parity, all five support boundaries and band chord
+PASS actual center record (15, 2883, 3, True)
+PASS actual center record (16, 3284, 6, True)
+PASS 72 triple blocks, bad coefficients, duplicate and sunflower controls
+PASS W50, 128 induced families and 128 relabelings with seed 4269
+PASS checked high-incidence multiplicities {0: 349973, 1: 3925, 2: 110}
+PASS 29 old numerical profiles scoring 48
+PASS at degree limit 19 support upper 67 boundary scores 52608 52212
+PASS at degree limit 20 support upper 72 boundary scores 52398 52260
+All independent checks passed.

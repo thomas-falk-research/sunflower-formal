@@ -2,8 +2,7 @@
 from pathlib import Path
 from itertools import combinations, product, permutations
 from collections import Counter,defaultdict
-import re,json
-from functools import cache
+import json
 R=range(4)
 E=list(combinations(R,2))
 def cat():

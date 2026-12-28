@@ -1,0 +1,5 @@
+PASS coefficient Coq accepted original, rejected 3*1 changed to 4*1
+PASS center Coq accepted original, rejected 3284 changed to 2883
+PASS meeting Coq accepted original, rejected 44 changed to 42
+PASS table Coq accepted original, rejected 56036 changed to 56035
+PASS gluing Coq accepted original, rejected 3%Z changed to 2%Z
