@@ -1,0 +1,430 @@
+Catalogue sizes and maxima, ordinary and after one charge
+5 193 199
+6 282 288
+7 377 377
+8 490 490
+9 621 621
+10 770 770
+Coefficient search using the concrete 7- and 8-blocks
+coefficient 1 distinct violating blocks []
+coefficient 2 distinct violating blocks []
+coefficient 3 distinct violating blocks []
+coefficient 4 distinct violating blocks [(59, 1), (61, 2), (64, 2), (67, 1)]
+coefficient 5 distinct violating blocks [(59, 1), (61, 2), (64, 2), (67, 1)]
+quadratic 53118 2943 {6: 1, 15: 18}
+even disjoint counts 53028 2937 {6: 1, 15: 18}
+block cuts 52362 2901 {6: 1, 15: 18}
+pivot cut 52284 2897 {6: 1, 15: 18}
+Limit, largest token total, M ceiling (incl. 48n and parity), maximizing degrees,
+largest support still allowing M >= 2899 before the pivot cut
+14 49712 2753 {10: 1, 14: 19} None
+15 52362 2901 {6: 1, 15: 18} 19
+16 56036 3105 {4: 1, 16: 17} 36
+17 59456 3295 {4: 1, 17: 16} 48
+18 62838 3311 {6: 1, 18: 15} 60
+19 66134 3311 {10: 1, 19: 14} 69
+20 70104 3311 {16: 1, 20: 13} 80
+degree <= 16, incidence <= 276, total <= 56036, M <= 3105
+degree <= 17, incidence <= 276, total <= 59456, M <= 3295
+degree <= 16, excess <= 239, support >= 37, total <= 52248, M <= 2895
+degree <= 17, excess <= 227, support >= 49, total <= 52220, M <= 2893
+degree <= 18, excess <= 215, support >= 61, total <= 52008, M <= 2881
+degree <= 19, excess <= 206, support >= 70, total <= 52284, M <= 2897
+degree <= 20, excess <= 195, support >= 81, total <= 52218, M <= 2893
+PASS table regeneration, target parity, all five support boundaries and band chord
+PASS actual center record (15, 2883, 3, True)
+PASS actual center record (16, 3284, 6, True)
+PASS 72 triple blocks, bad coefficients, duplicate and sunflower controls
+PASS W50, 128 induced families and 128 relabelings with seed 4269
+PASS checked high-incidence multiplicities {0: 349973, 1: 3925, 2: 110}
+PASS 29 old numerical profiles scoring 48
+PASS at degree limit 19 support upper 67 boundary scores 52608 52212
+PASS at degree limit 20 support upper 72 boundary scores 52398 52260
+All independent checks passed.
+PASS exact dual, 9 cuts out of 4053 imply penalty >= 29/40 * 240 = 174. Penalty 173 rejected.
+PASS 72 blocks, all triple orderings, all fixed neighbours. Maximum with exactly one coloured point per triple: 6
+PASS countertests rejected preliminary size-two rates and unbalanced corrections.
+PASS profiles [raw, triangle, all four, triangle with k_d>=7] [212992, 129690, 91866, 85432]
+PASS exact maxima [three, four, corrected three] [174, 0, 149]
+Negative controls: 1187 positive four-cost profiles without edge checks, 18 violations of 149 below the floor. Profiles are not families.
+PASS f15 size 15 [exceptions, multiple-exception rows] (0, 0)
+PASS f16 size 16 [exceptions, multiple-exception rows] (0, 0)
+PASS crossed size 16 [exceptions, multiple-exception rows] (1, 0)
+PASS W50 size 50 [exceptions, multiple-exception rows] (14, 50)
+PASS 48 fixed-seed subfamilies and relabelings (regression only).
+PASS 4529 degree and exception histograms. Minimum counts: 2 for the first inequality, 3 with the second. Relaxation only.
+PASS 5785 coloured catalogue blocks, minimum cost minus 1000r -7136
+PASS rows by number of split positions [(0, 168209), (1, 176188), (2, 152308), (3, 119077), (4, 91866)]
+PASS maximum costs by number of split positions [(0, -1000), (1, -3), (2, -2), (3, -1), (4, 0)]
+PASS degree losses [5738, 5738, 5713, 5718] and 18924 > 17214
+PASS mock assembly reaches 2899 and balances all 212 split incidences.
+REJECT as a family: pair hits {5: 6, 6: 10} are not divisible by their codegrees.
+PASS adjusted profile reaches 2903 and passes pair integrality.
+REJECT as a family: two directed six-neighbours, at least twelve required.
+REJECT one-unit rate corruption at tight block 1 marks []
+PASS 5785 painted blocks, minimum slack 0
+ABLATE common exterior test, failing blocks 133
+PASS row profiles by split count [168209, 176188, 152308, 119077, 91866] maximum net [-240, 0, 0, 0, 0]
+ABLATE special debit, violations 4 or split edge rule, violations 3129
+PASS losses [1707, 1680, 1680, 1680] 8640 > 8535
+PASS f15 size 15 M 225 exceptions 0
+PASS f16 size 16 M 256 exceptions 0
+PASS crossed size 16 M 256 exceptions 1
+PASS W50 size 50 M 1640 exceptions 14
+PASS 40 shuffled relabelings and 12 targeted rejections, originals rechecked
+PASS exhaustive n 4 tested 2 valid by size {0: 1, 1: 1}
+PASS exhaustive n 5 tested 32 valid by size {0: 1, 1: 5, 2: 10, 3: 10, 4: 5, 5: 1}
+PASS exhaustive n 6 tested 32768 valid by size {0: 1, 1: 15, 2: 105, 3: 435, 4: 1125, 5: 1773, 6: 1560, 7: 660, 8: 105, 9: 10}
+e 0 19 excluded by Six.at_least_six
+e 1 61 excluded by Six.at_least_six
+e 2 122 excluded by Six.at_least_six
+e 3 191 excluded by Six.at_least_six
+e 4 257 excluded by Six.at_least_six
+e 5 310 excluded by Six.at_least_six
+e 6 349 unresolved
+e 7 373 unresolved
+e 8 387 unresolved
+e 9 391 unresolved
+e 10 387 unresolved
+e 11 373 unresolved
+e 12 349 unresolved
+e 13 310 unresolved
+e 14 257 unresolved
+e 15 191 unresolved
+e 16 122 unresolved
+e 17 61 unresolved
+e 18 19 unresolved
+REPLAY four RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY absent RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY present RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY five RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY six RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY free RELAXATION_UNKNOWN 1 rejected assignments
+REJECT unit corruption at tight block 2 exceptional labels []
+PASS 5785 colourings. Removing exterior test breaks 143
+PASS row profiles by split count [168209, 176188, 152308, 119077, 91866] maxima [-144, 0, 0, 0, 0]
+Failures without edge rule, shared cut, k=5 premium 4709 77 322
+e 0 total 19 remaining 0
+e 1 total 61 remaining 0
+e 2 total 122 remaining 0
+e 3 total 191 remaining 0
+e 4 total 257 remaining 0
+e 5 total 310 remaining 0
+e 6 total 349 remaining 63
+e 7 total 373 remaining 199
+e 8 total 387 remaining 354
+e 9 total 391 remaining 391
+e 10 total 387 remaining 387
+e 11 total 373 remaining 373
+e 12 total 349 remaining 349
+e 13 total 310 remaining 310
+e 14 total 257 remaining 257
+e 15 total 191 remaining 191
+e 16 total 122 remaining 122
+e 17 total 61 remaining 61
+e 18 total 19 remaining 19
+Additional exclusions 493 remaining 3076
+PASS painted blocks per tariff 5785 tight [481, 739, 404]
+PASS tested profiles per tariff [168209, 176188, 152308, 119077, 91866] maxima [[-312, 0, 0, 0, 0], [-312, 0, 0, 0, 0], [-304, 0, 0, 0, 0]]
+Failures without adjustment [184, 326, 418] without cut [258, 403, 368]
+e 0 total 19 after face 0 remaining 0
+e 1 total 61 after face 0 remaining 0
+e 2 total 122 after face 0 remaining 0
+e 3 total 191 after face 0 remaining 0
+e 4 total 257 after face 0 remaining 0
+e 5 total 310 after face 0 remaining 0
+e 6 total 349 after face 63 remaining 19
+e 7 total 373 after face 199 remaining 199
+e 8 total 387 after face 354 remaining 354
+e 9 total 391 after face 391 remaining 391
+e 10 total 387 after face 387 remaining 387
+e 11 total 373 after face 373 remaining 373
+e 12 total 349 after face 349 remaining 349
+e 13 total 310 after face 310 remaining 310
+e 14 total 257 after face 257 remaining 257
+e 15 total 191 after face 191 remaining 191
+e 16 total 122 after face 122 remaining 122
+e 17 total 61 after face 61 remaining 61
+e 18 total 19 after face 19 remaining 19
+New exclusions relative to Six 537 remaining 3032
+Nonzero changes in positional order [(((0, 0, 1), (2, 0, 0), (2, 1, 0)), -24), (((0, 0, 1), (2, 0, 0), (3, 1, 0)), -20), (((1, 0, 1), (1, 0, 1), (2, 1, 3)), 4), (((1, 0, 1), (1, 0, 2), (1, 1, 1)), -4), (((2, 0, 1), (2, 0, 2), (2, 1, 0)), 24)]
+REJECT one-unit price corruption at block 2 marks [3, 4]
+PASS blocks 5785 tight 355 failures without signal 13 without exterior test 1914
+PASS profiles [168209, 176188, 152308, 119077, 91866] maximum bills [-496, 0, 0, 0, 0] flag assignments 11322368
+Failures with independent signals 15 without shared cut 120 without failed-edge rule 232 without degree or edge test 10099
+Independent signal obstruction (m,z,p,changes,correct,relaxed) (3, (0, 1, 2, 0), (2, 2, 2, 0, 2, 2), (24, -24, -24, 0), 0, 24)
+e 0 total 19 after peak 0 left 0
+e 1 total 61 after peak 0 left 0
+e 2 total 122 after peak 0 left 0
+e 3 total 191 after peak 0 left 0
+e 4 total 257 after peak 0 left 0
+e 5 total 310 after peak 0 left 0
+e 6 total 349 after peak 19 left 0
+e 7 total 373 after peak 199 left 199
+e 8 total 387 after peak 354 left 354
+e 9 total 391 after peak 391 left 391
+e 10 total 387 after peak 387 left 387
+e 11 total 373 after peak 373 left 373
+e 12 total 349 after peak 349 left 349
+e 13 total 310 after peak 310 left 310
+e 14 total 257 after peak 257 left 257
+e 15 total 191 after peak 191 left 191
+e 16 total 122 after peak 122 left 122
+e 17 total 61 after peak 61 left 61
+e 18 total 19 after peak 19 left 19
+PASS newly excluded vs Six 556 remaining 3013
+d96
+RELAXATION_UNKNOWN 80.082
+M 3135 proposed 6 D 96 full 0 actual 18 sunflowers 2875 violating pair cuts 13
+d95
+RELAXATION_UNKNOWN 80.179
+M 3145 proposed 6 D 95 full 0 actual 18 sunflowers 2853 violating pair cuts 12
+d94a
+RELAXATION_UNKNOWN 80.241
+d94b
+RELAXATION_UNKNOWN 80.097
+seven
+RELAXATION_UNKNOWN 80.011
+eight
+RELAXATION_UNKNOWN 80.03
+variable
+RELAXATION_UNKNOWN 80.228
+rigid-six
+RELAXATION_UNKNOWN 180.508
+M 3185 proposed 6 D 96 full 0 actual 18 sunflowers 2867 violating pair cuts 7
+M 3105 proposed 6 D 96 full 0 actual 18 sunflowers 2806 violating pair cuts 18
+rigid-free
+RELAXATION_UNKNOWN 180.622
+PASS 4529 profiles, 3013 remaining
+Labelled assignments 8740529504256 remaining 7437407537952
+REJECT weak cap
+REJECT duplicate
+REJECT dropped case
+REJECT wrong class
+all16
+RELAXATION_UNKNOWN 150.124
+M 3151 proposed 7 D 112 full 0 actual 18 sunflowers 2848 violating pair cuts 13
+saturated True peak cuts 52
+mixed-allowed
+RELAXATION_UNKNOWN 150.573
+eight
+RELAXATION_UNKNOWN 150.265
+free
+RELAXATION_UNKNOWN 180.01
+M 3185 proposed 9 D 143 full 4 actual 18 sunflowers 2901 violating pair cuts 8
+M 3117 proposed 7 D 108 full 0 actual 18 sunflowers 2859 violating pair cuts 14
+saturated False peak cuts 89
+saturated False peak cuts 40
+REJECT missing peak cut
+REJECT missing graph cut
+REJECT wrong link
+REJECT wrong M
+REJECT missed sunflower
+Block 70, marks [2, 3, 4, 5, 6] all signals on, 4U+2V+W+2X
+U (((1, 1, 1), (2, 0, 2), (2, 1, 3)), False)
+V (((1, 1, 1), (2, 1, 2), (2, 1, 3)), True)
+W (((2, 0, 0), (2, 1, 2), (2, 1, 3)), True)
+X (((2, 1, 0), (2, 1, 2), (2, 1, 3)), True)
+Row 2 (1, 1, 2, 3) (2, 1, 2, 1, 2, 3) U+U <= 2 p
+Row 2 (0, 1, 2, 3) (2, 1, 2, 2, 2, 3) U+W <= 2 p
+Row 1 (1, 2, 3, 4) (1, 2, 2, 1, 2, 2) V <= 3 p
+Row 1 (1, 0, 2, 3) (2, 2, 2, 1, 1, 3) X <= 3 p
+uniform_debit_limit
+     : forall S p U V W X : Z,
+       0 < S ->
+       2 * S <= 4 * U + 2 * V + W + 2 * X ->
+       2 * U <= 2 * p ->
+       U + W <= 2 * p ->
+       V <= 3 * p -> X <= 3 * p -> 2 * S <= 17 * p /\ 10 * S < 112 * p
+Closed under the global context
+PASS recursive coqchk PriceLimit, libraries 204
+Block 70, marks [2, 3, 4, 5, 6] all signals on, 4U+2V+W+2X
+U (((1, 1, 1), (2, 0, 2), (2, 1, 3)), False)
+V (((1, 1, 1), (2, 1, 2), (2, 1, 3)), True)
+W (((2, 0, 0), (2, 1, 2), (2, 1, 3)), True)
+X (((2, 1, 0), (2, 1, 2), (2, 1, 3)), True)
+Label words and cells Counter({'V': 69, 'X': 42, 'UU': 8, 'UW': 4})
+PASS unrestricted exterior control to 16 (7, 11, 21, 26, 28, 38, 41, 44, 49, 50, 3584, 12800, 20992, 17920, 37888, 70656)
+(1, (3, 4, 5), 6, (2, 0, 3)) starts 0 orbits 0 extensions 0 false positives 0
+(1, (3, 4, 5), 6, (2, 1, 2)) starts 13 orbits 13 extensions 0 false positives 5
+(1, (3, 4, 5), 6, (2, 1, 3)) starts 0 orbits 0 extensions 0 false positives 0
+(1, (3, 4, 5), 6, (2, 2, 2)) starts 5 orbits 5 extensions 0 false positives 0
+(1, (3, 4, 5), 6, (2, 2, 3)) starts 0 orbits 0 extensions 0 false positives 0
+(1, (3, 4, 5), 6, (2, 3, 3)) starts 0 orbits 0 extensions 0 false positives 0
+(1, (3, None, 4), 5, (2, 1, 3)) starts 121 orbits 105 extensions 0 false positives 17
+(1, (3, None, 4), 5, (2, 2, 2)) starts 264 orbits 199 extensions 0 false positives 84
+(1, (3, None, 4), 5, (2, 2, 3)) starts 39 orbits 34 extensions 0 false positives 2
+(1, (3, None, 4), 5, (2, 3, 1)) starts 0 orbits 0 extensions 0 false positives 0
+(1, (3, None, 4), 5, (2, 3, 2)) starts 0 orbits 0 extensions 0 false positives 0
+(1, (3, None, 4), 5, (2, 3, 3)) starts 0 orbits 0 extensions 0 false positives 0
+(2, (3, 3, 4), 5, (2, 1, 2)) starts 13 orbits 7 extensions 0 false positives 6
+(2, (3, 3, 4), 5, (2, 1, 3)) starts 4 orbits 4 extensions 0 false positives 0
+(2, (3, 3, 4), 5, (2, 2, 2)) starts 6 orbits 3 extensions 0 false positives 3
+(2, (3, 3, 4), 5, (2, 2, 3)) starts 2 orbits 2 extensions 0 false positives 0
+(2, (None, 3, 4), 5, (2, 2, 3)) starts 18 orbits 16 extensions 0 false positives 1
+Totals 485 orbits 388 extensions 0 false positives 118
+
+972757b0a4af61f891aad9ba3863f7792b764372
+## research/mean42-global...origin/research/mean42-global
+PASS named literal enumeration, both slot orders 576 positive 448 negative 128
+Block 70, marks [2, 3, 4, 5, 6] all signals on, 4U+2V+W+2X
+U (((1, 1, 1), (2, 0, 2), (2, 1, 3)), False)
+V (((1, 1, 1), (2, 1, 2), (2, 1, 3)), True)
+W (((2, 0, 0), (2, 1, 2), (2, 1, 3)), True)
+X (((2, 1, 0), (2, 1, 2), (2, 1, 3)), True)
+PASS 123 old rows including Counter({'V': 69, 'X': 42, 'UU': 8, 'UW': 4}) 17 selected tests, projections match Rooted.old_starts in order
+PASS degree-16 lowered by one, literal witness [7, 22, 41, 73, 386, 388, 642, 644, 770, 772, 1064, 1120, 2120, 2144, 3080]
+PASS degree-15 lowered by one, literal witness [7, 19, 21, 22, 41, 42, 73, 74, 112, 176, 208, 224, 388, 644]
+PASS twin lowered by one, literal witness [7, 13, 14, 49, 50, 81, 82, 97, 98, 388, 392, 644, 648, 772, 776]
+PASS 16 second split False no extension {'nodes': 64919, 'offers': 2005265, 'roots': 64}
+PASS 15 second split True no extension {'nodes': 42566, 'offers': 1128601, 'roots': 90}
+PASS twin test, four counts {'nodes': 2070, 'offers': 41983}
+REJECT decrement on tight block 17 marking (0, 0, 0, 0, 0, 0, 0) position 0
+PASS 95770 block markings, tight 857
+ABLATE common exterior 23279 failures, independent low bits per incidence 2200
+PASS 52 words x 4096 cell tuples. Admissible sorted classes, all low subsets
+split 1 has low 0 tests 176188 tight 6192 max excess 0
+split 1 has low 1 tests 1233316 tight 27035 max excess 0
+split 2 has low 0 tests 152308 tight 1158 max excess 0
+split 2 has low 1 tests 456924 tight 4643 max excess 0
+split 3 has low 0 tests 119077 tight 387 max excess 0
+split 3 has low 1 tests 119077 tight 639 max excess 0
+split 4 has low 0 tests 91866 tight 2808 max excess 0
+ABLATE failures [('always plain', 18234), ('both extensions and twins', 2023), ('degree 15', 751), ('degree 16', 1624), ('three-split cut', 75), ('twin', 96)]
+PASS all-exceptional rows at most -440 independently of colours and cells
+exception losses (4246, 4242, 4240, 4240) target 29760 gap 38
+0 19 0 0 0 0
+1 61 0 0 0 0
+2 122 0 0 0 0
+3 191 0 0 0 0
+4 257 0 0 0 0
+5 310 0 0 0 0
+6 349 0 0 0 0
+7 373 199 0 0 0
+8 387 354 354 136 1453377424356
+9 391 391 391 91 1621111085880
+10 387 387 387 49 1458999977292
+11 373 373 373 10 1061090892576
+12 349 349 349 0 618969687336
+13 310 310 310 0 285678317232
+14 257 257 257 0 102027970440
+15 191 191 191 0 27207458784
+16 122 122 122 0 5101398522
+17 61 61 61 0 600164532
+18 19 19 19 0 33342474
+At seven exceptions, degree histograms, old profile counts and new shortfalls
+(0, 0, 0, 7) 18 80
+(0, 0, 1, 6) 16 80
+(0, 0, 2, 5) 14 80
+(0, 0, 3, 4) 12 80
+(0, 0, 4, 3) 10 80
+(0, 0, 5, 2) 8 80
+(0, 1, 0, 6) 14 78
+(0, 1, 1, 5) 12 78
+(0, 1, 2, 4) 10 78
+(0, 1, 3, 3) 8 78
+(0, 2, 0, 5) 10 76
+(0, 2, 1, 4) 8 76
+(1, 0, 0, 6) 12 74
+(1, 0, 1, 5) 10 74
+(1, 0, 2, 4) 8 74
+(1, 0, 3, 3) 7 74
+(1, 1, 0, 5) 8 72
+(1, 1, 1, 4) 7 72
+(2, 0, 0, 5) 7 68
+PASS seven exceptions 199 excluded, including 181 with at least one degree below 16
+Seven labels removed 803209818528
+PASS all counts 4529 profiles, 2814 remaining, named left 6634197719424
+Tighter full-row caps among remaining 286
+PASS coefficient Coq accepted original, rejected 3*1 changed to 4*1
+PASS center Coq accepted original, rejected 3284 changed to 2883
+PASS meeting Coq accepted original, rejected 44 changed to 42
+PASS table Coq accepted original, rejected 56036 changed to 56035
+PASS gluing Coq accepted original, rejected 3%Z changed to 2%Z
+PASS crossed star Coq accepted original, rejected false changed to true
+PASS uniform penalty Coq accepted original, rejected 174 changed to 173
+PASS corrected penalty Coq accepted original, rejected 149 changed to 148
+PASS same neighbour Coq accepted original, rejected true changed to false
+PASS minimum coloured cost Coq accepted original, rejected 250 changed to 249
+PASS exterior debit Coq accepted original, rejected 60 changed to 59
+PASS charged row Coq accepted original, rejected 60 changed to 59
+PASS tetrahedral test Coq accepted original, rejected true changed to false
+PASS routes Coq accepted original, rejected true changed to false
+PASS historical repair Coq accepted original, rejected 2903 changed to 2902
+PASS meeting expansion Coq accepted original, rejected 1640 changed to 1641
+PASS eight-block twins Coq accepted original, rejected true changed to false
+PASS shared cut triggers Coq accepted original, rejected 1440 changed to 0
+PASS boundary four Coq accepted original, rejected 0%Z changed to 1440%Z
+PASS narrow premium Coq accepted original, rejected 56 changed to 55
+PASS failed edge Coq accepted original, rejected 96 changed to 78
+PASS low tariff Coq accepted original, rejected 2100 changed to 2101
+PASS middle tariff Coq accepted original, rejected 2040 changed to 2041
+PASS top tariff Coq accepted original, rejected 2416 changed to 2415
+PASS common signal maximum Coq accepted original, rejected 0%Z changed to 24%Z
+PASS visible replacement Coq accepted original, rejected 24 changed to 23
+PASS other endpoint Coq accepted original, rejected -24 changed to -23
+PASS linked bill Coq accepted original, rejected 0%Z changed to 24%Z
+PASS empty core Coq accepted original, rejected true changed to false
+PASS duplicate guard Coq accepted original, rejected false changed to true
+PASS degree 15 attainable Coq accepted original, rejected  5 = changed to  6 =
+PASS second split needed Coq accepted original, rejected  4 = changed to  5 =
+PASS second split ceiling Coq accepted original, rejected true true false changed to true false false
+PASS failed edge fee Coq accepted original, rejected 303 changed to 200
+PASS mixed row flag Coq accepted original, rejected bill4 true changed to bill4 false
+PASS twin billed Coq accepted original, rejected 0%Z changed to 1%Z
+PASS degree 13 loss Coq accepted original, rejected 4246 changed to 4245
+PASS degree 14 loss Coq accepted original, rejected 4242 changed to 4240
+PASS degree 15 loss Coq accepted original, rejected 4240 changed to 4241
+PASS degree 16 loss Coq accepted original, rejected 4240 changed to 4241
+PASS seven deficit Coq accepted original, rejected 38%Z changed to 37%Z
+PASS six-neighbour test Coq accepted original, rejected 0%Z changed to 1%Z
+Additional masks [24588, 40972, 49164, 24624, 41008, 49200, 24656, 41040, 49232]
+Size 41 triples 10660 ordered meetings 1217 mean 29.682926829268293
+Root 15 s [10, 10, 3, 3] peak [10, 10, 5, 5] pairs [2, 2, 2, 2, 2, 0] labels [[16], [16], [32], [64]] meetings 41
+Size 50 triples 19600 ordered meetings 1640 mean 32.8
+Root 15 s [10, 10, 3, 3] peak [10, 10, 6, 6] pairs [2, 2, 2, 2, 2, 3] labels [[16], [16], [32], [64]] meetings 44
+One-row additions to 50 []
+Coq input matches
+CSV input matches
+PASS clean replay after stars
+
+bb3f667dd115cd4d2179020181c7cea1602c7264
+seven
+RELAXATION_INFEASIBLE 58.909
+eight
+RELAXATION_UNKNOWN 150.014
+M 3113 proposed 8 D 126 full 3 actual 18 sunflowers 2900 violating pair cuts 19
+saturated False peak cuts 53
+PASS independently recovered {'extension16': 6, 'twins': 2}
+mixed
+RELAXATION_UNKNOWN 150.03
+M 3173 proposed 8 D 124 full 3 actual 18 sunflowers 2857 violating pair cuts 8
+M 3165 proposed 8 D 122 full 0 actual 18 sunflowers 2839 violating pair cuts 14
+saturated False peak cuts 56
+saturated False peak cuts 53
+PASS independently recovered {'extension16': 3, 'extension15': 2}
+PASS independently recovered {'extension16': 16, 'twins': 2}
+free
+RELAXATION_UNKNOWN 150.019
+M 3185 proposed 8 D 127 full 0 actual 18 sunflowers 2868 violating pair cuts 11
+M 3167 proposed 8 D 120 full 1 actual 18 sunflowers 2881 violating pair cuts 9
+M 3181 proposed 8 D 127 full 0 actual 18 sunflowers 2850 violating pair cuts 11
+saturated False peak cuts 69
+saturated False peak cuts 42
+saturated False peak cuts 63
+PASS independently recovered {'extension16': 9, 'extension15': 2}
+PASS independently recovered {'extension16': 5, 'twins': 1}
+PASS independently recovered {'extension16': 6, 'extension15': 2}
+PASS 4 named-model input hashes and all saved assignments
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0
+blocks 16465 1046
+rows 44817
+row inequalities 14238
+continuous discovery only Optimization terminated successfully. (HiGHS Status 7: Optimal) 3.4193548387096775 [0.33870968 0.33995037 0.24423963 0.16129032 0.08870968 3.41935484]
+1240 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+integers 1240 [ 420  422  303  200  110 4251] -3720 4251
+matches checked file True
+wall_s 14.875 maxrss_KiB 158332
+matches checked file True
+PASS literal-set solver comparison. Seconds 27.768 maxrss KiB 153216
+PASS original star comparison
