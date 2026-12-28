@@ -3,3 +3,7 @@ PASS center Coq accepted original, rejected 3284 changed to 2883
 PASS meeting Coq accepted original, rejected 44 changed to 42
 PASS table Coq accepted original, rejected 56036 changed to 56035
 PASS gluing Coq accepted original, rejected 3%Z changed to 2%Z
+PASS crossed star Coq accepted original, rejected false changed to true
+PASS uniform penalty Coq accepted original, rejected 174 changed to 173
+PASS corrected penalty Coq accepted original, rejected 149 changed to 148
+PASS same neighbour Coq accepted original, rejected true changed to false

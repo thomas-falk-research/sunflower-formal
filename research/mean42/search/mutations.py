@@ -9,10 +9,14 @@ CASES=[
     ('center', 'value f16 0 = 3284%Z','3284','2883'),
     ('meeting', 'length (Meeting baseRoot W50) = 44%nat','44','42'),
     ('table', 'certified_table slots16 16 0 276 56036 = true','56036','56035'),
-    ('gluing', 'frequency f15 0 = 3%Z','3%Z','2%Z')]
+    ('gluing', 'frequency f15 0 = 3%Z','3%Z','2%Z'),
+    ('crossed star', 'splitb crossed 0 = false','false','true'),
+    ('uniform penalty', 'three_price boundary_lab boundary_counts = 174%Z','174','173'),
+    ('corrected penalty', 'let z:=lab 0 0 1 2 in (three_price z boundary_counts + raise3 z boundary_counts)%Z = 149%Z','149','148'),
+    ('same neighbour','forallb audit_fix catalogue = true','true','false')]
 
 def compile_one(out,claim):
-    out.write_text('Require Import Final Sharp.\nExample probe : '+claim+'.\nProof. vm_compute. reflexivity. Qed.\n')
+    out.write_text('Require Import OverlapTests Sharp.\nExample probe : '+claim+'.\nProof. vm_compute. reflexivity. Qed.\n')
     return subprocess.run(['coqc','-Q','../../../coq','Sunflower',str(out)],
                           cwd='proof',text=True,capture_output=True,timeout=180)
 

@@ -1,0 +1,12 @@
+PASS exact dual, 9 cuts out of 4053 imply penalty >= 29/40 * 240 = 174. Penalty 173 rejected.
+PASS 72 blocks, all triple orderings, all fixed neighbours. Maximum with exactly one coloured point per triple: 6
+PASS countertests rejected preliminary size-two rates and unbalanced corrections.
+PASS profiles [raw, triangle, all four, triangle with k_d>=7] [212992, 129690, 91866, 85432]
+PASS exact maxima [three, four, corrected three] [174, 0, 149]
+Negative controls: 1187 positive four-cost profiles without edge checks, 18 violations of 149 below the floor. Profiles are not families.
+PASS f15 size 15 [exceptions, multiple-exception rows] (0, 0)
+PASS f16 size 16 [exceptions, multiple-exception rows] (0, 0)
+PASS crossed size 16 [exceptions, multiple-exception rows] (1, 0)
+PASS W50 size 50 [exceptions, multiple-exception rows] (14, 50)
+PASS 48 fixed-seed subfamilies and relabelings (regression only).
+PASS 4529 degree and exception histograms. Minimum counts: 2 for the first inequality, 3 with the second. Relaxation only.

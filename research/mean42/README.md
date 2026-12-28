@@ -1,6 +1,6 @@
 # The mean meeting problem at 69 rows
 
-**Status.** The bound of 42 is proved when every point occurs in at most 15 rows. It also holds when all point degrees are between 13 and 16 and at least 19 points occur. The unrestricted theorem remains open in this work. The exact statement of what is left is [Final.reduction](proof/Final.v). No computer-assisted upper bound on intersecting four-families is assumed for these results.
+**Status.** The bound of 42 is proved when every point occurs in at most 15 rows. It also holds when all point degrees are between 13 and 16 and at least 19 points occur. The unrestricted theorem remains open in this work. The exact statement of what is left is [OverlapBound.overlap_reduction](proof/OverlapBound.v). No computer-assisted upper bound on intersecting four-families is assumed for these results.
 
 Let F consist of 69 distinct four-element sets, with no three distinct members having equal pairwise intersections. The empty common intersection is allowed in the definition of a sunflower. The support consists only of points appearing in some member. Write d(x) for the number of members containing x, Δ for the maximum degree, and M for the number of **ordered** meeting pairs including the diagonal. There are 276 point incidences. M is odd because the 69 diagonal entries contribute 69 and the rest occur in symmetric pairs. The first violation of the mean bound would be M = 2,899.
 
@@ -38,7 +38,7 @@ For a row R containing x, count an incidence when the meeting part of the x-link
 
 If all point records pass the checks, at most one incidence per row can be counted. Two would force all four replacements to exist. Then a row meeting R at just two points would have to include both corresponding exterior labels. This allows at most one row for each pair, and leaves the meeting part of each link at size at most seven. The proposed records demand 12·3 + 6·6 = 72 incidences in just 69 rows. [Matching.v](proof/Matching.v) and [Gluing.v](proof/Gluing.v) prove this obstruction. It rules out the specified simultaneous records. Other records with those degrees or that meeting total remain possible in the relaxation.
 
-The next useful search is to track which pairs of points can support the same replacement labels and codegrees across both links. In particular, find a realizable witness or a proof of infeasibility for the 18-point case in the 13–16 band that evades the matching cut. Its two outstanding possibilities are a failed local check or too few counted incidences at a high-degree point.
+The [shared-link proof](Overlap.md) excludes every 18-point configuration in this band with at most two exceptional links. An exceptional link contains two disjoint triples that both meet a third triple. The exclusion holds independently of the mean. The remaining case with three or more such links is open here.
 
 ## Reproduction
 
@@ -48,9 +48,10 @@ The sources are self-contained in this repository against the upstream Coq modul
 bash check.sh
 ```
 
-The script builds the upstream dependencies and the 53 local modules, checks the full dependency closure of `Final` with `coqchk -bytecode-compiler yes`, runs the independent exact tests and compiles both sides of five mutation tests. Allow several minutes for computation of the finite tables and kernel replay. The experiment only can be repeated with `python3 search/test.py`. To regenerate numerical data deliberately, use `python3 search/certificates.py` and then rerun the full check.
+The script builds the upstream dependencies and the 66 local modules, checks the full dependency closure of `OverlapTests` with `coqchk -bytecode-compiler yes`, runs the independent exact tests and compiles both sides of nine mutation tests. Allow several minutes for computation of the finite tables and kernel replay. The experiment only can be repeated with `python3 search/test.py`. To regenerate numerical data deliberately, use `python3 search/certificates.py` and then rerun the full check.
 
-- [Clean compilation and assumption reports](results/build-verified.log)
+- [Shared-link checks](results/overlap-tests.log) and [recursive kernel transcript](results/overlap-kernel.log.gz)
+- [Baseline clean compilation and assumption reports](results/build-verified.log)
 - [Recursive kernel check summary](results/kernel-verified.log) and [compressed transcript](results/recursive.log.gz)
 - [Search and direct bitset controls](results/experiment.log)
 - [Paired compiler mutation tests](results/mutations.log)

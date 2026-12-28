@@ -6,3 +6,7 @@
 !/results/kernel-verified.log
 !/results/profile-probe.log
 !/results/witness.log
+
+!/results/overlap-tests.log
+!/results/optimization.log
+!/results/rebuild.log
