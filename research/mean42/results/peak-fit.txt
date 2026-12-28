@@ -1,0 +1,6 @@
+low 2.3.5 1.17.0 2631 566 11969 limit 60 s
+Optimization terminated successfully. (HiGHS Status 7: Optimal) objective 3909.0 bound 3909.0 elapsed 22.204 maxrss KiB 123064
+middle 2.3.5 1.17.0 2631 566 11969 limit 60 s
+Optimization terminated successfully. (HiGHS Status 7: Optimal) objective 3255.000000026258 bound 3255.000000026258 elapsed 3.058 maxrss KiB 126008
+top 2.3.5 1.17.0 2631 566 11969 limit 60 s
+Optimization terminated successfully. (HiGHS Status 7: Optimal) objective 1054.0000000000002 bound 1054.0000000000002 elapsed 13.276 maxrss KiB 111280

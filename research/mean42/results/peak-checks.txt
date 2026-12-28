@@ -1,0 +1,23 @@
+PASS painted blocks per tariff 5785 tight [481, 739, 404]
+PASS tested profiles per tariff [168209, 176188, 152308, 119077, 91866] maxima [[-312, 0, 0, 0, 0], [-312, 0, 0, 0, 0], [-304, 0, 0, 0, 0]]
+Failures without adjustment [184, 326, 418] without cut [258, 403, 368]
+e 0 total 19 after face 0 remaining 0
+e 1 total 61 after face 0 remaining 0
+e 2 total 122 after face 0 remaining 0
+e 3 total 191 after face 0 remaining 0
+e 4 total 257 after face 0 remaining 0
+e 5 total 310 after face 0 remaining 0
+e 6 total 349 after face 63 remaining 19
+e 7 total 373 after face 199 remaining 199
+e 8 total 387 after face 354 remaining 354
+e 9 total 391 after face 391 remaining 391
+e 10 total 387 after face 387 remaining 387
+e 11 total 373 after face 373 remaining 373
+e 12 total 349 after face 349 remaining 349
+e 13 total 310 after face 310 remaining 310
+e 14 total 257 after face 257 remaining 257
+e 15 total 191 after face 191 remaining 191
+e 16 total 122 after face 122 remaining 122
+e 17 total 61 after face 61 remaining 61
+e 18 total 19 after face 19 remaining 19
+New exclusions relative to Six 537 remaining 3032

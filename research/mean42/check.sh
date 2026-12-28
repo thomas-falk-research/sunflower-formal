@@ -15,13 +15,14 @@ modules=(
   PairMultiplicity NeighbourControl ExteriorRates ExteriorBook ExteriorTable ExteriorPay
   Tetra TightRows ExteriorRows ShadowCap TetraCap Six Five Identities Records SixEdges
   FacePacking FacePeak FaceDebit CrossBudget SharedCut FaceRates FacePrice FaceRows FaceBound
+  PeakRates PeakDefs PeakCheck PeakPrice PeakRows PeakBound
 )
 for name in "${modules[@]}"; do
   echo "Compiling $name"
   coqc -Q ../../../coq Sunflower "$name.v"
 done
 echo "Recursive check including the upstream and the standard library"
-coqchk -bytecode-compiler yes -Q ../../../coq Sunflower PairMultiplicity NeighbourControl Five Identities Records SixEdges FaceBound >../results/recursive.log 2>&1
+coqchk -bytecode-compiler yes -Q ../../../coq Sunflower PairMultiplicity NeighbourControl Five Identities Records SixEdges PeakBound >../results/recursive.log 2>&1
 tail -n 1 ../results/recursive.log
 grep -q 'Modules were successfully checked' ../results/recursive.log
 for src in *.v; do
@@ -35,5 +36,6 @@ python3 search/overlap/check_colours.py
 python3 search/named/certificate.py
 python3 search/named/controls.py
 python3 search/faces/replay.py
+python3 search/faces/replay_peak.py
 python3 search/mutations.py
 (cd proof; python3 ../search/witness.py)
