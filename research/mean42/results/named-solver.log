@@ -1,0 +1,23 @@
+OR-Tools 9.15.6755
+PASS six model hashes
+PASS fixed f15 225 all-exceptional row False
+PASS fixed f16 256 all-exceptional row False
+PASS fixed crossed 256 all-exceptional row False
+PASS fixed W50 1640 all-exceptional row True
+PASS floor+1, opposite presence, false split, false exception, empty core
+PASS exact labelled set equality n=6 size 0 families 1
+PASS exact labelled set equality n=6 size 1 families 15
+PASS exact labelled set equality n=6 size 2 families 105
+PASS exact labelled set equality n=6 size 3 families 435
+PASS exact labelled set equality n=6 size 4 families 1125
+PASS exact labelled set equality n=6 size 5 families 1773
+PASS exact labelled set equality n=6 size 6 families 1560
+PASS exact labelled set equality n=6 size 7 families 660
+PASS exact labelled set equality n=6 size 8 families 105
+PASS exact labelled set equality n=6 size 9 families 10
+PASS exact labelled set equality n=6 size 10 families 0
+PASS exact labelled set equality n=6 size 11 families 0
+PASS exact labelled set equality n=6 size 12 families 0
+PASS exact labelled set equality n=6 size 13 families 0
+PASS exact labelled set equality n=6 size 14 families 0
+PASS exact labelled set equality n=6 size 15 families 0

@@ -1,0 +1,33 @@
+PASS f15 size 15 M 225 exceptions 0
+PASS f16 size 16 M 256 exceptions 0
+PASS crossed size 16 M 256 exceptions 1
+PASS W50 size 50 M 1640 exceptions 14
+PASS 40 shuffled relabelings and 12 targeted rejections, originals rechecked
+PASS exhaustive n 4 tested 2 valid by size {0: 1, 1: 1}
+PASS exhaustive n 5 tested 32 valid by size {0: 1, 1: 5, 2: 10, 3: 10, 4: 5, 5: 1}
+PASS exhaustive n 6 tested 32768 valid by size {0: 1, 1: 15, 2: 105, 3: 435, 4: 1125, 5: 1773, 6: 1560, 7: 660, 8: 105, 9: 10}
+e 0 19 excluded by Six.at_least_six
+e 1 61 excluded by Six.at_least_six
+e 2 122 excluded by Six.at_least_six
+e 3 191 excluded by Six.at_least_six
+e 4 257 excluded by Six.at_least_six
+e 5 310 excluded by Six.at_least_six
+e 6 349 unresolved
+e 7 373 unresolved
+e 8 387 unresolved
+e 9 391 unresolved
+e 10 387 unresolved
+e 11 373 unresolved
+e 12 349 unresolved
+e 13 310 unresolved
+e 14 257 unresolved
+e 15 191 unresolved
+e 16 122 unresolved
+e 17 61 unresolved
+e 18 19 unresolved
+REPLAY four RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY absent RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY present RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY five RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY six RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY free RELAXATION_UNKNOWN 1 rejected assignments

@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 import json
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'overlap'))
+sys.path.insert(1, str(Path(__file__).resolve().parents[1] / 'overlap'))
 from colours import blocks, render_colours
 
 
