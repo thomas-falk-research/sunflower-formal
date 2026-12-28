@@ -1,5 +1,7 @@
 # The mean meeting problem at 69 rows
 
+[Continuation prompt for the next research session](CONTINUE.md) · [Historical experiment archive](https://github.com/thomas-falk-research/sunflower-formal/tree/1e81fd597df00f6fced3d58b421b8ed08e16264f/research/session-archive)
+
 **Status.** The bound of 42 is proved when every point occurs in at most 15 rows. It also holds in the degree band 13 through 16 if at least 19 points occur or if at most three links are exceptional. The unrestricted theorem remains open in this work. The exact statement of what is left is [ColourBound.colour_reduction](proof/ColourBound.v). No computer-assisted upper bound on intersecting four-families is assumed for these results.
 
 Let F consist of 69 distinct four-element sets, with no three distinct members having equal pairwise intersections. The empty common intersection is allowed in the definition of a sunflower. The support consists only of points appearing in some member. Write d(x) for the number of members containing x, Δ for the maximum degree, and M for the number of **ordered** meeting pairs including the diagonal. There are 276 point incidences. M is odd because the 69 diagonal entries contribute 69 and the rest occur in symmetric pairs. The first violation of the mean bound would be M = 2,899.
