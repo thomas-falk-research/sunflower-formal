@@ -1,5 +1,7 @@
 # Six exceptional links are necessary in the 18-point band
 
+**Historical checkpoint.** The [seven-link theorem](Seven.md) supersedes the residual case list and build counts below. This note records the preceding theorem and the underlying labelled model.
+
 For a family of 69 distinct four-sets on exactly 18 support points with all degrees from 13 through 16, **sunflower-freeness alone forces at least six exceptional links**. This excludes all configurations with four or five exceptions, including mixed exceptional degrees and rows consisting entirely of exceptional points. It does not require a violation of mean 42.
 
 The primary proof is [Six.v](proof/Six.v). A second part of the result keeps track of the rows that have no split point. If there are exactly six exceptions there can be **at most six** such rows. The cases with six through eighteen exceptions remain open. No new upper bound of 68 is claimed.
