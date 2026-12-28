@@ -1,0 +1,19 @@
+all16
+RELAXATION_UNKNOWN 150.124
+M 3151 proposed 7 D 112 full 0 actual 18 sunflowers 2848 violating pair cuts 13
+saturated True peak cuts 52
+mixed-allowed
+RELAXATION_UNKNOWN 150.573
+eight
+RELAXATION_UNKNOWN 150.265
+free
+RELAXATION_UNKNOWN 180.01
+M 3185 proposed 9 D 143 full 4 actual 18 sunflowers 2901 violating pair cuts 8
+M 3117 proposed 7 D 108 full 0 actual 18 sunflowers 2859 violating pair cuts 14
+saturated False peak cuts 89
+saturated False peak cuts 40
+REJECT missing peak cut
+REJECT missing graph cut
+REJECT wrong link
+REJECT wrong M
+REJECT missed sunflower

@@ -1,0 +1,6 @@
+PASS 4529 profiles, 3013 remaining
+Labelled assignments 8740529504256 remaining 7437407537952
+REJECT weak cap
+REJECT duplicate
+REJECT dropped case
+REJECT wrong class

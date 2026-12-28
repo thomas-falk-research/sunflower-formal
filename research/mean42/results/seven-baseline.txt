@@ -1,0 +1,143 @@
+Baseline 929d633f6a38355751238bdf774f47eb51b15558
+bash check.sh (selected output)
+The Coq Proof Assistant, version 8.18.0
+compiled with OCaml 4.14.1
+Python 3.12.14
+Modules were successfully checked
+Recursive coverage 88 local modules, 337 libraries
+PASS table regeneration, target parity, all five support boundaries and band chord
+PASS actual center record (15, 2883, 3, True)
+PASS actual center record (16, 3284, 6, True)
+PASS 72 triple blocks, bad coefficients, duplicate and sunflower controls
+PASS W50, 128 induced families and 128 relabelings with seed 4269
+PASS checked high-incidence multiplicities {0: 349973, 1: 3925, 2: 110}
+PASS 29 old numerical profiles scoring 48
+PASS at degree limit 19 support upper 67 boundary scores 52608 52212
+PASS at degree limit 20 support upper 72 boundary scores 52398 52260
+PASS exact dual, 9 cuts out of 4053 imply penalty >= 29/40 * 240 = 174. Penalty 173 rejected.
+PASS 72 blocks, all triple orderings, all fixed neighbours. Maximum with exactly one coloured point per triple: 6
+PASS countertests rejected preliminary size-two rates and unbalanced corrections.
+PASS profiles [raw, triangle, all four, triangle with k_d>=7] [212992, 129690, 91866, 85432]
+PASS exact maxima [three, four, corrected three] [174, 0, 149]
+PASS f15 size 15 [exceptions, multiple-exception rows] (0, 0)
+PASS f16 size 16 [exceptions, multiple-exception rows] (0, 0)
+PASS crossed size 16 [exceptions, multiple-exception rows] (1, 0)
+PASS W50 size 50 [exceptions, multiple-exception rows] (14, 50)
+PASS 48 fixed-seed subfamilies and relabelings (regression only).
+PASS 4529 degree and exception histograms. Minimum counts: 2 for the first inequality, 3 with the second. Relaxation only.
+PASS 5785 coloured catalogue blocks, minimum cost minus 1000r -7136
+PASS rows by number of split positions [(0, 168209), (1, 176188), (2, 152308), (3, 119077), (4, 91866)]
+PASS maximum costs by number of split positions [(0, -1000), (1, -3), (2, -2), (3, -1), (4, 0)]
+PASS degree losses [5738, 5738, 5713, 5718] and 18924 > 17214
+PASS mock assembly reaches 2899 and balances all 212 split incidences.
+REJECT as a family: pair hits {5: 6, 6: 10} are not divisible by their codegrees.
+PASS adjusted profile reaches 2903 and passes pair integrality.
+REJECT as a family: two directed six-neighbours, at least twelve required.
+REJECT one-unit rate corruption at tight block 1 marks []
+PASS 5785 painted blocks, minimum slack 0
+PASS row profiles by split count [168209, 176188, 152308, 119077, 91866] maximum net [-240, 0, 0, 0, 0]
+PASS losses [1707, 1680, 1680, 1680] 8640 > 8535
+PASS f15 size 15 M 225 exceptions 0
+PASS f16 size 16 M 256 exceptions 0
+PASS crossed size 16 M 256 exceptions 1
+PASS W50 size 50 M 1640 exceptions 14
+PASS 40 shuffled relabelings and 12 targeted rejections, originals rechecked
+PASS exhaustive n 4 tested 2 valid by size {0: 1, 1: 1}
+PASS exhaustive n 5 tested 32 valid by size {0: 1, 1: 5, 2: 10, 3: 10, 4: 5, 5: 1}
+PASS exhaustive n 6 tested 32768 valid by size {0: 1, 1: 15, 2: 105, 3: 435, 4: 1125, 5: 1773, 6: 1560, 7: 660, 8: 105, 9: 10}
+REPLAY four RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY absent RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY present RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY five RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY six RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY free RELAXATION_UNKNOWN 1 rejected assignments
+PASS coefficient Coq accepted original, rejected 3*1 changed to 4*1
+PASS center Coq accepted original, rejected 3284 changed to 2883
+PASS meeting Coq accepted original, rejected 44 changed to 42
+PASS table Coq accepted original, rejected 56036 changed to 56035
+PASS gluing Coq accepted original, rejected 3%Z changed to 2%Z
+PASS crossed star Coq accepted original, rejected false changed to true
+PASS uniform penalty Coq accepted original, rejected 174 changed to 173
+PASS corrected penalty Coq accepted original, rejected 149 changed to 148
+PASS same neighbour Coq accepted original, rejected true changed to false
+PASS minimum coloured cost Coq accepted original, rejected 250 changed to 249
+PASS exterior debit Coq accepted original, rejected 60 changed to 59
+PASS charged row Coq accepted original, rejected 60 changed to 59
+PASS tetrahedral test Coq accepted original, rejected true changed to false
+PASS routes Coq accepted original, rejected true changed to false
+PASS historical repair Coq accepted original, rejected 2903 changed to 2902
+PASS meeting expansion Coq accepted original, rejected 1640 changed to 1641
+PASS six-neighbour test Coq accepted original, rejected 0%Z changed to 1%Z
+
+python3 search/named/assumptions.py
+Recursive coverage 88 local sources, 337 distinct libraries
+PASS 37 explicit assumption audits
+
+python3 search/named/solver_controls.py
+python3 search/named/saturated.py
+python3 search/named/extensions.py --compare
+OR-Tools 9.15.6755
+PASS six model hashes
+PASS fixed f15 225 all-exceptional row False
+PASS fixed f16 256 all-exceptional row False
+PASS fixed crossed 256 all-exceptional row False
+PASS fixed W50 1640 all-exceptional row True
+PASS floor+1, opposite presence, false split, false exception, empty core
+PASS exact labelled set equality n=6 size 0 families 1
+PASS exact labelled set equality n=6 size 1 families 15
+PASS exact labelled set equality n=6 size 2 families 105
+PASS exact labelled set equality n=6 size 3 families 435
+PASS exact labelled set equality n=6 size 4 families 1125
+PASS exact labelled set equality n=6 size 5 families 1773
+PASS exact labelled set equality n=6 size 6 families 1560
+PASS exact labelled set equality n=6 size 7 families 660
+PASS exact labelled set equality n=6 size 8 families 105
+PASS exact labelled set equality n=6 size 9 families 10
+PASS exact labelled set equality n=6 size 10 families 0
+PASS exact labelled set equality n=6 size 11 families 0
+PASS exact labelled set equality n=6 size 12 families 0
+PASS exact labelled set equality n=6 size 13 families 0
+PASS exact labelled set equality n=6 size 14 families 0
+PASS exact labelled set equality n=6 size 15 families 0
+PASS labelled six-edge graphs 6 5005 valid 10
+PASS labelled six-edge graphs 7 54264 valid 70
+PASS labelled six-edge graphs 8 376740 valid 280
+PASS same degree sequence, q=6 and all six incident r=2. Cycle rejected, triangles accepted
+PASS strengthened model f15
+PASS strengthened model f16
+PASS strengthened model crossed
+PASS strengthened model W50
+six RELAXATION_UNKNOWN seconds 90.026
+checked M 3153 proposed exceptions 6 full rows 0 actual exceptions 18 flowers 2873
+free RELAXATION_UNKNOWN seconds 90.056
+checked M 3153 proposed exceptions 14 full rows 18 actual exceptions 18 flowers 2854
+OR-Tools 9.15.6755 workers 1 seed 4269, no wall cutoff
+PASS unrestricted exterior at catalogue 71, size 16 attained
+split positions, p at Y | starts | extensions to 16 | false positives omitting new triples
+(1, 2, 0, 2) 3 0 3
+(1, 2, 0, 3) 0 0 0
+(1, 2, 1, 1) 43 0 31
+(1, 2, 1, 2) 13 0 5
+(1, 2, 1, 3) 0 0 0
+(1, 2, 2, 0) 3 0 3
+(1, 2, 2, 1) 13 0 5
+(1, 2, 2, 2) 5 0 0
+(1, 2, 2, 3) 0 0 0
+(1, 2, 3, 0) 0 0 0
+(1, 2, 3, 1) 0 0 0
+(1, 2, 3, 2) 0 0 0
+(1, 2, 3, 3) 0 0 0
+(2, 2, 0, 2) 12 0 9
+(2, 2, 0, 3) 4 0 2
+(2, 2, 1, 1) 5 0 2
+(2, 2, 1, 2) 13 0 6
+(2, 2, 1, 3) 4 0 0
+(2, 2, 2, 0) 1 0 1
+(2, 2, 2, 1) 2 0 1
+(2, 2, 2, 2) 6 0 3
+(2, 2, 2, 3) 2 0 0
+(2, 2, 3, 0) 0 0 0
+(2, 2, 3, 1) 0 0 0
+(2, 2, 3, 2) 0 0 0
+(2, 2, 3, 3) 0 0 0
+totals 129 0 71

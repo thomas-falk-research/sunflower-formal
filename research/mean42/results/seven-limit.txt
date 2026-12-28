@@ -1,0 +1,18 @@
+Block 70, marks [2, 3, 4, 5, 6] all signals on, 4U+2V+W+2X
+U (((1, 1, 1), (2, 0, 2), (2, 1, 3)), False)
+V (((1, 1, 1), (2, 1, 2), (2, 1, 3)), True)
+W (((2, 0, 0), (2, 1, 2), (2, 1, 3)), True)
+X (((2, 1, 0), (2, 1, 2), (2, 1, 3)), True)
+Row 2 (1, 1, 2, 3) (2, 1, 2, 1, 2, 3) U+U <= 2 p
+Row 2 (0, 1, 2, 3) (2, 1, 2, 2, 2, 3) U+W <= 2 p
+Row 1 (1, 2, 3, 4) (1, 2, 2, 1, 2, 2) V <= 3 p
+Row 1 (1, 0, 2, 3) (2, 2, 2, 1, 1, 3) X <= 3 p
+uniform_debit_limit
+     : forall S p U V W X : Z,
+       0 < S ->
+       2 * S <= 4 * U + 2 * V + W + 2 * X ->
+       2 * U <= 2 * p ->
+       U + W <= 2 * p ->
+       V <= 3 * p -> X <= 3 * p -> 2 * S <= 17 * p /\ 10 * S < 112 * p
+Closed under the global context
+PASS recursive coqchk PriceLimit, libraries 204

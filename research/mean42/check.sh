@@ -40,6 +40,10 @@ python3 search/faces/replay.py
 python3 search/faces/replay_peak.py
 python3 search/seven/replay.py
 python3 search/faces/check_cuts.py
+python3 search/seven/census.py
+python3 search/seven/examine.py
+python3 search/seven/limit.py
+python3 search/seven/stars.py
 python3 search/mutations.py
 (cd proof; python3 ../search/witness.py)
 python3 search/named/assumptions.py

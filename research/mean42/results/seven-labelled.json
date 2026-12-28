@@ -1,0 +1,141 @@
+{
+ "profiles": 4529,
+ "remaining": 3013,
+ "labelled": 8740529504256,
+ "labelled_left": 7437407537952,
+ "cases": [
+  {
+   "e": 0,
+   "profiles": 19,
+   "left": 0,
+   "labelled": 33342474,
+   "labelled_left": 0
+  },
+  {
+   "e": 1,
+   "profiles": 61,
+   "left": 0,
+   "labelled": 600164532,
+   "labelled_left": 0
+  },
+  {
+   "e": 2,
+   "profiles": 122,
+   "left": 0,
+   "labelled": 5101398522,
+   "labelled_left": 0
+  },
+  {
+   "e": 3,
+   "profiles": 191,
+   "left": 0,
+   "labelled": 27207458784,
+   "labelled_left": 0
+  },
+  {
+   "e": 4,
+   "profiles": 257,
+   "left": 0,
+   "labelled": 102027970440,
+   "labelled_left": 0
+  },
+  {
+   "e": 5,
+   "profiles": 310,
+   "left": 0,
+   "labelled": 285678317232,
+   "labelled_left": 0
+  },
+  {
+   "e": 6,
+   "profiles": 349,
+   "left": 0,
+   "labelled": 618969687336,
+   "labelled_left": 0
+  },
+  {
+   "e": 7,
+   "profiles": 373,
+   "left": 199,
+   "labelled": 1061090892576,
+   "labelled_left": 803209818528
+  },
+  {
+   "e": 8,
+   "profiles": 387,
+   "left": 354,
+   "labelled": 1458999977292,
+   "labelled_left": 1453377424356
+  },
+  {
+   "e": 9,
+   "profiles": 391,
+   "left": 391,
+   "labelled": 1621111085880,
+   "labelled_left": 1621111085880
+  },
+  {
+   "e": 10,
+   "profiles": 387,
+   "left": 387,
+   "labelled": 1458999977292,
+   "labelled_left": 1458999977292
+  },
+  {
+   "e": 11,
+   "profiles": 373,
+   "left": 373,
+   "labelled": 1061090892576,
+   "labelled_left": 1061090892576
+  },
+  {
+   "e": 12,
+   "profiles": 349,
+   "left": 349,
+   "labelled": 618969687336,
+   "labelled_left": 618969687336
+  },
+  {
+   "e": 13,
+   "profiles": 310,
+   "left": 310,
+   "labelled": 285678317232,
+   "labelled_left": 285678317232
+  },
+  {
+   "e": 14,
+   "profiles": 257,
+   "left": 257,
+   "labelled": 102027970440,
+   "labelled_left": 102027970440
+  },
+  {
+   "e": 15,
+   "profiles": 191,
+   "left": 191,
+   "labelled": 27207458784,
+   "labelled_left": 27207458784
+  },
+  {
+   "e": 16,
+   "profiles": 122,
+   "left": 122,
+   "labelled": 5101398522,
+   "labelled_left": 5101398522
+  },
+  {
+   "e": 17,
+   "profiles": 61,
+   "left": 61,
+   "labelled": 600164532,
+   "labelled_left": 600164532
+  },
+  {
+   "e": 18,
+   "profiles": 19,
+   "left": 19,
+   "labelled": 33342474,
+   "labelled_left": 33342474
+  }
+ ]
+}
