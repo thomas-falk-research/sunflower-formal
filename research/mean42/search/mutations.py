@@ -33,10 +33,27 @@ CASES=[
     ('visible replacement','SignalRates.changeRate true true false 1 2 0 2 2 2 = 24%Z','24','23'),
     ('other endpoint','SignalRates.changeRate true true false 0 2 0 2 0 2 = (-24)%Z','-24','-23'),
     ('linked bill','SignalDefs.combined (lab 0 1 2 0) (cnt 2 2 2 0 2 2) true true true false = 0%Z','0%Z','24%Z'),
+    ('empty core', 'Extend.conflict 7 56 448 = true','true','false'),
+    ('duplicate guard', 'Extend.conflict 7 7 7 = false','false','true'),
+    ('degree 15 attainable', 'Extend.root_test 0 0 2 3 3 5 = false',' 5 =',' 6 ='),
+    ('second split needed', 'SecondCert.second_test 1 1 2 2 2 4 = false',' 4 =',' 5 ='),
+    ('second split ceiling', 'MixDefs.ceiling 10 true true false 3 1 1 2 2 2 2 = 6%nat',
+        'true true false','true false false'),
+    ('failed edge fee', 'MixDefs.estimate true true 10 true true false 3 1 1 2 2 2 2 = 303%Z',
+        '303','200'),
+    ('mixed row flag', 'MixDefs.bill4 true (lab 1 1 2 3) (cnt 2 1 2 1 2 2) true true false false = (-1)%Z',
+        'bill4 true','bill4 false'),
+    ('twin billed', 'MixDefs.bill4 true (lab 1 1 0 0) (cnt 0 3 3 3 3 0) true true false false = 0%Z',
+        '0%Z','1%Z'),
+    ('degree 13 loss','Eight.loss 13 = 4246%Z','4246','4245'),
+    ('degree 14 loss','Eight.loss 14 = 4242%Z','4242','4240'),
+    ('degree 15 loss','Eight.loss 15 = 4240%Z','4240','4241'),
+    ('degree 16 loss','Eight.loss 16 = 4240%Z','4240','4241'),
+    ('seven deficit','(1240*(276-14*18)-7*4246)%Z = 38%Z','38%Z','37%Z'),
     ('six-neighbour test', 'six_neighbours crossed 0 = 0%Z','0%Z','1%Z')]
 
 def compile_one(out,claim):
-    out.write_text('Require Import PairMultiplicity NeighbourControl Sharp Five Records. Require Seven.\nExample probe : '+claim+'.\nProof. vm_compute. reflexivity. Qed.\n')
+    out.write_text('Require Import PairMultiplicity NeighbourControl Sharp Five Records. Require Seven Eight Rooted.\nExample probe : '+claim+'.\nProof. vm_compute. reflexivity. Qed.\n')
     return subprocess.run(['coqc','-Q','../../../coq','Sunflower',str(out)],
                           cwd='proof',text=True,capture_output=True,timeout=180)
 

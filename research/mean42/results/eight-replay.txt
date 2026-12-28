@@ -1,0 +1,13 @@
+REJECT decrement on tight block 17 marking (0, 0, 0, 0, 0, 0, 0) position 0
+PASS 95770 block markings, tight 857
+ABLATE common exterior 23279 failures, independent low bits per incidence 2200
+PASS 52 words x 4096 cell tuples. Admissible sorted classes, all low subsets
+split 1 has low 0 tests 176188 tight 6192 max excess 0
+split 1 has low 1 tests 1233316 tight 27035 max excess 0
+split 2 has low 0 tests 152308 tight 1158 max excess 0
+split 2 has low 1 tests 456924 tight 4643 max excess 0
+split 3 has low 0 tests 119077 tight 387 max excess 0
+split 3 has low 1 tests 119077 tight 639 max excess 0
+split 4 has low 0 tests 91866 tight 2808 max excess 0
+ABLATE failures [('always plain', 18234), ('both extensions and twins', 2023), ('degree 15', 751), ('degree 16', 1624), ('three-split cut', 75), ('twin', 96)]
+PASS all-exceptional rows at most -440 independently of colours and cells

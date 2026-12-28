@@ -1,0 +1,13 @@
+PASS named literal enumeration, both slot orders 576 positive 448 negative 128
+Block 70, marks [2, 3, 4, 5, 6] all signals on, 4U+2V+W+2X
+U (((1, 1, 1), (2, 0, 2), (2, 1, 3)), False)
+V (((1, 1, 1), (2, 1, 2), (2, 1, 3)), True)
+W (((2, 0, 0), (2, 1, 2), (2, 1, 3)), True)
+X (((2, 1, 0), (2, 1, 2), (2, 1, 3)), True)
+PASS 123 old rows including Counter({'V': 69, 'X': 42, 'UU': 8, 'UW': 4}) 17 selected tests, projections match Rooted.old_starts in order
+PASS degree-16 lowered by one, literal witness [7, 22, 41, 73, 386, 388, 642, 644, 770, 772, 1064, 1120, 2120, 2144, 3080]
+PASS degree-15 lowered by one, literal witness [7, 19, 21, 22, 41, 42, 73, 74, 112, 176, 208, 224, 388, 644]
+PASS twin lowered by one, literal witness [7, 13, 14, 49, 50, 81, 82, 97, 98, 388, 392, 644, 648, 772, 776]
+PASS 16 second split False no extension {'nodes': 64919, 'offers': 2005265, 'roots': 64}
+PASS 15 second split True no extension {'nodes': 42566, 'offers': 1128601, 'roots': 90}
+PASS twin test, four counts {'nodes': 2070, 'offers': 41983}
