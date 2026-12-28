@@ -1,0 +1,12 @@
+PASS labelled six-edge graphs 6 5005 valid 10
+PASS labelled six-edge graphs 7 54264 valid 70
+PASS labelled six-edge graphs 8 376740 valid 280
+PASS same degree sequence, q=6 and all six incident r=2. Cycle rejected, triangles accepted
+PASS strengthened model f15
+PASS strengthened model f16
+PASS strengthened model crossed
+PASS strengthened model W50
+six RELAXATION_UNKNOWN seconds 90.026
+checked M 3153 proposed exceptions 6 full rows 0 actual exceptions 18 flowers 2873
+free RELAXATION_UNKNOWN seconds 90.056
+checked M 3153 proposed exceptions 14 full rows 18 actual exceptions 18 flowers 2854
