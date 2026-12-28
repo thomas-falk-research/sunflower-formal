@@ -1,0 +1,13 @@
+5 vertices, five edges 252 regular 12 cut 60 nonregular passing cut 180
+6 vertices, five edges 3003 regular 132 cut 1701 nonregular passing cut 1170
+7 vertices, five edges 20349 regular 672 cut 14952 nonregular passing cut 4725
+8 vertices, five edges 98280 regular 2352 cut 81228 nonregular passing cut 14700
+PASS exhaustive graph controls
+q 4 flowers 0 cut accepts True
+q 5 flowers 0 cut accepts True
+q 5 flowers 1 cut accepts False
+PASS q=5 same six named triple multiplicities [2, 2, 2, 2, 1, 1]
+PASS f15
+PASS f16
+PASS crossed
+PASS W50

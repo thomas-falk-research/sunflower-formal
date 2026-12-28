@@ -37,5 +37,6 @@ python3 search/named/certificate.py
 python3 search/named/controls.py
 python3 search/faces/replay.py
 python3 search/faces/replay_peak.py
+python3 search/faces/check_cuts.py
 python3 search/mutations.py
 (cd proof; python3 ../search/witness.py)

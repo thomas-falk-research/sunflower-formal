@@ -16,6 +16,16 @@ Identities.shared_completions Identities.named_pair Identities.named_triple
 Identities.pair_budget Identities.triple_budget Identities.multiplicity_caps
 Identities.meeting_identity Identities.incidence_identity
 SixEdges.six_completions SixEdges.triangle_partition
+FacePacking.four_bounded_faces FacePeak.twin_table FacePeak.eight_no_tetra
+FaceDebit.exclusive_charges FaceDebit.premium_cap
+CrossBudget.bipartite_four SharedCut.shared_cut
+FacePrice.cert_blocks FacePrice.cert_rows FacePrice.ext_account_split
+FaceRows.cut_row FaceRows.cut_total FaceBound.face_bound FaceBound.face_band
+FaceBound.deficit_low FaceBound.six_degrees FaceBound.face_reduction FaceBound.conditional_faces68
+PeakCheck.cert_blocks PeakCheck.cert_rows PeakPrice.ext_account_split
+PeakRows.local_consistent PeakRows.peak_incidence PeakRows.peak_row PeakRows.peak_total
+PeakBound.peak_bound PeakBound.six_saturated PeakBound.six_rigid
+PeakBound.mean_with_mixed_six PeakBound.peak_reduction PeakBound.conditional_peak68
 Records.score_check Records.directed_identity Records.first_mock Records.second_mock
 """.split()
 
@@ -33,7 +43,7 @@ def run():
     print('Recursive coverage',len(local),'local sources,',len(checked),'distinct libraries')
     with TemporaryDirectory() as tmp:
         source = Path(tmp)/'Closed.v'
-        source.write_text('Require Import Five Records SixEdges.\n' +
+        source.write_text('Require Import Five Records SixEdges. Require PeakBound.\n' +
                           ''.join(f'Check {t}. Print Assumptions {t}.\n' for t in THEOREMS))
         r = subprocess.run(['coqc','-Q','../../../coq','Sunflower',str(source)],
                            cwd=proof,capture_output=True,text=True,check=True)

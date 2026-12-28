@@ -1,0 +1,22 @@
+d96
+RELAXATION_UNKNOWN 80.082
+M 3135 proposed 6 D 96 full 0 actual 18 sunflowers 2875 violating pair cuts 13
+d95
+RELAXATION_UNKNOWN 80.179
+M 3145 proposed 6 D 95 full 0 actual 18 sunflowers 2853 violating pair cuts 12
+d94a
+RELAXATION_UNKNOWN 80.241
+d94b
+RELAXATION_UNKNOWN 80.097
+seven
+RELAXATION_UNKNOWN 80.011
+eight
+RELAXATION_UNKNOWN 80.03
+variable
+RELAXATION_UNKNOWN 80.228
+rigid-six
+RELAXATION_UNKNOWN 180.508
+M 3185 proposed 6 D 96 full 0 actual 18 sunflowers 2867 violating pair cuts 7
+M 3105 proposed 6 D 96 full 0 actual 18 sunflowers 2806 violating pair cuts 18
+rigid-free
+RELAXATION_UNKNOWN 180.622

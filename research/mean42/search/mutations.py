@@ -21,10 +21,18 @@ CASES=[
     ('routes','forallb test_routes catalogue = true','true','false'),
     ('historical repair','mock_M 10 6 = 2903%nat','2903','2902'),
     ('meeting expansion','(6*square_sum W50-3*Q2 W50+R2 W50-6*50)%Z = (6*1640)%Z','1640','1641'),
+    ('eight-block twins','forallb FacePeak.twin_test catalogue = true','true','false'),
+    ('shared cut triggers','FacePrice.bonus (lab 1 1 1 2) (cnt 1 1 2 1 2 2) true true true false = 1440%Z','1440','0'),
+    ('boundary four','FacePrice.bonus (lab 1 1 1 2) (cnt 1 1 2 1 2 0) true true true false = 0%Z','0%Z','1440%Z'),
+    ('narrow premium','FacePrice.debit 5 = 56%Z','56','55'),
+    ('failed edge','PeakDefs.estimate PeakRates.MiddleBook 8 true true true 1 2 1 1 2 0 0 = 96%Z','96','78'),
+    ('low tariff','PeakBound.loss PeakRates.LowBook 14 = 2100%Z','2100','2101'),
+    ('middle tariff','PeakBound.loss PeakRates.MiddleBook 15 = 2040%Z','2040','2041'),
+    ('top tariff','PeakBound.loss PeakRates.TopBook 16 = 2416%Z','2416','2415'),
     ('six-neighbour test', 'six_neighbours crossed 0 = 0%Z','0%Z','1%Z')]
 
 def compile_one(out,claim):
-    out.write_text('Require Import PairMultiplicity NeighbourControl Sharp Five Records.\nExample probe : '+claim+'.\nProof. vm_compute. reflexivity. Qed.\n')
+    out.write_text('Require Import PairMultiplicity NeighbourControl Sharp Five Records. Require PeakBound.\nExample probe : '+claim+'.\nProof. vm_compute. reflexivity. Qed.\n')
     return subprocess.run(['coqc','-Q','../../../coq','Sunflower',str(out)],
                           cwd='proof',text=True,capture_output=True,timeout=180)
 
