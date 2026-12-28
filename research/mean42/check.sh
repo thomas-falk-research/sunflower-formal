@@ -57,3 +57,6 @@ python3 search/eight/prospects.py
 python3 search/mutations.py
 (cd proof; python3 ../search/witness.py)
 python3 search/named/assumptions.py
+
+# Additional five-cycle theorem, separate from the main roots.
+python3 search/eight/check_cycle.py
