@@ -1,0 +1,131 @@
+batch 0 tasks 7
+batch 1 tasks 31
+batch 2 tasks 33
+batch 3 tasks 34
+Compiling Quick
+Compiling Term
+Compiling Tasks
+Compiling Names3
+Compiling Project3
+Compiling Shape
+Compiling Batch3
+Compiling Batch0
+Compiling Batch2
+Compiling Batch1
+Compiling FivePatterns
+Closed under the global context
+
+real	5m47.890s
+user	9m28.735s
+sys	0m13.638s
+checked two schedules on 1780 pointed signatures
+Compiling TriRates
+Compiling Witnesses
+Compiling TriDefs
+Compiling TriOrder
+Compiling TriBlocks
+Compiling TriCheck
+Compiling TriBook
+Compiling TriRows
+Compiling Nine
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+
+real	7m22.178s
+user	7m23.604s
+sys	0m9.245s
+degree 15 146 tasks, nodes total exceptional [1080842, 22240, 562]
+PASS split and exceptional fee tables 1780 85
+Compiling Census15
+Compiling Leaves15
+Compiling Domain15
+Compiling FullChart
+Compiling Fees15
+Compiling StarRates
+Compiling Audit15
+Compiling StarDefs
+Compiling StarOrder
+Compiling StarBlocks
+Compiling StarCheck
+Compiling StarBook
+Compiling StarCost
+Compiling StarRows
+
+real	9m3.780s
+user	5m55.825s
+sys	0m12.528s
+Compiling Keep2
+Compiling Keep1
+Compiling Keep0
+Compiling Keep4
+Compiling Keep5
+Compiling Keep3
+
+real	27m15.409s
+user	32m1.106s
+sys	0m10.953s
+Compiling Catalogue15
+Closed under the global context
+Compiling Ten
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Neighbours16
+Closed under the global context
+Compiling Hist15
+Compiling NamedDegrees
+Closed under the global context
+Closed under the global context
+
+real	1m40.980s
+user	0m35.213s
+sys	0m5.305s
+Compiling MixARates
+Compiling MixAFees
+Compiling MixADefs
+Compiling MixAOrder
+Compiling MixAAudit
+Compiling MixACheck
+Compiling MixABlocks
+Compiling MixABook
+Compiling MixACost
+Compiling MixARows
+Compiling MixABound
+Closed under the global context
+Compiling MixBRates
+Compiling MixBFees
+Compiling MixBDefs
+Compiling MixBOrder
+Compiling MixBAudit
+Compiling MixBCheck
+Compiling MixBBlocks
+Compiling MixBBook
+Compiling MixBCost
+Compiling MixBRows
+Compiling MixBBound
+Closed under the global context
+Compiling MixCRates
+Compiling MixCFees
+Compiling MixCDefs
+Compiling MixCOrder
+Compiling MixCAudit
+Compiling MixCCheck
+Compiling MixCBlocks
+Compiling MixCBook
+Compiling MixCCost
+Compiling MixCRows
+Compiling MixCBound
+Closed under the global context

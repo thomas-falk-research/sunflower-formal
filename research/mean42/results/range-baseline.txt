@@ -1,0 +1,2914 @@
+The Coq Proof Assistant, version 8.18.0
+compiled with OCaml 4.14.1
+Python 3.12.14
+COQDEP VFILES
+COQC coq/Sets.v
+COQC coq/LPCert.v
+COQC coq/CensusGen.v
+COQC coq/Sunflower.v
+COQC coq/HallCore.v
+COQC coq/Pigeonhole.v
+COQC coq/Spread.v
+COQC coq/ErdosRado.v
+COQC coq/LowerBound.v
+COQC coq/SpreadReduction.v
+COQC coq/Counting.v
+COQC coq/ProductLowerBound.v
+COQC coq/Reflect.v
+COQC coq/Conjecture.v
+COQC coq/SmallCases.v
+COQC coq/TwoUniform.v
+COQC coq/F23.v
+COQC coq/LinkCharacterisation.v
+COQC coq/CliqueLowerBound.v
+COQC coq/SliceRank.v
+COQC coq/DirectSum.v
+COQC coq/LinkCeiling.v
+COQC coq/Intersecting.v
+COQC coq/IotaRate.v
+COQC coq/Compression.v
+COQC coq/IotaGround.v
+COQC coq/Product.v
+COQC coq/Stability4.v
+COQC coq/PureLink.v
+COQC coq/LinkCombine.v
+make: 'coq/LinkCombine.vo' is up to date.
+COQC coq/LinkLP.v
+COQC coq/Link23.v
+COQC coq/CensusSearch.v
+COQC coq/CensusDemo.v
+Compiling Cut
+Closed under the global context
+Compiling WeightedRoot
+Closed under the global context
+Closed under the global context
+conditional_68
+     : CoversFour -> LinkDescent 4 21 54 -> GAtMost 4 68
+conditional_75
+     : CoversFour -> IotaAtMost 4 27 -> GAtMost 4 75
+Compiling TripleCensus
+Closed under the global context
+Closed under the global context
+Compiling Views
+Closed under the global context
+Compiling Profiles
+Closed under the global context
+Compiling Bridge
+Closed under the global context
+Closed under the global context
+Compiling Core
+Compiling Trace
+Compiling Plans
+Compiling Selected
+Closed under the global context
+Compiling Links
+Closed under the global context
+Closed under the global context
+Compiling Weights
+Closed under the global context
+Closed under the global context
+Compiling Frame
+Compiling Book
+Compiling Cells
+Compiling Transport
+Compiling Templates
+Compiling Atlas
+Closed under the global context
+Compiling Force
+Compiling Caps
+Compiling Colors
+Compiling Tips
+Closed under the global context
+Compiling Block
+Compiling Three
+Closed under the global context
+Compiling Special
+Closed under the global context
+Compiling Accept
+Closed under the global context
+Compiling Order
+Compiling Encoding
+Closed under the global context
+Compiling Transfer48
+transfer_proved
+     : Transfer
+Closed under the global context
+average48
+     : forall F : Family,
+       Uniform 4 F ->
+       Distinct F ->
+       ~ ContainsKSunflower 3 F ->
+       (tally (fun R : list nat => mass (Meeting R F)) F <= 48 * mass F)%Z
+Closed under the global context
+root48
+     : forall F : Family,
+       Uniform 4 F ->
+       Distinct F ->
+       ~ ContainsKSunflower 3 F ->
+       F <> [] -> exists R : list nat, In R F /\ length (Meeting R F) <= 48
+Closed under the global context
+with_descent
+     : LinkDescent 4 21 54 -> GAtMost 4 68
+Closed under the global context
+with_iota
+     : IotaAtMost 4 27 -> GAtMost 4 75
+Closed under the global context
+Compiling Concrete
+Closed under the global context
+Compiling Controls
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Sharp
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Parity
+force28_at75
+     : forall (F : Family) (R : list nat),
+       Regular 4 F -> win F R -> length F = 75 -> 28 <= num R F
+Closed under the global context
+conditional74
+     : IotaAtMost 4 27 -> GAtMost 4 74
+Closed under the global context
+threshold69
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       win F R ->
+       length F = 69 -> num R F <= 27 -> (2899 <= total_meetings F)%Z
+Closed under the global context
+mean42_at69 =
+forall F : Family,
+Regular 4 F -> length F = 69 -> (total_meetings F <= 42 * mass F)%Z
+     : Prop
+conditional68_via_mean
+     : IotaAtMost 4 27 -> mean42_at69 -> GAtMost 4 68
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Pressure
+Closed under the global context
+Compiling Energy
+Closed under the global context
+Compiling Lift
+Closed under the global context
+Closed under the global context
+Compiling Dual
+global_dual
+     : forall F : Family,
+       Regular 4 F ->
+       9 * total_meetings F + mass F <= tally (credit F) (points F)
+Closed under the global context
+Compiling Blocks
+Closed under the global context
+Compiling SplitCost
+Closed under the global context
+Closed under the global context
+Compiling Rebate
+Closed under the global context
+Closed under the global context
+Compiling Mean15
+bounded_total
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> capped F 15 -> total_meetings F <= 2897
+Closed under the global context
+mean42_bounded
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> capped F 15 -> total_meetings F <= 42 * mass F
+Closed under the global context
+necessary_high
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       42 * mass F < total_meetings F ->
+       exists x : nat, In x (points F) /\ 16 <= deg F x
+Closed under the global context
+Compiling Spectrum
+all_degrees
+     : forall F : Family, Regular 4 F -> capped F 20
+Closed under the global context
+value_bound
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       In x (points F) -> (value F x <= ceiling (length (starF x F)))%Z
+Closed under the global context
+Compiling Tables
+Compiling Integer
+Closed under the global context
+Compiling Bounds
+cap16
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> capped F 16 -> total_meetings F <= 3105
+Closed under the global context
+cap17
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> capped F 17 -> total_meetings F <= 3295
+Closed under the global context
+support16
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 16 -> 37 <= mass (points F) -> total_meetings F <= 2895
+Closed under the global context
+support17
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 17 -> 49 <= mass (points F) -> total_meetings F <= 2893
+Closed under the global context
+support18
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 18 -> 61 <= mass (points F) -> total_meetings F <= 2881
+Closed under the global context
+support19
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 19 -> 70 <= mass (points F) -> total_meetings F <= 2897
+Closed under the global context
+support20
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 20 -> 81 <= mass (points F) -> total_meetings F <= 2893
+Closed under the global context
+remaining_cases
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> 42 * mass F < total_meetings F -> residual F
+Closed under the global context
+exact_reduction
+     : mean42_at69 <-> (forall F : Family, ~ residual F)
+Closed under the global context
+Compiling Tests
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Matching
+matching_cut
+     : forall F : Family,
+       Regular 4 F ->
+       (forall R : list nat, In R F -> coherent F R) ->
+       tally (frequency F) (points F) <= mass F
+Closed under the global context
+cannot_glue
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       (forall R : list nat, In R F -> coherent F R) ->
+       tally (frequency F) (points F) = 12 * 3 + 6 * 6 -> False
+Closed under the global context
+Compiling Gluing
+Closed under the global context
+reject_assembly
+     : forall F : Family, Regular 4 F -> length F = 69 -> ~ candidate F
+Closed under the global context
+Compiling Band
+band_bound
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> 19 <= mass (points F) -> total_meetings F <= 2895
+Closed under the global context
+matching_band
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       (forall R : list nat, In R F -> coherent F R) ->
+       frequent F -> total_meetings F <= 2895
+Closed under the global context
+band_obstruction
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       42 * mass F < total_meetings F ->
+       mass (points F) = 18 /\
+       ~ ((forall R : list nat, In R F -> coherent F R) /\ frequent F)
+Closed under the global context
+Compiling HeavyTable
+Closed under the global context
+Compiling Dense
+Closed under the global context
+Compiling Heavy
+heavy_budget
+     : forall F : Family,
+       Regular 4 F -> tally (Energy.deg F) (above18 F) <= 2 * mass F
+Closed under the global context
+at_most_seven
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> mass (above18 F) <= 7
+Closed under the global context
+Compiling Final
+Closed under the global context
+support_refined
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       2899 <= total_meetings F ->
+       mass (points F) <= 72 /\ (capped F 19 -> mass (points F) <= 67)
+Closed under the global context
+frontier69 =
+fun F : Family =>
+residual F /\
+15 <= mass (points F) <= 72 /\
+(capped F 19 -> mass (points F) <= 67) /\
+mass (above18 F) <= 7 /\
+tally (Energy.deg F) (above18 F) <= 138 /\
+(in_band F ->
+ mass (points F) = 18 /\
+ ~ ((forall R : list nat, In R F -> coherent F R) /\ frequent F))
+     : Family -> Prop
+
+Arguments frontier69 F
+minimum_support
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> 15 <= mass (points F)
+Closed under the global context
+reduction
+     : mean42_at69 <-> (forall F : Family, ~ frontier69 F)
+Closed under the global context
+conditional68
+     : IotaAtMost 4 27 -> (forall F : Family, ~ frontier69 F) -> GAtMost 4 68
+Closed under the global context
+Compiling Rates
+Compiling JointTable
+Closed under the global context
+Compiling Ledger
+Closed under the global context
+Compiling PairRows
+Closed under the global context
+Compiling SplitLinks
+Closed under the global context
+Closed under the global context
+Compiling Across
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Increments
+Compiling MarkedTable
+Closed under the global context
+Compiling Correction
+Closed under the global context
+Compiling Balance
+Closed under the global context
+Compiling MarkedRows
+Closed under the global context
+Compiling OverlapBound
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling OverlapTests
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling ColourRates
+Compiling ColourBook
+Closed under the global context
+Compiling ColourTable
+Closed under the global context
+Compiling ColourPay
+Closed under the global context
+Compiling ColourRows
+Closed under the global context
+Compiling ColourBound
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling PairMultiplicity
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling NeighbourControl
+Closed under the global context
+Closed under the global context
+Compiling ExteriorRates
+Compiling ExteriorBook
+Closed under the global context
+Compiling ExteriorTable
+Closed under the global context
+Compiling ExteriorPay
+Closed under the global context
+Compiling Tetra
+Closed under the global context
+Compiling TightRows
+Closed under the global context
+Compiling ExteriorRows
+Closed under the global context
+Compiling ShadowCap
+Compiling TetraCap
+Closed under the global context
+Compiling Six
+exterior_compatibility
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       1440 * mass F - 5040 * mass (points F) <= 1707 * mass (exceptions F)
+Closed under the global context
+at_least_six
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> 6 <= mass (exceptions F)
+Closed under the global context
+no_five
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> mass (exceptions F) = 5 -> False
+Closed under the global context
+no_four
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> mass (exceptions F) = 4 -> False
+Closed under the global context
+mean_with_five
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (exceptions F) <= 5 -> total_meetings F <= 42 * mass F
+Closed under the global context
+six_reduction
+     : mean42_at69 <-> (forall F : Family, ~ six_frontier F)
+Closed under the global context
+conditional_six68
+     : IotaAtMost 4 27 ->
+       (forall F : Family, ~ six_frontier F) -> GAtMost 4 68
+Closed under the global context
+distribution_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       1440 * mass F - 5040 * mass (points F) + 240 * mass (full_rows F) <=
+       1680 * mass (exceptions F) + 27 * mass (low_exception F)
+Closed under the global context
+six_full_limit
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 6 -> mass (full_rows F) <= 6
+Closed under the global context
+full_row_budget
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       36 + mass (full_rows F) <= 7 * mass (exceptions F)
+Closed under the global context
+Compiling Five
+exterior_compatibility
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       96000 * mass F - 336000 * mass (points F) <=
+       143969 * mass (exceptions F)
+Closed under the global context
+at_least_five
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> 5 <= mass (exceptions F)
+Closed under the global context
+no_four
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> mass (exceptions F) = 4 -> False
+Closed under the global context
+mean_with_four
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (exceptions F) <= 4 -> total_meetings F <= 42 * mass F
+Closed under the global context
+five_reduction
+     : mean42_at69 <-> (forall F : Family, ~ five_frontier F)
+Closed under the global context
+conditional_five68
+     : IotaAtMost 4 27 ->
+       (forall F : Family, ~ five_frontier F) -> GAtMost 4 68
+Closed under the global context
+Compiling Identities
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+meeting_identity
+     : forall F : Family,
+       Regular 4 F ->
+       6 * total_meetings F = 6 * square_sum F - 3 * Q2 F + R2 F - 6 * mass F
+Closed under the global context
+incidence_identity
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       Z.of_nat (k F R a) =
+       qxy F a b + qxy F a c + qxy F a d -
+       (rxyz F a b c + rxyz F a b d + rxyz F a c d) + 1
+Closed under the global context
+Compiling Records
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling SixEdges
+six_completions
+     : forall (F : Family) (x y : nat),
+       Regular 4 F ->
+       let G := Lx y (Lx x F) in
+       length G = 6 ->
+       (forall z : nat, In z (points G) -> length (starF z G) = 2) /\
+       (forall A : list nat,
+        In A G ->
+        length (miss A G) = 3 /\
+        length (touch A G) = 3 /\
+        Intersecting (miss A G) /\
+        Intersecting (touch A G) /\
+        (forall B C : list nat,
+         In B (miss A G) -> In C (touch A G) -> Disjoint B C))
+Closed under the global context
+triangle_partition
+     : forall (F : Family) (x y : nat),
+       Regular 4 F ->
+       let G := Lx y (Lx x F) in
+       length G = 6 ->
+       exists V : list nat,
+         length V = 3 /\
+         NoDup V /\
+         incl V (points G) /\
+         (forall A : list nat, In A G -> incl A V \/ Disjoint V A)
+Closed under the global context
+Compiling FacePacking
+Closed under the global context
+Compiling FacePeak
+Closed under the global context
+Compiling FaceDebit
+premium_cap
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       in_band F ->
+       In x (points F) ->
+       splitb F x = false -> premium F x <= (if below16 F x then 16 else 0)
+Closed under the global context
+Compiling CrossBudget
+Closed under the global context
+Compiling SharedCut
+Closed under the global context
+Compiling FaceRates
+Compiling FacePrice
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling FaceRows
+Closed under the global context
+Closed under the global context
+Compiling FaceBound
+face_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       240 * mass F - 840 * mass (points F) + 36 * mass (full_rows F) <=
+       69 * tally (deg F) (exceptions F) - 840 * mass (exceptions F) +
+       25 * mass (low_exception F)
+Closed under the global context
+face_band
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       1440 + 69 * deficit F + 36 * mass (full_rows F) <=
+       264 * mass (exceptions F) + 25 * mass (low_exception F)
+Closed under the global context
+six_degrees
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 6 ->
+       94 <= tally (deg F) (exceptions F) /\
+       mass (low_exception F) = 0 /\ 2 * deficit F + mass (full_rows F) <= 4
+Closed under the global context
+face_reduction
+     : mean42_at69 <-> (forall F : Family, ~ face_frontier F)
+Closed under the global context
+conditional_faces68
+     : IotaAtMost 4 27 ->
+       (forall F : Family, ~ face_frontier F) -> GAtMost 4 68
+Closed under the global context
+Compiling PeakRates
+Compiling PeakDefs
+Compiling PeakCheck
+Compiling PeakPrice
+Closed under the global context
+Compiling PeakRows
+Closed under the global context
+Compiling PeakBound
+peak_bound
+     : forall (mode : tariff) (F : Family),
+       Regular 4 F ->
+       in_band F ->
+       600 * (4 * mass F - 14 * mass (points F)) + 304 * mass (full_rows F) <=
+       tally (losses mode F) (exceptions F)
+Closed under the global context
+six_rigid
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 6 ->
+       (forall x : nat, In x (exceptions F) -> deg F x = 16) /\
+       full_rows F = []
+Closed under the global context
+mean_with_mixed_six
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> ~ rigid_six F -> total_meetings F <= 42 * mass F
+Closed under the global context
+peak_reduction
+     : mean42_at69 <-> (forall F : Family, ~ peak_frontier F)
+Closed under the global context
+conditional_peak68
+     : IotaAtMost 4 27 ->
+       (forall F : Family, ~ peak_frontier F) -> GAtMost 4 68
+Closed under the global context
+Compiling SignalRates
+Compiling SignalDefs
+Compiling SignalCheck
+Compiling SignalBook
+Closed under the global context
+Compiling SignalRows
+Closed under the global context
+Compiling Seven
+saturated_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       saturated F ->
+       1000 * (4 * mass F - 14 * mass (points F)) + 496 * mass (full_rows F) <=
+       3984 * mass (exceptions F)
+Closed under the global context
+at_least_seven
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> 7 <= mass (exceptions F)
+Closed under the global context
+no_six
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> mass (exceptions F) = 6 -> False
+Closed under the global context
+mean_with_six
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (exceptions F) <= 6 -> total_meetings F <= 42 * mass F
+Closed under the global context
+seven_reduction
+     : mean42_at69 <-> (forall F : Family, ~ seven_frontier F)
+Closed under the global context
+conditional_seven68
+     : IotaAtMost 4 27 ->
+       (forall F : Family, ~ seven_frontier F) -> GAtMost 4 68
+Closed under the global context
+Compiling Extend
+Compiling Packing
+Compiling SearchSound
+Compiling ExtCert
+Compiling TwinCert
+Compiling Projection
+Compiling Obstruction
+Closed under the global context
+Closed under the global context
+Compiling SecondCert
+Compiling Second
+Closed under the global context
+Compiling Rooted
+Closed under the global context
+Compiling MixRates
+Compiling MixDefs
+Compiling MixBlocks
+Compiling MixCheck
+Compiling MixOrder
+Compiling MixBook
+Compiling MixRows
+Compiling Eight
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling three additional books and checking the complete dependency closure
+Compiling Price208Rates
+Compiling Price208Defs
+Compiling Price208Blocks
+Compiling Price208Check
+Compiling Price208Order
+Compiling Price208Book
+Compiling Price208Rows
+Compiling Price208Bound
+Compiling Price358Rates
+Compiling Price358Defs
+Compiling Price358Blocks
+Compiling Price358Check
+Compiling Price358Order
+Compiling Price358Book
+Compiling Price358Rows
+Compiling Price358Bound
+Compiling Price816Rates
+Compiling Price816Defs
+Compiling Price816Blocks
+Compiling Price816Check
+Compiling Price816Order
+Compiling Price816Book
+Compiling Price816Rows
+Compiling Price816Bound
+Compiling Refined
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Price208Blocks.cert_blocks
+     : List.forallb Price208Defs.audit_quotes TripleCensus.catalogue = true
+Closed under the global context
+Price208Check.cert_rows
+     : Price208Defs.table_ok Profiles.labels Profiles.tuples = true
+Closed under the global context
+Price208Bound.mix_bound
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       BinInt.Z.le
+         (BinInt.Z.add
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO
+                              (BinNums.xI
+                                 (BinNums.xO (BinNums.xI BinNums.xH))))))))
+               (BinInt.Z.sub
+                  (BinInt.Z.mul
+                     (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+                     (WeightedRoot.mass F))
+                  (BinInt.Z.mul
+                     (BinNums.Zpos
+                        (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))
+                     (WeightedRoot.mass (LinkLP.points F)))))
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xI (BinNums.xO (BinNums.xI BinNums.xH)))))))
+               (WeightedRoot.mass (Six.full_rows F))))
+         (WeightedRoot.tally (Price208Bound.losses F) (Across.exceptions F))
+Closed under the global context
+Price358Blocks.cert_blocks
+     : List.forallb Price358Defs.audit_quotes TripleCensus.catalogue = true
+Closed under the global context
+Price358Check.cert_rows
+     : Price358Defs.table_ok Profiles.labels Profiles.tuples = true
+Closed under the global context
+Price358Bound.mix_bound
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       BinInt.Z.le
+         (BinInt.Z.add
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xI
+                        (BinNums.xI
+                           (BinNums.xO
+                              (BinNums.xO
+                                 (BinNums.xI
+                                    (BinNums.xI (BinNums.xO BinNums.xH)))))))))
+               (BinInt.Z.sub
+                  (BinInt.Z.mul
+                     (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+                     (WeightedRoot.mass F))
+                  (BinInt.Z.mul
+                     (BinNums.Zpos
+                        (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))
+                     (WeightedRoot.mass (LinkLP.points F)))))
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xI
+                              (BinNums.xO
+                                 (BinNums.xO (BinNums.xO BinNums.xH))))))))
+               (WeightedRoot.mass (Six.full_rows F))))
+         (WeightedRoot.tally (Price358Bound.losses F) (Across.exceptions F))
+Closed under the global context
+Price816Blocks.cert_blocks
+     : List.forallb Price816Defs.audit_quotes TripleCensus.catalogue = true
+Closed under the global context
+Price816Check.cert_rows
+     : Price816Defs.table_ok Profiles.labels Profiles.tuples = true
+Closed under the global context
+Price816Bound.mix_bound
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       BinInt.Z.le
+         (BinInt.Z.add
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO
+                              (BinNums.xI
+                                 (BinNums.xI
+                                    (BinNums.xO
+                                       (BinNums.xO (BinNums.xI BinNums.xH))))))))))
+               (BinInt.Z.sub
+                  (BinInt.Z.mul
+                     (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+                     (WeightedRoot.mass F))
+                  (BinInt.Z.mul
+                     (BinNums.Zpos
+                        (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))
+                     (WeightedRoot.mass (LinkLP.points F)))))
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO
+                              (BinNums.xI
+                                 (BinNums.xO
+                                    (BinNums.xO (BinNums.xO BinNums.xH)))))))))
+               (WeightedRoot.mass (Six.full_rows F))))
+         (WeightedRoot.tally (Price816Bound.losses F) (Across.exceptions F))
+Closed under the global context
+distribution
+     : forall (w : nat -> BinNums.Z) (F : Sunflower.Family) (X : list nat),
+       Band.in_band F ->
+       List.incl X (LinkLP.points F) ->
+       WeightedRoot.tally (fun x : nat => w (length (Weights.starF x F))) X =
+       score (w 13) (w 14) (w 15) (w 16) (hist F X)
+Closed under the global context
+three_bounds
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       bills
+         (BinInt.Z.sub
+            (BinInt.Z.mul (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+               (WeightedRoot.mass F))
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))
+               (WeightedRoot.mass (LinkLP.points F))))
+         (WeightedRoot.mass (Six.full_rows F)) (exceptional_hist F)
+Closed under the global context
+verified_list
+     : List.forallb short excluded = true
+Closed under the global context
+no_listed
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       WeightedRoot.mass (LinkLP.points F) =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       ~ List.In (exceptional_hist F) excluded
+Closed under the global context
+mean_listed
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       List.In (exceptional_hist F) excluded ->
+       BinInt.Z.le (Parity.total_meetings F)
+         (BinInt.Z.mul
+            (BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))))))
+            (WeightedRoot.mass F))
+Closed under the global context
+refined_reduction
+     : Parity.mean42_at69 <->
+       (forall F : Sunflower.Family, ~ refined_frontier F)
+Closed under the global context
+conditional_refined68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Sunflower.Family, ~ refined_frontier F) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
+PASS 16 explicit refinement audits
+PASS histogram Coq accepted original and rejected mutation
+PASS recursive coqchk 127 core, 25 refinement modules, 401 libraries total
+Catalogue sizes and maxima, ordinary and after one charge
+5 193 199
+6 282 288
+7 377 377
+8 490 490
+9 621 621
+10 770 770
+Coefficient search using the concrete 7- and 8-blocks
+coefficient 1 distinct violating blocks []
+coefficient 2 distinct violating blocks []
+coefficient 3 distinct violating blocks []
+coefficient 4 distinct violating blocks [(59, 1), (61, 2), (64, 2), (67, 1)]
+coefficient 5 distinct violating blocks [(59, 1), (61, 2), (64, 2), (67, 1)]
+quadratic 53118 2943 {6: 1, 15: 18}
+even disjoint counts 53028 2937 {6: 1, 15: 18}
+block cuts 52362 2901 {6: 1, 15: 18}
+pivot cut 52284 2897 {6: 1, 15: 18}
+Limit, largest token total, M ceiling (incl. 48n and parity), maximizing degrees,
+largest support still allowing M >= 2899 before the pivot cut
+14 49712 2753 {10: 1, 14: 19} None
+15 52362 2901 {6: 1, 15: 18} 19
+16 56036 3105 {4: 1, 16: 17} 36
+17 59456 3295 {4: 1, 17: 16} 48
+18 62838 3311 {6: 1, 18: 15} 60
+19 66134 3311 {10: 1, 19: 14} 69
+20 70104 3311 {16: 1, 20: 13} 80
+degree <= 16, incidence <= 276, total <= 56036, M <= 3105
+degree <= 17, incidence <= 276, total <= 59456, M <= 3295
+degree <= 16, excess <= 239, support >= 37, total <= 52248, M <= 2895
+degree <= 17, excess <= 227, support >= 49, total <= 52220, M <= 2893
+degree <= 18, excess <= 215, support >= 61, total <= 52008, M <= 2881
+degree <= 19, excess <= 206, support >= 70, total <= 52284, M <= 2897
+degree <= 20, excess <= 195, support >= 81, total <= 52218, M <= 2893
+PASS table regeneration, target parity, all five support boundaries and band chord
+PASS actual center record (15, 2883, 3, True)
+PASS actual center record (16, 3284, 6, True)
+PASS 72 triple blocks, bad coefficients, duplicate and sunflower controls
+PASS W50, 128 induced families and 128 relabelings with seed 4269
+PASS checked high-incidence multiplicities {0: 349973, 1: 3925, 2: 110}
+PASS 29 old numerical profiles scoring 48
+PASS at degree limit 19 support upper 67 boundary scores 52608 52212
+PASS at degree limit 20 support upper 72 boundary scores 52398 52260
+All independent checks passed.
+PASS exact dual, 9 cuts out of 4053 imply penalty >= 29/40 * 240 = 174. Penalty 173 rejected.
+PASS 72 blocks, all triple orderings, all fixed neighbours. Maximum with exactly one coloured point per triple: 6
+PASS countertests rejected preliminary size-two rates and unbalanced corrections.
+PASS profiles [raw, triangle, all four, triangle with k_d>=7] [212992, 129690, 91866, 85432]
+PASS exact maxima [three, four, corrected three] [174, 0, 149]
+Negative controls: 1187 positive four-cost profiles without edge checks, 18 violations of 149 below the floor. Profiles are not families.
+PASS f15 size 15 [exceptions, multiple-exception rows] (0, 0)
+PASS f16 size 16 [exceptions, multiple-exception rows] (0, 0)
+PASS crossed size 16 [exceptions, multiple-exception rows] (1, 0)
+PASS W50 size 50 [exceptions, multiple-exception rows] (14, 50)
+PASS 48 fixed-seed subfamilies and relabelings (regression only).
+PASS 4529 degree and exception histograms. Minimum counts: 2 for the first inequality, 3 with the second. Relaxation only.
+PASS 5785 coloured catalogue blocks, minimum cost minus 1000r -7136
+PASS rows by number of split positions [(0, 168209), (1, 176188), (2, 152308), (3, 119077), (4, 91866)]
+PASS maximum costs by number of split positions [(0, -1000), (1, -3), (2, -2), (3, -1), (4, 0)]
+PASS degree losses [5738, 5738, 5713, 5718] and 18924 > 17214
+PASS mock assembly reaches 2899 and balances all 212 split incidences.
+REJECT as a family: pair hits {5: 6, 6: 10} are not divisible by their codegrees.
+PASS adjusted profile reaches 2903 and passes pair integrality.
+REJECT as a family: two directed six-neighbours, at least twelve required.
+REJECT one-unit rate corruption at tight block 1 marks []
+PASS 5785 painted blocks, minimum slack 0
+ABLATE common exterior test, failing blocks 133
+PASS row profiles by split count [168209, 176188, 152308, 119077, 91866] maximum net [-240, 0, 0, 0, 0]
+ABLATE special debit, violations 4 or split edge rule, violations 3129
+PASS losses [1707, 1680, 1680, 1680] 8640 > 8535
+PASS f15 size 15 M 225 exceptions 0
+PASS f16 size 16 M 256 exceptions 0
+PASS crossed size 16 M 256 exceptions 1
+PASS W50 size 50 M 1640 exceptions 14
+PASS 40 shuffled relabelings and 12 targeted rejections, originals rechecked
+PASS exhaustive n 4 tested 2 valid by size {0: 1, 1: 1}
+PASS exhaustive n 5 tested 32 valid by size {0: 1, 1: 5, 2: 10, 3: 10, 4: 5, 5: 1}
+PASS exhaustive n 6 tested 32768 valid by size {0: 1, 1: 15, 2: 105, 3: 435, 4: 1125, 5: 1773, 6: 1560, 7: 660, 8: 105, 9: 10}
+e 0 19 excluded by Six.at_least_six
+e 1 61 excluded by Six.at_least_six
+e 2 122 excluded by Six.at_least_six
+e 3 191 excluded by Six.at_least_six
+e 4 257 excluded by Six.at_least_six
+e 5 310 excluded by Six.at_least_six
+e 6 349 unresolved
+e 7 373 unresolved
+e 8 387 unresolved
+e 9 391 unresolved
+e 10 387 unresolved
+e 11 373 unresolved
+e 12 349 unresolved
+e 13 310 unresolved
+e 14 257 unresolved
+e 15 191 unresolved
+e 16 122 unresolved
+e 17 61 unresolved
+e 18 19 unresolved
+REPLAY four RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY absent RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY present RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY five RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY six RELAXATION_UNKNOWN 1 rejected assignments
+REPLAY free RELAXATION_UNKNOWN 1 rejected assignments
+REJECT unit corruption at tight block 2 exceptional labels []
+PASS 5785 colourings. Removing exterior test breaks 143
+PASS row profiles by split count [168209, 176188, 152308, 119077, 91866] maxima [-144, 0, 0, 0, 0]
+Failures without edge rule, shared cut, k=5 premium 4709 77 322
+e 0 total 19 remaining 0
+e 1 total 61 remaining 0
+e 2 total 122 remaining 0
+e 3 total 191 remaining 0
+e 4 total 257 remaining 0
+e 5 total 310 remaining 0
+e 6 total 349 remaining 63
+e 7 total 373 remaining 199
+e 8 total 387 remaining 354
+e 9 total 391 remaining 391
+e 10 total 387 remaining 387
+e 11 total 373 remaining 373
+e 12 total 349 remaining 349
+e 13 total 310 remaining 310
+e 14 total 257 remaining 257
+e 15 total 191 remaining 191
+e 16 total 122 remaining 122
+e 17 total 61 remaining 61
+e 18 total 19 remaining 19
+Additional exclusions 493 remaining 3076
+PASS painted blocks per tariff 5785 tight [481, 739, 404]
+PASS tested profiles per tariff [168209, 176188, 152308, 119077, 91866] maxima [[-312, 0, 0, 0, 0], [-312, 0, 0, 0, 0], [-304, 0, 0, 0, 0]]
+Failures without adjustment [184, 326, 418] without cut [258, 403, 368]
+e 0 total 19 after face 0 remaining 0
+e 1 total 61 after face 0 remaining 0
+e 2 total 122 after face 0 remaining 0
+e 3 total 191 after face 0 remaining 0
+e 4 total 257 after face 0 remaining 0
+e 5 total 310 after face 0 remaining 0
+e 6 total 349 after face 63 remaining 19
+e 7 total 373 after face 199 remaining 199
+e 8 total 387 after face 354 remaining 354
+e 9 total 391 after face 391 remaining 391
+e 10 total 387 after face 387 remaining 387
+e 11 total 373 after face 373 remaining 373
+e 12 total 349 after face 349 remaining 349
+e 13 total 310 after face 310 remaining 310
+e 14 total 257 after face 257 remaining 257
+e 15 total 191 after face 191 remaining 191
+e 16 total 122 after face 122 remaining 122
+e 17 total 61 after face 61 remaining 61
+e 18 total 19 after face 19 remaining 19
+New exclusions relative to Six 537 remaining 3032
+Nonzero changes in positional order [(((0, 0, 1), (2, 0, 0), (2, 1, 0)), -24), (((0, 0, 1), (2, 0, 0), (3, 1, 0)), -20), (((1, 0, 1), (1, 0, 1), (2, 1, 3)), 4), (((1, 0, 1), (1, 0, 2), (1, 1, 1)), -4), (((2, 0, 1), (2, 0, 2), (2, 1, 0)), 24)]
+REJECT one-unit price corruption at block 2 marks [3, 4]
+PASS blocks 5785 tight 355 failures without signal 13 without exterior test 1914
+PASS profiles [168209, 176188, 152308, 119077, 91866] maximum bills [-496, 0, 0, 0, 0] flag assignments 11322368
+Failures with independent signals 15 without shared cut 120 without failed-edge rule 232 without degree or edge test 10099
+Independent signal obstruction (m,z,p,changes,correct,relaxed) (3, (0, 1, 2, 0), (2, 2, 2, 0, 2, 2), (24, -24, -24, 0), 0, 24)
+e 0 total 19 after peak 0 left 0
+e 1 total 61 after peak 0 left 0
+e 2 total 122 after peak 0 left 0
+e 3 total 191 after peak 0 left 0
+e 4 total 257 after peak 0 left 0
+e 5 total 310 after peak 0 left 0
+e 6 total 349 after peak 19 left 0
+e 7 total 373 after peak 199 left 199
+e 8 total 387 after peak 354 left 354
+e 9 total 391 after peak 391 left 391
+e 10 total 387 after peak 387 left 387
+e 11 total 373 after peak 373 left 373
+e 12 total 349 after peak 349 left 349
+e 13 total 310 after peak 310 left 310
+e 14 total 257 after peak 257 left 257
+e 15 total 191 after peak 191 left 191
+e 16 total 122 after peak 122 left 122
+e 17 total 61 after peak 61 left 61
+e 18 total 19 after peak 19 left 19
+PASS newly excluded vs Six 556 remaining 3013
+d96
+RELAXATION_UNKNOWN 80.082
+M 3135 proposed 6 D 96 full 0 actual 18 sunflowers 2875 violating pair cuts 13
+d95
+RELAXATION_UNKNOWN 80.179
+M 3145 proposed 6 D 95 full 0 actual 18 sunflowers 2853 violating pair cuts 12
+d94a
+RELAXATION_UNKNOWN 80.241
+d94b
+RELAXATION_UNKNOWN 80.097
+seven
+RELAXATION_UNKNOWN 80.011
+eight
+RELAXATION_UNKNOWN 80.03
+variable
+RELAXATION_UNKNOWN 80.228
+rigid-six
+RELAXATION_UNKNOWN 180.508
+M 3185 proposed 6 D 96 full 0 actual 18 sunflowers 2867 violating pair cuts 7
+M 3105 proposed 6 D 96 full 0 actual 18 sunflowers 2806 violating pair cuts 18
+rigid-free
+RELAXATION_UNKNOWN 180.622
+PASS 4529 profiles, 3013 remaining
+Labelled assignments 8740529504256 remaining 7437407537952
+REJECT weak cap
+REJECT duplicate
+REJECT dropped case
+REJECT wrong class
+all16
+RELAXATION_UNKNOWN 150.124
+M 3151 proposed 7 D 112 full 0 actual 18 sunflowers 2848 violating pair cuts 13
+saturated True peak cuts 52
+mixed-allowed
+RELAXATION_UNKNOWN 150.573
+eight
+RELAXATION_UNKNOWN 150.265
+free
+RELAXATION_UNKNOWN 180.01
+M 3185 proposed 9 D 143 full 4 actual 18 sunflowers 2901 violating pair cuts 8
+M 3117 proposed 7 D 108 full 0 actual 18 sunflowers 2859 violating pair cuts 14
+saturated False peak cuts 89
+saturated False peak cuts 40
+REJECT missing peak cut
+REJECT missing graph cut
+REJECT wrong link
+REJECT wrong M
+REJECT missed sunflower
+Block 70, marks [2, 3, 4, 5, 6] all signals on, 4U+2V+W+2X
+U (((1, 1, 1), (2, 0, 2), (2, 1, 3)), False)
+V (((1, 1, 1), (2, 1, 2), (2, 1, 3)), True)
+W (((2, 0, 0), (2, 1, 2), (2, 1, 3)), True)
+X (((2, 1, 0), (2, 1, 2), (2, 1, 3)), True)
+Row 2 (1, 1, 2, 3) (2, 1, 2, 1, 2, 3) U+U <= 2 p
+Row 2 (0, 1, 2, 3) (2, 1, 2, 2, 2, 3) U+W <= 2 p
+Row 1 (1, 2, 3, 4) (1, 2, 2, 1, 2, 2) V <= 3 p
+Row 1 (1, 0, 2, 3) (2, 2, 2, 1, 1, 3) X <= 3 p
+uniform_debit_limit
+     : forall S p U V W X : Z,
+       0 < S ->
+       2 * S <= 4 * U + 2 * V + W + 2 * X ->
+       2 * U <= 2 * p ->
+       U + W <= 2 * p ->
+       V <= 3 * p -> X <= 3 * p -> 2 * S <= 17 * p /\ 10 * S < 112 * p
+Closed under the global context
+PASS recursive coqchk PriceLimit, libraries 204
+Block 70, marks [2, 3, 4, 5, 6] all signals on, 4U+2V+W+2X
+U (((1, 1, 1), (2, 0, 2), (2, 1, 3)), False)
+V (((1, 1, 1), (2, 1, 2), (2, 1, 3)), True)
+W (((2, 0, 0), (2, 1, 2), (2, 1, 3)), True)
+X (((2, 1, 0), (2, 1, 2), (2, 1, 3)), True)
+Label words and cells Counter({'V': 69, 'X': 42, 'UU': 8, 'UW': 4})
+PASS unrestricted exterior control to 16 (7, 11, 21, 26, 28, 38, 41, 44, 49, 50, 3584, 12800, 20992, 17920, 37888, 70656)
+(1, (3, 4, 5), 6, (2, 0, 3)) starts 0 orbits 0 extensions 0 false positives 0
+(1, (3, 4, 5), 6, (2, 1, 2)) starts 13 orbits 13 extensions 0 false positives 5
+(1, (3, 4, 5), 6, (2, 1, 3)) starts 0 orbits 0 extensions 0 false positives 0
+(1, (3, 4, 5), 6, (2, 2, 2)) starts 5 orbits 5 extensions 0 false positives 0
+(1, (3, 4, 5), 6, (2, 2, 3)) starts 0 orbits 0 extensions 0 false positives 0
+(1, (3, 4, 5), 6, (2, 3, 3)) starts 0 orbits 0 extensions 0 false positives 0
+(1, (3, None, 4), 5, (2, 1, 3)) starts 121 orbits 105 extensions 0 false positives 17
+(1, (3, None, 4), 5, (2, 2, 2)) starts 264 orbits 199 extensions 0 false positives 84
+(1, (3, None, 4), 5, (2, 2, 3)) starts 39 orbits 34 extensions 0 false positives 2
+(1, (3, None, 4), 5, (2, 3, 1)) starts 0 orbits 0 extensions 0 false positives 0
+(1, (3, None, 4), 5, (2, 3, 2)) starts 0 orbits 0 extensions 0 false positives 0
+(1, (3, None, 4), 5, (2, 3, 3)) starts 0 orbits 0 extensions 0 false positives 0
+(2, (3, 3, 4), 5, (2, 1, 2)) starts 13 orbits 7 extensions 0 false positives 6
+(2, (3, 3, 4), 5, (2, 1, 3)) starts 4 orbits 4 extensions 0 false positives 0
+(2, (3, 3, 4), 5, (2, 2, 2)) starts 6 orbits 3 extensions 0 false positives 3
+(2, (3, 3, 4), 5, (2, 2, 3)) starts 2 orbits 2 extensions 0 false positives 0
+(2, (None, 3, 4), 5, (2, 2, 3)) starts 18 orbits 16 extensions 0 false positives 1
+Totals 485 orbits 388 extensions 0 false positives 118
+PASS named literal enumeration, both slot orders 576 positive 448 negative 128
+Block 70, marks [2, 3, 4, 5, 6] all signals on, 4U+2V+W+2X
+U (((1, 1, 1), (2, 0, 2), (2, 1, 3)), False)
+V (((1, 1, 1), (2, 1, 2), (2, 1, 3)), True)
+W (((2, 0, 0), (2, 1, 2), (2, 1, 3)), True)
+X (((2, 1, 0), (2, 1, 2), (2, 1, 3)), True)
+PASS 123 old rows including Counter({'V': 69, 'X': 42, 'UU': 8, 'UW': 4}) 17 selected tests, projections match Rooted.old_starts in order
+PASS degree-16 lowered by one, literal witness [7, 22, 41, 73, 386, 388, 642, 644, 770, 772, 1064, 1120, 2120, 2144, 3080]
+PASS degree-15 lowered by one, literal witness [7, 19, 21, 22, 41, 42, 73, 74, 112, 176, 208, 224, 388, 644]
+PASS twin lowered by one, literal witness [7, 13, 14, 49, 50, 81, 82, 97, 98, 388, 392, 644, 648, 772, 776]
+PASS 16 second split False no extension {'nodes': 64919, 'offers': 2005265, 'roots': 64}
+PASS 15 second split True no extension {'nodes': 42566, 'offers': 1128601, 'roots': 90}
+PASS twin test, four counts {'nodes': 2070, 'offers': 41983}
+REJECT decrement on tight block 17 marking (0, 0, 0, 0, 0, 0, 0) position 0
+PASS 95770 block markings, tight 857
+ABLATE common exterior 23279 failures, independent low bits per incidence 2200
+PASS 52 words x 4096 cell tuples. Admissible sorted classes, all low subsets
+split 1 has low 0 tests 176188 tight 6192 max excess 0
+split 1 has low 1 tests 1233316 tight 27035 max excess 0
+split 2 has low 0 tests 152308 tight 1158 max excess 0
+split 2 has low 1 tests 456924 tight 4643 max excess 0
+split 3 has low 0 tests 119077 tight 387 max excess 0
+split 3 has low 1 tests 119077 tight 639 max excess 0
+split 4 has low 0 tests 91866 tight 2808 max excess 0
+ABLATE failures [('always plain', 18234), ('both extensions and twins', 2023), ('degree 15', 751), ('degree 16', 1624), ('three-split cut', 75), ('twin', 96)]
+PASS all-exceptional rows at most -440 independently of colours and cells
+Unit 208 debits [40, 40, 26, 26] losses [312, 560, 598, 832]
+REJECT decrement on tight block 36 marking (0, 0, 0, 0, 0, 0, 0, 0) position 0
+PASS 95770 block markings, tight 389
+ABLATE common exterior 23200 failures, independent low bits per incidence 946
+PASS 52 words x 4096 cell tuples. Admissible sorted classes, all low subsets
+split 1 has low 0 tests 176188 tight 6192 max excess 0
+split 1 has low 1 tests 1233316 tight 87915 max excess 0
+split 2 has low 0 tests 152308 tight 1472 max excess 0
+split 2 has low 1 tests 456924 tight 13027 max excess 0
+split 3 has low 0 tests 119077 tight 375 max excess 0
+split 3 has low 1 tests 119077 tight 1212 max excess 0
+split 4 has low 0 tests 91866 tight 3006 max excess 0
+ABLATE failures [('always plain', 22433), ('both extensions and twins', 2616), ('degree 15', 1374), ('degree 16', 2024), ('three-split cut', 104)]
+PASS all-exceptional rows at most -104 independently of colours and cells
+Unit 358 debits [68, 68, 68, 34] losses [526, 952, 1378, 1260]
+REJECT decrement on tight block 17 marking (0, 0, 0, 0, 0, 0, 0) position 0
+PASS 95770 block markings, tight 1703
+ABLATE common exterior 23154 failures, independent low bits per incidence 1514
+PASS 52 words x 4096 cell tuples. Admissible sorted classes, all low subsets
+split 1 has low 0 tests 176188 tight 6192 max excess 0
+split 1 has low 1 tests 1233316 tight 32492 max excess 0
+split 2 has low 0 tests 152308 tight 1268 max excess 0
+split 2 has low 1 tests 456924 tight 10041 max excess 0
+split 3 has low 0 tests 119077 tight 405 max excess 0
+split 3 has low 1 tests 119077 tight 2772 max excess 0
+split 4 has low 0 tests 91866 tight 3655 max excess 0
+ABLATE failures [('always plain', 21148), ('both extensions and twins', 660), ('degree 16', 564), ('three-split cut', 89), ('twin', 96)]
+PASS all-exceptional rows at most -136 independently of colours and cells
+Unit 816 debits [186, 186, 186, 68] losses [1602, 2604, 3606, 2720]
+REJECT decrement on tight block 10 marking (0, 1, 1, 1) position 2
+PASS 95770 block markings, tight 1003
+ABLATE common exterior 23824 failures, independent low bits per incidence 2092
+PASS 52 words x 4096 cell tuples. Admissible sorted classes, all low subsets
+split 1 has low 0 tests 176188 tight 6192 max excess 0
+split 1 has low 1 tests 1233316 tight 32492 max excess 0
+split 2 has low 0 tests 152308 tight 1042 max excess 0
+split 2 has low 1 tests 456924 tight 9021 max excess 0
+split 3 has low 0 tests 119077 tight 295 max excess 0
+split 3 has low 1 tests 119077 tight 2067 max excess 0
+split 4 has low 0 tests 91866 tight 2633 max excess 0
+ABLATE failures [('always plain', 19633), ('both extensions and twins', 888), ('degree 16', 792), ('three-split cut', 130), ('twin', 96)]
+PASS all-exceptional rows at most -272 independently of colours and cells
+e  previous  removed  remaining  tighter  named_removed
+0 0 0 0 0 0
+1 0 0 0 0 0
+2 0 0 0 0 0
+3 0 0 0 0 0
+4 0 0 0 0 0
+5 0 0 0 0 0
+6 0 0 0 0 0
+7 0 0 0 0 0
+8 354 63 291 223 58919490630
+9 391 1 390 296 6126120
+10 387 0 387 260 0
+11 373 0 373 208 0
+12 349 0 349 130 0
+13 310 0 310 53 0
+14 257 0 257 37 0
+15 191 0 191 9 0
+16 122 0 122 7 0
+17 61 0 61 0 0
+18 19 0 19 0 0
+PASS Coq list and 22 newly excluded histograms coincide
+Histogram and profile count [((0, 0, 8, 0), 4), ((0, 1, 6, 1), 4), ((0, 1, 7, 0), 3), ((0, 2, 5, 1), 3), ((1, 0, 5, 2), 4), ((1, 0, 6, 1), 3), ((1, 0, 7, 0), 2), ((1, 1, 4, 2), 3), ((1, 1, 5, 1), 2), ((1, 2, 3, 2), 2), ((1, 3, 0, 4), 3), ((1, 3, 1, 3), 2), ((2, 0, 0, 6), 7), ((2, 0, 3, 3), 3), ((2, 0, 4, 2), 2), ((2, 1, 0, 5), 4), ((2, 1, 1, 4), 3), ((2, 1, 2, 3), 2), ((2, 2, 0, 4), 2), ((3, 0, 0, 5), 3), ((3, 0, 1, 4), 2), ((4, 0, 0, 5), 1)]
+PASS additional exclusions 64 named removed 58925616750 remaining 2750 named left 6575272102674 full-row cap tightened 1223
+exception losses (4246, 4242, 4240, 4240) target 29760 gap 38
+0 19 0 0 0 0
+1 61 0 0 0 0
+2 122 0 0 0 0
+3 191 0 0 0 0
+4 257 0 0 0 0
+5 310 0 0 0 0
+6 349 0 0 0 0
+7 373 199 0 0 0
+8 387 354 354 136 1453377424356
+9 391 391 391 91 1621111085880
+10 387 387 387 49 1458999977292
+11 373 373 373 10 1061090892576
+12 349 349 349 0 618969687336
+13 310 310 310 0 285678317232
+14 257 257 257 0 102027970440
+15 191 191 191 0 27207458784
+16 122 122 122 0 5101398522
+17 61 61 61 0 600164532
+18 19 19 19 0 33342474
+At seven exceptions, degree histograms, old profile counts and new shortfalls
+(0, 0, 0, 7) 18 80
+(0, 0, 1, 6) 16 80
+(0, 0, 2, 5) 14 80
+(0, 0, 3, 4) 12 80
+(0, 0, 4, 3) 10 80
+(0, 0, 5, 2) 8 80
+(0, 1, 0, 6) 14 78
+(0, 1, 1, 5) 12 78
+(0, 1, 2, 4) 10 78
+(0, 1, 3, 3) 8 78
+(0, 2, 0, 5) 10 76
+(0, 2, 1, 4) 8 76
+(1, 0, 0, 6) 12 74
+(1, 0, 1, 5) 10 74
+(1, 0, 2, 4) 8 74
+(1, 0, 3, 3) 7 74
+(1, 1, 0, 5) 8 72
+(1, 1, 1, 4) 7 72
+(2, 0, 0, 5) 7 68
+PASS seven exceptions 199 excluded, including 181 with at least one degree below 16
+Seven labels removed 803209818528
+PASS all counts 4529 profiles, 2814 remaining, named left 6634197719424
+Tighter full-row caps among remaining 286
+seven
+RELAXATION_INFEASIBLE 58.909
+eight
+RELAXATION_UNKNOWN 150.014
+M 3113 proposed 8 D 126 full 3 actual 18 sunflowers 2900 violating pair cuts 19
+saturated False peak cuts 53
+PASS independently recovered {'extension16': 6, 'twins': 2}
+mixed
+RELAXATION_UNKNOWN 150.03
+M 3173 proposed 8 D 124 full 3 actual 18 sunflowers 2857 violating pair cuts 8
+M 3165 proposed 8 D 122 full 0 actual 18 sunflowers 2839 violating pair cuts 14
+saturated False peak cuts 56
+saturated False peak cuts 53
+PASS independently recovered {'extension16': 3, 'extension15': 2}
+PASS independently recovered {'extension16': 16, 'twins': 2}
+free
+RELAXATION_UNKNOWN 150.019
+M 3185 proposed 8 D 127 full 0 actual 18 sunflowers 2868 violating pair cuts 11
+M 3167 proposed 8 D 120 full 1 actual 18 sunflowers 2881 violating pair cuts 9
+M 3181 proposed 8 D 127 full 0 actual 18 sunflowers 2850 violating pair cuts 11
+saturated False peak cuts 69
+saturated False peak cuts 42
+saturated False peak cuts 63
+PASS independently recovered {'extension16': 9, 'extension15': 2}
+PASS independently recovered {'extension16': 5, 'twins': 1}
+PASS independently recovered {'extension16': 6, 'extension15': 2}
+PASS C5 lexicographic independent enumeration {'nodes': 42983, 'offers': 749321, 'roots': 23, 'leaves': 1855}
+REJECT overgeneralization, link size 15 completion degrees [2, 2, 2, 2, 2] masks [7, 21, 25, 35, 41, 50, 52, 200, 448, 1600, 1664, 2624, 2688, 3136, 3200]
+REJECT overgeneralization, link size 16 completion degrees [1, 1, 2, 2, 2, 2] masks [7, 11, 13, 22, 26, 28, 49, 81, 416, 448, 1664, 1792, 2688, 2816, 3200, 3328]
+Block 68, marks [2, 3, 4, 5, 6] all degree 16, S <= 3A+2B+C+2D
+A ((1, 1, 1), (1, 1, 2), (2, 0, 3))
+B ((1, 1, 0), (2, 1, 2), (2, 1, 3))
+C ((2, 1, 0), (2, 1, 0), (2, 1, 3))
+D ((1, 1, 1), (2, 0, 0), (2, 1, 3))
+Row (0, 0, 0, 1) (2, 2, 2, 1, 3, 3) C <= 3 p
+Row (0, 0, 1, 2) (1, 2, 2, 1, 3, 3) B <= 3 p
+Row (0, 0, 1, 2) (2, 2, 1, 1, 2, 3) D+D <= 2 p
+Row (1, 1, 2, 3) (2, 1, 1, 1, 1, 2) A+A <= 2 p
+Terms and tests Counter({'C': 72, 'B': 33, 'DD': 2, 'AA': 2})
+Test 0 ((7, 11), 4) [((3, (0,)), 2), ((3, (1,)), 1), ((3, (2,)), 3), ((3, ()), 8)] no extension []
+Test 1 ((7,), 4) [((4, (0, 3)), 2), ((3, (1,)), 3), ((3, (2,)), 3), ((3, ()), 7)] no extension []
+Case C (0, 0, 0, 1) (2, 2, 2, 1, 3, 3) [0, 0, 1] no extension
+Test 2 ((7, 11), 4) [((3, (0,)), 2), ((3, (1,)), 2), ((3, (2,)), 2), ((3, ()), 8)] split only []
+Test 3 ((7, 11), 4) [((3, (0,)), 2), ((3, (1,)), 2), ((3, (2,)), 3), ((3, ()), 7)] no extension []
+Test 4 ((7,), 4) [((4, (0, 3)), 2), ((3, (1,)), 2), ((3, (2,)), 3), ((3, ()), 8)] no extension []
+Case C (0, 0, 0, 1) (2, 2, 2, 2, 2, 3) [2, 3, 4] no extension
+Test 5 ((7,), 4) [((4, (0, 3)), 2), ((3, (1,)), 3), ((3, (2,)), 2), ((3, ()), 8)] no extension []
+Case C (0, 0, 0, 1) (2, 2, 2, 2, 3, 2) [3, 2, 5] no extension
+Case C (0, 0, 0, 1) (2, 2, 2, 2, 3, 3) [3, 3, 1] no extension
+Test 6 ((7, 11), 4) [((3, (0,)), 2), ((3, (1,)), 3), ((3, (2,)), 2), ((3, ()), 7)] no extension []
+Test 7 ((7, 11), 4) [((3, (0,)), 2), ((3, (1,)), 3), ((3, (2,)), 3), ((3, ()), 6)] no extension []
+Case C (0, 0, 0, 1) (2, 2, 2, 3, 2, 3) [6, 7, 4] no extension
+Case C (0, 0, 0, 1) (2, 2, 2, 3, 3, 2) [7, 6, 5] no extension
+Case C (0, 0, 0, 1) (2, 2, 2, 3, 3, 3) [7, 7, 1] no extension
+Test 8 ((7, 13), 4) [((3, (0,)), 2), ((3, (1,)), 2), ((3, (2,)), 2), ((3, ()), 8)] split only []
+Case C (0, 0, 1, 0) (2, 2, 2, 2, 2, 3) [8, 4, 3] no extension
+Test 9 ((7, 13), 4) [((3, (0,)), 2), ((3, (1,)), 2), ((3, (2,)), 3), ((3, ()), 7)] no extension []
+Case C (0, 0, 1, 0) (2, 2, 2, 2, 3, 3) [9, 4, 7] no extension
+Test 10 ((7, 13), 4) [((3, (0,)), 2), ((3, (1,)), 3), ((3, (2,)), 1), ((3, ()), 8)] no extension []
+Case C (0, 0, 1, 0) (2, 2, 2, 3, 1, 3) [10, 1, 0] no extension
+Test 11 ((7, 13), 4) [((3, (0,)), 2), ((3, (1,)), 3), ((3, (2,)), 2), ((3, ()), 7)] no extension []
+Case C (0, 0, 1, 0) (2, 2, 2, 3, 2, 2) [11, 5, 2] no extension
+Case C (0, 0, 1, 0) (2, 2, 2, 3, 2, 3) [11, 1, 3] no extension
+Test 12 ((7, 13), 4) [((3, (0,)), 2), ((3, (1,)), 3), ((3, (2,)), 3), ((3, ()), 6)] no extension []
+Case C (0, 0, 1, 0) (2, 2, 2, 3, 3, 2) [12, 5, 6] no extension
+Case C (0, 0, 1, 0) (2, 2, 2, 3, 3, 3) [12, 1, 7] no extension
+Test 13 ((7, 13, 19), 5) [((3, (0,)), 1), ((3, (1,)), 1), ((3, (2,)), 3), ((3, ()), 8)] no extension []
+Test 14 ((7, 19), 5) [((4, (0, 3)), 2), ((3, (1,)), 1), ((3, (2,)), 3), ((3, ()), 8)] no extension []
+Test 15 ((7, 19), 5) [((4, (0, 3)), 2), ((3, (1,)), 3), ((3, (2,)), 3), ((3, ()), 6)] no extension []
+Case B (0, 0, 1, 2) (1, 2, 2, 1, 3, 3) [13, 14, 15] no extension
+Test 16 ((7, 13, 19), 5) [((3, (0,)), 1), ((3, (1,)), 2), ((3, (2,)), 2), ((3, ()), 8)] split only []
+Test 17 ((7, 19), 5) [((4, (0, 3)), 2), ((3, (1,)), 2), ((3, (2,)), 2), ((3, ()), 8)] split only []
+Case B (0, 0, 1, 2) (1, 2, 2, 2, 2, 2) [16, 17, 17] split only
+Test 18 ((7, 19), 5) [((4, (0, 3)), 2), ((3, (1,)), 2), ((3, (2,)), 3), ((3, ()), 7)] no extension []
+Case B (0, 0, 1, 2) (1, 2, 2, 2, 2, 3) [16, 18, 18] no extension
+Test 19 ((7, 13, 19), 5) [((3, (0,)), 1), ((3, (1,)), 2), ((3, (2,)), 3), ((3, ()), 7)] no extension []
+Test 20 ((7, 19), 5) [((4, (0, 3)), 2), ((3, (1,)), 3), ((3, (2,)), 2), ((3, ()), 7)] no extension []
+Case B (0, 0, 1, 2) (1, 2, 2, 2, 3, 2) [19, 17, 20] no extension
+Case B (0, 0, 1, 2) (1, 2, 2, 2, 3, 3) [19, 18, 15] no extension
+Test 21 ((7, 13, 19), 5) [((3, (0,)), 1), ((3, (1,)), 3), ((3, (2,)), 1), ((3, ()), 8)] no extension []
+Case B (0, 0, 1, 2) (1, 2, 2, 3, 1, 3) [21, 15, 14] no extension
+Test 22 ((7, 13, 19), 5) [((3, (0,)), 1), ((3, (1,)), 3), ((3, (2,)), 2), ((3, ()), 7)] no extension []
+Case B (0, 0, 1, 2) (1, 2, 2, 3, 2, 2) [22, 20, 17] no extension
+Case B (0, 0, 1, 2) (1, 2, 2, 3, 2, 3) [22, 15, 18] no extension
+Test 23 ((7, 13, 19), 5) [((3, (0,)), 1), ((3, (1,)), 3), ((3, (2,)), 3), ((3, ()), 6)] no extension []
+Test 24 ((7, 19), 5) [((4, (0, 3)), 2), ((3, (1,)), 3), ((3, (2,)), 1), ((3, ()), 8)] no extension []
+Case B (0, 0, 1, 2) (1, 2, 2, 3, 3, 1) [23, 24, 24] no extension
+Case B (0, 0, 1, 2) (1, 2, 2, 3, 3, 2) [23, 20, 20] no extension
+Case B (0, 0, 1, 2) (1, 2, 2, 3, 3, 3) [23, 15, 15] no extension
+Test 25 ((7, 19), 5) [((4, (0, 3)), 1), ((4, (1, 3)), 2), ((3, (2,)), 3), ((3, ()), 8)] no extension []
+Test 26 ((7, 19), 5) [((4, (0, 3)), 2), ((4, (1, 3)), 1), ((3, (2,)), 3), ((3, ()), 8)] no extension []
+Case DD (0, 0, 1, 2) (2, 1, 2, 2, 1, 3) [25, 26] no extension
+Case DD (0, 0, 1, 2) (2, 2, 1, 1, 2, 3) [26, 25] no extension
+Case C (0, 1, 0, 0) (2, 2, 2, 2, 3, 2) [4, 8, 11] no extension
+Case C (0, 1, 0, 0) (2, 2, 2, 2, 3, 3) [4, 9, 12] no extension
+Case C (0, 1, 0, 0) (2, 2, 2, 3, 2, 2) [5, 11, 8] no extension
+Case C (0, 1, 0, 0) (2, 2, 2, 3, 2, 3) [5, 12, 9] no extension
+Case C (0, 1, 0, 0) (2, 2, 2, 3, 3, 1) [1, 10, 10] no extension
+Case C (0, 1, 0, 0) (2, 2, 2, 3, 3, 2) [1, 11, 11] no extension
+Case C (0, 1, 0, 0) (2, 2, 2, 3, 3, 3) [1, 12, 12] no extension
+Test 27 ((7, 21), 5) [((4, (0, 3)), 2), ((3, (1,)), 3), ((3, (2,)), 3), ((3, ()), 6)] no extension []
+Case B (0, 1, 0, 2) (2, 1, 2, 1, 3, 3) [14, 13, 27] no extension
+Test 28 ((7, 21), 5) [((4, (0, 3)), 2), ((3, (1,)), 2), ((3, (2,)), 2), ((3, ()), 8)] split only []
+Case B (0, 1, 0, 2) (2, 1, 2, 2, 2, 2) [17, 16, 28] split only
+Test 29 ((7, 21), 5) [((4, (0, 3)), 2), ((3, (1,)), 2), ((3, (2,)), 3), ((3, ()), 7)] no extension []
+Case B (0, 1, 0, 2) (2, 1, 2, 2, 2, 3) [17, 19, 29] no extension
+Test 30 ((7, 21), 5) [((4, (0, 3)), 2), ((3, (1,)), 3), ((3, (2,)), 2), ((3, ()), 7)] no extension []
+Case B (0, 1, 0, 2) (2, 1, 2, 2, 3, 2) [18, 16, 30] no extension
+Case B (0, 1, 0, 2) (2, 1, 2, 2, 3, 3) [18, 19, 27] no extension
+Test 31 ((7, 21), 5) [((4, (0, 3)), 2), ((3, (1,)), 1), ((3, (2,)), 3), ((3, ()), 8)] no extension []
+Case B (0, 1, 0, 2) (2, 1, 2, 3, 1, 3) [24, 23, 31] no extension
+Case B (0, 1, 0, 2) (2, 1, 2, 3, 2, 2) [20, 22, 28] no extension
+Case B (0, 1, 0, 2) (2, 1, 2, 3, 2, 3) [20, 23, 29] no extension
+Test 32 ((7, 21), 5) [((4, (0, 3)), 2), ((3, (1,)), 3), ((3, (2,)), 1), ((3, ()), 8)] no extension []
+Case B (0, 1, 0, 2) (2, 1, 2, 3, 3, 1) [15, 21, 32] no extension
+Case B (0, 1, 0, 2) (2, 1, 2, 3, 3, 2) [15, 22, 30] no extension
+Case B (0, 1, 0, 2) (2, 1, 2, 3, 3, 3) [15, 23, 27] no extension
+Case B (0, 1, 2, 0) (2, 2, 1, 1, 3, 3) [31, 31, 23] no extension
+Case B (0, 1, 2, 0) (2, 2, 1, 2, 2, 2) [28, 28, 16] split only
+Case B (0, 1, 2, 0) (2, 2, 1, 2, 2, 3) [28, 29, 19] no extension
+Case B (0, 1, 2, 0) (2, 2, 1, 2, 3, 2) [29, 28, 22] no extension
+Case B (0, 1, 2, 0) (2, 2, 1, 2, 3, 3) [29, 29, 23] no extension
+Case B (0, 1, 2, 0) (2, 2, 1, 3, 1, 3) [32, 27, 13] no extension
+Case B (0, 1, 2, 0) (2, 2, 1, 3, 2, 2) [30, 30, 16] no extension
+Case B (0, 1, 2, 0) (2, 2, 1, 3, 2, 3) [30, 27, 19] no extension
+Case B (0, 1, 2, 0) (2, 2, 1, 3, 3, 1) [27, 32, 21] no extension
+Case B (0, 1, 2, 0) (2, 2, 1, 3, 3, 2) [27, 30, 22] no extension
+Case B (0, 1, 2, 0) (2, 2, 1, 3, 3, 3) [27, 27, 23] no extension
+Test 33 ((7, 14, 11), 4) [((3, (0,)), 2), ((3, (2,)), 3), ((3, ()), 8)] no extension []
+Test 34 ((7, 14), 4) [((4, (0, 3)), 2), ((3, (1,)), 3), ((3, (2,)), 3), ((3, ()), 6)] no extension []
+Case C (1, 0, 0, 1) (2, 2, 2, 0, 3, 3) [33, 33, 34] no extension
+Test 35 ((7, 14, 11), 4) [((3, (0,)), 2), ((3, (1,)), 1), ((3, (2,)), 2), ((3, ()), 8)] no extension []
+Test 36 ((7, 14), 4) [((4, (0, 3)), 2), ((3, (1,)), 2), ((3, (2,)), 2), ((3, ()), 8)] split only []
+Case C (1, 0, 0, 1) (2, 2, 2, 1, 2, 2) [35, 35, 36] no extension
+Test 37 ((7, 14, 11), 4) [((3, (0,)), 2), ((3, (1,)), 1), ((3, (2,)), 3), ((3, ()), 7)] no extension []
+Test 38 ((7, 14), 4) [((4, (0, 3)), 2), ((3, (1,)), 2), ((3, (2,)), 3), ((3, ()), 7)] no extension []
+Case C (1, 0, 0, 1) (2, 2, 2, 1, 2, 3) [35, 37, 38] no extension
+Test 39 ((7, 14), 4) [((4, (0, 3)), 2), ((3, (1,)), 3), ((3, (2,)), 2), ((3, ()), 7)] no extension []
+Case C (1, 0, 0, 1) (2, 2, 2, 1, 3, 2) [37, 35, 39] no extension
+Case C (1, 0, 0, 1) (2, 2, 2, 1, 3, 3) [37, 37, 34] no extension
+Test 40 ((7, 14, 11), 4) [((3, (0,)), 2), ((3, (1,)), 2), ((3, (2,)), 1), ((3, ()), 8)] no extension []
+Test 41 ((7, 14, 11), 4) [((3, (0,)), 2), ((3, (1,)), 2), ((3, (2,)), 3), ((3, ()), 6)] no extension []
+Test 42 ((7, 14), 4) [((4, (0, 3)), 2), ((3, (1,)), 1), ((3, (2,)), 3), ((3, ()), 8)] no extension []
+Case C (1, 0, 0, 1) (2, 2, 2, 2, 1, 3) [40, 41, 42] no extension
+Test 43 ((7, 14, 11), 4) [((3, (0,)), 2), ((3, (1,)), 2), ((3, (2,)), 2), ((3, ()), 7)] no extension []
+Case C (1, 0, 0, 1) (2, 2, 2, 2, 2, 2) [43, 43, 36] no extension
+Case C (1, 0, 0, 1) (2, 2, 2, 2, 2, 3) [43, 41, 38] no extension
+Test 44 ((7, 14), 4) [((4, (0, 3)), 2), ((3, (1,)), 3), ((3, (2,)), 1), ((3, ()), 8)] no extension []
+Case C (1, 0, 0, 1) (2, 2, 2, 2, 3, 1) [41, 40, 44] no extension
+Case C (1, 0, 0, 1) (2, 2, 2, 2, 3, 2) [41, 43, 39] no extension
+Case C (1, 0, 0, 1) (2, 2, 2, 2, 3, 3) [41, 41, 34] no extension
+Test 45 ((7, 14, 11), 4) [((3, (0,)), 2), ((3, (1,)), 3), ((3, (2,)), 1), ((3, ()), 7)] no extension []
+Test 46 ((7, 14, 11), 4) [((3, (0,)), 2), ((3, (1,)), 3), ((3, (2,)), 3), ((3, ()), 5)] no extension []
+Case C (1, 0, 0, 1) (2, 2, 2, 3, 1, 3) [45, 46, 42] no extension
+Test 47 ((7, 14, 11), 4) [((3, (0,)), 2), ((3, (1,)), 3), ((3, (2,)), 2), ((3, ()), 6)] no extension []
+Case C (1, 0, 0, 1) (2, 2, 2, 3, 2, 2) [47, 47, 36] no extension
+Case C (1, 0, 0, 1) (2, 2, 2, 3, 2, 3) [47, 46, 38] no extension
+Case C (1, 0, 0, 1) (2, 2, 2, 3, 3, 1) [46, 45, 44] no extension
+Case C (1, 0, 0, 1) (2, 2, 2, 3, 3, 2) [46, 47, 39] no extension
+Case C (1, 0, 0, 1) (2, 2, 2, 3, 3, 3) [46, 46, 34] no extension
+Test 48 ((7, 14, 13), 4) [((3, (0,)), 2), ((3, (1,)), 1), ((3, (2,)), 2), ((3, ()), 8)] no extension []
+Case C (1, 0, 1, 0) (2, 2, 2, 1, 2, 3) [48, 42, 41] no extension
+Test 49 ((7, 14, 13), 4) [((3, (0,)), 2), ((3, (1,)), 1), ((3, (2,)), 3), ((3, ()), 7)] no extension []
+Case C (1, 0, 1, 0) (2, 2, 2, 1, 3, 3) [49, 42, 46] no extension
+Test 50 ((7, 14, 13), 4) [((3, (0,)), 2), ((3, (1,)), 2), ((3, (2,)), 1), ((3, ()), 8)] no extension []
+Case C (1, 0, 1, 0) (2, 2, 2, 2, 1, 2) [50, 36, 35] no extension
+Case C (1, 0, 1, 0) (2, 2, 2, 2, 1, 3) [50, 38, 37] no extension
+Test 51 ((7, 14, 13), 4) [((3, (0,)), 2), ((3, (1,)), 2), ((3, (2,)), 2), ((3, ()), 7)] no extension []
+Case C (1, 0, 1, 0) (2, 2, 2, 2, 2, 2) [51, 36, 43] no extension
+Case C (1, 0, 1, 0) (2, 2, 2, 2, 2, 3) [51, 38, 41] no extension
+Test 52 ((7, 14, 13), 4) [((3, (0,)), 2), ((3, (1,)), 2), ((3, (2,)), 3), ((3, ()), 6)] no extension []
+Case C (1, 0, 1, 0) (2, 2, 2, 2, 3, 2) [52, 36, 47] no extension
+Case C (1, 0, 1, 0) (2, 2, 2, 2, 3, 3) [52, 38, 46] no extension
+Test 53 ((7, 14, 13), 4) [((3, (0,)), 2), ((3, (1,)), 3), ((3, ()), 8)] no extension []
+Case C (1, 0, 1, 0) (2, 2, 2, 3, 0, 3) [53, 34, 33] no extension
+Test 54 ((7, 14, 13), 4) [((3, (0,)), 2), ((3, (1,)), 3), ((3, (2,)), 1), ((3, ()), 7)] no extension []
+Case C (1, 0, 1, 0) (2, 2, 2, 3, 1, 2) [54, 39, 35] no extension
+Case C (1, 0, 1, 0) (2, 2, 2, 3, 1, 3) [54, 34, 37] no extension
+Test 55 ((7, 14, 13), 4) [((3, (0,)), 2), ((3, (1,)), 3), ((3, (2,)), 2), ((3, ()), 6)] no extension []
+Case C (1, 0, 1, 0) (2, 2, 2, 3, 2, 1) [55, 44, 40] no extension
+Case C (1, 0, 1, 0) (2, 2, 2, 3, 2, 2) [55, 39, 43] no extension
+Case C (1, 0, 1, 0) (2, 2, 2, 3, 2, 3) [55, 34, 41] no extension
+Test 56 ((7, 14, 13), 4) [((3, (0,)), 2), ((3, (1,)), 3), ((3, (2,)), 3), ((3, ()), 5)] no extension []
+Case C (1, 0, 1, 0) (2, 2, 2, 3, 3, 1) [56, 44, 45] no extension
+Case C (1, 0, 1, 0) (2, 2, 2, 3, 3, 2) [56, 39, 47] no extension
+Case C (1, 0, 1, 0) (2, 2, 2, 3, 3, 3) [56, 34, 46] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 1, 3, 2) [42, 48, 55] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 1, 3, 3) [42, 49, 56] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 2, 2, 1) [36, 50, 50] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 2, 2, 2) [36, 51, 51] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 2, 2, 3) [36, 52, 52] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 2, 3, 1) [38, 50, 54] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 2, 3, 2) [38, 51, 55] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 2, 3, 3) [38, 52, 56] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 3, 1, 2) [44, 55, 48] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 3, 1, 3) [44, 56, 49] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 3, 2, 1) [39, 54, 50] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 3, 2, 2) [39, 55, 51] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 3, 2, 3) [39, 56, 52] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 3, 3, 0) [34, 53, 53] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 3, 3, 1) [34, 54, 54] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 3, 3, 2) [34, 55, 55] no extension
+Case C (1, 1, 0, 0) (2, 2, 2, 3, 3, 3) [34, 56, 56] no extension
+Test 57 ((7, 22, 21, 35), 6) [((4, (0, 3)), 1), ((4, (1, 3)), 1), ((3, (2,)), 2), ((3, ()), 8)] no extension []
+Case AA (1, 1, 2, 3) (2, 1, 1, 1, 1, 2) [57, 57] no extension
+Test 58 ((7, 22, 21, 35), 6) [((4, (0, 3)), 1), ((4, (1, 3)), 1), ((3, (2,)), 3), ((3, ()), 7)] no extension []
+Case AA (1, 1, 2, 3) (2, 1, 1, 1, 1, 3) [58, 58] no extension
+Outcomes [(('AA', 'no extension'), 2), (('B', 'no extension'), 30), (('B', 'split only'), 3), (('C', 'no extension'), 72), (('DD', 'no extension'), 2)]
+saturated_barrier
+     : forall S p A B C D : Z,
+       0 < S ->
+       S <= 3 * A + 2 * B + C + 2 * D ->
+       C <= 3 * p ->
+       B <= 3 * p ->
+       2 * D <= 2 * p -> 2 * A <= 2 * p -> S <= 14 * p /\ 8 * S < 128 * p
+Closed under the global context
+PASS recursive coqchk Barrier, libraries 204
+0 (0, 0, 0) (1, 3, 3) no extension []
+1 (0, 0, 0) (2, 2, 3) no extension []
+2 (0, 0, 0) (2, 3, 3) no extension []
+3 (0, 0, 0) (3, 3, 3) no extension []
+4 (0, 0, 1) (0, 3, 3) no extension []
+5 (0, 0, 1) (1, 2, 3) no extension []
+6 (0, 0, 1) (1, 3, 3) no extension []
+7 (0, 0, 1) (2, 2, 2) split only []
+8 (0, 0, 1) (2, 2, 3) no extension []
+9 (0, 0, 1) (2, 3, 3) no extension []
+10 (0, 0, 1) (3, 3, 3) no extension []
+11 (0, 1, 0) (1, 2, 3) no extension []
+12 (0, 1, 0) (2, 2, 3) no extension []
+13 (0, 1, 1) (0, 2, 3) no extension []
+14 (0, 1, 1) (0, 3, 3) no extension []
+15 (0, 1, 1) (1, 1, 3) no extension []
+16 (0, 1, 1) (1, 2, 2) no extension []
+17 (0, 1, 1) (1, 2, 3) no extension []
+18 (0, 1, 1) (1, 3, 3) no extension []
+19 (0, 1, 1) (2, 2, 2) no extension []
+20 (0, 1, 1) (2, 2, 3) no extension []
+21 (0, 1, 1) (2, 3, 3) no extension []
+22 (0, 1, 1) (3, 3, 3) no extension []
+23 (0, 1, 2) (0, 2, 3) no extension []
+24 (0, 1, 2) (0, 3, 3) no extension []
+25 (0, 1, 2) (1, 1, 3) no extension []
+26 (0, 1, 2) (1, 2, 2) split only []
+27 (0, 1, 2) (1, 2, 3) no extension []
+28 (0, 1, 2) (1, 3, 3) no extension []
+29 (0, 1, 2) (2, 2, 2) split only []
+30 (0, 1, 2) (2, 2, 3) no extension []
+31 (0, 1, 2) (2, 3, 3) no extension []
+32 (0, 1, 2) (3, 3, 3) no extension []
+33 (1, 0, 0) (0, 3, 3) exceptional [7, 14, 50, 52, 82, 84, 98, 100, 392, 896, 3200, 3328, 5248, 5376, 6272, 6400]
+34 (1, 0, 0) (1, 2, 3) no extension []
+35 (1, 0, 0) (1, 3, 3) exceptional [7, 14, 49, 56, 194, 196, 322, 324, 386, 388, 1552, 1568, 2576, 2592, 3088, 3104]
+36 (1, 0, 0) (2, 3, 3) no extension []
+37 (1, 0, 1) (0, 2, 3) no extension []
+38 (1, 0, 1) (0, 3, 3) no extension []
+39 (1, 0, 1) (1, 2, 2) no extension []
+40 (1, 0, 1) (1, 2, 3) no extension []
+41 (1, 0, 1) (1, 3, 3) no extension []
+42 (1, 0, 1) (2, 3, 3) no extension []
+43 (1, 0, 2) (0, 2, 3) no extension []
+44 (1, 0, 2) (0, 3, 3) no extension []
+45 (1, 0, 2) (1, 2, 2) split only []
+46 (1, 0, 2) (1, 2, 3) no extension []
+47 (1, 0, 2) (1, 3, 3) no extension []
+48 (1, 0, 2) (2, 3, 3) no extension []
+49 (1, 1, 0) (0, 2, 3) no extension []
+50 (1, 1, 0) (1, 1, 3) no extension []
+51 (1, 1, 0) (1, 2, 3) no extension []
+52 (1, 1, 0) (2, 2, 3) no extension []
+53 (1, 1, 1) (0, 1, 3) no extension []
+54 (1, 1, 1) (0, 2, 2) no extension []
+55 (1, 1, 1) (0, 2, 3) no extension []
+56 (1, 1, 1) (0, 3, 3) no extension []
+57 (1, 1, 1) (1, 1, 2) no extension []
+58 (1, 1, 1) (1, 1, 3) no extension []
+59 (1, 1, 1) (1, 2, 2) no extension []
+60 (1, 1, 1) (1, 2, 3) no extension []
+61 (1, 1, 1) (1, 3, 3) no extension []
+62 (1, 1, 1) (2, 2, 2) no extension []
+63 (1, 1, 1) (2, 2, 3) no extension []
+64 (1, 1, 1) (2, 3, 3) no extension []
+65 (1, 1, 1) (3, 3, 3) exceptional [7, 11, 13, 14, 49, 50, 81, 82, 97, 98, 388, 392, 644, 648, 772, 776]
+66 (1, 1, 2) (0, 1, 3) no extension []
+67 (1, 1, 2) (0, 2, 2) no extension []
+68 (1, 1, 2) (0, 2, 3) no extension []
+69 (1, 1, 2) (0, 3, 3) no extension []
+70 (1, 1, 2) (1, 1, 2) exceptional [7, 13, 14, 19, 25, 26, 52, 84, 416, 448, 1664, 1792, 2688, 2816, 3200, 3328]
+71 (1, 1, 2) (1, 1, 3) exceptional [7, 13, 14, 19, 25, 26, 52, 84, 100, 112, 416, 448, 672, 704, 800, 832]
+72 (1, 1, 2) (1, 2, 2) no extension []
+73 (1, 1, 2) (1, 2, 3) no extension []
+74 (1, 1, 2) (1, 3, 3) no extension []
+75 (1, 1, 2) (2, 2, 2) no extension []
+76 (1, 1, 2) (2, 2, 3) no extension []
+77 (1, 1, 2) (2, 3, 3) no extension []
+78 (1, 1, 2) (3, 3, 3) no extension []
+79 (1, 2, 0) (0, 2, 3) no extension []
+80 (1, 2, 0) (1, 1, 3) no extension []
+81 (1, 2, 0) (1, 2, 3) no extension []
+82 (1, 2, 0) (2, 2, 3) no extension []
+83 (1, 2, 1) (0, 1, 3) no extension []
+84 (1, 2, 1) (0, 2, 3) no extension []
+85 (1, 2, 1) (1, 1, 2) no extension []
+86 (1, 2, 1) (1, 1, 3) no extension []
+87 (1, 2, 1) (1, 2, 3) no extension []
+88 (1, 2, 1) (2, 2, 3) no extension []
+89 (1, 2, 2) (0, 1, 3) no extension []
+90 (1, 2, 2) (0, 2, 2) no extension []
+91 (1, 2, 2) (0, 2, 3) no extension []
+92 (1, 2, 2) (0, 3, 3) no extension []
+93 (1, 2, 2) (1, 2, 2) no extension []
+94 (1, 2, 2) (1, 2, 3) no extension []
+95 (1, 2, 2) (1, 3, 3) no extension []
+96 (1, 2, 2) (2, 3, 3) no extension []
+97 (1, 2, 3) (0, 1, 3) no extension []
+98 (1, 2, 3) (0, 2, 2) split only []
+99 (1, 2, 3) (0, 2, 3) no extension []
+100 (1, 2, 3) (0, 3, 3) no extension []
+101 (1, 2, 3) (1, 1, 2) split only []
+102 (1, 2, 3) (1, 1, 3) no extension []
+103 (1, 2, 3) (1, 2, 2) split only []
+104 (1, 2, 3) (1, 2, 3) no extension []
+105 (1, 2, 3) (1, 3, 3) no extension []
+106 (1, 2, 3) (2, 2, 2) split only []
+107 (1, 2, 3) (2, 2, 3) no extension []
+108 (1, 2, 3) (2, 3, 3) no extension []
+109 (1, 2, 3) (3, 3, 3) no extension []
+PASS lexicographic vs numeric outcomes {'no extension': 97, 'split only': 8, 'exceptional': 5}
+Numeric order nodes, leaves, exceptional leaves 387902 5904 51
+Exactly two replacements {'no extension': 37, 'split only': 3}
+Each positive witness checked at every root
+Exploratory only. No Coq coverage claim for these 110 tests.
+PASS 95770 block markings per book. Tight {'two': 2463, 'five': 1526}
+two PASS row tests 763018 tight 33147 failures if the trial restriction is removed 5465
+five PASS row tests 505330 tight 43305 failures if the trial restriction is removed 75671
+two loss vector [2960, 4480, 6000, 3296] prospective count 99 of 354
+Additional prospective count after Refined 81 of 291
+Prospective exceptional histograms and counts [((0, 0, 0, 8), 17), ((0, 1, 0, 7), 14), ((0, 2, 0, 6), 10), ((1, 0, 0, 7), 12), ((1, 0, 1, 6), 10), ((1, 1, 0, 6), 8), ((1, 2, 0, 5), 5), ((2, 0, 0, 6), 7), ((2, 0, 1, 5), 5), ((2, 1, 0, 5), 4), ((2, 2, 0, 4), 2), ((3, 0, 0, 5), 3), ((3, 0, 1, 4), 2)]
+five loss vector [2960, 4480, 6000, 2400] prospective count 198 of 354
+Additional prospective count after Refined 174 of 291
+Prospective exceptional histograms and counts [((0, 0, 0, 8), 17), ((0, 0, 1, 7), 15), ((0, 0, 2, 6), 14), ((0, 1, 0, 7), 14), ((0, 1, 1, 6), 12), ((0, 1, 2, 5), 10), ((0, 2, 0, 6), 10), ((0, 2, 1, 5), 8), ((0, 3, 0, 5), 7), ((0, 4, 0, 4), 4), ((1, 0, 0, 7), 12), ((1, 0, 1, 6), 10), ((1, 0, 2, 5), 8), ((1, 1, 0, 6), 8), ((1, 1, 1, 5), 7), ((1, 2, 0, 5), 5), ((1, 2, 1, 4), 4), ((1, 3, 0, 4), 3), ((2, 0, 0, 6), 7), ((2, 0, 1, 5), 5), ((2, 0, 2, 4), 4), ((2, 1, 0, 5), 4), ((2, 1, 1, 4), 3), ((2, 2, 0, 4), 2), ((3, 0, 0, 5), 3), ((3, 0, 1, 4), 2)]
+These scenarios are unproved. The certified ledger is unchanged.
+PASS coefficient Coq accepted original, rejected 3*1 changed to 4*1
+PASS center Coq accepted original, rejected 3284 changed to 2883
+PASS meeting Coq accepted original, rejected 44 changed to 42
+PASS table Coq accepted original, rejected 56036 changed to 56035
+PASS gluing Coq accepted original, rejected 3%Z changed to 2%Z
+PASS crossed star Coq accepted original, rejected false changed to true
+PASS uniform penalty Coq accepted original, rejected 174 changed to 173
+PASS corrected penalty Coq accepted original, rejected 149 changed to 148
+PASS same neighbour Coq accepted original, rejected true changed to false
+PASS minimum coloured cost Coq accepted original, rejected 250 changed to 249
+PASS exterior debit Coq accepted original, rejected 60 changed to 59
+PASS charged row Coq accepted original, rejected 60 changed to 59
+PASS tetrahedral test Coq accepted original, rejected true changed to false
+PASS routes Coq accepted original, rejected true changed to false
+PASS historical repair Coq accepted original, rejected 2903 changed to 2902
+PASS meeting expansion Coq accepted original, rejected 1640 changed to 1641
+PASS eight-block twins Coq accepted original, rejected true changed to false
+PASS shared cut triggers Coq accepted original, rejected 1440 changed to 0
+PASS boundary four Coq accepted original, rejected 0%Z changed to 1440%Z
+PASS narrow premium Coq accepted original, rejected 56 changed to 55
+PASS failed edge Coq accepted original, rejected 96 changed to 78
+PASS low tariff Coq accepted original, rejected 2100 changed to 2101
+PASS middle tariff Coq accepted original, rejected 2040 changed to 2041
+PASS top tariff Coq accepted original, rejected 2416 changed to 2415
+PASS common signal maximum Coq accepted original, rejected 0%Z changed to 24%Z
+PASS visible replacement Coq accepted original, rejected 24 changed to 23
+PASS other endpoint Coq accepted original, rejected -24 changed to -23
+PASS linked bill Coq accepted original, rejected 0%Z changed to 24%Z
+PASS empty core Coq accepted original, rejected true changed to false
+PASS duplicate guard Coq accepted original, rejected false changed to true
+PASS degree 15 attainable Coq accepted original, rejected  5 = changed to  6 =
+PASS second split needed Coq accepted original, rejected  4 = changed to  5 =
+PASS second split ceiling Coq accepted original, rejected true true false changed to true false false
+PASS failed edge fee Coq accepted original, rejected 303 changed to 200
+PASS mixed row flag Coq accepted original, rejected bill4 true changed to bill4 false
+PASS twin billed Coq accepted original, rejected 0%Z changed to 1%Z
+PASS degree 13 loss Coq accepted original, rejected 4246 changed to 4245
+PASS degree 14 loss Coq accepted original, rejected 4242 changed to 4240
+PASS degree 15 loss Coq accepted original, rejected 4240 changed to 4241
+PASS degree 16 loss Coq accepted original, rejected 4240 changed to 4241
+PASS seven deficit Coq accepted original, rejected 38%Z changed to 37%Z
+PASS six-neighbour test Coq accepted original, rejected 0%Z changed to 1%Z
+Additional masks [24588, 40972, 49164, 24624, 41008, 49200, 24656, 41040, 49232]
+Size 41 triples 10660 ordered meetings 1217 mean 29.682926829268293
+Root 15 s [10, 10, 3, 3] peak [10, 10, 5, 5] pairs [2, 2, 2, 2, 2, 0] labels [[16], [16], [32], [64]] meetings 41
+Size 50 triples 19600 ordered meetings 1640 mean 32.8
+Root 15 s [10, 10, 3, 3] peak [10, 10, 6, 6] pairs [2, 2, 2, 2, 2, 3] labels [[16], [16], [32], [64]] meetings 44
+One-row additions to 50 []
+Coq input matches
+CSV input matches
+Recursive coverage 127 local sources, 401 distinct libraries
+
+Six.distribution_bound
+distribution_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       1440 * mass F - 5040 * mass (points F) + 240 * mass (full_rows F) <=
+       1680 * mass (exceptions F) + 27 * mass (low_exception F)
+Closed under the global context
+
+Six.exterior_compatibility
+Six.exterior_compatibility
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       1440 * mass F - 5040 * mass (points F) <= 1707 * mass (exceptions F)
+Closed under the global context
+
+Six.full_row_budget
+full_row_budget
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       36 + mass (full_rows F) <= 7 * mass (exceptions F)
+Closed under the global context
+
+Six.at_least_six
+at_least_six
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> 6 <= mass (exceptions F)
+Closed under the global context
+
+Six.no_four
+Six.no_four
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> mass (exceptions F) = 4 -> False
+Closed under the global context
+
+Six.no_five
+no_five
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> mass (exceptions F) = 5 -> False
+Closed under the global context
+
+Six.six_full_limit
+six_full_limit
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 6 -> mass (full_rows F) <= 6
+Closed under the global context
+
+Six.mean_with_five
+mean_with_five
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (exceptions F) <= 5 -> total_meetings F <= 42 * mass F
+Closed under the global context
+
+Six.six_reduction
+six_reduction
+     : mean42_at69 <-> (forall F : Family, ~ six_frontier F)
+Closed under the global context
+
+Six.conditional_six68
+conditional_six68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Family, ~ six_frontier F) -> IotaRate.GAtMost 4 68
+Closed under the global context
+
+ExteriorBook.cert_blocks
+cert_blocks
+     : forallb audit_quotes catalogue = true
+Closed under the global context
+
+ExteriorTable.cert_rows
+cert_rows
+     : table_ok labels tuples = true
+Closed under the global context
+
+ExteriorPay.shared_exterior
+shared_exterior
+     : forall (F : Family) (R : list nat) (a b c d q : nat)
+         (D : list (list nat)) (g h : nat -> nat)
+         (Y : list nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       (forall z : nat, g (h z) = z) ->
+       chart F R a D h Y ->
+       tone F R a = [q] ->
+       forall A : list nat,
+       In A (selected_cells D Y (fun t : nat => splitb F (g t)) (h b)) ->
+       In (h q) (setminus A Y)
+Closed under the global context
+
+ExteriorPay.ext_account_split
+ext_account_split
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       In x (points F) ->
+       splitb F x = true -> 360 * (deg F x - 14) <= ext_account F x
+Closed under the global context
+
+ExteriorRows.net_row
+net_row
+     : forall (F : Family) (R : list nat),
+       Regular 4 F -> in_band F -> In R F -> tally (net F R) R <= 0
+Closed under the global context
+
+Tetra.four_tight_faces
+four_tight_faces
+     : forall (L : Family) (S0 : list (list nat)),
+       Regular 3 L ->
+       NoDup S0 ->
+       (forall A : list nat, In A S0 -> tight_face L A) ->
+       (length S0 <= 4)%nat
+Closed under the global context
+
+TightRows.shape_facts
+shape_facts
+     : forall (F : Family) (R : list nat) (x : nat),
+       Regular 4 F ->
+       In R F ->
+       In x R ->
+       qualifies F R x = true ->
+       (9 <= k F R x <= 10)%nat /\
+       ((15 <= length (starF x F))%nat -> tight_face (Lx x F) (strip x R))
+Closed under the global context
+
+TightRows.four_special
+four_special
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       (15 <= length (starF x F))%nat -> (length (chosen F x) <= 4)%nat
+Closed under the global context
+
+ShadowCap.all_routes
+all_routes
+     : forallb test_routes catalogue = true
+Closed under the global context
+
+TetraCap.tetra_ceiling
+tetra_ceiling
+     : forall (L : Family) (Y : list nat),
+       Regular 3 L ->
+       tight_face L Y -> (6 <= num Y L)%nat -> (length (touch Y L) <= 8)%nat
+Closed under the global context
+
+Six.high_impossible
+high_impossible
+     : forall (F : Family) (R : list nat) (x : nat),
+       Regular 4 F ->
+       In R F ->
+       In x R ->
+       qualifies F R x = true -> (16 <= length (starF x F))%nat -> False
+Closed under the global context
+
+Six.net_exception_exact
+net_exception_exact
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       in_band F ->
+       In x (points F) ->
+       splitb F x = false ->
+       360 * deg F x - expense (length (starF x F)) <= net_account F x
+Closed under the global context
+
+Six.net_total_exact
+net_total_exact
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       tally (net_account F) (points F) <= -240 * mass (full_rows F)
+Closed under the global context
+
+Identities.shared_completions
+shared_completions
+     : forall (F : Family) (x y : nat), completions F x y = completions F y x
+Closed under the global context
+
+Identities.named_pair
+named_pair
+     : forall (F : Family) (x y : nat),
+       x <> y -> qxy F x y = mass (starF y (starF x F))
+Closed under the global context
+
+Identities.named_triple
+named_triple
+     : forall (F : Family) (x y z : nat),
+       x <> y ->
+       x <> z ->
+       y <> z -> rxyz F x y z = mass (starF z (starF y (starF x F)))
+Closed under the global context
+
+Identities.pair_budget
+pair_budget
+     : forall (F : Family) (x : nat),
+       Regular 4 F -> tally (qxy F x) (points (Lx x F)) = 3 * deg F x
+Closed under the global context
+
+Identities.triple_budget
+triple_budget
+     : forall (F : Family) (x y : nat),
+       Regular 4 F ->
+       tally (rxyz F x y) (points (completions F x y)) = 2 * qxy F x y
+Closed under the global context
+
+Identities.multiplicity_caps
+multiplicity_caps
+     : forall (F : Family) (x y z : nat),
+       Regular 4 F -> qxy F x y <= 6 /\ rxyz F x y z <= 2
+Closed under the global context
+
+Identities.meeting_identity
+meeting_identity
+     : forall F : Family,
+       Regular 4 F ->
+       6 * total_meetings F = 6 * square_sum F - 3 * Q2 F + R2 F - 6 * mass F
+Closed under the global context
+
+Identities.incidence_identity
+incidence_identity
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       Z.of_nat (k F R a) =
+       qxy F a b + qxy F a c + qxy F a d -
+       (rxyz F a b c + rxyz F a b d + rxyz F a c d) + 1
+Closed under the global context
+
+SixEdges.six_completions
+six_completions
+     : forall (F : Family) (x y : nat),
+       Regular 4 F ->
+       let G := Lx y (Lx x F) in
+       length G = 6%nat ->
+       (forall z : nat, In z (points G) -> length (starF z G) = 2%nat) /\
+       (forall A : list nat,
+        In A G ->
+        length (miss A G) = 3%nat /\
+        length (touch A G) = 3%nat /\
+        Intersecting (miss A G) /\
+        Intersecting (touch A G) /\
+        (forall B C : list nat,
+         In B (miss A G) -> In C (touch A G) -> Disjoint B C))
+Closed under the global context
+
+SixEdges.triangle_partition
+triangle_partition
+     : forall (F : Family) (x y : nat),
+       Regular 4 F ->
+       let G := Lx y (Lx x F) in
+       length G = 6%nat ->
+       exists V : list nat,
+         length V = 3%nat /\
+         NoDup V /\
+         incl V (points G) /\
+         (forall A : list nat, In A G -> incl A V \/ Disjoint V A)
+Closed under the global context
+
+FacePacking.four_bounded_faces
+FacePacking.four_bounded_faces
+     : forall (L : Family) (S0 : list (list nat)),
+       Regular 3 L ->
+       (8 < length L)%nat ->
+       NoDup S0 ->
+       (forall A : list nat, In A S0 -> bounded_face L A) ->
+       (length S0 <= 4)%nat
+Closed under the global context
+
+FacePeak.twin_table
+FacePeak.twin_table
+     : forallb FacePeak.twin_test catalogue = true
+Closed under the global context
+
+FacePeak.eight_no_tetra
+FacePeak.eight_no_tetra
+     : forall (L : Family) (Y Q : list nat) (f : nat -> row),
+       Regular 3 L ->
+       (13 <= length L)%nat ->
+       In Y L -> num Y L = 8%nat -> tetra L Q f -> False
+Closed under the global context
+
+FaceDebit.exclusive_charges
+FaceDebit.exclusive_charges
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       (13 <= length (starF x F))%nat ->
+       splitb F x = false ->
+       FaceDebit.narrow F x <> [] ->
+       (length (FaceDebit.narrow F x) <= 5)%nat /\
+       chosen F x = [] /\ length (starF x F) = 13%nat
+Closed under the global context
+
+FaceDebit.premium_cap
+FaceDebit.premium_cap
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       in_band F ->
+       In x (points F) ->
+       splitb F x = false ->
+       FaceDebit.premium F x <= (if FaceDebit.below16 F x then 16 else 0)
+Closed under the global context
+
+CrossBudget.bipartite_four
+CrossBudget.bipartite_four
+     : forall (G : Family) (R : list nat),
+       Regular 2 G ->
+       NoDup R ->
+       (forall A : list nat, In A G -> CrossBudget.crossing R A) ->
+       (length G <= 4)%nat
+Closed under the global context
+
+SharedCut.shared_cut
+SharedCut.shared_cut
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       splitb F a = true ->
+       splitb F b = true ->
+       splitb F c = true ->
+       ne0 (pigment F R d) = true ->
+       (pair F R a d + pair F R b d + pair F R c d <= 4)%nat
+Closed under the global context
+
+FacePrice.cert_blocks
+FacePrice.cert_blocks
+     : forallb FacePrice.audit_quotes catalogue = true
+Closed under the global context
+
+FacePrice.cert_rows
+FacePrice.cert_rows
+     : FacePrice.table_ok labels tuples = true
+Closed under the global context
+
+FacePrice.ext_account_split
+FacePrice.ext_account_split
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       In x (points F) ->
+       splitb F x = true -> 240 * (deg F x - 14) <= FacePrice.ext_account F x
+Closed under the global context
+
+FaceRows.cut_row
+FaceRows.cut_row
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       in_band F -> In R F -> tally (FacePrice.pay4 F R) R <= 0
+Closed under the global context
+
+FaceRows.cut_total
+FaceRows.cut_total
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       tally (FacePrice.ext_account F) (points F) <=
+       -144 * mass (full_rows F)
+Closed under the global context
+
+FaceBound.face_bound
+FaceBound.face_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       240 * mass F - 840 * mass (points F) + 36 * mass (full_rows F) <=
+       69 * tally (deg F) (exceptions F) - 840 * mass (exceptions F) +
+       25 * mass (low_exception F)
+Closed under the global context
+
+FaceBound.face_band
+FaceBound.face_band
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       1440 + 69 * FaceBound.deficit F + 36 * mass (full_rows F) <=
+       264 * mass (exceptions F) + 25 * mass (low_exception F)
+Closed under the global context
+
+FaceBound.deficit_low
+FaceBound.deficit_low
+     : forall F : Family,
+       in_band F -> 3 * mass (low_exception F) <= FaceBound.deficit F
+Closed under the global context
+
+FaceBound.six_degrees
+FaceBound.six_degrees
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 6 ->
+       94 <= tally (deg F) (exceptions F) /\
+       mass (low_exception F) = 0 /\
+       2 * FaceBound.deficit F + mass (full_rows F) <= 4
+Closed under the global context
+
+FaceBound.face_reduction
+FaceBound.face_reduction
+     : mean42_at69 <-> (forall F : Family, ~ FaceBound.face_frontier F)
+Closed under the global context
+
+FaceBound.conditional_faces68
+FaceBound.conditional_faces68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Family, ~ FaceBound.face_frontier F) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
+
+PeakCheck.cert_blocks
+PeakCheck.cert_blocks
+     : forall mode : PeakRates.tariff,
+       forallb (PeakDefs.audit_quotes mode) catalogue = true
+Closed under the global context
+
+PeakCheck.cert_rows
+PeakCheck.cert_rows
+     : forall mode : PeakRates.tariff,
+       PeakDefs.table_ok mode labels tuples = true
+Closed under the global context
+
+PeakPrice.ext_account_split
+PeakPrice.ext_account_split
+     : forall (mode : PeakRates.tariff) (F : Family) (x : nat),
+       Regular 4 F ->
+       in_band F ->
+       In x (points F) ->
+       splitb F x = true ->
+       600 * (deg F x - 14) <= PeakPrice.ext_account mode F x
+Closed under the global context
+
+PeakRows.local_consistent
+PeakRows.local_consistent
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       (8 <= s F R a)%nat ->
+       PeakDefs.consistent (splitb F b) (splitb F c)
+         (splitb F d) (pigment F R a) (pigment F R b)
+         (pigment F R c) (pigment F R d) (pair F R a b)
+         (pair F R a c) (pair F R a d) = true
+Closed under the global context
+
+PeakRows.peak_incidence
+PeakRows.peak_incidence
+     : forall (mode : PeakRates.tariff) (F : Family)
+         (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       strip a (sorted_by (splitb F) R) = [b; c; d] ->
+       PeakPrice.pay4 mode F R a <=
+       (if splitb F a
+        then PeakPrice.reward4 mode F R a b c d
+        else
+         -
+         PeakDefs.estimate mode (k F R a) (splitb F b)
+           (splitb F c) (splitb F d) (pigment F R a)
+           (pigment F R b) (pigment F R c) (pigment F R d)
+           (pair F R a b) (pair F R a c) (pair F R a d))
+Closed under the global context
+
+PeakRows.peak_row
+PeakRows.peak_row
+     : forall (mode : PeakRates.tariff) (F : Family) (R : list nat),
+       Regular 4 F ->
+       in_band F -> In R F -> tally (PeakPrice.pay4 mode F R) R <= 0
+Closed under the global context
+
+PeakRows.peak_total
+PeakRows.peak_total
+     : forall (mode : PeakRates.tariff) (F : Family),
+       Regular 4 F ->
+       in_band F ->
+       tally (PeakPrice.ext_account mode F) (points F) <=
+       -304 * mass (full_rows F)
+Closed under the global context
+
+PeakBound.peak_bound
+PeakBound.peak_bound
+     : forall (mode : PeakRates.tariff) (F : Family),
+       Regular 4 F ->
+       in_band F ->
+       600 * (4 * mass F - 14 * mass (points F)) + 304 * mass (full_rows F) <=
+       tally (PeakBound.losses mode F) (exceptions F)
+Closed under the global context
+
+PeakBound.six_saturated
+PeakBound.six_saturated
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 6 ->
+       tally (deg F) (exceptions F) = 96 /\ mass (full_rows F) = 0
+Closed under the global context
+
+PeakBound.six_rigid
+PeakBound.six_rigid
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 6 ->
+       (forall x : nat, In x (exceptions F) -> deg F x = 16) /\
+       full_rows F = []
+Closed under the global context
+
+PeakBound.mean_with_mixed_six
+PeakBound.mean_with_mixed_six
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       ~ PeakBound.rigid_six F -> total_meetings F <= 42 * mass F
+Closed under the global context
+
+PeakBound.peak_reduction
+PeakBound.peak_reduction
+     : mean42_at69 <-> (forall F : Family, ~ PeakBound.peak_frontier F)
+Closed under the global context
+
+PeakBound.conditional_peak68
+PeakBound.conditional_peak68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Family, ~ PeakBound.peak_frontier F) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
+
+SignalCheck.cert_blocks
+SignalCheck.cert_blocks
+     : forallb SignalDefs.audit_quotes catalogue = true
+Closed under the global context
+
+SignalCheck.cert_rows
+SignalCheck.cert_rows
+     : SignalDefs.all_rows labels tuples = true
+Closed under the global context
+
+SignalBook.warned_tr
+SignalBook.warned_tr
+     : forall (S T : list nat) (f : nat -> bool) (g h : nat -> nat),
+       (forall x : nat, g (h x) = x) ->
+       SetEq S (rmap h T) ->
+       SignalDefs.warned (fun t : nat => f (g t)) S = SignalDefs.warned f T
+Closed under the global context
+
+SignalBook.quote_book
+SignalBook.quote_book
+     : forall (K : list N) (f : nat -> bool),
+       In K catalogue ->
+       SignalDefs.target_block (length K) <=
+       tally (fun A : list nat => SignalDefs.read_quote (fam K) A f) (fam K) /\
+       (forall (A : list nat) (b c d : nat),
+        In A (fam K) ->
+        SetEq A [b; c; d] ->
+        SignalDefs.read_quote (fam K) A f =
+        SignalDefs.quote_at (fam K) b c d f)
+Closed under the global context
+
+SignalBook.ext_account_split
+SignalBook.ext_account_split
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       in_band F ->
+       In x (points F) ->
+       splitb F x = true ->
+       1000 * (deg F x - 14) <= SignalBook.ext_account F x
+Closed under the global context
+
+SignalRows.worst_ok
+SignalRows.worst_ok
+     : forall (a b c d : Z) (i j k l : bool),
+       SignalDefs.add_if (j || k || l) a + SignalDefs.add_if (i || k || l) b +
+       SignalDefs.add_if (i || j || l) c + SignalDefs.add_if (i || j || k) d <=
+       SignalDefs.worst a b c d
+Closed under the global context
+
+SignalRows.signal_incidence
+SignalRows.signal_incidence
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       SignalRows.saturated F ->
+       In R F ->
+       Frame R a b c d ->
+       strip a (sorted_by (splitb F) R) = [b; c; d] ->
+       SignalBook.pay4 F R a =
+       (if splitb F a
+        then
+         SignalDefs.offer (pigment F R a) (splitb F b)
+           (splitb F c) (splitb F d) (pigment F R b)
+           (pigment F R c) (pigment F R d) (pair F R a b)
+           (pair F R a c) (pair F R a d)
+        else
+         -
+         SignalDefs.penalty (k F R a) (splitb F b)
+           (splitb F c) (splitb F d) (pigment F R a)
+           (pigment F R b) (pigment F R c) (pigment F R d)
+           (pair F R a b) (pair F R a c) (pair F R a d)) +
+       SignalDefs.add_if
+         (SignalBook.sig F R b || SignalBook.sig F R c
+          || SignalBook.sig F R d)
+         (if splitb F a
+          then
+           SignalRates.changeRate (splitb F b) (splitb F c)
+             (splitb F d) (pigment F R b) (pigment F R c)
+             (pigment F R d) (pair F R a b) (pair F R a c)
+             (pair F R a d)
+          else 0)
+Closed under the global context
+
+SignalRows.signal_row
+SignalRows.signal_row
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       in_band F ->
+       SignalRows.saturated F -> In R F -> tally (SignalBook.pay4 F R) R <= 0
+Closed under the global context
+
+SignalRows.signal_total
+SignalRows.signal_total
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       SignalRows.saturated F ->
+       tally (SignalBook.ext_account F) (points F) <= 0
+Closed under the global context
+
+Seven.signal_budget
+Seven.signal_budget
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       SignalRows.saturated F ->
+       tally (SignalBook.ext_account F) (points F) <=
+       -496 * mass (full_rows F)
+Closed under the global context
+
+Seven.saturated_bound
+Seven.saturated_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       SignalRows.saturated F ->
+       1000 * (4 * mass F - 14 * mass (points F)) + 496 * mass (full_rows F) <=
+       3984 * mass (exceptions F)
+Closed under the global context
+
+Seven.at_least_seven
+Seven.at_least_seven
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> 7 <= mass (exceptions F)
+Closed under the global context
+
+Seven.no_six
+Seven.no_six
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> mass (exceptions F) = 6 -> False
+Closed under the global context
+
+Seven.mean_with_six
+Seven.mean_with_six
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (exceptions F) <= 6 -> total_meetings F <= 42 * mass F
+Closed under the global context
+
+Seven.seven_reduction
+Seven.seven_reduction
+     : mean42_at69 <-> (forall F : Family, ~ Seven.seven_frontier F)
+Closed under the global context
+
+Seven.conditional_seven68
+Seven.conditional_seven68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Family, ~ Seven.seven_frontier F) -> IotaRate.GAtMost 4 68
+Closed under the global context
+
+Packing.pack_mono
+Packing.pack_mono
+     : forall (D E : row) (A : list nat),
+       Packing.longer D E ->
+       NoDup D ->
+       NoDup E -> NoDup A -> (Packing.pack D A <= Packing.pack E A)%N
+Closed under the global context
+
+Packing.pack_offered
+Packing.pack_offered
+     : forall (D : list nat) (P : Extend.trace_slot) (A : list nat),
+       NoDup D ->
+       NoDup A ->
+       length A = 3%nat ->
+       Packing.matches D P A ->
+       In (Packing.pack D A, length (Packing.grow D A))
+         (Extend.offers P (length D))
+Closed under the global context
+
+SearchSound.run_complete
+SearchSound.run_complete
+     : forall (L : Family) (P : Extend.trace_slot)
+         (S0 : list (list nat)) (D : list nat) (r : nat)
+         (next : Extend.finish),
+       Regular 3 L ->
+       SearchSound.ready L D P S0 ->
+       length S0 = r ->
+       SearchSound.continues L D next ->
+       SearchSound.continues L D (Extend.run_slot P r next)
+Closed under the global context
+
+ExtCert.no_failed_16
+ExtCert.no_failed_16
+     : Extend.sweep 0 0 && Extend.sweep 1 0 && Extend.sweep 0 1 &&
+       Extend.sweep 1 1 = true
+Closed under the global context
+
+TwinCert.no_twins_16
+TwinCert.no_twins_16
+     : forallb TwinCert.twins (seq 0 4) = true
+Closed under the global context
+
+Projection.seeds
+Projection.seeds
+     : forall (F : Family) (R : list nat) (x a b c v : nat)
+         (D : list nat) (h : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R x a b c ->
+       tone F R a = [v] ->
+       NoDup D ->
+       (forall i n : nat,
+        In (i, n) [(0%nat, a); (1%nat, b); (2%nat, c); (h, v)] ->
+        (i < length D)%nat /\ nth i D 0%nat = n) ->
+       SearchSound.stored (Lx x F) D [7%N; rowmask [1%nat; 2%nat; h]]
+Closed under the global context
+
+Projection.root_cells
+Projection.root_cells
+     : forall (F : Family) (R : list nat) (x a b c : nat) (V : list nat),
+       Regular 4 F ->
+       Frame R x a b c ->
+       let L := Lx x F in
+       let D := a :: b :: c :: V in
+       Projection.demand L D (3%nat, [0%nat; 2%nat]) (ht F R b) /\
+       Projection.demand L D (3%nat, [0%nat; 1%nat]) (ht F R c) /\
+       Projection.demand L D (3%nat, [0%nat]) (pair F R x a) /\
+       Projection.demand L D (3%nat, [1%nat]) (pair F R x b) /\
+       Projection.demand L D (3%nat, [2%nat]) (pair F R x c) /\
+       Projection.demand L D (3%nat, []) (s F R x)
+Closed under the global context
+
+Projection.forced_slot
+Projection.forced_slot
+     : forall (F : Family) (R : list nat) (x a b c w v : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R x a b c ->
+       splitb F a = true ->
+       tone F R x = [w] ->
+       Projection.demand (Lx x F) [a; b; c; w; v] (
+         4%nat, [0%nat; 3%nat]) (pair F R x a)
+Closed under the global context
+
+Obstruction.extension_obstruction
+Obstruction.extension_obstruction
+     : forall (F : Family) (R : list nat) (x a b c w v : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R x a b c ->
+       deg F x = 16 ->
+       tone F R x = [w] ->
+       tone F R a = [v] ->
+       w <> v -> splitb F a = true -> (pair F R x a <= 1)%nat
+Closed under the global context
+
+Obstruction.strong_edge
+Obstruction.strong_edge
+     : forall (F : Family) (R : list nat) (x a b c : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R x a b c ->
+       deg F x = 16 ->
+       splitb F a = true ->
+       edge_ok (pigment F R x) (pigment F R a) (pair F R x a) = true
+Closed under the global context
+
+Obstruction.twin_obstruction
+Obstruction.twin_obstruction
+     : forall (F : Family) (R : list nat) (x a b c : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R x a b c ->
+       deg F x = 16 ->
+       ne0 (pigment F R a) = true ->
+       ne0 (pigment F R b) = true ->
+       ne0 (pigment F R c) = false ->
+       pair F R x a = 3%nat -> pair F R x b = 3%nat -> False
+Closed under the global context
+
+SecondCert.no_failed_15
+SecondCert.no_failed_15
+     : SecondCert.second_sweep 0 0 && SecondCert.second_sweep 1 0 &&
+       SecondCert.second_sweep 0 1 && SecondCert.second_sweep 1 1 = true
+Closed under the global context
+
+Second.second_obstruction
+Second.second_obstruction
+     : forall (F : Family) (R : list nat) (x a b c w v : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R x a b c ->
+       deg F x = 15 ->
+       tone F R x = [w] ->
+       tone F R a = [v] ->
+       w <> v ->
+       splitb F a = true -> splitb F b = true -> (pair F R x a <= 1)%nat
+Closed under the global context
+
+Second.second_edge
+Second.second_edge
+     : forall (F : Family) (R : list nat) (x a b c : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R x a b c ->
+       deg F x = 15 ->
+       splitb F a = true ->
+       splitb F b = true ->
+       edge_ok (pigment F R x) (pigment F R a) (pair F R x a) = true
+Closed under the global context
+
+MixBlocks.cert_blocks
+MixBlocks.cert_blocks
+     : forallb MixDefs.audit_quotes catalogue = true
+Closed under the global context
+
+MixCheck.cert_rows
+MixCheck.cert_rows
+     : MixDefs.table_ok labels tuples = true
+Closed under the global context
+
+MixOrder.order_four
+MixOrder.order_four
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       In R F ->
+       exists a b c d m : nat,
+         Frame R a b c d /\
+         Permutation R [a; b; c; d] /\
+         MixOrder.ordered F R = [a; b; c; d] /\
+         (0 <? m)%nat = splitb F a /\
+         (1 <? m)%nat = splitb F b /\
+         (2 <? m)%nat = splitb F c /\
+         (3 <? m)%nat = splitb F d /\
+         MixOrder.cheap F R = MixOrder.low_at F d
+Closed under the global context
+
+MixOrder.high_consistent
+MixOrder.high_consistent
+     : forall (F : Family) (R : list nat) (x a b c : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R x a b c ->
+       deg F x = 16 \/ deg F x = 15 /\ splitb F a = true /\ splitb F b = true ->
+       PeakDefs.consistent (splitb F a) (splitb F b)
+         (splitb F c) (pigment F R x) (pigment F R a)
+         (pigment F R b) (pigment F R c) (pair F R x a)
+         (pair F R x b) (pair F R x c) = true
+Closed under the global context
+
+MixOrder.actual_ceiling
+MixOrder.actual_ceiling
+     : forall (F : Family) (R : list nat) (x a b c : nat),
+       Regular 4 F ->
+       in_band F ->
+       In R F ->
+       Frame R x a b c ->
+       splitb F x = false ->
+       (length (starF x F) - 8 <=
+        MixDefs.ceiling (k F R x) (splitb F a) (splitb F b)
+          (splitb F c) (pigment F R x) (pigment F R a)
+          (pigment F R b) (pigment F R c) (pair F R x a)
+          (pair F R x b) (pair F R x c))%nat
+Closed under the global context
+
+MixOrder.actual_estimate
+MixOrder.actual_estimate
+     : forall (F : Family) (R : list nat) (x a b c : nat) (last : bool),
+       Regular 4 F ->
+       in_band F ->
+       In R F ->
+       Frame R x a b c ->
+       splitb F x = false ->
+       (last = true -> MixOrder.cheap F R = MixOrder.low_at F x) ->
+       MixDefs.estimate (MixOrder.cheap F R) last
+         (k F R x) (splitb F a) (splitb F b) (splitb F c)
+         (pigment F R x) (pigment F R a) (pigment F R b)
+         (pigment F R c) (pair F R x a) (pair F R x b)
+         (pair F R x c) <= MixDefs.debit (length (starF x F) - 8)
+Closed under the global context
+
+MixBook.paintable
+MixBook.paintable
+     : forall (L : list nat) (f : MixDefs.paint3),
+       (forall x : nat, f x <> (true, true)) ->
+       exists g : MixDefs.paint3,
+         In g (MixDefs.palettes L) /\ (forall x : nat, In x L -> g x = f x)
+Closed under the global context
+
+MixBook.quote_book
+MixBook.quote_book
+     : forall (K : list N) (f : nat -> bool * bool),
+       (forall x : nat, f x <> (true, true)) ->
+       In K catalogue ->
+       MixDefs.target_block (length K) <=
+       tally (fun A : list nat => MixDefs.read_quote (fam K) A f) (fam K) /\
+       (forall (A : list nat) (b c d : nat),
+        In A (fam K) ->
+        SetEq A [b; c; d] ->
+        MixDefs.read_quote (fam K) A f = MixDefs.quote_at (fam K) b c d f)
+Closed under the global context
+
+MixBook.ext_account_split
+MixBook.ext_account_split
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       in_band F ->
+       In x (points F) ->
+       splitb F x = true -> 1240 * (deg F x - 14) <= MixBook.ext_account F x
+Closed under the global context
+
+MixRows.exterior_raw
+MixRows.exterior_raw
+     : forall (z : Labels) (p : Counts) (m : nat) (low : bool),
+       In p tuples ->
+       let a := (0 <? m)%nat in
+       let b := (1 <? m)%nat in
+       let c := (2 <? m)%nat in
+       let d := (3 <? m)%nat in
+       edges_ok z p a b c d = true ->
+       slots_ok z p a b c d = true ->
+       MixDefs.bill4 low z p a b c d <= MixDefs.bonus z p a b c d low
+Closed under the global context
+
+MixRows.mix_incidence
+MixRows.mix_incidence
+     : forall (F : Family) (R : list nat) (a b c d : nat) (last : bool),
+       Regular 4 F ->
+       in_band F ->
+       In R F ->
+       Frame R a b c d ->
+       strip a (MixOrder.ordered F R) = [b; c; d] ->
+       (last = true -> MixOrder.cheap F R = MixOrder.low_at F a) ->
+       MixBook.pay4 F R a <=
+       (if splitb F a
+        then MixBook.reward4 F R a b c d
+        else
+         -
+         MixDefs.estimate (MixOrder.cheap F R) last
+           (k F R a) (splitb F b) (splitb F c) (splitb F d)
+           (pigment F R a) (pigment F R b) (pigment F R c)
+           (pigment F R d) (pair F R a b) (pair F R a c)
+           (pair F R a d))
+Closed under the global context
+
+MixRows.mix_row
+MixRows.mix_row
+     : forall (F : Family) (R : list nat),
+       Regular 4 F -> in_band F -> In R F -> tally (MixBook.pay4 F R) R <= 0
+Closed under the global context
+
+MixRows.mix_total
+MixRows.mix_total
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       tally (MixBook.ext_account F) (points F) <= -440 * mass (full_rows F)
+Closed under the global context
+
+Eight.mix_bound
+Eight.mix_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       1240 * (4 * mass F - 14 * mass (points F)) + 440 * mass (full_rows F) <=
+       tally (Eight.losses F) (exceptions F)
+Closed under the global context
+
+Eight.mix_max
+Eight.mix_max
+     : forall (F : Family) (X : list nat),
+       in_band F ->
+       incl X (points F) -> tally (Eight.losses F) X <= 4246 * mass X
+Closed under the global context
+
+Eight.eight_bound
+Eight.eight_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       1240 * (4 * mass F - 14 * mass (points F)) + 440 * mass (full_rows F) <=
+       4246 * mass (exceptions F)
+Closed under the global context
+
+Eight.at_least_eight
+Eight.at_least_eight
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> 8 <= mass (exceptions F)
+Closed under the global context
+
+Eight.no_seven
+Eight.no_seven
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> mass (exceptions F) = 7 -> False
+Closed under the global context
+
+Eight.eight_full_limit
+Eight.eight_full_limit
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 8 -> mass (full_rows F) <= 9
+Closed under the global context
+
+Eight.mean_with_seven
+Eight.mean_with_seven
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (exceptions F) <= 7 -> total_meetings F <= 42 * mass F
+Closed under the global context
+
+Eight.eight_reduction
+Eight.eight_reduction
+     : mean42_at69 <-> (forall F : Family, ~ Eight.eight_frontier F)
+Closed under the global context
+
+Eight.conditional_eight68
+Eight.conditional_eight68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Family, ~ Eight.eight_frontier F) -> IotaRate.GAtMost 4 68
+Closed under the global context
+
+Rooted.rooted_nonextension
+Rooted.rooted_nonextension
+     : forall (L : Family) (D : list nat) (r s i j u : nat),
+       Regular 3 L ->
+       NoDup D ->
+       length D = 5%nat ->
+       (r <= 1)%nat ->
+       (s <= 1)%nat ->
+       (2 <= i <= 3)%nat ->
+       (j <= 3)%nat ->
+       (u <= 3)%nat ->
+       (9 <= 2 + r + s + i + j + u)%nat ->
+       ~ Rooted.accommodates L D r s i j u
+Closed under the global context
+
+Rooted.seventeen_nonextension
+Rooted.seventeen_nonextension
+     : forall (L : Family) (D : list nat) (r j u : nat),
+       Regular 3 L ->
+       NoDup D ->
+       length D = 5%nat ->
+       In (r, j, u) Rooted.old_starts -> ~ Rooted.accommodates L D r 1 2 j u
+Closed under the global context
+
+Records.score_check
+score_check
+     : mock_M 6 10 = 2899%nat /\ mock_M 10 6 = 2903%nat
+Closed under the global context
+
+Records.directed_identity
+directed_identity
+     : forall (F : Family) (w : Z -> Z),
+       Regular 4 F ->
+       tally (measured F w) F = tally (neighbour_bill F w) (exceptions F)
+Closed under the global context
+
+Records.first_mock
+first_mock
+     : forall F : Family, tally (pair_hits F 6) F <> tally ee6 (records 6 10)
+Closed under the global context
+
+Records.second_mock
+second_mock
+     : forall F : Family,
+       Regular 4 F ->
+       mass (exceptions F) = 4 ->
+       (forall x : nat, In x (exceptions F) -> deg F x = 16) ->
+       (forall w : Z -> Z, tally (measured F w) F = demands (records 10 6) w) ->
+       False
+Closed under the global context
+
+PASS 122 explicit assumption audits
+Compiling CycleTest
+Compiling Cycle
+Closed under the global context
+Closed under the global context
+cycles_closed
+     : survey cycle_test = true
+Closed under the global context
+cycle_limits
+     : limited (3, [1; 2]) 2 && limited (3, [1]) 4 && limited (3, [2]) 4 =
+       true
+Closed under the global context
+at_end
+     : forall (L : Family) (D : row),
+       Regular 3 L ->
+       length L = 16 ->
+       (exists Y B C : list nat,
+          In Y L /\ In B (touch Y L) /\ In C (touch Y L) /\ Disjoint B C) ->
+       continues L D complete_cycle
+Closed under the global context
+cycle_split
+     : forall (F : Family) (x a b c d e f : nat),
+       Regular 4 F ->
+       length (Lx x F) = 16 ->
+       NoDup [a; b; c; d; e; f] ->
+       length (filter (memb a) (Lx x F)) = 5 ->
+       stored (Lx x F) [a; b; c; d; e; f] cycle -> splitb F x = true
+Closed under the global context
+five_cycle
+     : forall (F : Family) (x a b c d e f : nat),
+       Regular 4 F ->
+       length (Lx x F) = 16 ->
+       NoDup [a; b; c; d; e; f] ->
+       length (filter (memb a) (Lx x F)) = 5 ->
+       (forall T : list nat,
+        In T [[a; b; c]; [a; c; e]; [a; b; f]; [a; d; e]; [a; d; f]] ->
+        exists Y : list nat, In Y (Lx x F) /\ SetEq Y T) ->
+       splitb F x = true
+Closed under the global context
+PASS 5 explicit cycle audits
+PASS pair limit Coq accepted original and rejected mutation
+PASS distinct count Coq accepted original and rejected mutation
+PASS intersection test Coq accepted original and rejected mutation
+PASS recursive coqchk Cycle, libraries 306

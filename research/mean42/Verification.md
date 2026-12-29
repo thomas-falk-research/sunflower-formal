@@ -1,0 +1,63 @@
+# Verification at the five-pattern and whole-link checkpoints
+
+From the repository root on `research/mean42-global`, run
+
+```sh
+cd research/mean42
+sha256sum -c --quiet SHA256SUMS
+bash check.sh
+```
+
+The replay uses Coq 8.18.0 with OCaml 4.14.1, GNU Make, Bash and Python
+3.12.14. Python assertions must be enabled. The formal checks and archived
+candidate replays require only the Python standard library. Numerical
+rediscovery is optional. See the [root search](search/nine/README.md) and
+[profile refinement](search/range/README.md) for the separate commands.
+
+## Build record
+
+The work was checked in stages as commits landed. The unmodified baseline
+`7746a97d` was built from a clean checkout with its full `bash check.sh`.
+The extensions were rebuilt in another clean checkout advanced by fast
+forwards. Independent generation of the six degree-15 search batches
+started before their commit. Their sources were compared byte for byte
+with the committed versions before using the resulting objects. The new
+schedules were also regenerated independently in a temporary directory.
+The [object comparison](results/range-objects.csv) records identical SHA-256
+digests for 34 upstream modules, 127 baseline modules, 45 in `search/nine`
+and 35 for the last three schedules and profile enumeration. It excludes
+temporary assumption tests and the separately generated baseline refinements.
+
+The integrated command groups these steps and uses a common recursive check
+for the new roots. The measured times below are per run, with overlapping
+jobs, so they should not be added to estimate single-machine runtime.
+
+| Check | Wall time | Result |
+|---|---:|---|
+| [Baseline](results/range-baseline.txt) | 119m 28s | [401 libraries](results/range-baseline.log.gz), plus separate diagnostics and 306-library cycle check |
+| [Nine and Witnesses](results/nine-kernel.log.gz) | 52m 08s | 389 libraries including the five-pattern theorem and five positive controls |
+| [Ten, Witnesses and NamedDegrees](results/ten-kernel.log.gz) | 74m 10s | 418 libraries including all 45 modules in `search/nine` |
+
+All recursive checks use `coqchk -bytecode-compiler yes`. The compressed
+logs normalize build paths. The [build log](results/range-build.txt)
+records separate compilation stages. The arithmetic replay checks the raw
+tables, the 562 exceptional links, all six permutations of their triples,
+the marked component inequalities and the local row inequalities. See
+[the first two prices](results/range-full-replay.txt) and [the three
+additional prices](results/range-replay.txt).
+
+## Assumptions and countertests
+
+The [29 first audits](results/ten-assumptions.txt) and [21 further
+audits](results/range-assumptions.txt) were repeated in the clean build.
+Every statement was closed under the global context. Hypotheses visible
+in the statements still apply. In particular, the reductions to
+`GAtMost 4 68` retain both the mean obstruction and `IotaAtMost 4 27`.
+
+The compiler accepted each original and rejected each changed claim in
+[twelve tests](results/ten-mutations.txt) and [five further tests](results/range-assumptions.txt).
+These cover omitted cases, coincident and distinct replacement labels,
+the degree cutoff, missing or invalid completions, changed fees,
+thresholds, and the exact list of 20 profiles. The named model replays
+check row identities directly. No CP-SAT status, LP optimum, archive count
+or output of the C++ generator is an assumption of a family theorem.
