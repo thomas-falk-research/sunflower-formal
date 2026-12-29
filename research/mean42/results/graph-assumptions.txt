@@ -1,0 +1,287 @@
+MaskMark.stamp_map
+     : forall g h : nat -> nat,
+       (forall x : nat, g (h x) = x) ->
+       forall (f : nat -> bool) (T : list nat),
+       MaskMark.stamp (fun i : nat => f (g i)) (rowmask (rmap h T)) =
+       MaskMark.stamp f (rowmask T)
+Closed under the global context
+MaskMark.legal_dye
+     : forall (z : Labels) (u : N -> bool),
+       u 0%N = false ->
+       exists f : N -> bool,
+         In f (MaskMark.dyes (MaskMark.pigments z)) /\
+         f (za z) = u (za z) /\
+         f (zb z) = u (zb z) /\ f (zc z) = u (zc z) /\ f (zd z) = u (zd z)
+Closed under the global context
+MaskMark.lift_dye
+     : forall (z : Labels) (g : N -> N) (u : N -> bool),
+       Inj g ->
+       u 0%N = false ->
+       exists v : N -> bool,
+         v 0%N = false /\
+         v (g (za z)) = u (za z) /\
+         v (g (zb z)) = u (zb z) /\
+         v (g (zc z)) = u (zc z) /\ v (g (zd z)) = u (zd z)
+Closed under the global context
+MarkedGraph.edge_stamp
+     : forall (F : Family) (R : list nat) (x y a b : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R x y a b ->
+       MaskMark.stamp (splitb F) (pigment F R b) =
+       existsb (splitb F)
+         (Anchored.others (Identities.completions F x y) a b)
+Closed under the global context
+MarkedGraph.marked_readback
+     : forall (F : Family) (R : list nat) (x y a b : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R x y a b ->
+       let G := Identities.completions F x y in
+       exists (K : list N) (f g : nat -> nat),
+         In K PairTypes.pair_types /\
+         Anchored.description K = GraphFlags.report G a b /\
+         (forall v : nat, g (f v) = v) /\
+         (forall v : nat, f (g v) = v) /\
+         f a = 0%nat /\
+         f b = 1%nat /\
+         key (rmapF f G) = K /\
+         MaskMark.stamp (splitb F) (pigment F R b) =
+         existsb (fun i : nat => splitb F (g i))
+           (Anchored.others (fam K) 0 1) /\
+         MaskMark.stamp (splitb F) (pigment F R a) =
+         existsb (fun i : nat => splitb F (g i))
+           (Anchored.others (fam K) 1 0)
+Closed under the global context
+StampCheck.cert_rows
+     : StampDefs.table_ok labels tuples = true
+Closed under the global context
+StampBlocks.cert_blocks
+     : forallb StampDefs.audit_quotes catalogue = true
+Closed under the global context
+StampAudit.audited15
+     : forallb (StampAudit.audit_slots false) RepData.reps15 = true
+Closed under the global context
+StampAudit.audited16
+     : forallb (StampAudit.audit_slots true) RepData.reps16 = true
+Closed under the global context
+StampBook.ext_account_split
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       in_band F ->
+       In x (points F) ->
+       splitb F x = true ->
+       1092 * (deg F x - 14) - 12 <= StampBook.ext_account F x
+Closed under the global context
+StampCost.cost_from_reps
+     : forall (high : bool) (degree : nat) (book reps : list (list N))
+         (C : list (nat * list nat)) (F : Family)
+         (x : nat),
+       RepCover.verify_maps degree reps book C = true ->
+       forallb (StampAudit.audit_slots high) reps = true ->
+       Regular 4 F ->
+       length (starF x F) = degree ->
+       covers15 (Lx x F) book ->
+       tally (fun R : list nat => StampOrder.local_fee high F R x)
+         (starF x F) <= StampAudit.slot_limit high
+Closed under the global context
+StampRows.star_total
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       tally (StampBook.ext_account F) (points F) <= 0 * mass (full_rows F)
+Closed under the global context
+StampBound.whole15
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       In x (points F) ->
+       length (starF x F) = 15%nat ->
+       splitb F x = false ->
+       tally (fun R : list nat => StampOrder.local_fee false F R x)
+         (starF x F) <= 1266
+Closed under the global context
+StampBound.whole16
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       In x (points F) ->
+       length (starF x F) = 16%nat ->
+       splitb F x = false ->
+       tally (fun R : list nat => StampOrder.local_fee true F R x)
+         (starF x F) <= 168
+Closed under the global context
+StampBound.replacement_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       1092 * (4 * mass F - 14 * mass (points F)) - 12 * mass (points F) <=
+       tally (StampBound.losses11 F) (exceptions F)
+Closed under the global context
+graph_budget
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       728 * mass F - 2550 * mass (points F) <= 391 * mass (exceptions F)
+Closed under the global context
+graph_score
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       25992 <= score 2341 2340 2346 2340 (exceptional_hist F)
+Closed under the global context
+twelve_exceptions
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> 12 <= mass (exceptions F)
+Closed under the global context
+mean_with_eleven
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (exceptions F) <= 11 -> total_meetings F <= 42 * mass F
+Closed under the global context
+graph_profiles
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       12 <= mass (exceptions F) <= 18 /\
+       In (profile F) (residual (mass (exceptions F)))
+Closed under the global context
+eleven_slice
+     : length (survivors 11) = 121%nat /\ residual 11 = []
+Closed under the global context
+graph_reduction
+     : mean42_at69 <-> (forall F : Family, ~ graph_frontier F)
+Closed under the global context
+conditional_graph68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Family, ~ graph_frontier F) -> IotaRate.GAtMost 4 68
+Closed under the global context
+Twelve.compare_mean
+     : Expected.unresolved graph_frontier
+Closed under the global context
+Twelve.compare_bound
+     : Expected.conditional graph_frontier
+Closed under the global context
+StampTests.block_positive
+     : StampTests.bill8 = StampDefs.target_block 8
+Closed under the global context
+StampTests.fees_positive
+     : (StampTests.paid15, StampTests.paid16) = (1266, 168)
+Closed under the global context
+StampTests.shared_positive
+     : (StampTests.test_row StampTests.blank,
+        StampTests.test_row StampTests.marked) = (
+       -2335, -1370)
+Closed under the global context
+StampTests.shared_negative
+     : StampTests.inconsistent = 3
+Closed under the global context
+Reach.reach_inside
+     : forall (D : list (list nat)) (A : list nat),
+       In A D -> incl (Reach.reach D A) (points D)
+Closed under the global context
+LowMarkCheck.cert_rows
+     : LowMarkDefs.table_ok labels tuples = true
+Closed under the global context
+LowMarkBlocks.cert_blocks
+     : forallb LowMarkDefs.audit_quotes catalogue = true
+Closed under the global context
+LowMarkAudit.audited15
+     : forallb (LowMarkAudit.audit_slots false) RepData.reps15 = true
+Closed under the global context
+LowMarkAudit.audited16
+     : forallb (LowMarkAudit.audit_slots true) RepData.reps16 = true
+Closed under the global context
+LowMarkBook.ext_account_split
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       in_band F ->
+       In x (points F) ->
+       splitb F x = true ->
+       1200 * (deg F x - 14) - 12 <= LowMarkBook.ext_account F x
+Closed under the global context
+LowMarkCost.cost_from_reps
+     : forall (high : bool) (degree : nat) (book reps : list (list N))
+         (C : list (nat * list nat)) (F : Family)
+         (x : nat),
+       RepCover.verify_maps degree reps book C = true ->
+       forallb (LowMarkAudit.audit_slots high) reps = true ->
+       Regular 4 F ->
+       length (starF x F) = degree ->
+       covers15 (Lx x F) book ->
+       tally (fun R : list nat => LowMarkOrder.local_fee high F R x)
+         (starF x F) <= LowMarkAudit.slot_limit high
+Closed under the global context
+LowMarkRows.star_total
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       tally (LowMarkBook.ext_account F) (points F) <= 0 * mass (full_rows F)
+Closed under the global context
+LowMarkBound.whole15
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       In x (points F) ->
+       length (starF x F) = 15%nat ->
+       splitb F x = false ->
+       tally (fun R : list nat => LowMarkOrder.local_fee false F R x)
+         (starF x F) <= 1211
+Closed under the global context
+LowMarkBound.whole16
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       In x (points F) ->
+       length (starF x F) = 16%nat ->
+       splitb F x = false ->
+       tally (fun R : list nat => LowMarkOrder.local_fee true F R x)
+         (starF x F) <= 0
+Closed under the global context
+LowMarkBound.replacement_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       1200 * (4 * mass F - 14 * mass (points F)) - 12 * mass (points F) <=
+       tally (LowMarkBound.losses11 F) (exceptions F)
+Closed under the global context
+low_score
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       28584 <= score 1388 2788 2399 2388 (exceptional_hist F)
+Closed under the global context
+marked_profiles
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       12 <= mass (exceptions F) <= 18 /\
+       In (profile F) (left_after_marks (mass (exceptions F)))
+Closed under the global context
+next_slices
+     : (length (residual 12), length (left_after_marks 12)) =
+       (281%nat, 184%nat) /\
+       (length (residual 13), length (left_after_marks 13)) =
+       (304%nat, 295%nat)
+Closed under the global context
+marked_reduction
+     : mean42_at69 <-> (forall F : Family, ~ marked_frontier F)
+Closed under the global context
+conditional_marked68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Family, ~ marked_frontier F) -> IotaRate.GAtMost 4 68
+Closed under the global context
+compare_mean
+     : Expected.unresolved marked_frontier
+Closed under the global context
+compare_bound
+     : Expected.conditional marked_frontier
+Closed under the global context

@@ -22,7 +22,13 @@ def main():
     path=base/'results/eleven-objects.log'
     lines=path.read_text().splitlines()
     actual={'generated/'+name:digest for digest,name in (s.split() for s in lines)}
-    assert len(lines)==len(actual)==143
+    assert len(lines)==len(actual)
+    if len(lines)==171:
+        # The later marked-graph build emits 28 more objects. This
+        # historical comparison still checks the original 349 digests.
+        assert len(actual)==171
+        actual={k:v for k,v in actual.items() if k in expected}
+    assert len(actual)==143
     for p in expected:
         if not p.startswith('generated/'):
             actual[p]=hashlib.sha256((root/p).read_bytes()).hexdigest()

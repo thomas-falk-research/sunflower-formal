@@ -1,0 +1,3 @@
+graph-probes.jsonl [('RELAXATION_UNKNOWN', 121)] {'total_seconds': 3145.259, 'maxrss_KiB': 1279448}
+graph-cuts.jsonl [('INFEASIBLE', 121)] {'total_seconds': 52.519, 'maxrss_KiB': 1075720}
+PASS matching base models, complete named profile coverage and input hashes

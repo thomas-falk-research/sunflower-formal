@@ -1,0 +1,3 @@
+PASS degree 15 original links 562 histograms 6 REJECT missing zeros
+PASS degree 16 original links 51 histograms 3 REJECT missing zeros
+REJECT C4 to P5 substitution at unchanged codegree

@@ -1,0 +1,15 @@
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0
+4e399130cf588f8a61a63291ae5a14f5a178a9ff73950ddf40d43a9225865b0a search/graph/stamp.json
+6274c9c18a7f48ec22dd1f67f0625a13c28401dcf36e9b356520b6513514c77c search/graph/low.json
+6c77e95db18546f042879e594866eb76713a0df675445ed385885e212dddc279 search/zero/RepData.v
+8a4d865f7f1d132e5ddd3177fb4c6fee02d9b0091d66013fde9bf6452ad6c890 proof/TripleCensus.v
+distinct constraints split 31345
+distinct constraints 15 5184
+distinct constraints 16 876
+distinct row constraints 50200
+matrix (89432, 7531)
+PASS integer scale 1092 offset -6 losses [2341, 2340, 2346, 2340] tight 2535
+PASS integer scale 1200 offset -6 losses [1388, 2788, 2399, 2388] tight 3238
+continuous uniform Optimization terminated successfully. (HiGHS Status 7: Optimal) 2.153846153846154
+continuous low Optimization terminated successfully. (HiGHS Status 7: Optimal) 21.5
+seconds 50.485 maxrss KiB 340260
