@@ -58,4 +58,4 @@ python3 search/named/assumptions.py
 python3 search/eight/check_cycle.py
 
 # Degree-16 root classification, degree-15 catalogue and both exclusions.
-bash search/nine/check.sh
+bash search/nine/check.sh --with-range

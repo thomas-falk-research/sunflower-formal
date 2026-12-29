@@ -1,0 +1,89 @@
+"""Rebuild all price instances in a temporary directory. Run from research/mean42."""
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+from tempfile import TemporaryDirectory
+import csv
+import subprocess
+from instantiate import HERE,NINE,NAMES,PARTS,instance
+import audit
+
+if not __debug__:
+    raise RuntimeError('enable assertions')
+
+BASE=HERE.parents[1]
+FLAGS=['-Q',str(BASE/'proof'),'','-Q',str(NINE),'','-Q',str(BASE.parents[1]/'coq'),'Sunflower']
+GENERATED=['Mix'+n+p for n in NAMES for p in PARTS]
+LOCAL=GENERATED+['Remaining','Range']
+
+def emit(folder):
+    for name in NAMES:instance(name,folder)
+    for name in ('Remaining.v','Range.v'):
+        (folder/name).write_bytes((HERE/name).read_bytes())
+
+def build(folder):
+    def compile_one(m):
+        print('Compiling',m,flush=True)
+        subprocess.run(['coqc',*FLAGS,m+'.v'],cwd=folder,check=True)
+    def schedule(name):
+        for p in PARTS:
+            compile_one('Mix'+name+p)
+    compile_one('Remaining')
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(schedule,NAMES))
+    compile_one('Range')
+
+def statements(folder):
+    names=['Mix'+n+p+'.'+k for n in NAMES for p,k in
+           [('Check','cert_rows'),('Blocks','cert_blocks'),('Cost','cost_from_book'),('Bound','star_bound')]]
+    names+=['membership','twenty_left','mix_test','profile_limits','ten_profiles',
+            'ten_mixed','mean_outside','range_reduction','conditional_range68']
+    def compile_body(body):
+        path=folder/'VerifyRange.v'
+        path.write_text('Require Import Ten Remaining Range. Import ListNotations. Local Open Scope Z_scope.\n'+body)
+        return subprocess.run(['coqc',*FLAGS,path.name],cwd=folder,capture_output=True,text=True)
+    res=compile_body(''.join(f'Check {n}. Print Assumptions {n}.\n' for n in names))
+    assert not res.returncode and not res.stderr,res.stderr
+    assert 'Axioms:' not in res.stdout and res.stdout.count('Closed under the global context')==len(names)
+    print(res.stdout.strip())
+    print('PASS',len(names),'additional closed statements',flush=True)
+    with (BASE/'results/range-ten.csv').open() as f:
+        data=list(csv.reader(f))[1:]
+    assert len(data)==20 and all(len(row)==8 for row in data)
+    pairs=['(('+','.join(row[:4])+'),('+','.join(row[4:])+'))' for row in data]
+    def literal(p):return '['+';'.join(p)+']'
+    cases=[
+        ('profile list','remaining10='+literal(pairs),'remaining10='+literal(pairs[:-1])),
+        ('profile count','length remaining10=20%nat','length remaining10=19%nat'),
+        ('threshold equality','score 960 1680 1500 1200 (0,0,8,2)=14400',
+                              'score 960 1680 1500 1200 (0,0,8,2)=14401'),
+        ('second schedule','MixBBound.loss10 15=990','MixBBound.loss10 15=991'),
+        ('third schedule','MixCBound.loss10 14=1540','MixCBound.loss10 14=1539')]
+    for label,good,bad in cases:
+        for claim in [good,bad]:
+            t=compile_body(f'Example test : {claim}. Proof. vm_compute. reflexivity. Qed.\n')
+            if claim==good:
+                assert not t.returncode and not t.stderr,t.stderr
+            else:
+                assert t.returncode and 'Unable to unify' in t.stderr,t.stderr
+        print('PASS original, REJECT mutation',label,flush=True)
+
+def verify(log):
+    audit.verify(log)
+    checked={line.removeprefix('Checking library: ') for line in log.read_text().splitlines()
+             if line.startswith('Checking library: ')}
+    assert set(LOCAL)<=checked,sorted(set(LOCAL)-checked)
+    print('PASS',len(LOCAL),'extra modules in same recursive run')
+
+def kernel(folder,log):
+    with log.open('w') as f:
+        subprocess.run(['coqchk','-bytecode-compiler','yes',*FLAGS,'Range','Witnesses','NamedDegrees'],
+                       cwd=folder,stdout=f,stderr=subprocess.STDOUT,check=True)
+    verify(log)
+
+if __name__=='__main__':
+    with TemporaryDirectory() as tmp:
+        folder=Path(tmp)
+        emit(folder)
+        build(folder)
+        statements(folder)
+        kernel(folder,folder/'kernel.log')

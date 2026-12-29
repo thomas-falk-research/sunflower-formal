@@ -10,5 +10,14 @@ bash search/nine/roots.sh
 bash search/nine/prices.sh
 bash search/nine/fees.sh
 bash search/nine/finish.sh
-python3 search/nine/audit.py
+if [[ ${1:-} == --with-range ]]; then
+    # The combined recursive invocation covers all three earlier roots as
+    # well as the three new schedules. Both module inventories are checked.
+    python3 search/nine/audit.py --assumptions-only
+    python3 search/range/check.py
+    python3 search/range/ledger.py | cmp - results/range-counts.txt
+    python3 search/range/review.py | cmp - results/range-replay.txt
+else
+    python3 search/nine/audit.py
+fi
 bash search/nine/replay.sh

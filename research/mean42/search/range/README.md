@@ -37,3 +37,40 @@ The finite list uses the identity that the total degree deficit below
 10 and 8. Eliminating the last exceptional count and the last two split
 counts leaves five integer indices. No optimality or feasibility claim
 about an individual profile follows from list membership.
+
+## End-to-end result
+
+`Range.profile_limits` proves all three inequalities in the table from
+regularity of a family of four-sets, 69 rows, 18 support points and
+degrees between 13 and 16. It places no restriction on the number of
+exceptions or the number of ordered meetings. `Range.ten_profiles`
+therefore removes the extra premise of `Remaining.membership`.
+`Range.ten_mixed` shows that when there are ten exceptional points, none
+has degree 13 and at least one has each of degrees 15 and 16.
+
+| Number of exceptions | Previous profile pairs | Removed by A | Further by B | Further by C | Left |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 387 | 351 | 10 | 6 | 20 |
+| 11 | 373 | 197 | 1 | 19 | 156 |
+| 12 | 349 | 28 | 0 | 4 | 317 |
+
+No higher count changes. This removes 616 pairs from 2,069, leaving
+1,453. [The complete ledger](../../results/range-coverage.json) retains
+the previous cap on all-exceptional rows and gives all three signed
+margins. A negative margin suffices for exclusion. See also the
+[616 excluded pairs](../../results/range-excluded.csv) and
+[20 remaining pairs at ten](../../results/range-ten.csv). These counts
+are for pairs of histograms. A surviving pair need not be realizable.
+
+`Range.range_reduction` gives an equivalence between `mean42_at69` and
+the absence of a family satisfying `range_frontier`. This includes the
+earlier obligations outside the band. The separate assumption
+`IotaAtMost 4 27` remains explicit in `Range.conditional_range68`.
+
+Run `bash check.sh` from `research/mean42` for the full replay. With the
+prior Coq dependencies already built, `python3 search/range/check.py`
+rebuilds the three schedules in a temporary directory using the proof
+templates under `search/nine`. It checks the statement assumptions, the
+exact contents of the 20-row CSV and deliberate mutations. A single
+recursive kernel run covers all 35 additional modules and the prior
+45 modules in `search/nine`. It verifies both module inventories.

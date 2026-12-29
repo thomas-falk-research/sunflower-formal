@@ -138,17 +138,17 @@ the earlier bounds. The nine-exception exclusion removes the remaining
 229 of the 387 pairs get tighter limits on r. The two coverage files
 `results/nine-coverage.json` and `results/ten-coverage.json` keep all
 4,529 original pairs and their running limits. A nonnegative limit is a
-necessary condition only. The final 2,069 pairs include every count from
+necessary condition only. At this stage 2,069 pairs include every count from
 ten through eighteen. The file `results/ten-excluded.csv` lists the new
-exclusions individually. Run `python3 search/nine/corrupt.py` to check
+exclusions individually. [Three further inequalities](../range/README.md) reduce this to 1,453. Run `python3 search/nine/corrupt.py` to check
 twelve original and mutated claims in the same compiler.
 
 ## Reproduction and follow-up searches
 
-The main `bash check.sh` calls `bash search/nine/check.sh` once the
+The main `bash check.sh` calls `bash search/nine/check.sh --with-range` once the
 baseline dependencies are ready. It rebuilds the tables and proof modules,
 checks the statements and assumptions, and runs a recursive kernel check
-on `Ten Witnesses NamedDegrees`. The audit checks that the union of their
+on `Range Witnesses NamedDegrees`, including `Ten`. The standalone run without `--with-range` checks `Ten Witnesses NamedDegrees`. The audit checks that the union of their
 dependencies covers every Coq file here. `bash search/nine/replay.sh`
 reruns the independent arithmetic, candidate checks, traversal and mutations.
 
