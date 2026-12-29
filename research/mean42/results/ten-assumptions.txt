@@ -1,0 +1,506 @@
+FivePatterns.roots16
+     : forall (F : Sunflower.Family) (R : list nat) (x a b c : nat),
+       Core.Regular 4 F ->
+       List.In R F ->
+       Frame.Frame R x a b c ->
+       SplitLinks.splitb F x = false ->
+       Energy.deg F x =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       Shape.five (Atlas.pigment F R a) (Atlas.pigment F R b)
+         (Atlas.pigment F R c) (Frame.pair F R x a)
+         (Frame.pair F R x b) (Frame.pair F R x c) = true
+Closed under the global context
+Witnesses.realizes33
+     : Core.Regular 4 (CensusGen.fam Witnesses.masks33) /\
+       List.In (0 :: 1 :: 2 :: 3 :: nil)%list
+         (CensusGen.fam Witnesses.masks33) /\
+       Energy.deg (CensusGen.fam Witnesses.masks33) 0 =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)))) /\
+       SplitLinks.splitb (CensusGen.fam Witnesses.masks33) 0 = false /\
+       Names3.read3 (CensusGen.fam Witnesses.masks33)
+         (0 :: 1 :: 2 :: 3 :: nil) 0 1 2 3 =
+       {|
+         Tasks.ra := 1;
+         Tasks.rb := 0;
+         Tasks.rc := 0;
+         Tasks.pa := 0;
+         Tasks.pb := 3;
+         Tasks.pc := 3
+       |} /\
+       Tasks.inspect_root
+         {|
+           Tasks.ra := 1;
+           Tasks.rb := 0;
+           Tasks.rc := 0;
+           Tasks.pa := 0;
+           Tasks.pb := 3;
+           Tasks.pc := 3
+         |} = false
+Closed under the global context
+Witnesses.realizes35
+     : Core.Regular 4 (CensusGen.fam Witnesses.masks35) /\
+       List.In (0 :: 1 :: 2 :: 3 :: nil)%list
+         (CensusGen.fam Witnesses.masks35) /\
+       Energy.deg (CensusGen.fam Witnesses.masks35) 0 =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)))) /\
+       SplitLinks.splitb (CensusGen.fam Witnesses.masks35) 0 = false /\
+       Names3.read3 (CensusGen.fam Witnesses.masks35)
+         (0 :: 1 :: 2 :: 3 :: nil) 0 1 2 3 =
+       {|
+         Tasks.ra := 1;
+         Tasks.rb := 0;
+         Tasks.rc := 0;
+         Tasks.pa := 1;
+         Tasks.pb := 3;
+         Tasks.pc := 3
+       |} /\
+       Tasks.inspect_root
+         {|
+           Tasks.ra := 1;
+           Tasks.rb := 0;
+           Tasks.rc := 0;
+           Tasks.pa := 1;
+           Tasks.pb := 3;
+           Tasks.pc := 3
+         |} = false
+Closed under the global context
+Witnesses.realizes65
+     : Core.Regular 4 (CensusGen.fam Witnesses.masks65) /\
+       List.In (0 :: 1 :: 2 :: 3 :: nil)%list
+         (CensusGen.fam Witnesses.masks65) /\
+       Energy.deg (CensusGen.fam Witnesses.masks65) 0 =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)))) /\
+       SplitLinks.splitb (CensusGen.fam Witnesses.masks65) 0 = false /\
+       Names3.read3 (CensusGen.fam Witnesses.masks65)
+         (0 :: 1 :: 2 :: 3 :: nil) 0 1 2 3 =
+       {|
+         Tasks.ra := 1;
+         Tasks.rb := 1;
+         Tasks.rc := 1;
+         Tasks.pa := 3;
+         Tasks.pb := 3;
+         Tasks.pc := 3
+       |} /\
+       Tasks.inspect_root
+         {|
+           Tasks.ra := 1;
+           Tasks.rb := 1;
+           Tasks.rc := 1;
+           Tasks.pa := 3;
+           Tasks.pb := 3;
+           Tasks.pc := 3
+         |} = false
+Closed under the global context
+Witnesses.realizes70
+     : Core.Regular 4 (CensusGen.fam Witnesses.masks70) /\
+       List.In (0 :: 1 :: 2 :: 3 :: nil)%list
+         (CensusGen.fam Witnesses.masks70) /\
+       Energy.deg (CensusGen.fam Witnesses.masks70) 0 =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)))) /\
+       SplitLinks.splitb (CensusGen.fam Witnesses.masks70) 0 = false /\
+       Names3.read3 (CensusGen.fam Witnesses.masks70)
+         (0 :: 1 :: 2 :: 3 :: nil) 0 1 2 3 =
+       {|
+         Tasks.ra := 1;
+         Tasks.rb := 1;
+         Tasks.rc := 2;
+         Tasks.pa := 1;
+         Tasks.pb := 1;
+         Tasks.pc := 2
+       |} /\
+       Tasks.inspect_root
+         {|
+           Tasks.ra := 1;
+           Tasks.rb := 1;
+           Tasks.rc := 2;
+           Tasks.pa := 1;
+           Tasks.pb := 1;
+           Tasks.pc := 2
+         |} = false
+Closed under the global context
+Witnesses.realizes71
+     : Core.Regular 4 (CensusGen.fam Witnesses.masks71) /\
+       List.In (0 :: 1 :: 2 :: 3 :: nil)%list
+         (CensusGen.fam Witnesses.masks71) /\
+       Energy.deg (CensusGen.fam Witnesses.masks71) 0 =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)))) /\
+       SplitLinks.splitb (CensusGen.fam Witnesses.masks71) 0 = false /\
+       Names3.read3 (CensusGen.fam Witnesses.masks71)
+         (0 :: 1 :: 2 :: 3 :: nil) 0 1 2 3 =
+       {|
+         Tasks.ra := 1;
+         Tasks.rb := 1;
+         Tasks.rc := 2;
+         Tasks.pa := 1;
+         Tasks.pb := 1;
+         Tasks.pc := 3
+       |} /\
+       Tasks.inspect_root
+         {|
+           Tasks.ra := 1;
+           Tasks.rb := 1;
+           Tasks.rc := 2;
+           Tasks.pa := 1;
+           Tasks.pb := 1;
+           Tasks.pc := 3
+         |} = false
+Closed under the global context
+Nine.tri_bound
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       BinInt.Z.le
+         (BinInt.Z.add
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO
+                              (BinNums.xI
+                                 (BinNums.xO (BinNums.xI BinNums.xH))))))))
+               (BinInt.Z.sub
+                  (BinInt.Z.mul
+                     (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+                     (WeightedRoot.mass F))
+                  (BinInt.Z.mul
+                     (BinNums.Zpos
+                        (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))
+                     (WeightedRoot.mass (LinkLP.points F)))))
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH))))))
+               (WeightedRoot.mass (Six.full_rows F))))
+         (WeightedRoot.tally (Nine.losses F) (Across.exceptions F))
+Closed under the global context
+Nine.nine_bound
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       BinInt.Z.le
+         (BinInt.Z.add
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO
+                              (BinNums.xI
+                                 (BinNums.xO (BinNums.xI BinNums.xH))))))))
+               (BinInt.Z.sub
+                  (BinInt.Z.mul
+                     (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+                     (WeightedRoot.mass F))
+                  (BinInt.Z.mul
+                     (BinNums.Zpos
+                        (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))
+                     (WeightedRoot.mass (LinkLP.points F)))))
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH))))))
+               (WeightedRoot.mass (Six.full_rows F))))
+         (BinInt.Z.mul
+            (BinNums.Zpos
+               (BinNums.xI
+                  (BinNums.xO
+                     (BinNums.xI
+                        (BinNums.xO
+                           (BinNums.xO
+                              (BinNums.xI
+                                 (BinNums.xI
+                                    (BinNums.xO (BinNums.xO BinNums.xH))))))))))
+            (WeightedRoot.mass (Across.exceptions F)))
+Closed under the global context
+Nine.at_least_nine
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       WeightedRoot.mass (LinkLP.points F) =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       BinInt.Z.le
+         (BinNums.Zpos (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH))))
+         (WeightedRoot.mass (Across.exceptions F))
+Closed under the global context
+Nine.no_eight
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       WeightedRoot.mass (LinkLP.points F) =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       WeightedRoot.mass (Across.exceptions F) =
+       BinNums.Zpos (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH))) ->
+       False
+Closed under the global context
+Nine.nine_full_limit
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       WeightedRoot.mass (LinkLP.points F) =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       WeightedRoot.mass (Across.exceptions F) =
+       BinNums.Zpos (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH))) ->
+       BinInt.Z.le (WeightedRoot.mass (Six.full_rows F))
+         (BinNums.Zpos (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))))
+Closed under the global context
+Nine.mean_with_eight
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       BinInt.Z.le (WeightedRoot.mass (Across.exceptions F))
+         (BinNums.Zpos (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       BinInt.Z.le (Parity.total_meetings F)
+         (BinInt.Z.mul
+            (BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))))))
+            (WeightedRoot.mass F))
+Closed under the global context
+Nine.nine_reduction
+     : Parity.mean42_at69 <->
+       (forall F : Sunflower.Family, ~ Nine.nine_frontier F)
+Closed under the global context
+Nine.conditional_nine68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Sunflower.Family, ~ Nine.nine_frontier F) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
+Neighbours16.no_codegree_three
+     : forall (F : Sunflower.Family) (x y : nat),
+       Core.Regular 4 F ->
+       x <> y ->
+       SplitLinks.splitb F x = false ->
+       Energy.deg F x =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       Identities.qxy F x y <> BinNums.Zpos (BinNums.xI BinNums.xH)
+Closed under the global context
+Catalogue15.catalogue15
+     : forall (F : Sunflower.Family) (x : nat),
+       Core.Regular 4 F ->
+       List.In x (LinkLP.points F) ->
+       length (Weights.starF x F) = 15 ->
+       SplitLinks.splitb F x = false ->
+       ~ ~ Census15.covers15 (Weights.Lx x F) Leaves15.leaves15
+Closed under the global context
+StarCost.cost_from_book
+     : forall (F : Sunflower.Family) (x : nat),
+       Core.Regular 4 F ->
+       length (Weights.starF x F) = 15 ->
+       Census15.covers15 (Weights.Lx x F) Leaves15.leaves15 ->
+       BinInt.Z.le
+         (WeightedRoot.tally (fun R : list nat => StarOrder.local15 F R x)
+            (Weights.starF x F))
+         (BinNums.Zpos
+            (BinNums.xO
+               (BinNums.xO
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xI
+                           (BinNums.xO
+                              (BinNums.xI
+                                 (BinNums.xO (BinNums.xI BinNums.xH))))))))))
+Closed under the global context
+Ten.bound15
+     : forall (F : Sunflower.Family) (x : nat),
+       Core.Regular 4 F ->
+       List.In x (LinkLP.points F) ->
+       length (Weights.starF x F) = 15 ->
+       SplitLinks.splitb F x = false ->
+       BinInt.Z.le
+         (WeightedRoot.tally (fun R : list nat => StarOrder.local15 F R x)
+            (Weights.starF x F))
+         (BinNums.Zpos
+            (BinNums.xO
+               (BinNums.xO
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xI
+                           (BinNums.xO
+                              (BinNums.xI
+                                 (BinNums.xO (BinNums.xI BinNums.xH))))))))))
+Closed under the global context
+Ten.star_bound
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       BinInt.Z.le
+         (BinInt.Z.add
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO
+                              (BinNums.xO
+                                 (BinNums.xO
+                                    (BinNums.xO
+                                       (BinNums.xO (BinNums.xO BinNums.xH))))))))))
+               (BinInt.Z.sub
+                  (BinInt.Z.mul
+                     (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+                     (WeightedRoot.mass F))
+                  (BinInt.Z.mul
+                     (BinNums.Zpos
+                        (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))
+                     (WeightedRoot.mass (LinkLP.points F)))))
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)))))))
+               (WeightedRoot.mass (Six.full_rows F))))
+         (WeightedRoot.tally (Ten.losses10 F) (Across.exceptions F))
+Closed under the global context
+Ten.ten_bound
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       BinInt.Z.le
+         (BinInt.Z.add
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO
+                              (BinNums.xO
+                                 (BinNums.xO
+                                    (BinNums.xO
+                                       (BinNums.xO (BinNums.xO BinNums.xH))))))))))
+               (BinInt.Z.sub
+                  (BinInt.Z.mul
+                     (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+                     (WeightedRoot.mass F))
+                  (BinInt.Z.mul
+                     (BinNums.Zpos
+                        (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))
+                     (WeightedRoot.mass (LinkLP.points F)))))
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)))))))
+               (WeightedRoot.mass (Six.full_rows F))))
+         (BinInt.Z.mul
+            (BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xI
+                              (BinNums.xO
+                                 (BinNums.xI
+                                    (BinNums.xO
+                                       (BinNums.xI (BinNums.xO BinNums.xH)))))))))))
+            (WeightedRoot.mass (Across.exceptions F)))
+Closed under the global context
+Ten.at_least_ten
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       WeightedRoot.mass (LinkLP.points F) =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       BinInt.Z.le
+         (BinNums.Zpos (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))))
+         (WeightedRoot.mass (Across.exceptions F))
+Closed under the global context
+Ten.no_nine
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       WeightedRoot.mass (LinkLP.points F) =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       WeightedRoot.mass (Across.exceptions F) =
+       BinNums.Zpos (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH))) ->
+       False
+Closed under the global context
+Ten.ten_full_limit
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       WeightedRoot.mass (LinkLP.points F) =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       WeightedRoot.mass (Across.exceptions F) =
+       BinNums.Zpos (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))) ->
+       BinInt.Z.le (WeightedRoot.mass (Six.full_rows F))
+         (BinNums.Zpos
+            (BinNums.xO (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH)))))
+Closed under the global context
+Ten.mean_with_nine
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       BinInt.Z.le (WeightedRoot.mass (Across.exceptions F))
+         (BinNums.Zpos (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       BinInt.Z.le (Parity.total_meetings F)
+         (BinInt.Z.mul
+            (BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))))))
+            (WeightedRoot.mass F))
+Closed under the global context
+Ten.ten_reduction
+     : Parity.mean42_at69 <->
+       (forall F : Sunflower.Family, ~ Ten.ten_frontier F)
+Closed under the global context
+Ten.conditional_ten68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Sunflower.Family, ~ Ten.ten_frontier F) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
+NamedDegrees.degree15_profiles
+     : forall (F : Sunflower.Family) (x : nat),
+       Core.Regular 4 F ->
+       List.In x (LinkLP.points F) ->
+       Energy.deg F x =
+       BinNums.Zpos (BinNums.xI (BinNums.xI (BinNums.xI BinNums.xH))) ->
+       SplitLinks.splitb F x = false ->
+       List.In (Hist15.counts15 (Weights.Lx x F)) Hist15.lists15
+Closed under the global context
+NamedDegrees.zero_budget
+     : forall (F : Sunflower.Family) (x : nat),
+       List.In x (LinkLP.points F) ->
+       NamedDegrees.zero_count F x + length (LinkLP.points (Weights.Lx x F)) +
+       1 = length (LinkLP.points F)
+Closed under the global context
+NamedDegrees.zeros15
+     : forall (F : Sunflower.Family) (x : nat),
+       Core.Regular 4 F ->
+       WeightedRoot.mass (LinkLP.points F) =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       List.In x (LinkLP.points F) ->
+       Energy.deg F x =
+       BinNums.Zpos (BinNums.xI (BinNums.xI (BinNums.xI BinNums.xH))) ->
+       SplitLinks.splitb F x = false ->
+       List.In (NamedDegrees.zero_count F x) (4 :: 5 :: 7 :: nil)
+Closed under the global context
+PASS 29 closed statements

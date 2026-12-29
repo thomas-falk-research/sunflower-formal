@@ -142,3 +142,23 @@ necessary condition only. The final 2,069 pairs include every count from
 ten through eighteen. The file `results/ten-excluded.csv` lists the new
 exclusions individually. Run `python3 search/nine/corrupt.py` to check
 twelve original and mutated claims in the same compiler.
+
+## Reproduction and follow-up searches
+
+The main `bash check.sh` calls `bash search/nine/check.sh` once the
+baseline dependencies are ready. It rebuilds the tables and proof modules,
+checks the statements and assumptions, and runs a recursive kernel check
+on `Ten Witnesses NamedDegrees`. The audit checks that the union of their
+dependencies covers every Coq file here. `bash search/nine/replay.sh`
+reruns the independent arithmetic, candidate checks, traversal and mutations.
+
+`python3 search/nine/check_named10.py` checks the four additional run
+records. With OR-Tools 9.15.6755, `python3 search/nine/ten_search.py`
+rebuilds their model hashes, and the optional `--search` flag starts fresh
+time-limited searches. The model keeps all 3,060 labelled rows, the
+threshold M ≥ 2,899 and the earlier constraints. It also imposes the new
+bound, the six degree-15 lists including zeros, and the degree-16 exclusion
+of codegree three. With nine exceptions the relaxation was infeasible
+after the proved bound. Ten exceptions, mixed ten, and unrestricted count
+all timed out with UNKNOWN and no assignment to review. None of these
+three runs changes the coverage.
