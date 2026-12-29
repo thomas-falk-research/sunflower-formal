@@ -60,3 +60,18 @@ The two optional SciPy steps of discovery, continuous optimization followed
 by integer feasibility, run with `python3 search/nine/find.py`. Only the
 integer vector matters for the proof. The catalogue of root extensions, the
 component audit and the row audit all use checked VM casts.
+
+## Named threshold searches
+
+`python3 search/nine/verify_runs.py` independently reconstructs all the saved
+assignments, including named pair and triple completions, exception flags,
+the objective, all sunflowers and the extra root cuts. With OR-Tools,
+`python3 search/nine/named_run.py` also checks the model hashes. Add
+`--search` for fresh time-limited runs under the rerun prefix.
+
+All four searches use threshold 2899. The eight-exception relaxation is
+infeasible after installing the proved inequality. Runs at nine, mixed
+nine and unrestricted count each ended UNKNOWN. Their six intermediate
+assignments all have actual exceptional set of size 18 and thousands of
+sunflowers. The independent checks reject all six. No solver result
+is used in the formal exclusion.

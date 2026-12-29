@@ -14,7 +14,7 @@ from fit import cat, labels, E, R, product, signature, np, scipy, milp, Bounds, 
 from scipy.optimize import linprog
 
 
-def build(ceiling=None):
+def build(ceiling=None,record=None):
  dom = 3
  def key(p,u,q):
     return signature(p,u,q)
@@ -61,7 +61,8 @@ def build(ceiling=None):
                     cap=min(cap,15)
                 if ceiling is not None:
                     cap=min(cap,ceiling(z[:i]+z[i+1:],counts[i]))
-                ex.append((cap,bool(bad) and m>=2))
+                extra=() if record is None else (record(z[:i]+z[i+1:],counts[i]),)
+                ex.append((cap,bool(bad) and m>=2)+extra)
             for q in marked:
                 ids=tuple(sorted(maps[q][i][counts[i]]+n*(bool(z[i]) and z.count(z[i])==1) for i in range(m)))
                 rows.add((ids,tuple(sorted((r,)+v for r,v in zip(q[m:],ex)))))

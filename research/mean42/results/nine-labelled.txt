@@ -1,0 +1,32 @@
+eight
+RELAXATION_INFEASIBLE 4.243
+nine
+RELAXATION_UNKNOWN 180.053
+M 3159 proposed 9 D 139 full 2 actual 18 sunflowers 2872 violating pair cuts 11
+M 3125 proposed 9 D 137 full 1 actual 18 sunflowers 2863 violating pair cuts 13
+M 3171 proposed 9 D 134 full 0 actual 18 sunflowers 2863 violating pair cuts 13
+saturated False peak cuts 64
+saturated False peak cuts 50
+saturated False peak cuts 47
+PASS independently recovered {'extension16': 9, 'extension15': 5}
+PASS independently recovered {'extension16': 5, 'extension15': 12, 'twins': 1}
+PASS independently recovered {'extension16': 6, 'twins': 1}
+PASS independent five-pattern cut count 80
+PASS independent five-pattern cut count 64
+PASS independent five-pattern cut count 64
+mixed
+RELAXATION_UNKNOWN 180.044
+M 3075 proposed 9 D 137 full 1 actual 18 sunflowers 2820 violating pair cuts 19
+saturated False peak cuts 40
+PASS independently recovered {'extension15': 7, 'twins': 5, 'extension16': 8}
+PASS independent five-pattern cut count 64
+free
+RELAXATION_UNKNOWN 180.054
+M 3159 proposed 9 D 141 full 0 actual 18 sunflowers 2874 violating pair cuts 14
+M 3153 proposed 9 D 142 full 2 actual 18 sunflowers 2843 violating pair cuts 13
+saturated False peak cuts 66
+saturated False peak cuts 75
+PASS independently recovered {'extension16': 7, 'extension15': 1, 'twins': 2}
+PASS independently recovered {'extension16': 5, 'extension15': 2}
+PASS independent five-pattern cut count 126
+PASS independent five-pattern cut count 110
