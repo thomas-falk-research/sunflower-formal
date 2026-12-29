@@ -14,6 +14,47 @@ candidate replays require only the Python standard library. Numerical
 rediscovery is optional. See the [root search](search/nine/README.md) and
 [profile refinement](search/range/README.md) for the separate commands.
 
+## Final proof and profile replay
+
+The [end-to-end build](results/eleven-build.txt.gz) completed in 270m 52s
+and ended with `PASS clean end-to-end`. Its clean checkout began at
+`6b473d42`. Fast-forwards brought it to the [final proof tree](https://github.com/thomas-falk-research/sunflower-formal/commit/091ba11b0636335670012bab65abdbc9c42c7186)
+before the affected extension scripts ran. The top-level build, upstream
+sources, core proof and earlier stages were unchanged. The manifest
+passed before the extension and again at completion. The subsequent
+verification records do not change the proof tree.
+
+The build repeated the 401-library core and refinement check, separate
+arithmetic checks, and a 306-library cycle check. Its [combined recursive
+kernel log](results/eleven-kernel.log.gz) contains **561 distinct
+libraries**. The checker found all 45 modules in `search/nine` and all
+143 modules compiled in the temporary extension directory. This includes
+the independent statements, the ordered completion graph theorem and
+all three small-component bounds. The new groups of 31, 42, 6 and 26
+named assumption checks all reported closure under the global context.
+
+[Object hashes](results/eleven-objects.csv) matched independent builds
+for all 349 objects compared. The first 206 are 34 upstream, 127 core
+and 45 nine-exception objects. The other 143 include 35 range, 20 marked
+exceptional link, 49 additional price and statement, 4 ordered completion
+graph and 35 small-component modules. All 241 entries from the earlier
+comparison agree. The 25 older temporary refinement objects and
+short-lived test modules are outside this digest comparison. The
+recursive kernel checks separately cover the refinement proofs.
+
+With the recorded toolchain, the optional bit-for-bit comparison after
+`bash check.sh` is
+
+```sh
+python3 search/small/compare_objects.py
+```
+
+See [zero slack and ten exceptions](search/zero/README.md),
+[the public theorem checks and spectral test](search/eleven/Transfer.md),
+[the 25 completion graphs](search/small/Pairs.md) and
+[the complete profile counts](search/small/README.md) for the separate
+mathematical claims and controls.
+
 ## Reproduction of the starting branch
 
 The [clean baseline replay](results/zero-baseline.txt.gz) used
