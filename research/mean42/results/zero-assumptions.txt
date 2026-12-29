@@ -273,6 +273,47 @@ ElevenBound.marked_bound
                (WeightedRoot.mass (LinkLP.points F))))
          (WeightedRoot.tally (ElevenBound.losses11 F) (Across.exceptions F))
 Closed under the global context
+NamedSixteen.degree16_profiles
+     : forall (F : Sunflower.Family) (x : nat),
+       Core.Regular 4 F ->
+       List.In x (LinkLP.points F) ->
+       Energy.deg F x =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       SplitLinks.splitb F x = false ->
+       List.In (Hist15.counts15 (Weights.Lx x F)) NamedSixteen.lists16
+Closed under the global context
+NamedSixteen.spectrum16
+     : forall (F : Sunflower.Family) (x : nat),
+       Core.Regular 4 F ->
+       WeightedRoot.mass (LinkLP.points F) =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       List.In x (LinkLP.points F) ->
+       Energy.deg F x =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       SplitLinks.splitb F x = false ->
+       List.In (NamedSixteen.neighbour_hist F x) NamedSixteen.distributions16
+Closed under the global context
+NamedSixteen.six_neighbours
+     : forall (F : Sunflower.Family) (x : nat),
+       Core.Regular 4 F ->
+       WeightedRoot.mass (LinkLP.points F) =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       List.In x (LinkLP.points F) ->
+       Energy.deg F x =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       SplitLinks.splitb F x = false ->
+       length
+         (List.filter
+            (fun y : nat =>
+             BinInt.Z.eqb (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+               (Identities.qxy F x y)) (Weights.strip x (LinkLP.points F))) =
+       6
+Closed under the global context
 Eleven.marked_limit
      : forall F : Sunflower.Family,
        Core.Regular 4 F ->
@@ -375,5 +416,5 @@ Eleven.conditional_eleven68
        (forall F : Sunflower.Family, ~ Eleven.eleven_frontier F) ->
        IotaRate.GAtMost 4 68
 Closed under the global context
-PASS 28 closed statements for the marked-link argument
-PASS five paired controls in SlotTests
+PASS 31 closed statements for the marked-link argument
+PASS six paired controls in SlotTests

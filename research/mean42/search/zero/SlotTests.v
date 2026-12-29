@@ -1,6 +1,6 @@
 (** Paired positive and negative evaluations of the actual predicates.
     Each bad case must compute to false, and a proof of true must fail. *)
-Require Import Eleven ElevenBound Remaining.
+Require Import Eleven ElevenBound Remaining NamedSixteen.
 Import ListNotations. Local Open Scope nat_scope.
 Definition first16 := hd [] leaves16.
 Definition broken16 := (0,repeat 0 13)::tl maps16.
@@ -38,3 +38,13 @@ Proof. vm_compute. reflexivity. Qed.
 Example score_negative : gap_test 43989=false.
 Proof. vm_compute. reflexivity. Qed.
 Fail Definition wrong_cut : gap_test 43989=true := ltac:(vm_compute;reflexivity).
+
+Definition spectra_ok lists :=
+ forallb (fun K=>if in_dec (list_eq_dec Nat.eq_dec) (counts15 (fam K)) lists
+                 then true else false) reps16.
+Definition bad_spectra := [13;2;1;0;5;4;0]::tl lists16.
+Example spectra_positive : spectra_ok lists16=true.
+Proof. vm_compute. reflexivity. Qed.
+Example spectra_negative : spectra_ok bad_spectra=false.
+Proof. vm_compute. reflexivity. Qed.
+Fail Definition wrong_four_count : spectra_ok bad_spectra=true := ltac:(vm_compute;reflexivity).

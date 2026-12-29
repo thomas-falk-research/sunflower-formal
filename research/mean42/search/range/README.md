@@ -93,11 +93,7 @@ same M ≥ 2,899 threshold. Every one-worker run ended UNKNOWN at a 60-second
 limit. There was no returned assignment to test. The seed for row i is
 4400 + i with zero-based indexing. The solver runs give no exclusions.
 
-The most direct remaining case at ten is the first exceptional histogram,
-eight degree-15 and two degree-16 points. It gives equality in A. Thus all
-the nonnegative slacks used to prove A must vanish, including the slack
-on each marked split component, each row, and every charged degree-15
-link. A useful next step is to match these tight configurations on the
-same pairs of named points, retaining the actual two-point completions.
-A full treatment must also cover the other ten exceptional histograms,
-higher exceptional counts and cases outside the band.
+The [next checkpoint](../zero/README.md) proves the point, row and
+component equalities at (0,0,8,2) and excludes all twenty cases by
+a marked whole-link inequality. The timeouts above remain the record
+of the earlier experiment before adding that inequality.

@@ -9,9 +9,9 @@ STAGES=[
     'Slack Census16 Leaves16 Catalogue16 RepData RepCover',
     'SlotPrices ElevenRates ElevenDefs ElevenOrder ElevenBlocks ElevenBook',
     'ElevenCheck ElevenRows',
-    'SlotAudit SlotCost ElevenBound Eleven SlotTests']
+    'SlotAudit SlotCost ElevenBound Eleven NamedSixteen SlotTests']
 MODULES=' '.join(STAGES).split()
-ROOTS=['Eleven','SlotTests','Slack']
+ROOTS=['Eleven','SlotTests','Slack','NamedSixteen']
 NAMES='''
 Slack.balanceA Slack.zero_slack Slack.tight15 Slack.tight_whole Slack.tight_blocks
 Census16.at_end16 Catalogue16.catalogue16
@@ -19,6 +19,7 @@ RepCover.maps_ok15 RepCover.maps_ok16 RepCover.reindex_rep
 SlotAudit.audited15 SlotAudit.audited16 SlotCost.cost_from_reps
 ElevenBlocks.cert_blocks ElevenCheck.cert_rows ElevenBook.ext_account_split
 ElevenRows.star_total ElevenBound.whole15 ElevenBound.whole16 ElevenBound.marked_bound
+NamedSixteen.degree16_profiles NamedSixteen.spectrum16 NamedSixteen.six_neighbours
 Eleven.marked_limit Eleven.tight_impossible Eleven.ceiling10 Eleven.no_ten
 Eleven.at_least_eleven Eleven.mean_with_ten Eleven.eleven_reduction Eleven.conditional_eleven68
 '''.split()
@@ -53,4 +54,4 @@ def statements(folder,flags):
     assert test.stdout.count('Closed under the global context')==len(NAMES) and 'Axioms:' not in test.stdout
     print(test.stdout.strip())
     print('PASS',len(NAMES),'closed statements for the marked-link argument')
-    print('PASS five paired controls in SlotTests',flush=True)
+    print('PASS six paired controls in SlotTests',flush=True)

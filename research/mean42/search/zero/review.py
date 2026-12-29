@@ -28,11 +28,15 @@ def raw():
 def literal(d,leaves,book,limit):
     total=tight=0
     maxima=Counter()
+    spectra=Counter()
     corrupted=False
     for K in leaves:
         rows=[{i+1 for i in range(a.bit_length()) if a>>i&1} for a in K]
         pts=sorted(set().union(*rows))
         assert len(rows)==d and len(set(K))==d
+        q=[sum(i in Y for Y in rows) for i in range(1,18)]
+        assert sum(q)==3*d and max(q)<=6 and max(pts)<=17
+        spectra[tuple(q.count(i) for i in range(7))]+=1
         terms=[]
         for Y in rows:
             prices={}
@@ -62,6 +66,9 @@ def literal(d,leaves,book,limit):
                 corrupted=True
         maxima[worst]+=1
     assert corrupted
+    if d==16:
+        assert set(spectra)=={(4,2,1,0,6,4,0),(5,0,2,0,6,4,0),(7,0,0,0,6,0,4)}
+        print('PASS spectra at 16',sorted(spectra.items()))
     print('PASS degree',d,'leaves',len(leaves),'binary markings',total,'tight',tight,
           'maxima',sorted(maxima.items()),'REJECT one-unit increase',flush=True)
 
