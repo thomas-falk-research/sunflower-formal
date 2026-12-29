@@ -17,16 +17,18 @@ sys.path.insert(0,str(HERE.parent/'eleven'))
 import check_more
 sys.path.insert(0,str(HERE.parent/'small'))
 import check_pair
+import check_short
 ELEVEN='--with-eleven' in sys.argv
 FLAGS=['-Q',str(BASE/'proof'),'','-Q',str(NINE),'','-Q',str(BASE.parents[1]/'coq'),'Sunflower']
 GENERATED=['Mix'+n+p for n in NAMES for p in PARTS]
-LOCAL=GENERATED+['Remaining','Range']+(extension.MODULES+check_more.MODULES+check_pair.MODULES if ELEVEN else [])
+LOCAL=GENERATED+['Remaining','Range']+(extension.MODULES+check_more.MODULES+check_pair.MODULES+check_short.MODULES if ELEVEN else [])
 
 def emit(folder):
     if ELEVEN:
         extension.emit(folder)
         check_more.emit(folder)
         check_pair.emit(folder)
+        check_short.emit(folder)
     for name in NAMES:instance(name,folder)
     for name in ('Remaining.v','Range.v'):
         (folder/name).write_bytes((HERE/name).read_bytes())
@@ -46,12 +48,14 @@ def build(folder):
         extension.build(compile_one)
         check_more.build(compile_one)
         check_pair.build(compile_one)
+        check_short.build(compile_one)
 
 def statements(folder):
     if ELEVEN:
         extension.statements(folder,FLAGS)
         check_more.statements(folder,FLAGS)
         check_pair.statements(folder,FLAGS)
+        check_short.statements(folder,FLAGS)
     names=['Mix'+n+p+'.'+k for n in NAMES for p,k in
            [('Check','cert_rows'),('Blocks','cert_blocks'),('Cost','cost_from_book'),('Bound','star_bound')]]
     names+=['membership','twenty_left','mix_test','profile_limits','ten_profiles',
@@ -103,7 +107,7 @@ def object_log(folder,out):
 def kernel(folder,log):
     with log.open('w') as f:
         subprocess.run(['coqchk','-bytecode-compiler','yes',*FLAGS,'Range','Witnesses','NamedDegrees',
-                        *(extension.ROOTS+['Further','Contract','PairSpectrum','GraphFlags'] if ELEVEN else [])],
+                        *(extension.ROOTS+['Further','Contract','PairSpectrum','GraphFlags','Short'] if ELEVEN else [])],
                        cwd=folder,stdout=f,stderr=subprocess.STDOUT,check=True)
     verify(log)
 

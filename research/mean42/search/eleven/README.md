@@ -113,6 +113,13 @@ No solver status is used in either proof.
 scores are strictly positive throughout the possible violation range.
 These sign tests remove no further pairs.
 
+## Further progress
+
+[Component sizes](../small/README.md) reduce these 1,411 pairs to 1,356,
+including 121 at eleven. The [ordered completion graph theorem](../small/Pairs.md)
+shows that two more bits suffice in addition to the immediate replacement
+data to identify a pair graph with a distinguished ordered edge.
+
 ## Remaining question
 
 The next case has seven split points. A useful test is to match the
@@ -121,7 +128,7 @@ representatives that contain it. The [three exact spectra at degree
 16](../zero/NamedSixteen.v) give a small starting point. At a pair of
 degree-16 exceptions it is necessary to identify the same neighbours,
 including all six codegree-four neighbours of each centre, and the same
-edges completing the pair. The 139 cases include lower exceptional
+edges completing the pair. The 121 cases left at eleven include lower exceptional
 degrees, so the pair test needs to retain all allowable types at those
 endpoints as well. For the unrestricted target, exclusion of
-`Further.further_frontier` and `IotaAtMost 4 27` remain separate obligations.
+`Short.short_frontier` and `IotaAtMost 4 27` remain separate obligations.

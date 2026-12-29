@@ -1,0 +1,183 @@
+ShortHCheck.cert_rows
+     : ShortHDefs.table_ok labels tuples = true
+Closed under the global context
+ShortHBlocks.cert_blocks
+     : forallb ShortHDefs.audit_quotes catalogue = true
+Closed under the global context
+ShortHBook.ext_account_split
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       in_band F ->
+       In x (points F) ->
+       splitb F x = true ->
+       840 * (deg F x - 14) +
+       (if (length (starF x F) =? 13)%nat then 408 else 0) <=
+       ShortHBook.ext_account F x
+Closed under the global context
+ShortHCost.cost_from_reps
+     : forall (high : bool) (degree : nat) (book reps : list (list N))
+         (C : list (nat * list nat)) (F : Family)
+         (x : nat),
+       RepCover.verify_maps degree reps book C = true ->
+       forallb (ShortHAudit.audit_slots high) reps = true ->
+       Regular 4 F ->
+       length (starF x F) = degree ->
+       covers15 (Lx x F) book ->
+       tally (fun R : list nat => ShortHOrder.local_fee high F R x)
+         (starF x F) <= ShortHAudit.slot_limit high
+Closed under the global context
+ShortHBound.short_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       840 * (4 * mass F - 14 * mass (points F)) +
+       408 * number_at F (split_points F) 13 <=
+       tally (ShortHBound.losses11 F) (exceptions F)
+Closed under the global context
+ShortICheck.cert_rows
+     : ShortIDefs.table_ok labels tuples = true
+Closed under the global context
+ShortIBlocks.cert_blocks
+     : forallb ShortIDefs.audit_quotes catalogue = true
+Closed under the global context
+ShortIBook.ext_account_split
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       in_band F ->
+       In x (points F) ->
+       splitb F x = true ->
+       840 * (deg F x - 14) +
+       (if (length (starF x F) =? 13)%nat then 252 else 0) <=
+       ShortIBook.ext_account F x
+Closed under the global context
+ShortICost.cost_from_reps
+     : forall (high : bool) (degree : nat) (book reps : list (list N))
+         (C : list (nat * list nat)) (F : Family)
+         (x : nat),
+       RepCover.verify_maps degree reps book C = true ->
+       forallb (ShortIAudit.audit_slots high) reps = true ->
+       Regular 4 F ->
+       length (starF x F) = degree ->
+       covers15 (Lx x F) book ->
+       tally (fun R : list nat => ShortIOrder.local_fee high F R x)
+         (starF x F) <= ShortIAudit.slot_limit high
+Closed under the global context
+ShortIBound.short_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       840 * (4 * mass F - 14 * mass (points F)) +
+       252 * number_at F (split_points F) 13 <=
+       tally (ShortIBound.losses11 F) (exceptions F)
+Closed under the global context
+ShortJCheck.cert_rows
+     : ShortJDefs.table_ok labels tuples = true
+Closed under the global context
+ShortJBlocks.cert_blocks
+     : forallb ShortJDefs.audit_quotes catalogue = true
+Closed under the global context
+ShortJBook.ext_account_split
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       in_band F ->
+       In x (points F) ->
+       splitb F x = true ->
+       840 * (deg F x - 14) +
+       (if (length (starF x F) =? 13)%nat then 840 else 0) <=
+       ShortJBook.ext_account F x
+Closed under the global context
+ShortJCost.cost_from_reps
+     : forall (high : bool) (degree : nat) (book reps : list (list N))
+         (C : list (nat * list nat)) (F : Family)
+         (x : nat),
+       RepCover.verify_maps degree reps book C = true ->
+       forallb (ShortJAudit.audit_slots high) reps = true ->
+       Regular 4 F ->
+       length (starF x F) = degree ->
+       covers15 (Lx x F) book ->
+       tally (fun R : list nat => ShortJOrder.local_fee high F R x)
+         (starF x F) <= ShortJAudit.slot_limit high
+Closed under the global context
+ShortJBound.short_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       840 * (4 * mass F - 14 * mass (points F)) +
+       840 * number_at F (split_points F) 13 <=
+       tally (ShortJBound.losses11 F) (exceptions F)
+Closed under the global context
+earlier_coverage
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       11 <= mass (exceptions F) <= 18 /\
+       In (profile F) (earlier (mass (exceptions F)))
+Closed under the global context
+ledger_counts
+     : counts earlier =
+       [139%nat; 313%nat; 309%nat; 257%nat; 191%nat; 122%nat; 61%nat; 19%nat] /\
+       counts survivors =
+       [121%nat; 281%nat; 304%nat; 257%nat; 191%nat; 122%nat; 61%nat; 19%nat]
+Closed under the global context
+Short.short_limits
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       let h := exceptional_hist F in
+       let x := number_at F (split_points F) 13 in
+       20160 + 408 * x <= score 3372 2352 2100 1680 h /\
+       20160 + 252 * x <= score 1344 2352 2100 1680 h /\
+       20160 + 840 * x <= score 2280 3360 2100 1680 h
+Closed under the global context
+Short.all_profiles
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       11 <= mass (exceptions F) <= 18 /\
+       In (profile F) (survivors (mass (exceptions F)))
+Closed under the global context
+low_points
+     : forall (n : Z) (p : hist4 * hist4),
+       11 <= n <= 18 -> In p (survivors n) -> low_point_test n p = true
+Closed under the global context
+Short.degree13_limits
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       let x := number_at F (split_points F) 13 in
+       let a := number_at F (exceptions F) 13 in
+       10 + x <= mass (exceptions F) /\ 9 + a + x <= mass (exceptions F)
+Closed under the global context
+Short.mean_short
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       let n := mass (exceptions F) in
+       let x := number_at F (split_points F) 13 in
+       let a := number_at F (exceptions F) 13 in
+       n <= 10 \/ n < 10 + x \/ n < 9 + a + x ->
+       total_meetings F <= 42 * mass F
+Closed under the global context
+Short.short_reduction
+     : mean42_at69 <-> (forall F : Family, ~ Short.short_frontier F)
+Closed under the global context
+Short.conditional_short68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Family, ~ Short.short_frontier F) -> IotaRate.GAtMost 4 68
+Closed under the global context
+Short.compare_mean
+     : Expected.unresolved Short.short_frontier
+Closed under the global context
+Short.compare_bound
+     : Expected.conditional Short.short_frontier
+Closed under the global context
+PASS 26 closed statements for short components, 16 CSV comparisons and 16 deletions
