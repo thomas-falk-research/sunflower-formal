@@ -98,7 +98,7 @@ def object_log(folder,out):
 def kernel(folder,log):
     with log.open('w') as f:
         subprocess.run(['coqchk','-bytecode-compiler','yes',*FLAGS,'Range','Witnesses','NamedDegrees',
-                        *(extension.ROOTS+['Further'] if ELEVEN else [])],
+                        *(extension.ROOTS+['Further','Contract','PairSpectrum'] if ELEVEN else [])],
                        cwd=folder,stdout=f,stderr=subprocess.STDOUT,check=True)
     verify(log)
 

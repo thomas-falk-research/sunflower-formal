@@ -1,0 +1,8 @@
+PASS orbit grouping against every ordered pair at (4,2), (5,2), (6,3), (7,3)
+PASS projections and eigenvalues on all 3060 four-sets
+ranks [1, 17, 135, 663, 2244]
+REJECT five single-entry perturbations
+minimum scaled scores on the box [1733004, 7956, 2637900, 5301348, 39589056]
+minimum unscaled scores ['529/340', '1/140', '14655/6188', '1999/420', '1244/35']
+139 profiles, second moments [(4236, 5), (4238, 13), (4240, 18), (4242, 27), (4244, 30), (4246, 23), (4248, 15), (4250, 6), (4252, 2)] excluded by these signs 0
+1411 profiles, second moments [(4236, 33), (4238, 62), (4240, 82), (4242, 150), (4244, 191), (4246, 195), (4248, 216), (4250, 186), (4252, 105), (4254, 107), (4256, 64), (4260, 20)] excluded by these signs 0

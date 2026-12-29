@@ -106,6 +106,13 @@ to the actual maxima on the representative links after solving. Both
 the literal-set replay and the Coq proof check the tightened values.
 No solver status is used in either proof.
 
+## Statement checks and spectral tests
+
+[Separate specifications and a spectral calculation](Transfer.md) give
+13 public type checks and six negative controls. All five intersection
+scores are strictly positive throughout the possible violation range.
+These sign tests remove no further pairs.
+
 ## Remaining question
 
 The next case has seven split points. A useful test is to match the

@@ -146,4 +146,77 @@ conditional_further68
      : IotaRate.IotaAtMost 4 27 ->
        (forall F : Family, ~ further_frontier F) -> IotaRate.GAtMost 4 68
 Closed under the global context
-PASS 24 additional closed statements and both CSV comparisons with mutations
+Contract.point_and_row
+     : Expected.equality MixABook.pay4
+Closed under the global context
+Contract.exact_fee
+     : Expected.price15 MixAOrder.local15 900
+Closed under the global context
+Contract.whole_row
+     : Expected.all_exceptional MixAOrder.charge
+Closed under the global context
+Contract.both_parts
+     : Expected.components MixABook.pay4
+Closed under the global context
+Contract.score_at_69
+     : Expected.price_test 43992
+Closed under the global context
+Contract.no_tight
+     : forall F : Family, ~ Expected.tight F
+Closed under the global context
+Contract.exclude_ten
+     : Expected.forbidden 10
+Closed under the global context
+Contract.lower_limit
+     : Expected.minimum 11
+Closed under the global context
+Contract.arbitrary_support
+     : Expected.through 10
+Closed under the global context
+Contract.spectrum
+     : Expected.exact_spectrum
+Closed under the global context
+Contract.degree_ranges
+     : Expected.ranges
+Closed under the global context
+Contract.remaining_mean
+     : Expected.unresolved further_frontier
+Closed under the global context
+Contract.reduction_68
+     : Expected.conditional further_frontier
+Closed under the global context
+PairSpectrum.triple_moment
+     : forall F : Family,
+       Regular 4 F -> 24 * mass F <= Identities.R2 F <= 48 * mass F
+Closed under the global context
+PairSpectrum.degree_moment
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> 4236 <= square_sum F <= 4260
+Closed under the global context
+PairSpectrum.entire_box
+     : forall S M R : Z,
+       4236 <= S <= 4260 ->
+       2899 <= M <= 3105 ->
+       1656 <= R <= 3312 ->
+       PairSpectrum.interior (6 * 4761) (6 * S) (6 * S - 6 * M + R - 6 * 69)
+         R (6 * 69)
+Closed under the global context
+PairSpectrum.band_interior
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       2899 <= total_meetings F ->
+       PairSpectrum.interior (6 * 4761) (6 * square_sum F)
+         (3 * Identities.Q2 F) (Identities.R2 F) (6 * 69)
+Closed under the global context
+PairSpectrum.nonnegative_combination
+     : forall a b c d e i j k l m : Z,
+       PairSpectrum.interior a b c d e ->
+       PairSpectrum.eigen_nonnegative i j k l m ->
+       0 <= i * a + j * b + k * c + l * d + m * e
+Closed under the global context
+PASS 42 additional closed statements and both CSV comparisons with mutations

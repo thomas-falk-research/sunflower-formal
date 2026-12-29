@@ -4,16 +4,24 @@ from pathlib import Path
 import csv,subprocess
 from expand import HERE,NAMES,PARTS,instance
 
-MODULES=['Band'+letter+p for letter in NAMES for p in PARTS]+['Filtered11','Further']
+STATIC=['Filtered11','Further','Expected','Contract','PairSpectrum']
+MODULES=['Band'+letter+p for letter in NAMES for p in PARTS]+STATIC
 AUDIT=['Band'+n+p+'.'+k for n in NAMES for p,k in [
     ('Check','cert_rows'),('Blocks','cert_blocks'),('Cost','cost_from_reps'),('Bound','marked_bound')]]
 AUDIT+='''Filtered11.prior11 Filtered11.counts11 Filtered11.requirements11
 Further.further_limits Further.eleven_profiles Further.eleven_mixed
-Further.further_reduction Further.conditional_further68'''.split()
+Further.further_reduction Further.conditional_further68
+Contract.point_and_row Contract.exact_fee Contract.whole_row Contract.both_parts
+Contract.score_at_69 Contract.no_tight Contract.exclude_ten Contract.lower_limit
+Contract.arbitrary_support Contract.spectrum Contract.degree_ranges Contract.remaining_mean Contract.reduction_68
+PairSpectrum.triple_moment PairSpectrum.degree_moment PairSpectrum.entire_box
+PairSpectrum.band_interior PairSpectrum.nonnegative_combination'''.split()
 
 def emit(folder):
     for n in NAMES:instance(n,folder)
-    for name in ['Filtered11.v','Further.v']:
+    assert set(STATIC)=={p.stem for p in HERE.glob('*.v')}
+    for module in STATIC:
+        name=module+'.v'
         (folder/name).write_bytes((HERE/name).read_bytes())
 
 def build(compile_one):
@@ -22,11 +30,11 @@ def build(compile_one):
     compile_one('Filtered11')
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(schedule,NAMES))
-    compile_one('Further')
+    for module in STATIC[1:]:compile_one(module)
 
 def statements(folder,flags):
     p=folder/'VerifyMore.v'
-    pre='Require Import Further Filtered11 Ten Remaining. Import ListNotations. Local Open Scope Z_scope.\n'
+    pre='Require Contract PairSpectrum. Require Import Further Filtered11 Ten Remaining. Import ListNotations. Local Open Scope Z_scope.\n'
     body=''.join(f'Check {n}. Print Assumptions {n}.\n' for n in AUDIT)
     for name,path,n in [('initial11','zero-eleven',156),('remaining11','eleven-remaining',139)]:
         with open('results/'+path+'.csv') as f:
