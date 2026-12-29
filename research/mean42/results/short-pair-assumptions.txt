@@ -1,0 +1,46 @@
+number_of_types
+     : length pair_types = 25
+Closed under the global context
+pair_cover
+     : forallb audit_pair catalogue = true
+Closed under the global context
+unique_type
+     : forall K T : list N,
+       In K pair_types ->
+       In T pair_types -> description K = description T -> K = T
+Closed under the global context
+pair_type
+     : forall (F : Family) (x y : nat) (R : list nat) (a b : nat),
+       Regular 4 F ->
+       In R (completions F x y) ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       exists f g : nat -> nat,
+         (forall v : nat, g (f v) = v) /\
+         (forall v : nat, f (g v) = v) /\
+         f a = 0 /\
+         f b = 1 /\ In (key (rmapF f (completions F x y))) pair_types
+Closed under the global context
+single_other
+     : forallb short_others pair_types = true
+Closed under the global context
+read_pair
+     : forall (F : Family) (x y : nat) (R : list nat) (a b : nat),
+       Regular 4 F ->
+       In R (completions F x y) ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       let G := completions F x y in
+       exists K : list N,
+         In K pair_types /\
+         description K = report G a b /\
+         (exists f g : nat -> nat,
+            (forall v : nat, g (f v) = v) /\
+            (forall v : nat, f (g v) = v) /\
+            f a = 0 /\ f b = 1 /\ key (rmapF f G) = K) /\
+         (forall T : list N,
+          In T pair_types -> description T = report G a b -> T = K)
+Closed under the global context
+PASS 6 closed statements and two paired ordered-edge controls

@@ -1,0 +1,12 @@
+PASS all 287 labelled graphs at edge 01 on six points, 25 rooted types
+REJECT omission of either second-neighbour bit
+split ordered incidences 2226 types 25
+15 ordered incidences 540 types 22
+16 ordered incidences 288 types 7
+endpoints q alone, near, near plus both bits, full anchored graph
+split split 1249124 397004 254580 254580
+split 15 265852 98964 48956 48956
+split 16 125744 53824 25600 25600
+15 15 97736 62880 59136 59136
+15 16 52544 39712 38560 38560
+16 16 29600 26016 26016 26016

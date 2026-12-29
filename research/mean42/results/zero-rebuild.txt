@@ -1,0 +1,54 @@
+24fb3ff4214bf7396699c82eb81cae23df2e3c1a
+The Coq Proof Assistant, version 8.18.0
+compiled with OCaml 4.14.1
+Python 3.12.14
+PASS 1780 680 13
+15 562 6 [12, 10, 12, 13, 12, 10] Counter({3: 309, 4: 121, 2: 65, 0: 37, 5: 24, 1: 6})
+16 51 3 [13, 12, 10] Counter({0: 39, 1: 8, 2: 4})
+verified five degree-16 tasks and 51 retained completions
+Tue Dec 29 09:31:16 EST 2026
+Compiling Slack
+Compiling SlotPrices
+Compiling ElevenRates
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Census16
+Compiling Leaves16
+Compiling ElevenDefs
+Compiling ElevenOrder
+Compiling ElevenBlocks
+Compiling ElevenBook
+Compiling ElevenCheck
+Compiling Catalogue16
+Closed under the global context
+Compiling RepData
+Compiling RepCover
+Closed under the global context
+Compiling ElevenRows
+Compiling SlotAudit
+Compiling SlotCost
+Closed under the global context
+Compiling ElevenBound
+Closed under the global context
+Compiling Eleven
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+PASS 18 byte-identical Coq objects
+Tue Dec 29 09:38:29 EST 2026
+
+real	93m19.746s
+user	79m33.210s
+sys	0m6.068s
+Modules were successfully checked
+Tue Dec 29 11:11:49 EST 2026
+
+real	100m36.607s
+user	89m11.954s
+sys	0m19.571s

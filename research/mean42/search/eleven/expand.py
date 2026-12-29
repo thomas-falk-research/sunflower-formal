@@ -23,8 +23,11 @@ def read_data(letter):
 
 def instance(letter,folder):
     data,w,bound=read_data(letter)
+    generate(folder,'Band'+letter,data,w)
+    print(letter,w,bound,flush=True)
+
+def generate(folder,prefix,data,w):
     split,fees=expand(data)
-    prefix='Band'+letter
     def output(part,s):
         (folder/(prefix+part+'.v')).write_text(s)
     output('Rates',emit(split).replace('nine/render.py','eleven/expand.py'))
@@ -39,7 +42,6 @@ def instance(letter,folder):
         s=s.replace('SlotCost',prefix+'Cost')
         s=re.sub(r'\b\d+\b',lambda m:str(sub.get(int(m[0]),int(m[0]))),s)
         output(part,s)
-    print(letter,w,bound,flush=True)
 
 if __name__=='__main__':
     for letter in NAMES:instance(letter,Path(sys.argv[1]))

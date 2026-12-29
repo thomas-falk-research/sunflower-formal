@@ -1,4 +1,4 @@
-# Verification at the five-pattern and whole-link checkpoints
+# Verification of the mean meeting results
 
 From the repository root on `research/mean42-global`, run
 
@@ -14,7 +14,17 @@ candidate replays require only the Python standard library. Numerical
 rediscovery is optional. See the [root search](search/nine/README.md) and
 [profile refinement](search/range/README.md) for the separate commands.
 
-## Build record
+## Zero slack and the minimum of eleven
+
+The [separate Slack run](results/zero-slack.log.gz) checked 423 libraries.
+A [clean rebuild](results/zero-rebuild.txt) at `24fb3ff4` produced 18
+byte-identical objects for the new modules. Its [recursive transcript](results/zero-kernel.log.gz)
+covers 471 libraries, including all 98 required modules from the
+nine-exception, range and marked-link stages. This 93m 20s kernel run
+checked `Eleven.at_least_eleven`, `Eleven.mean_with_ten` and the reduction
+as well as the zero-slack lemmas. The logs normalize build paths.
+
+## Earlier build record
 
 The work was checked in stages as commits landed. The unmodified baseline
 `7746a97d` was built from a clean checkout with its full `bash check.sh`.

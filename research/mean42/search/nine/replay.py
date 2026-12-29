@@ -12,7 +12,7 @@ from certificate import key, cat
 if not __debug__:
     raise RuntimeError('enable assertions')
 
-def blocks(weights,unit=208,shift=4,offset=0):
+def blocks(weights,unit=208,shift=4,offset=0,extra=0):
     count=tight=free=0
     corrupted=None
     for n,h in enumerate(cat()):
@@ -36,6 +36,7 @@ def blocks(weights,unit=208,shift=4,offset=0):
                              min(weights[0][k],weights[1][k]),k,fresh)
             data.append(([points.index(x) for x in sorted(s)],variants))
         target=unit*(len(h)-7)-offset+(shift if len(h)<7 else -shift if len(h)>=10 else 0)
+        if len(h)<=6:target+=extra
         for labels in product(range(3),repeat=len(points)):
             slots=[v[labels[a],labels[b],labels[c]] for (a,b,c),v in data]
             slack=sum(t[0] for t in slots)-target

@@ -19,6 +19,7 @@ if [[ ${1:-} == --with-range ]]; then
     python3 search/eleven/cases.py | cmp - results/eleven-counts.txt
     python3 search/eleven/recheck.py | cmp - results/eleven-replay.txt
     python3 search/eleven/intersection.py | cmp - results/eleven-spectrum.txt
+    python3 search/small/pair_roles.py | cmp - results/short-pairs.txt
     python3 search/range/ledger.py | cmp - results/range-counts.txt
     python3 search/range/review.py | cmp - results/range-replay.txt
     python3 search/range/pinned.py | cmp - results/range-pinned.txt
