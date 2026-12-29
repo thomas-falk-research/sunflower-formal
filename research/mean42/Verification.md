@@ -14,6 +14,19 @@ candidate replays require only the Python standard library. Numerical
 rediscovery is optional. See the [root search](search/nine/README.md) and
 [profile refinement](search/range/README.md) for the separate commands.
 
+## Reproduction of the starting branch
+
+The [clean baseline replay](results/zero-baseline.txt.gz) used
+`1eec076db6bfb714795cc1a29d6ea36dbc14af34` without local changes.
+The checksum manifest passed and `bash check.sh` completed in 230m 21s
+while the new work ran separately. The recursive checks included
+401 libraries for the core and refinements, 306 for the cycle result
+and 453 for the range argument. The latter covered 45 local modules
+and 35 generated modules. The independent degree-15 traversal and
+the corruption tests passed. Historical solver timeouts in this replay
+remain unknown. The 206 non-temporary object hashes in the previous
+comparison matched both this baseline and the later clean checkout.
+
 ## Zero slack and the minimum of eleven
 
 The [separate Slack run](results/zero-slack.log.gz) checked 423 libraries.
