@@ -1,0 +1,122 @@
+MixACheck.cert_rows
+     : MixADefs.table_ok labels tuples = true
+Closed under the global context
+MixABlocks.cert_blocks
+     : forallb MixADefs.audit_quotes catalogue = true
+Closed under the global context
+MixACost.cost_from_book
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       length (starF x F) = 15%nat ->
+       covers15 (Lx x F) leaves15 ->
+       tally (fun R : list nat => MixAOrder.local15 F R x) (starF x F) <= 900
+Closed under the global context
+MixABound.star_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       600 * (4 * mass F - 14 * mass (points F)) - 0 * mass (points F) <=
+       tally (MixABound.losses10 F) (exceptions F)
+Closed under the global context
+MixBCheck.cert_rows
+     : MixBDefs.table_ok labels tuples = true
+Closed under the global context
+MixBBlocks.cert_blocks
+     : forallb MixBDefs.audit_quotes catalogue = true
+Closed under the global context
+MixBCost.cost_from_book
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       length (starF x F) = 15%nat ->
+       covers15 (Lx x F) leaves15 ->
+       tally (fun R : list nat => MixBOrder.local15 F R x) (starF x F) <= 630
+Closed under the global context
+MixBBound.star_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       600 * (4 * mass F - 14 * mass (points F)) - 240 * mass (points F) <=
+       tally (MixBBound.losses10 F) (exceptions F)
+Closed under the global context
+MixCCheck.cert_rows
+     : MixCDefs.table_ok labels tuples = true
+Closed under the global context
+MixCBlocks.cert_blocks
+     : forallb MixCDefs.audit_quotes catalogue = true
+Closed under the global context
+MixCCost.cost_from_book
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       length (starF x F) = 15%nat ->
+       covers15 (Lx x F) leaves15 ->
+       tally (fun R : list nat => MixCOrder.local15 F R x) (starF x F) <=
+       1092
+Closed under the global context
+MixCBound.star_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       600 * (4 * mass F - 14 * mass (points F)) - 0 * mass (points F) <=
+       tally (MixCBound.losses10 F) (exceptions F)
+Closed under the global context
+membership
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 10 ->
+       margins (exceptional_hist F) -> In (profile F) remaining10
+Closed under the global context
+twenty_left
+     : length remaining10 = 20%nat
+Closed under the global context
+mix_test
+     : forallb must_mix remaining10 = true
+Closed under the global context
+profile_limits
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> margins (exceptional_hist F)
+Closed under the global context
+ten_profiles
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 10 -> In (profile F) remaining10
+Closed under the global context
+ten_mixed
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 10 ->
+       number_at F (exceptions F) 13 = 0 /\
+       0 < number_at F (exceptions F) 15 /\ 0 < number_at F (exceptions F) 16
+Closed under the global context
+mean_outside
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       ~ margins (exceptional_hist F) \/
+       mass (exceptions F) = 10 /\ ~ In (profile F) remaining10 ->
+       total_meetings F <= 42 * mass F
+Closed under the global context
+range_reduction
+     : mean42_at69 <-> (forall F : Family, ~ range_frontier F)
+Closed under the global context
+conditional_range68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Family, ~ range_frontier F) -> IotaRate.GAtMost 4 68
+Closed under the global context
+PASS 21 additional closed statements
+PASS original, REJECT mutation profile list
+PASS original, REJECT mutation profile count
+PASS original, REJECT mutation threshold equality
+PASS original, REJECT mutation second schedule
+PASS original, REJECT mutation third schedule

@@ -1,0 +1,136 @@
+Replaying replay
+REJECT unit decrement at block 17 (0, 0, 0, 0, 0, 0, 0) ((0, 0, 0), (0, 0, 2), (2, 0, 0))
+PASS 95770 block markings, tight 227 fail without exterior test 11834
+PASS 52 words x 4096 cell tuples, all low subsets, max excess 0
+split 1 low 0 checks 176188 tight 10
+split 1 low 1 checks 528564 tight 126
+split 1 low 2 checks 528564 tight 1740
+split 1 low 3 checks 176188 tight 20485
+split 2 low 0 checks 152308 tight 18
+split 2 low 1 checks 304616 tight 128
+split 2 low 2 checks 152308 tight 5180
+split 3 low 0 checks 119077 tight 49
+split 3 low 1 checks 119077 tight 2502
+split 4 low 0 checks 91866 tight 4250
+ABLATE failures [('five', 101584), ('forgotten marks', 90929), ('shared', 68)]
+PASS all-exceptional row charge at least 48
+Replaying coverage
+e  previous  removed  remaining  tighter  named_removed
+0 0 0 0 0 0
+1 0 0 0 0 0
+2 0 0 0 0 0
+3 0 0 0 0 0
+4 0 0 0 0 0
+5 0 0 0 0 0
+6 0 0 0 0 0
+7 0 0 0 0 0
+8 291 291 0 0 1394457933726
+9 390 0 390 238 0
+10 387 0 387 120 0
+11 373 0 373 30 0
+12 349 0 349 0 0
+13 310 0 310 0 0
+14 257 0 257 0 0
+15 191 0 191 0 0
+16 122 0 122 0 0
+17 61 0 61 0 0
+18 19 0 19 0 0
+PASS e=8 removed 291 pairs in 39 histograms, mixed 274 minimum shortfall 93
+PASS 2459 remain, tightened cap 388
+Replaying verify_runs
+eight
+RELAXATION_INFEASIBLE 4.243
+nine
+RELAXATION_UNKNOWN 180.053
+M 3159 proposed 9 D 139 full 2 actual 18 sunflowers 2872 violating pair cuts 11
+M 3125 proposed 9 D 137 full 1 actual 18 sunflowers 2863 violating pair cuts 13
+M 3171 proposed 9 D 134 full 0 actual 18 sunflowers 2863 violating pair cuts 13
+saturated False peak cuts 64
+saturated False peak cuts 50
+saturated False peak cuts 47
+PASS independently recovered {'extension16': 9, 'extension15': 5}
+PASS independently recovered {'extension16': 5, 'extension15': 12, 'twins': 1}
+PASS independently recovered {'extension16': 6, 'twins': 1}
+PASS independent five-pattern cut count 80
+PASS independent five-pattern cut count 64
+PASS independent five-pattern cut count 64
+mixed
+RELAXATION_UNKNOWN 180.044
+M 3075 proposed 9 D 137 full 1 actual 18 sunflowers 2820 violating pair cuts 19
+saturated False peak cuts 40
+PASS independently recovered {'extension15': 7, 'twins': 5, 'extension16': 8}
+PASS independent five-pattern cut count 64
+free
+RELAXATION_UNKNOWN 180.054
+M 3159 proposed 9 D 141 full 0 actual 18 sunflowers 2874 violating pair cuts 14
+M 3153 proposed 9 D 142 full 2 actual 18 sunflowers 2843 violating pair cuts 13
+saturated False peak cuts 66
+saturated False peak cuts 75
+PASS independently recovered {'extension16': 7, 'extension15': 1, 'twins': 2}
+PASS independently recovered {'extension16': 5, 'extension15': 2}
+PASS independent five-pattern cut count 126
+PASS independent five-pattern cut count 110
+Replaying check15
+PASS all 562 stars, all row orders. Charge totals [(817, 24), (846, 43), (848, 495)]
+Loss coefficients 1334 1344 1360 1344
+REJECT unit decrement at block 10 (0, 0, 0, 2) ((0, 0, 1), (0, 0, 1), (0, 0, 1))
+PASS 95770 block markings, tight 164 fail without exterior test 11979
+PASS 52 words x 4096 cell tuples, all low subsets, max excess 0
+split 1 low 0 checks 176188 tight 10
+split 1 low 1 checks 528564 tight 90
+split 1 low 2 checks 528564 tight 783
+split 1 low 3 checks 176188 tight 1322
+split 2 low 0 checks 152308 tight 16
+split 2 low 1 checks 304616 tight 270
+split 2 low 2 checks 152308 tight 1631
+split 3 low 0 checks 119077 tight 42
+split 3 low 1 checks 119077 tight 938
+split 4 low 0 checks 91866 tight 2927
+ABLATE failures [('five', 101532), ('forgotten marks', 90886), ('shared', 167)]
+PASS all-exceptional row charge at least 64
+Replaying coverage10
+e  previous  removed  remaining  tighter  named_removed
+0 0 0 0 0 0
+1 0 0 0 0 0
+2 0 0 0 0 0
+3 0 0 0 0 0
+4 0 0 0 0 0
+5 0 0 0 0 0
+6 0 0 0 0 0
+7 0 0 0 0 0
+8 0 0 0 0 0
+9 390 390 0 0 1621104959760
+10 387 0 387 229 0
+11 373 0 373 0 0
+12 349 0 349 0 0
+13 310 0 310 0 0
+14 257 0 257 0 0
+15 191 0 191 0 0
+16 122 0 122 0 0
+17 61 0 61 0 0
+18 19 0 19 0 0
+PASS e=9 removed 390 pairs in 94 histograms, mixed 372 minimum shortfall 48
+PASS 2069 remain, tightened cap 229
+Replaying check_named10
+nine
+RELAXATION_INFEASIBLE 16.983
+ten
+RELAXATION_UNKNOWN 240.274
+mixed
+RELAXATION_UNKNOWN 240.296
+free
+RELAXATION_UNKNOWN 240.38
+Replaying corrupt
+PASS original, REJECT omitted orbit
+PASS original, REJECT attained root
+PASS original, REJECT coincident pair
+PASS original, REJECT third tone absent
+PASS original, REJECT uncommon exterior
+PASS original, REJECT first occurrence
+PASS original, REJECT band edge
+PASS original, REJECT eight deficit
+PASS original, REJECT lost completion
+PASS original, REJECT invalid leaf
+PASS original, REJECT fee at degree fifteen
+PASS original, REJECT nine deficit
+PASS independent degree-15 traversal

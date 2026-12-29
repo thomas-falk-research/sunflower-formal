@@ -1,0 +1,7 @@
+degree 15 star profiles [6, 24, 37, 65, 121, 309]
+blocks 30036 1780
+rows 104867
+A Optimization terminated successfully. (HiGHS Status 7: Optimal)
+B Optimization terminated successfully. (HiGHS Status 7: Optimal)
+C Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0

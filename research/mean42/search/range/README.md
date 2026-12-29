@@ -74,3 +74,30 @@ templates under `search/nine`. It checks the statement assumptions, the
 exact contents of the 20-row CSV and deliberate mutations. A single
 recursive kernel run covers all 35 additional modules and the prior
 45 modules in `search/nine`. It verifies both module inventories.
+
+## Twenty labelled searches
+
+`python3 search/range/pinned.py` verifies the archived run records
+without the solver. With OR-Tools 9.15.6755 installed, add `--models` to
+rebuild each initial model and compare its hash, or `--search` for new
+time-limited runs. The files `results/range-00.json` through
+`results/range-19.json` follow the order of `results/range-ten.csv`.
+
+For each profile we name the ten exceptional points first, then the eight
+split points. Within each group, assign degrees in increasing order.
+Every family with that profile admits such a labelling by a permutation
+of the support. The model includes a binary selector for every four-set.
+It uses the same shared completion variables and constraints as the
+previous labelled runs, now with fixed point degrees and flags, and the
+same M ≥ 2,899 threshold. Every one-worker run ended UNKNOWN at a 60-second
+limit. There was no returned assignment to test. The seed for row i is
+4400 + i with zero-based indexing. The solver runs give no exclusions.
+
+The most direct remaining case at ten is the first exceptional histogram,
+eight degree-15 and two degree-16 points. It gives equality in A. Thus all
+the nonnegative slacks used to prove A must vanish, including the slack
+on each marked split component, each row, and every charged degree-15
+link. A useful next step is to match these tight configurations on the
+same pairs of named points, retaining the actual two-point completions.
+A full treatment must also cover the other ten exceptional histograms,
+higher exceptional counts and cases outside the band.

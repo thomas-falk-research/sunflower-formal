@@ -1,0 +1,58 @@
+{
+ "instance": [
+  18,
+  69,
+  [
+   13,
+   16
+  ],
+  10,
+  2899,
+  null,
+  null,
+  null,
+  false
+ ],
+ "model_sha256": "1514c869046d1d3da9e12973da259db9e898b8515b3368e2f77d0983a4510922",
+ "binary_rows": 3060,
+ "ortools": "9.15.6755",
+ "seed": 4407,
+ "workers": 1,
+ "seconds": 60,
+ "round_limit": 5,
+ "elapsed": 60.109,
+ "maxrss_KiB": 346452,
+ "status": "RELAXATION_UNKNOWN",
+ "iterations": [
+  {
+   "cp": "UNKNOWN",
+   "branches": 162010,
+   "conflicts": 11,
+   "wall": 59.6062,
+   "deterministic": 8.65181961266361
+  }
+ ],
+ "exceptional_histogram": null,
+ "saturated_search": false,
+ "mixed": true,
+ "ordered_degrees": [
+  14,
+  14,
+  15,
+  15,
+  15,
+  15,
+  15,
+  16,
+  16,
+  16,
+  15,
+  15,
+  15,
+  16,
+  16,
+  16,
+  16,
+  16
+ ]
+}
