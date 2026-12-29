@@ -57,5 +57,5 @@ python3 search/named/assumptions.py
 # Additional five-cycle theorem, separate from the main roots.
 python3 search/eight/check_cycle.py
 
-# Check both exceptional catalogues, the zero-slack equalities and all exclusions through ten.
+# Include both exceptional catalogues, zero slack and the marked completion graphs.
 bash search/nine/check.sh --with-range

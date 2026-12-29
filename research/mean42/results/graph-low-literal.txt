@@ -1,0 +1,5 @@
+PASS split 72 charts, markings 95770 minimum slack 0 tight 32
+PASS 16 51 charts, markings 356352 minimum slack 0 tight 356352
+PASS 15 562 charts, markings 3475456 minimum slack 0 tight 111
+PASS 52 partitions, 6189580 marked row checks, tight 5075
+REJECT independent replacement marks at 6397 unmarked configurations
