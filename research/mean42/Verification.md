@@ -37,6 +37,12 @@ jobs, so they should not be added to estimate single-machine runtime.
 | [Baseline](results/range-baseline.txt) | 119m 28s | [401 libraries](results/range-baseline.log.gz), plus separate diagnostics and 306-library cycle check |
 | [Nine and Witnesses](results/nine-kernel.log.gz) | 52m 08s | 389 libraries including the five-pattern theorem and five positive controls |
 | [Ten, Witnesses and NamedDegrees](results/ten-kernel.log.gz) | 74m 10s | 418 libraries including all 45 modules in `search/nine` |
+| [Range, Witnesses and NamedDegrees](results/range-kernel.log.gz) | 64m 40s | 453 libraries including all 80 new modules |
+
+The final run rechecked the full closure of the three extra price
+instances, the membership and mixed-degree theorems, and the reduction.
+The [run summary](results/range-kernel.txt) includes the final compiler
+and regeneration steps. The 64m 40s figure measures the kernel step.
 
 All recursive checks use `coqchk -bytecode-compiler yes`. The compressed
 logs normalize build paths. The [build log](results/range-build.txt)

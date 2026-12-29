@@ -1,0 +1,13 @@
+PASS 35 modules regenerated in clean checkout
+Closed under the global context
+Closed under the global context
+Closed under the global context
+All 35 objects are byte-identical
+Starting combined kernel run Tue Dec 29 00:13:58 2026
+PASS recursive coqchk 45 local modules, 453 libraries total
+PASS 35 extra modules in same recursive run
+Finished Tue Dec 29 01:18:37 2026 wall seconds 3879.6
+
+real	66m48.148s
+user	62m25.971s
+sys	0m6.312s
