@@ -12,7 +12,7 @@ from certificate import key, cat
 if not __debug__:
     raise RuntimeError('enable assertions')
 
-def blocks(weights,unit=208,shift=4):
+def blocks(weights,unit=208,shift=4,offset=0):
     count=tight=free=0
     corrupted=None
     for n,h in enumerate(cat()):
@@ -35,7 +35,7 @@ def blocks(weights,unit=208,shift=4):
                 variants[q]=(min(weights[0][k],weights[1][k]) if fresh else weights[0][k],
                              min(weights[0][k],weights[1][k]),k,fresh)
             data.append(([points.index(x) for x in sorted(s)],variants))
-        target=unit*(len(h)-7)+(shift if len(h)<7 else -shift if len(h)>=10 else 0)
+        target=unit*(len(h)-7)-offset+(shift if len(h)<7 else -shift if len(h)>=10 else 0)
         for labels in product(range(3),repeat=len(points)):
             slots=[v[labels[a],labels[b],labels[c]] for (a,b,c),v in data]
             slack=sum(t[0] for t in slots)-target
@@ -62,7 +62,8 @@ def five(z,p):
               ((1,1,2),(1,1,3)),((1,1,1),(3,3,3))}
     return any(normal(t) in patterns for t in permutations(range(3)))
 
-def rows(weights,fee=None):
+def rows(weights,fee=None,*,fees=(142,96,20),minimum=16):
+    low,mid,high=fees
     points=range(4)
     edges=list(combinations(points,2))
     count=Counter()
@@ -105,8 +106,8 @@ def rows(weights,fee=None):
                     q=(0,)*m+t
                     def charge(test):
                         if fee:
-                            return sum((142 if d<14 else 96 if d<15 else min(96,w))
-                                       if l==2 else 20 if d==16 and (ok or not test) else 12400
+                            return sum((low if d<14 else mid if d<15 else min(mid,w))
+                                       if l==2 else high if d==16 and (ok or not test) else 12400
                                        for l,(d,ok,w) in zip(t,caps))
                         return sum((63,43,27)[min(d,15)-13] if l==2 else
                                    12 if d==16 and (ok or not test) else 12400
@@ -129,7 +130,7 @@ def rows(weights,fee=None):
     for t in sorted(count):
         print('split',t[0],'low',t[1],'checks',count[t],'tight',tight[t])
     print('ABLATE failures',sorted(fail.items()))
-    floor=16 if fee else min(63,43,27,12)
+    floor=minimum if fee else min(63,43,27,12)
     print('PASS all-exceptional row charge at least',4*floor)
 
 if __name__=='__main__':

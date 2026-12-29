@@ -1,0 +1,51 @@
+Schedule A [120, 120, 0] 1500
+PASS whole-link totals [(761, 24), (900, 538)]
+REJECT unit decrement at block 12 (1, 0, 0, 0, 0) ((0, 0, 1), (0, 0, 2), (1, 1, 0))
+PASS 95770 block markings, tight 1246 fail without exterior test 12057
+PASS 52 words x 4096 cell tuples, all low subsets, max excess 0
+split 1 low 0 checks 176188 tight 10
+split 1 low 1 checks 528564 tight 102
+split 1 low 2 checks 528564 tight 1008
+split 1 low 3 checks 176188 tight 2297
+split 2 low 0 checks 152308 tight 18
+split 2 low 1 checks 304616 tight 308
+split 2 low 2 checks 152308 tight 3396
+split 3 low 0 checks 119077 tight 40
+split 3 low 1 checks 119077 tight 1369
+split 4 low 0 checks 91866 tight 2356
+ABLATE failures [('five', 100982), ('forgotten marks', 90979), ('shared', 98)]
+PASS all-exceptional row charge at least 0
+Schedule B [90, 90, 10] 1230
+PASS whole-link totals [(588, 309), (628, 37), (629, 24), (630, 192)]
+REJECT unit decrement at block 12 (1, 0, 0, 0, 0) ((0, 0, 1), (0, 0, 2), (1, 1, 0))
+PASS 95770 block markings, tight 257 fail without exterior test 11824
+PASS 52 words x 4096 cell tuples, all low subsets, max excess 0
+split 1 low 0 checks 176188 tight 10
+split 1 low 1 checks 528564 tight 81
+split 1 low 2 checks 528564 tight 594
+split 1 low 3 checks 176188 tight 987
+split 2 low 0 checks 152308 tight 16
+split 2 low 1 checks 304616 tight 74
+split 2 low 2 checks 152308 tight 540
+split 3 low 0 checks 119077 tight 0
+split 3 low 1 checks 119077 tight 48
+split 4 low 0 checks 91866 tight 1595
+ABLATE failures [('five', 100790), ('forgotten marks', 90888), ('shared', 142)]
+PASS all-exceptional row charge at least 0
+Schedule C [120, 110, 0] 1692
+PASS whole-link totals [(785, 24), (1065, 309), (1090, 37), (1092, 192)]
+REJECT unit decrement at block 12 (1, 0, 0, 0, 0) ((0, 0, 1), (0, 0, 2), (1, 1, 0))
+PASS 95770 block markings, tight 202 fail without exterior test 12187
+PASS 52 words x 4096 cell tuples, all low subsets, max excess 0
+split 1 low 0 checks 176188 tight 10
+split 1 low 1 checks 528564 tight 66
+split 1 low 2 checks 528564 tight 372
+split 1 low 3 checks 176188 tight 538
+split 2 low 0 checks 152308 tight 16
+split 2 low 1 checks 304616 tight 46
+split 2 low 2 checks 152308 tight 200
+split 3 low 0 checks 119077 tight 1
+split 3 low 1 checks 119077 tight 48
+split 4 low 0 checks 91866 tight 1595
+ABLATE failures [('five', 101526), ('forgotten marks', 90953), ('shared', 131)]
+PASS all-exceptional row charge at least 0
