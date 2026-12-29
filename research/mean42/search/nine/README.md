@@ -75,3 +75,26 @@ nine and unrestricted count each ended UNKNOWN. Their six intermediate
 assignments all have actual exceptional set of size 18 and thousands of
 sunflowers. The independent checks reject all six. No solver result
 is used in the formal exclusion.
+
+## A charge on an entire degree-15 link
+
+`StarCost.cost_from_book` gives a total charge of at most 848 **conditional
+on** `covers15 (Lx x F) leaves15` and the stated regularity and degree
+hypotheses. It extends a final dictionary to an injection on the natural
+numbers with a left inverse. `FullChart` then transports every nonempty
+trace on the link, including the exterior replacements. `Audit15` checks
+the sum and invariance under reordering at all 562 stored completions.
+The split prices use scale 512. An exceptional incidence costs 142 at degree
+13, 96 at degree 14 and 20 at degree 16. At degree 15 the price depends on
+its position among the 21 rooted patterns. The row test takes the minimum
+of all eligible charges.
+
+After the nine-exception price build, run `bash search/nine/fees.sh` and
+`python3 search/nine/check15.py`. To regenerate the numerical search
+in memory and compare with the saved masks, run
+`python3 search/nine/retain.py --numeric --leaves-only` with a C++17
+compiler. For an independent lexicographic traversal, run
+`python3 search/nine/lex15.py`. The two orders produce different numbers of
+labelled completions. They agree on every task's extension and exception
+status and on the six distributions of rooted patterns. These are
+cross-checks. The required catalogue coverage is a separate Coq obligation.

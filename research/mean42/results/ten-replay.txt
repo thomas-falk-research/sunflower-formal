@@ -1,0 +1,17 @@
+PASS all 562 stars, all row orders. Charge totals [(817, 24), (846, 43), (848, 495)]
+Loss coefficients 1334 1344 1360 1344
+REJECT unit decrement at block 10 (0, 0, 0, 2) ((0, 0, 1), (0, 0, 1), (0, 0, 1))
+PASS 95770 block markings, tight 164 fail without exterior test 11979
+PASS 52 words x 4096 cell tuples, all low subsets, max excess 0
+split 1 low 0 checks 176188 tight 10
+split 1 low 1 checks 528564 tight 90
+split 1 low 2 checks 528564 tight 783
+split 1 low 3 checks 176188 tight 1322
+split 2 low 0 checks 152308 tight 16
+split 2 low 1 checks 304616 tight 270
+split 2 low 2 checks 152308 tight 1631
+split 3 low 0 checks 119077 tight 42
+split 3 low 1 checks 119077 tight 938
+split 4 low 0 checks 91866 tight 2927
+ABLATE failures [('five', 101532), ('forgotten marks', 90886), ('shared', 167)]
+PASS all-exceptional row charge at least 64
