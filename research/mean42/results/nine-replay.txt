@@ -1,0 +1,15 @@
+REJECT unit decrement at block 17 (0, 0, 0, 0, 0, 0, 0) ((0, 0, 0), (0, 0, 2), (2, 0, 0))
+PASS 95770 block markings, tight 227 fail without exterior test 11834
+PASS 52 words x 4096 cell tuples, all low subsets, max excess 0
+split 1 low 0 checks 176188 tight 10
+split 1 low 1 checks 528564 tight 126
+split 1 low 2 checks 528564 tight 1740
+split 1 low 3 checks 176188 tight 20485
+split 2 low 0 checks 152308 tight 18
+split 2 low 1 checks 304616 tight 128
+split 2 low 2 checks 152308 tight 5180
+split 3 low 0 checks 119077 tight 49
+split 3 low 1 checks 119077 tight 2502
+split 4 low 0 checks 91866 tight 4250
+ABLATE failures [('five', 101584), ('forgotten marks', 90929), ('shared', 68)]
+PASS all-exceptional row charge at least 48

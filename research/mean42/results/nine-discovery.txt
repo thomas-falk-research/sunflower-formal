@@ -1,0 +1,9 @@
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0
+blocks 30036 1780
+rows 42087
+row inequalities 9985
+continuous discovery only Optimization terminated successfully. (HiGHS Status 7: Optimal) 2.875 [0.09821429 0.29807692 0.20535714 0.125      0.0546875  2.875     ]
+208 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+integers 208 [  4  63  43  27  12 616] -624 616
+matches checked file tri.json
+wall_s 15.406 maxrss_KiB 188204

@@ -1,0 +1,22 @@
+e  previous  removed  remaining  tighter  named_removed
+0 0 0 0 0 0
+1 0 0 0 0 0
+2 0 0 0 0 0
+3 0 0 0 0 0
+4 0 0 0 0 0
+5 0 0 0 0 0
+6 0 0 0 0 0
+7 0 0 0 0 0
+8 291 291 0 0 1394457933726
+9 390 0 390 238 0
+10 387 0 387 120 0
+11 373 0 373 30 0
+12 349 0 349 0 0
+13 310 0 310 0 0
+14 257 0 257 0 0
+15 191 0 191 0 0
+16 122 0 122 0 0
+17 61 0 61 0 0
+18 19 0 19 0 0
+PASS e=8 removed 291 pairs in 39 histograms, mixed 274 minimum shortfall 93
+PASS 2459 remain, tightened cap 388
