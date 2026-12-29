@@ -10,8 +10,8 @@ sys.path.insert(0,str(HERE.parent/'nine'))
 from retain import read
 from replay import blocks,rows,key,cat
 
-def raw():
-    data=json.loads((HERE/'prices.json').read_text())
+def raw(path=HERE/'prices.json'):
+    data=json.loads(path.read_text())
     signatures=set()
     for H in cat():
         for m in H:

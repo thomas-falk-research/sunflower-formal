@@ -1,0 +1,149 @@
+BandDCheck.cert_rows
+     : BandDDefs.table_ok labels tuples = true
+Closed under the global context
+BandDBlocks.cert_blocks
+     : forallb BandDDefs.audit_quotes catalogue = true
+Closed under the global context
+BandDCost.cost_from_reps
+     : forall (high : bool) (degree : nat) (book reps : list (list N))
+         (C : list (nat * list nat)) (F : Family)
+         (x : nat),
+       RepCover.verify_maps degree reps book C = true ->
+       forallb (BandDAudit.audit_slots high) reps = true ->
+       Regular 4 F ->
+       length (starF x F) = degree ->
+       covers15 (Lx x F) book ->
+       tally (fun R : list nat => BandDOrder.local_fee high F R x)
+         (starF x F) <= BandDAudit.slot_limit high
+Closed under the global context
+BandDBound.marked_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       1200 * (4 * mass F - 14 * mass (points F)) - 744 * mass (points F) <=
+       tally (BandDBound.losses11 F) (exceptions F)
+Closed under the global context
+BandECheck.cert_rows
+     : BandEDefs.table_ok labels tuples = true
+Closed under the global context
+BandEBlocks.cert_blocks
+     : forallb BandEDefs.audit_quotes catalogue = true
+Closed under the global context
+BandECost.cost_from_reps
+     : forall (high : bool) (degree : nat) (book reps : list (list N))
+         (C : list (nat * list nat)) (F : Family)
+         (x : nat),
+       RepCover.verify_maps degree reps book C = true ->
+       forallb (BandEAudit.audit_slots high) reps = true ->
+       Regular 4 F ->
+       length (starF x F) = degree ->
+       covers15 (Lx x F) book ->
+       tally (fun R : list nat => BandEOrder.local_fee high F R x)
+         (starF x F) <= BandEAudit.slot_limit high
+Closed under the global context
+BandEBound.marked_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       600 * (4 * mass F - 14 * mass (points F)) - 94 * mass (points F) <=
+       tally (BandEBound.losses11 F) (exceptions F)
+Closed under the global context
+BandFCheck.cert_rows
+     : BandFDefs.table_ok labels tuples = true
+Closed under the global context
+BandFBlocks.cert_blocks
+     : forallb BandFDefs.audit_quotes catalogue = true
+Closed under the global context
+BandFCost.cost_from_reps
+     : forall (high : bool) (degree : nat) (book reps : list (list N))
+         (C : list (nat * list nat)) (F : Family)
+         (x : nat),
+       RepCover.verify_maps degree reps book C = true ->
+       forallb (BandFAudit.audit_slots high) reps = true ->
+       Regular 4 F ->
+       length (starF x F) = degree ->
+       covers15 (Lx x F) book ->
+       tally (fun R : list nat => BandFOrder.local_fee high F R x)
+         (starF x F) <= BandFAudit.slot_limit high
+Closed under the global context
+BandFBound.marked_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       600 * (4 * mass F - 14 * mass (points F)) - 174 * mass (points F) <=
+       tally (BandFBound.losses11 F) (exceptions F)
+Closed under the global context
+BandGCheck.cert_rows
+     : BandGDefs.table_ok labels tuples = true
+Closed under the global context
+BandGBlocks.cert_blocks
+     : forallb BandGDefs.audit_quotes catalogue = true
+Closed under the global context
+BandGCost.cost_from_reps
+     : forall (high : bool) (degree : nat) (book reps : list (list N))
+         (C : list (nat * list nat)) (F : Family)
+         (x : nat),
+       RepCover.verify_maps degree reps book C = true ->
+       forallb (BandGAudit.audit_slots high) reps = true ->
+       Regular 4 F ->
+       length (starF x F) = degree ->
+       covers15 (Lx x F) book ->
+       tally (fun R : list nat => BandGOrder.local_fee high F R x)
+         (starF x F) <= BandGAudit.slot_limit high
+Closed under the global context
+BandGBound.marked_bound
+     : forall F : Family,
+       Regular 4 F ->
+       in_band F ->
+       2400 * (4 * mass F - 14 * mass (points F)) - 770 * mass (points F) <=
+       tally (BandGBound.losses11 F) (exceptions F)
+Closed under the global context
+prior11
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 11 ->
+       margins (exceptional_hist F) -> In (profile F) initial11
+Closed under the global context
+counts11
+     : length initial11 = 156%nat /\ length remaining11 = 139%nat
+Closed under the global context
+requirements11
+     : forallb need11 remaining11 = true
+Closed under the global context
+further_limits
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> mass (points F) = 18 -> extra_limits (exceptional_hist F)
+Closed under the global context
+eleven_profiles
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 11 -> In (profile F) remaining11
+Closed under the global context
+eleven_mixed
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       mass (points F) = 18 ->
+       mass (exceptions F) = 11 ->
+       number_at F (exceptions F) 13 <= 1 /\
+       number_at F (exceptions F) 14 <= 5 /\
+       1 <= number_at F (exceptions F) 15 <= 9 /\
+       1 <= number_at F (exceptions F) 16 <= 7
+Closed under the global context
+further_reduction
+     : mean42_at69 <-> (forall F : Family, ~ further_frontier F)
+Closed under the global context
+conditional_further68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Family, ~ further_frontier F) -> IotaRate.GAtMost 4 68
+Closed under the global context
+PASS 24 additional closed statements and both CSV comparisons with mutations

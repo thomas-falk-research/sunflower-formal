@@ -1,0 +1,76 @@
+Checking D [734, 2140, 1326, 2028] 15408
+PASS degree 15 leaves 562 binary markings 3475456 tight 3192 maxima [(868, 435), (870, 127)] REJECT one-unit increase
+PASS spectra at 16 [((4, 2, 1, 0, 6, 4, 0), 39), ((5, 0, 2, 0, 6, 4, 0), 8), ((7, 0, 0, 0, 6, 0, 4), 4)]
+PASS degree 16 leaves 51 binary markings 356352 tight 356352 maxima [(372, 51)] REJECT one-unit increase
+REJECT unit decrement at block 12 (1, 0, 0, 0, 0) ((0, 0, 1), (0, 0, 2), (1, 1, 0))
+PASS 95770 block markings, tight 339 fail without exterior test 11864
+PASS 52 words x 4096 cell tuples, all low subsets, max excess 0
+split 1 low 0 checks 176188 tight 0
+split 1 low 1 checks 528564 tight 6
+split 1 low 2 checks 528564 tight 78
+split 1 low 3 checks 176188 tight 913
+split 2 low 0 checks 152308 tight 4
+split 2 low 1 checks 304616 tight 8
+split 2 low 2 checks 152308 tight 489
+split 3 low 0 checks 119077 tight 0
+split 3 low 1 checks 119077 tight 21
+split 4 low 0 checks 91866 tight 1577
+ABLATE failures [('five', 102208), ('forgotten marks', 90657), ('shared', 64)]
+PASS all-exceptional row charge at least 0
+Checking E [7106, 1152, 9506, 1156] 12708
+PASS degree 15 leaves 562 binary markings 3475456 tight 168932 maxima [(9000, 562)] REJECT one-unit increase
+PASS spectra at 16 [((4, 2, 1, 0, 6, 4, 0), 39), ((5, 0, 2, 0, 6, 4, 0), 8), ((7, 0, 0, 0, 6, 0, 4), 4)]
+PASS degree 16 leaves 51 binary markings 356352 tight 319488 maxima [(48, 12), (50, 39)] REJECT one-unit increase
+REJECT unit decrement at block 25 (2, 0, 0, 0, 2, 2) ((0, 0, 1), (0, 2, 2), (1, 0, 1))
+PASS 95770 block markings, tight 88 fail without exterior test 11666
+PASS 52 words x 4096 cell tuples, all low subsets, max excess 0
+split 1 low 0 checks 176188 tight 10
+split 1 low 1 checks 528564 tight 126
+split 1 low 2 checks 528564 tight 2106
+split 1 low 3 checks 176188 tight 35311
+split 2 low 0 checks 152308 tight 16
+split 2 low 1 checks 304616 tight 136
+split 2 low 2 checks 152308 tight 13951
+split 3 low 0 checks 119077 tight 37
+split 3 low 1 checks 119077 tight 1230
+split 4 low 0 checks 91866 tight 4822
+ABLATE failures [('five', 106275), ('forgotten marks', 72534), ('shared', 74)]
+PASS all-exceptional row charge at least 0
+Checking F [344, 1030, 1230, 1146] 11268
+PASS degree 15 leaves 562 binary markings 3475456 tight 24 maxima [(615, 37), (716, 65), (717, 309), (737, 24), (772, 121), (804, 6)] REJECT one-unit increase
+PASS spectra at 16 [((4, 2, 1, 0, 6, 4, 0), 39), ((5, 0, 2, 0, 6, 4, 0), 8), ((7, 0, 0, 0, 6, 0, 4), 4)]
+PASS degree 16 leaves 51 binary markings 356352 tight 356352 maxima [(120, 51)] REJECT one-unit increase
+REJECT unit decrement at block 43 (2, 0, 0, 0, 2, 0) ((0, 2, 1), (1, 0, 2), (1, 0, 2))
+PASS 95770 block markings, tight 8 fail without exterior test 12216
+PASS 52 words x 4096 cell tuples, all low subsets, max excess 0
+split 1 low 0 checks 176188 tight 0
+split 1 low 1 checks 528564 tight 6
+split 1 low 2 checks 528564 tight 24
+split 1 low 3 checks 176188 tight 1239
+split 2 low 0 checks 152308 tight 4
+split 2 low 1 checks 304616 tight 4
+split 2 low 2 checks 152308 tight 404
+split 3 low 0 checks 119077 tight 0
+split 3 low 1 checks 119077 tight 6
+split 4 low 0 checks 91866 tight 1583
+ABLATE failures [('five', 100542), ('forgotten marks', 90634), ('shared', 88)]
+PASS all-exceptional row charge at least 0
+Checking G [1263, 4004, 6271, 4030] 43740
+PASS degree 15 leaves 562 binary markings 3475456 tight 6 maxima [(4321, 24), (4551, 65), (4563, 309), (4589, 37), (4600, 121), (4641, 6)] REJECT one-unit increase
+PASS spectra at 16 [((4, 2, 1, 0, 6, 4, 0), 39), ((5, 0, 2, 0, 6, 4, 0), 8), ((7, 0, 0, 0, 6, 0, 4), 4)]
+PASS degree 16 leaves 51 binary markings 356352 tight 356352 maxima [(0, 51)] REJECT one-unit increase
+REJECT unit decrement at block 43 (2, 0, 0, 0, 2, 0) ((0, 2, 1), (1, 0, 2), (1, 0, 2))
+PASS 95770 block markings, tight 5 fail without exterior test 12022
+PASS 52 words x 4096 cell tuples, all low subsets, max excess 0
+split 1 low 0 checks 176188 tight 6
+split 1 low 1 checks 528564 tight 6
+split 1 low 2 checks 528564 tight 129
+split 1 low 3 checks 176188 tight 1535
+split 2 low 0 checks 152308 tight 4
+split 2 low 1 checks 304616 tight 0
+split 2 low 2 checks 152308 tight 422
+split 3 low 0 checks 119077 tight 3
+split 3 low 1 checks 119077 tight 27
+split 4 low 0 checks 91866 tight 1580
+ABLATE failures [('five', 100530), ('forgotten marks', 90700), ('shared', 160)]
+PASS all-exceptional row charge at least 0

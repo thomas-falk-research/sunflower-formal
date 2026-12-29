@@ -1,0 +1,26 @@
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0
+distinct marked whole-link histograms 5168
+distinct marked whole-link histograms 872
+blocks 30036 1780
+rows 104867
+D ff065938297c2efdd896d91bf2b50c3f8872e73f9767dca59bf74d6855511db1 [734, 2140, 1326, 2028] 15408
+PASS exact constraints (56375, 3737) max excess 0
+LP 0 23.986984815618218 default HiGHS seed, integer feasibility limit 30s
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+same prices as saved True before tightening [1478 2884 2070 2776]
+E e2d87fbf7613bf69453bb3440dd8f2062da42b4a06d2a0cf2ab0552dbee61267 [7106, 1152, 9506, 1156] 12708
+PASS exact constraints (56373, 3737) max excess 0
+LP 0 23.860869565217392 default HiGHS seed, integer feasibility limit 30s
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+same prices as saved True before tightening [ 7200  1246 12000  1251]
+F 3ff4b393dc45ebefe13661772b5e56c05d2377c820cf6ccd53e5ae4b0f0d7f85 [344, 1030, 1230, 1146] 11268
+PASS exact constraints (56371, 3737) max excess 0
+LP 0 23.517740767559744 default HiGHS seed, integer feasibility limit 30s
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+same prices as saved True before tightening [ 518 1204 1412 1323]
+G ee54eba8ca588ecbc17c6e0993a44d864f7fb4551e796c6372582a58cfc12e83 [1263, 4004, 6271, 4030] 43740
+PASS exact constraints (56372, 3737) max excess 0
+LP 0 23.703703703703706 default HiGHS seed, integer feasibility limit 30s
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+same prices as saved True before tightening [2033 4774 7050 4800]
+wall seconds 45.172 maxrss KiB 267928

@@ -16,6 +16,8 @@ if [[ ${1:-} == --with-range ]]; then
     python3 search/nine/audit.py --assumptions-only
     python3 search/range/check.py --with-eleven
     bash search/zero/replay.sh
+    python3 search/eleven/cases.py | cmp - results/eleven-counts.txt
+    python3 search/eleven/recheck.py | cmp - results/eleven-replay.txt
     python3 search/range/ledger.py | cmp - results/range-counts.txt
     python3 search/range/review.py | cmp - results/range-replay.txt
     python3 search/range/pinned.py | cmp - results/range-pinned.txt

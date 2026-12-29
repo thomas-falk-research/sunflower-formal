@@ -9,6 +9,9 @@ from render import keys3,emit,index
 def schedules():
     data=json.loads((HERE/'prices.json').read_text())
     assert [data[k] for k in ('unit','offset','constant','total')]==[2400,-378,[480,360],[2697,528]]
+    return expand(data)
+
+def expand(data):
     keys=keys3()
     w=data['weights']
     assert len(keys)==1780 and len(w)==3560 and all(type(x) is int and -7200<=x<=2400 for x in w)

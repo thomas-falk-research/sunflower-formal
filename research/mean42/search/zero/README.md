@@ -158,7 +158,8 @@ points, and tabulates the score for each case. Exactly 20 of the 1,453
 previously open pairs fail the new test. The 1,433 remaining pairs
 include [156 with eleven exceptions](../../results/zero-eleven.csv).
 Survival means only that the listed necessary inequalities permit a
-profile.
+profile. The [next four schedules](../eleven/README.md) reduce the count
+to 1,411, including 139 at eleven.
 
 The optional commands below use SciPy 1.17.0 with NumPy 2.3.5 for
 discovery and OR-Tools 9.15.6755 for the labelled regression tests.
