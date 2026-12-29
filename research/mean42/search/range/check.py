@@ -2,7 +2,7 @@
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from tempfile import TemporaryDirectory
-import csv,sys
+import csv,hashlib,shutil,sys
 import subprocess
 from instantiate import HERE,NINE,NAMES,PARTS,instance
 import audit
@@ -88,6 +88,13 @@ def verify(log):
     assert set(LOCAL)<=checked,sorted(set(LOCAL)-checked)
     print('PASS',len(LOCAL),'extra modules in same recursive run')
 
+def object_log(folder,out):
+    """Retain digests of the temporary proof objects for independent comparisons."""
+    with out.open('w') as fp:
+        for m in sorted(LOCAL):
+            path=folder/(m+'.vo')
+            print(hashlib.sha256(path.read_bytes()).hexdigest(),path.name,sep='  ',file=fp)
+
 def kernel(folder,log):
     with log.open('w') as f:
         subprocess.run(['coqchk','-bytecode-compiler','yes',*FLAGS,'Range','Witnesses','NamedDegrees',
@@ -101,4 +108,8 @@ if __name__=='__main__':
         emit(folder)
         build(folder)
         statements(folder)
-        kernel(folder,folder/'kernel.log')
+        log=folder/'kernel.log'
+        kernel(folder,log)
+        if ELEVEN:
+            shutil.copyfile(log,BASE/'results/eleven-recursive.log')
+            object_log(folder,BASE/'results/eleven-objects.log')
