@@ -98,3 +98,47 @@ compiler. For an independent lexicographic traversal, run
 labelled completions. They agree on every task's extension and exception
 status and on the six distributions of rooted patterns. These are
 cross-checks. The required catalogue coverage is a separate Coq obligation.
+
+## Closing the catalogue and excluding nine exceptions
+
+Run `bash search/nine/finish.sh` after the fee build. `Keep0` through
+`Keep5` check all 146 initial states. An exceptional completion must appear
+in the book up to relabelling and row order. `Catalogue15.catalogue15`
+proves double negation of this assertion. That suffices because both the
+integer inequality in `Ten.bound15` and the list membership in
+`NamedDegrees.degree15_profiles` are decidable. No classical axiom is
+needed. The proof of coverage uses the search inside Coq. Neither the C++
+traversal nor the independent Python traversal supplies a premise.
+
+Under regularity and the degree band 13 through 16, `Ten.star_bound` gives
+
+    512 (4 |F| - 14 |points F|) + 64 r
+        <= 1334 e_13 + 1344 e_14 + 1360 e_15 + 1344 e_16.
+
+Thus 69 rows on 18 points require 12,288 units even at r = 0. Nine
+exceptions supply at most 12,240. At ten exceptions r is at most 20.
+`Ten.at_least_ten` requires no meeting hypothesis.
+`Ten.mean_with_nine` proves M ≤ 42 |F| under regularity, 69 rows, the
+degree band and at most nine exceptions, for arbitrary support.
+`Ten.ten_reduction` gives the exact residual problem.
+`Ten.conditional_ten68` still requires both its exclusion and
+`IotaAtMost 4 27`.
+
+For an exceptional point of degree 15, the six possible codegree lists
+are in `Hist15.lists15`. The first entry counts distinct neighbours, the
+next six count neighbours by positive pair multiplicity. On 18 points,
+`NamedDegrees.zeros15` restricts the number of other points of codegree
+zero to 4, 5 or 7. At an exceptional point of degree 16,
+`Neighbours16.no_codegree_three` excludes multiplicity three for **each**
+other point, without a support restriction.
+
+Run `python3 search/nine/coverage10.py` for the exact intersection with
+the earlier bounds. The nine-exception exclusion removes the remaining
+390 profile pairs, including 372 with mixed exceptional degrees. At ten,
+229 of the 387 pairs get tighter limits on r. The two coverage files
+`results/nine-coverage.json` and `results/ten-coverage.json` keep all
+4,529 original pairs and their running limits. A nonnegative limit is a
+necessary condition only. The final 2,069 pairs include every count from
+ten through eighteen. The file `results/ten-excluded.csv` lists the new
+exclusions individually. Run `python3 search/nine/corrupt.py` to check
+twelve original and mutated claims in the same compiler.

@@ -1,0 +1,12 @@
+PASS original, REJECT omitted orbit
+PASS original, REJECT attained root
+PASS original, REJECT coincident pair
+PASS original, REJECT third tone absent
+PASS original, REJECT uncommon exterior
+PASS original, REJECT first occurrence
+PASS original, REJECT band edge
+PASS original, REJECT eight deficit
+PASS original, REJECT lost completion
+PASS original, REJECT invalid leaf
+PASS original, REJECT fee at degree fifteen
+PASS original, REJECT nine deficit
