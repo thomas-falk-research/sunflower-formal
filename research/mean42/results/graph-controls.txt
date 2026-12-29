@@ -1,0 +1,8 @@
+PASS rooted graphs 287 codes 25 REJECT disjoint triples 210
+PASS f15 15 225 105
+PASS f16 15 256 105
+PASS crossed 14 256 91
+REJECT fixed graph with the right q and wrong edge
+PASS W50 16 1640 120
+REJECT empty-core sunflower by separation
+seconds 28.187 maxrss KiB 215268
