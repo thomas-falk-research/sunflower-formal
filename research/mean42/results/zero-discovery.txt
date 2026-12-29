@@ -1,0 +1,17 @@
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0
+f681518025b106bbf935a01a14dcb1cafa4a23b2d4646174b696d3ad9a5a1230 results/range-ten.csv
+9148e226b1cc7339205aa333c724bbd174525fc5754f4090881c468493c730ce results/nine-numeric15.txt
+c3ddba860546d8ecda290cc6275eec160e310ff62331b7902862f1c302bc9eb9 results/eight-numeric16.txt
+8a4d865f7f1d132e5ddd3177fb4c6fee02d9b0091d66013fde9bf6452ad6c890 proof/TripleCensus.v
+3d28e43605a438d83181321087b4ac2055248ee7fc9f83bf0f2e1ea4745a076f search/zero/prices.json
+distinct marked whole-link histograms 5168
+distinct marked whole-link histograms 872
+blocks 30036 1780
+rows 104867
+matrix (56380, 3737) variables integral
+PASS exact matrix check, maximum excess 0 losses and objective [ 3840  5040  5097  5328 57599]
+Feasibility only, default HiGHS seed, 40 second limit
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+PASS exact matrix check, maximum excess 0 losses and objective [ 3840  5040  5097  5328 57599]
+same vector as saved True
+wall seconds 8.84 maxrss KiB 234412

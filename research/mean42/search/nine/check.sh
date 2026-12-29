@@ -14,7 +14,8 @@ if [[ ${1:-} == --with-range ]]; then
     # The combined recursive invocation covers all three earlier roots as
     # well as the three new schedules. Both module inventories are checked.
     python3 search/nine/audit.py --assumptions-only
-    python3 search/range/check.py
+    python3 search/range/check.py --with-eleven
+    bash search/zero/replay.sh
     python3 search/range/ledger.py | cmp - results/range-counts.txt
     python3 search/range/review.py | cmp - results/range-replay.txt
     python3 search/range/pinned.py | cmp - results/range-pinned.txt

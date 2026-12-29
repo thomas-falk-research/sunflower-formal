@@ -1,0 +1,379 @@
+verified five degree-16 tasks and 51 retained completions
+15 562 6 [12, 10, 12, 13, 12, 10] Counter({3: 309, 4: 121, 2: 65, 0: 37, 5: 24, 1: 6})
+16 51 3 [13, 12, 10] Counter({0: 39, 1: 8, 2: 4})
+PASS 1780 680 13
+Slack.balanceA
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       BinInt.Z.add
+         (WeightedRoot.tally (Slack.point_gap F) (LinkLP.points F))
+         (WeightedRoot.tally (Slack.row_gap F) F) =
+       BinInt.Z.sub
+         (WeightedRoot.tally (MixABound.losses10 F) (Across.exceptions F))
+         (BinInt.Z.mul
+            (BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xI
+                           (BinNums.xI
+                              (BinNums.xO
+                                 (BinNums.xI
+                                    (BinNums.xO (BinNums.xO BinNums.xH))))))))))
+            (BinInt.Z.sub
+               (BinInt.Z.mul
+                  (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+                  (WeightedRoot.mass F))
+               (BinInt.Z.mul
+                  (BinNums.Zpos
+                     (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))
+                  (WeightedRoot.mass (LinkLP.points F)))))
+Closed under the global context
+Slack.zero_slack
+     : forall F : Sunflower.Family,
+       Slack.tight_case F ->
+       (forall x : nat,
+        List.In x (LinkLP.points F) -> Slack.point_gap F x = BinNums.Z0) /\
+       (forall R : list nat,
+        List.In R F -> WeightedRoot.tally (MixABook.pay4 F R) R = BinNums.Z0)
+Closed under the global context
+Slack.tight15
+     : forall (F : Sunflower.Family) (x : nat),
+       Slack.tight_case F ->
+       List.In x (LinkLP.points F) ->
+       SplitLinks.splitb F x = false ->
+       length (Weights.starF x F) = 15 ->
+       WeightedRoot.tally (fun R : list nat => MixAOrder.local15 F R x)
+         (Weights.starF x F) =
+       BinNums.Zpos
+         (BinNums.xO
+            (BinNums.xO
+               (BinNums.xI
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH)))))))))
+Closed under the global context
+Slack.tight_whole
+     : forall (F : Sunflower.Family) (R : list nat) (x : nat),
+       Slack.tight_case F ->
+       List.In R F ->
+       Six.whole F R = true ->
+       List.In x R -> MixAOrder.charge F R x = BinNums.Z0
+Closed under the global context
+Slack.tight_blocks
+     : forall (F : Sunflower.Family) (x : nat) (A : list nat),
+       Slack.tight_case F ->
+       SplitLinks.splitb F x = true ->
+       List.In A F ->
+       List.In x A ->
+       let p :=
+         fun R : list nat =>
+         Sets.disjointb (Weights.strip x A) (Weights.strip x R) in
+       let C := List.filter p (Weights.starF x F) in
+       let D :=
+         List.filter (fun R : list nat => negb (p R)) (Weights.starF x F) in
+       WeightedRoot.tally (fun R : list nat => MixABook.pay4 F R x) C =
+       MixADefs.target_block (length C) /\
+       WeightedRoot.tally (fun R : list nat => MixABook.pay4 F R x) D =
+       MixADefs.target_block (length D)
+Closed under the global context
+Census16.at_end16
+     : forall (book : list (list BinNums.N)) (L : Sunflower.Family)
+         (D : Core.row),
+       Core.Regular 3 L ->
+       length L = 16 ->
+       (exists Y B C : list nat,
+          List.In Y L /\
+          List.In B (Core.touch Y L) /\
+          List.In C (Core.touch Y L) /\ Sets.Disjoint B C) ->
+       ~ Census15.covers15 L book ->
+       SearchSound.continues L D (Census16.ending16 book)
+Closed under the global context
+Catalogue16.catalogue16
+     : forall (F : Sunflower.Family) (x : nat),
+       Core.Regular 4 F ->
+       List.In x (LinkLP.points F) ->
+       length (Weights.starF x F) = 16 ->
+       SplitLinks.splitb F x = false ->
+       ~ ~ Census15.covers15 (Weights.Lx x F) Leaves16.leaves16
+Closed under the global context
+RepCover.maps_ok15
+     : RepCover.verify_maps 15 RepData.reps15 Leaves15.leaves15
+         RepData.maps15 = true
+Closed under the global context
+RepCover.maps_ok16
+     : RepCover.verify_maps 16 RepData.reps16 Leaves16.leaves16
+         RepData.maps16 = true
+Closed under the global context
+RepCover.reindex_rep
+     : forall (L : Sunflower.Family) (d : nat)
+         (book reps : list (list BinNums.N)) (C : list (nat * list nat)),
+       Core.Regular 3 L ->
+       length L = d ->
+       RepCover.verify_maps d reps book C = true ->
+       Census15.covers15 L book ->
+       exists (K : list BinNums.N) (g h : nat -> nat),
+         List.In K reps /\
+         (forall i : nat, g (h i) = i) /\
+         Sunflower.Distinct (CensusGen.fam K) /\
+         Permutation.Permutation
+           (List.map CensusGen.rowmask (DirectSum.rmapF h L)) K /\
+         Sunflower.SubFamilySetEq (DirectSum.rmapF h L) (CensusGen.fam K) /\
+         Sunflower.SubFamilySetEq (CensusGen.fam K) (DirectSum.rmapF h L)
+Closed under the global context
+SlotAudit.audited15
+     : List.forallb (SlotAudit.audit_slots false) RepData.reps15 = true
+Closed under the global context
+SlotAudit.audited16
+     : List.forallb (SlotAudit.audit_slots true) RepData.reps16 = true
+Closed under the global context
+SlotCost.cost_from_reps
+     : forall (high : bool) (degree : nat)
+         (book reps : list (list BinNums.N)) (C : list (nat * list nat))
+         (F : Sunflower.Family) (x : nat),
+       RepCover.verify_maps degree reps book C = true ->
+       List.forallb (SlotAudit.audit_slots high) reps = true ->
+       Core.Regular 4 F ->
+       length (Weights.starF x F) = degree ->
+       Census15.covers15 (Weights.Lx x F) book ->
+       BinInt.Z.le
+         (WeightedRoot.tally
+            (fun R : list nat => ElevenOrder.local_fee high F R x)
+            (Weights.starF x F)) (SlotAudit.slot_limit high)
+Closed under the global context
+ElevenBlocks.cert_blocks
+     : List.forallb ElevenDefs.audit_quotes TripleCensus.catalogue = true
+Closed under the global context
+ElevenCheck.cert_rows
+     : ElevenDefs.table_ok Profiles.labels Profiles.tuples = true
+Closed under the global context
+ElevenBook.ext_account_split
+     : forall (F : Sunflower.Family) (x : nat),
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       List.In x (LinkLP.points F) ->
+       SplitLinks.splitb F x = true ->
+       BinInt.Z.le
+         (BinInt.Z.sub
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO
+                              (BinNums.xO
+                                 (BinNums.xI
+                                    (BinNums.xI
+                                       (BinNums.xO
+                                          (BinNums.xI
+                                             (BinNums.xO
+                                                (BinNums.xO BinNums.xH))))))))))))
+               (BinInt.Z.sub (Energy.deg F x)
+                  (BinNums.Zpos
+                     (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))))
+            (BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xO
+                     (BinNums.xI
+                        (BinNums.xO
+                           (BinNums.xI
+                              (BinNums.xI
+                                 (BinNums.xI
+                                    (BinNums.xI (BinNums.xO BinNums.xH)))))))))))
+         (ElevenBook.ext_account F x)
+Closed under the global context
+ElevenRows.star_total
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       BinInt.Z.le
+         (WeightedRoot.tally (ElevenBook.ext_account F) (LinkLP.points F))
+         (BinInt.Z.mul BinNums.Z0 (WeightedRoot.mass (Six.full_rows F)))
+Closed under the global context
+ElevenBound.whole15
+     : forall (F : Sunflower.Family) (x : nat),
+       Core.Regular 4 F ->
+       List.In x (LinkLP.points F) ->
+       length (Weights.starF x F) = 15 ->
+       SplitLinks.splitb F x = false ->
+       BinInt.Z.le
+         (WeightedRoot.tally
+            (fun R : list nat => ElevenOrder.local_fee false F R x)
+            (Weights.starF x F))
+         (BinNums.Zpos
+            (BinNums.xI
+               (BinNums.xO
+                  (BinNums.xO
+                     (BinNums.xI
+                        (BinNums.xO
+                           (BinNums.xO
+                              (BinNums.xO
+                                 (BinNums.xI
+                                    (BinNums.xO
+                                       (BinNums.xI (BinNums.xO BinNums.xH))))))))))))
+Closed under the global context
+ElevenBound.whole16
+     : forall (F : Sunflower.Family) (x : nat),
+       Core.Regular 4 F ->
+       List.In x (LinkLP.points F) ->
+       length (Weights.starF x F) = 16 ->
+       SplitLinks.splitb F x = false ->
+       BinInt.Z.le
+         (WeightedRoot.tally
+            (fun R : list nat => ElevenOrder.local_fee true F R x)
+            (Weights.starF x F))
+         (BinNums.Zpos
+            (BinNums.xO
+               (BinNums.xO
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xI
+                           (BinNums.xO
+                              (BinNums.xO
+                                 (BinNums.xO (BinNums.xO BinNums.xH))))))))))
+Closed under the global context
+ElevenBound.marked_bound
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       Band.in_band F ->
+       BinInt.Z.le
+         (BinInt.Z.sub
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xO
+                           (BinNums.xO
+                              (BinNums.xO
+                                 (BinNums.xI
+                                    (BinNums.xI
+                                       (BinNums.xO
+                                          (BinNums.xI
+                                             (BinNums.xO
+                                                (BinNums.xO BinNums.xH))))))))))))
+               (BinInt.Z.sub
+                  (BinInt.Z.mul
+                     (BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH)))
+                     (WeightedRoot.mass F))
+                  (BinInt.Z.mul
+                     (BinNums.Zpos
+                        (BinNums.xO (BinNums.xI (BinNums.xI BinNums.xH))))
+                     (WeightedRoot.mass (LinkLP.points F)))))
+            (BinInt.Z.mul
+               (BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xO
+                        (BinNums.xI
+                           (BinNums.xO
+                              (BinNums.xI
+                                 (BinNums.xI
+                                    (BinNums.xI
+                                       (BinNums.xI (BinNums.xO BinNums.xH))))))))))
+               (WeightedRoot.mass (LinkLP.points F))))
+         (WeightedRoot.tally (ElevenBound.losses11 F) (Across.exceptions F))
+Closed under the global context
+Eleven.marked_limit
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       WeightedRoot.mass (LinkLP.points F) =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       BinInt.Z.le
+         (BinNums.Zpos
+            (BinNums.xO
+               (BinNums.xO
+                  (BinNums.xO
+                     (BinNums.xI
+                        (BinNums.xI
+                           (BinNums.xO
+                              (BinNums.xI
+                                 (BinNums.xI
+                                    (BinNums.xI
+                                       (BinNums.xI
+                                          (BinNums.xO
+                                             (BinNums.xI
+                                                (BinNums.xO
+                                                 (BinNums.xI
+                                                 (BinNums.xO BinNums.xH))))))))))))))))
+         (Eleven.marked_score (Remaining.exceptional_hist F))
+Closed under the global context
+Eleven.tight_impossible
+     : forall F : Sunflower.Family, ~ Slack.tight_case F
+Closed under the global context
+Eleven.ceiling10
+     : List.forallb
+         (fun
+            p : Remaining.hist4 *
+                (BinNums.Z * BinNums.Z * BinNums.Z * BinNums.Z) =>
+          BinInt.Z.leb (Eleven.marked_score (fst p))
+            (BinNums.Zpos
+               (BinNums.xI
+                  (BinNums.xO
+                     (BinNums.xI
+                        (BinNums.xO
+                           (BinNums.xI
+                              (BinNums.xO
+                                 (BinNums.xI
+                                    (BinNums.xI
+                                       (BinNums.xI
+                                          (BinNums.xI
+                                             (BinNums.xO
+                                                (BinNums.xI
+                                                 (BinNums.xO
+                                                 (BinNums.xI
+                                                 (BinNums.xO BinNums.xH)))))))))))))))))
+         Remaining.remaining10 = true
+Closed under the global context
+Eleven.no_ten
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       WeightedRoot.mass (LinkLP.points F) =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       WeightedRoot.mass (Across.exceptions F) =
+       BinNums.Zpos (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))) ->
+       False
+Closed under the global context
+Eleven.at_least_eleven
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       WeightedRoot.mass (LinkLP.points F) =
+       BinNums.Zpos
+         (BinNums.xO (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))) ->
+       BinInt.Z.le
+         (BinNums.Zpos (BinNums.xI (BinNums.xI (BinNums.xO BinNums.xH))))
+         (WeightedRoot.mass (Across.exceptions F))
+Closed under the global context
+Eleven.mean_with_ten
+     : forall F : Sunflower.Family,
+       Core.Regular 4 F ->
+       length F = 69 ->
+       Band.in_band F ->
+       BinInt.Z.le (WeightedRoot.mass (Across.exceptions F))
+         (BinNums.Zpos (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH)))) ->
+       BinInt.Z.le (Parity.total_meetings F)
+         (BinInt.Z.mul
+            (BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))))))
+            (WeightedRoot.mass F))
+Closed under the global context
+Eleven.eleven_reduction
+     : Parity.mean42_at69 <->
+       (forall F : Sunflower.Family, ~ Eleven.eleven_frontier F)
+Closed under the global context
+Eleven.conditional_eleven68
+     : IotaRate.IotaAtMost 4 27 ->
+       (forall F : Sunflower.Family, ~ Eleven.eleven_frontier F) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
+PASS 28 closed statements for the marked-link argument
+PASS five paired controls in SlotTests

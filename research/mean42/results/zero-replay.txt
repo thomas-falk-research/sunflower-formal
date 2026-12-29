@@ -1,0 +1,17 @@
+PASS degree 15 leaves 562 binary markings 3475456 tight 54 maxima [(1750, 37), (2137, 24), (2500, 65), (2503, 309), (2648, 121), (2697, 6)] REJECT one-unit increase
+PASS degree 16 leaves 51 binary markings 356352 tight 356352 maxima [(528, 51)] REJECT one-unit increase
+REJECT unit decrement at block 39 (0, 0, 0, 0, 0, 0, 0) ((0, 0, 1), (0, 0, 1), (3, 0, 0))
+PASS 95770 block markings, tight 52 fail without exterior test 12121
+PASS 52 words x 4096 cell tuples, all low subsets, max excess 0
+split 1 low 0 checks 176188 tight 0
+split 1 low 1 checks 528564 tight 6
+split 1 low 2 checks 528564 tight 114
+split 1 low 3 checks 176188 tight 499
+split 2 low 0 checks 152308 tight 4
+split 2 low 1 checks 304616 tight 4
+split 2 low 2 checks 152308 tight 41
+split 3 low 0 checks 119077 tight 0
+split 3 low 1 checks 119077 tight 0
+split 4 low 0 checks 91866 tight 1577
+ABLATE failures [('five', 101199), ('forgotten marks', 90638), ('shared', 94)]
+PASS all-exceptional row charge at least 0

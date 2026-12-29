@@ -62,7 +62,7 @@ def five(z,p):
               ((1,1,2),(1,1,3)),((1,1,1),(3,3,3))}
     return any(normal(t) in patterns for t in permutations(range(3)))
 
-def rows(weights,fee=None,*,fees=(142,96,20),minimum=16):
+def rows(weights,fee=None,*,fees=(142,96,20),minimum=16,slot=None):
     low,mid,high=fees
     points=range(4)
     edges=list(combinations(points,2))
@@ -100,18 +100,26 @@ def rows(weights,fee=None,*,fees=(142,96,20),minimum=16):
                 for i in range(m,4):
                     failed=any(a<m and b==i for a,b in bad)
                     d=min(k[i]+8-int(failed),16 if not failed else 14 if m>=2 else 15)
-                    caps.append((max(13,d),five(others[i],cells[i]),
-                                 fee(others[i],cells[i]) if fee else 0))
+                    w,v=slot(others[i],cells[i],m) if slot else (fee(others[i],cells[i]) if fee else 0,high)
+                    caps.append((max(13,d),five(others[i],cells[i]),w,v))
                 for t in product((1,2),repeat=4-m):
                     q=(0,)*m+t
                     def charge(test):
-                        if fee:
-                            return sum((low if d<14 else mid if d<15 else min(mid,w))
-                                       if l==2 else high if d==16 and (ok or not test) else 12400
-                                       for l,(d,ok,w) in zip(t,caps))
+                        if fee or slot:
+                            cost=0
+                            for l,(d,ok,w,v) in zip(t,caps):
+                                if l==2:
+                                    cost+=low if d<14 else mid if d<15 else min(mid,w)
+                                elif d<16 or (test and not ok):
+                                    cost+=12400
+                                else:
+                                    # When ablating the five-pattern cut, give
+                                    # an unseen high pattern the floor price.
+                                    cost+=v if ok else high
+                            return cost
                         return sum((63,43,27)[min(d,15)-13] if l==2 else
                                    12 if d==16 and (ok or not test) else 12400
-                                   for l,(d,ok,w) in zip(t,caps))
+                                   for l,(d,ok,w,v) in zip(t,caps))
                     def offer(q):
                         return sum(prices[q,i][cells[i]] for i in range(m))
                     value=offer(q)
@@ -130,7 +138,7 @@ def rows(weights,fee=None,*,fees=(142,96,20),minimum=16):
     for t in sorted(count):
         print('split',t[0],'low',t[1],'checks',count[t],'tight',tight[t])
     print('ABLATE failures',sorted(fail.items()))
-    floor=minimum if fee else min(63,43,27,12)
+    floor=minimum if fee or slot else min(63,43,27,12)
     print('PASS all-exceptional row charge at least',4*floor)
 
 if __name__=='__main__':

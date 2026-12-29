@@ -2,7 +2,7 @@
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from tempfile import TemporaryDirectory
-import csv
+import csv,sys
 import subprocess
 from instantiate import HERE,NINE,NAMES,PARTS,instance
 import audit
@@ -11,11 +11,15 @@ if not __debug__:
     raise RuntimeError('enable assertions')
 
 BASE=HERE.parents[1]
+sys.path.insert(0,str(HERE.parent/'zero'))
+import extension
+ELEVEN='--with-eleven' in sys.argv
 FLAGS=['-Q',str(BASE/'proof'),'','-Q',str(NINE),'','-Q',str(BASE.parents[1]/'coq'),'Sunflower']
 GENERATED=['Mix'+n+p for n in NAMES for p in PARTS]
-LOCAL=GENERATED+['Remaining','Range']
+LOCAL=GENERATED+['Remaining','Range']+(extension.MODULES if ELEVEN else [])
 
 def emit(folder):
+    if ELEVEN:extension.emit(folder)
     for name in NAMES:instance(name,folder)
     for name in ('Remaining.v','Range.v'):
         (folder/name).write_bytes((HERE/name).read_bytes())
@@ -31,8 +35,10 @@ def build(folder):
     with ThreadPoolExecutor(max_workers=3) as pool:
         list(pool.map(schedule,NAMES))
     compile_one('Range')
+    if ELEVEN:extension.build(compile_one)
 
 def statements(folder):
+    if ELEVEN:extension.statements(folder,FLAGS)
     names=['Mix'+n+p+'.'+k for n in NAMES for p,k in
            [('Check','cert_rows'),('Blocks','cert_blocks'),('Cost','cost_from_book'),('Bound','star_bound')]]
     names+=['membership','twenty_left','mix_test','profile_limits','ten_profiles',
@@ -76,7 +82,8 @@ def verify(log):
 
 def kernel(folder,log):
     with log.open('w') as f:
-        subprocess.run(['coqchk','-bytecode-compiler','yes',*FLAGS,'Range','Witnesses','NamedDegrees'],
+        subprocess.run(['coqchk','-bytecode-compiler','yes',*FLAGS,'Range','Witnesses','NamedDegrees',
+                        *(extension.ROOTS if ELEVEN else [])],
                        cwd=folder,stdout=f,stderr=subprocess.STDOUT,check=True)
     verify(log)
 
