@@ -51,3 +51,18 @@ python3 audit.py
 Controls compare 128 ordered tiny inputs to literal enumeration with and without first-occurrence symmetry. They check 11,085 seed traces and all edge sets through edge 01 on six vertices with up to six edges, yielding 287 valid graphs. They also compare unrooted anchors against the graph table. The set audit rejects a zero dual, an inserted planted trace and a duplicated row. Kernel mutation tests remove a cycle type, a price option or the valid internal target. Unknown outcomes never count as failures of existence.
 
 The repeat runs matched the archived search outputs byte for byte. Observed wall times in seconds were 2.77 for prices, 8.57 for walks, 2.42 for stability, 51.25 for columns, 105.52 for retries, 105.75 for initial links and 28.63 for pointed links. These measurements include concurrent workloads.
+
+## Independent enumeration after the support reduction
+
+`literal.py` uses the strengthened moment inequalities in Moment.v to choose the remaining jobs. For d = 16 the maximum link point degree M is six at n = 8, 9, 10 or 11, or five at n = 10. For d = 17 it is six at n = 9 or 10. The run keeps d = 18, n = 9, M = 6 as an extra test. With a point of degree six fixed, its pair link consists of two triangles. Degree five allows a triangle and a two-edge path or a five-cycle. These are independently tested against the 25 types in controls.py. Thus there are nine input jobs.
+
+`enumerate.cpp` adds triples by increasing least point. Within one star the remaining pairs are in increasing index order. A branch may end that star only after meeting its degree floor. A partial row set is pruned on exceeding a point degree, creating a literal three-row sunflower, exceeding the disjointness cap at any row, or having too many or too few degree slots for the remaining rows. These tests are monotone for the prescribed remaining row count. No order on the non-root point degrees, optimizer cuts, integer programming software or earlier search answers are used. The counts in results/disjoint-literal.txt are zero across 1,356,571 recursive calls. Brute force agrees for 96 small cases, 62 positive and 34 negative, with and without a fixed first star. The total replay took 2.71 seconds.
+
+```sh
+g++ -std=c++17 -Wall -O3 enumerate.cpp -o /tmp/sun-enum
+python3 literal.py /tmp/sun-enum | cmp - ../../results/disjoint-literal.txt
+```
+
+The search and its coverage have no verified Coq bridge yet. In particular the machine-checked degree bound for the intersecting case is still 17. At degree 16 the computation concerns only peak at most six.
+
+The expanded replay in results/disjoint-quartets-{build,kernel}.log.gz supersedes the nine-root replay above. It adds SixEdges to the base and checks all eleven disjointness modules, including Moment and Quartets. The 88 dependency digests and 11 module digests in disjoint-quartets-objects.csv match both builds. The clean final stage took 349.74 seconds. All 60 audited statements are closed under the global context. The recursive check covered 314 libraries.

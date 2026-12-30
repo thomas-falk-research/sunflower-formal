@@ -301,3 +301,135 @@ Closed under the global context
 no_trial
      : forall (F : Family) (z : sample), In z trials -> ~ realizes F z
 Closed under the global context
+meeting_square
+     : forall L : Family,
+       Regular 3 L ->
+       4 * mass L * mass L - 4 * ordered L + 2 * mass L <= 3 * square_sum L
+Closed under the global context
+lower_short
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       (mx F x <= 6)%nat ->
+       4 * deg F x * deg F x - 22 * deg F x <= 3 * square_sum (Lx x F)
+Closed under the global context
+upper_short
+     : forall (F : Family) (x : nat) (b : Z),
+       Regular 4 F ->
+       (mx F x <= 6)%nat ->
+       (forall y : nat, In y (points (Lx x F)) -> deg (Lx x F) y <= b) ->
+       square_sum (Lx x F) <=
+       (deg F x - 13 + b) * (3 * deg F x) -
+       b * (deg F x - 13) * mass (points (Lx x F))
+Closed under the global context
+short_window
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       (mx F x <= 6)%nat ->
+       let n := mass (points (Lx x F)) in
+       (deg F x = 16 -> 8 <= n <= 11) /\
+       (deg F x = 17 -> 9 <= n <= 10) /\
+       (deg F x = 18 -> n = 9) /\
+       (17 <= deg F x ->
+        exists y : nat, In y (points (Lx x F)) /\ deg (Lx x F) y = 6)
+Closed under the global context
+wing_iff
+     : forall (x : nat) (A B : list nat),
+       wing x A B = true <->
+       In x B /\ (exists y : nat, In y A /\ In y B /\ y <> x)
+Closed under the global context
+near_iff
+     : forall A B : list nat,
+       near A B = true <->
+       (exists x y : nat, In x A /\ In y A /\ In x B /\ In y B /\ x <> y)
+Closed under the global context
+wing_here
+     : forall (A B : list nat) (x : nat),
+       In x A -> In x B -> near A B = true -> wing x A B = true
+Closed under the global context
+wing_two
+     : forall (x y : nat) (A B : list nat),
+       length A = 3%nat ->
+       In x A -> In y A -> x <> y -> near A B = wing x A B || wing y A B
+Closed under the global context
+wing_pair
+     : forall (x y : nat) (A B : list nat),
+       In x A ->
+       In y A -> x <> y -> wing x A B && wing y A B = memb y B && memb x B
+Closed under the global context
+wing_size
+     : forall (x : nat) (G : Family) (A : list nat),
+       Regular 3 G ->
+       full_six G -> In A G -> In x A -> length (filter (wing x A) G) = 3%nat
+Closed under the global context
+wing_common
+     : forall (x y : nat) (A : list nat) (G : Family),
+       Regular 3 G ->
+       full_six G ->
+       In A G ->
+       In x A ->
+       In y A ->
+       x <> y ->
+       length (filter (fun B : list nat => wing x A B && wing y A B) G) =
+       2%nat
+Closed under the global context
+quartet_size
+     : forall (G : Family) (A : list nat),
+       Regular 3 G ->
+       full_six G -> In A G -> length (filter (near A) G) = 4%nat
+Closed under the global context
+same_wing
+     : forall (G : Family) (A B C : list nat) (x : nat),
+       Regular 3 G ->
+       full_six G ->
+       In A G ->
+       In B G ->
+       In C G ->
+       In x A -> wing x A B = true -> wing x A C = true -> near B C = true
+Closed under the global context
+quartet_closure
+     : forall (G : Family) (A B C : list nat),
+       Regular 3 G ->
+       full_six G ->
+       In A G ->
+       In B G ->
+       In C G -> near A B = true -> near A C = true -> near B C = true
+Closed under the global context
+near_sym
+     : forall A B : list nat, near A B = true -> near B A = true
+Closed under the global context
+quartets
+     : forall G : Family,
+       Regular 3 G -> full_six G -> Nat.divide 4 (length G)
+Closed under the global context
+constant_if_tight
+     : forall (f : ?A -> Z) (T : list ?A) (b : Z),
+       (forall z : ?A, In z T -> f z <= b) ->
+       tally f T = mass T * b -> forall z : ?A, In z T -> f z = b
+where
+?A : [ |- Type]
+Closed under the global context
+no_short18
+     : forall (F : Family) (x : nat),
+       Regular 4 F -> (mx F x <= 6)%nat -> deg F x <> 18
+Closed under the global context
+intersecting_cap17
+     : forall F : Family,
+       Regular 4 F -> Intersecting F -> (21 <= length F)%nat -> capped F 17
+Closed under the global context
+focus17
+     : forall F : Family,
+       Regular 4 F ->
+       Intersecting F ->
+       (30 <= length F)%nat ->
+       exists x : nat,
+         In x (points F) /\
+         maximal F x /\
+         11 <= deg F x <= 17 /\
+         splitb F x = false /\
+         (mx F x <= 8)%nat /\
+         (35 <= mass F -> 13 <= deg F x) /\
+         (deg F x = 17 ->
+          (mx F x <= 6)%nat /\
+          9 <= mass (points (Lx x F)) <= 10 /\
+          (exists y : nat, In y (points (Lx x F)) /\ deg (Lx x F) y = 6))
+Closed under the global context

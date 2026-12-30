@@ -68,3 +68,17 @@ Indeed the original rows of a and b must share an exterior point, since s cannot
 `Exterior.exterior_load` proves this for any regular family. `Trials.no_trial` excludes all 91 listed trace multisets with their planted seeds. The exact predicate `realizes` uses a permutation of the projected rows and the ordered point list 0 through support − 1 for taking traces. Every rejection is for this specified data. No exhaustive generation theorem for the projections of any seed is asserted.
 
 See [experiments and replay](Experiments.md) for the status of each branch, the orthogonal solver checks and the construction searches. The branch objectives GAtMost 4 68 and IotaAtMost 4 27 both remain open.
+
+## The degree-18 obstruction
+
+`Quartets.intersecting_cap17` proves that a regular intersecting family of at least 21 four-sets has every point degree at most 17. In particular the maximum in the 30-row problem is now in 11–17. The split exclusion still applies. At maximum degree 17 the link has peak at most six, support nine or ten and at least one point of degree six, by `focus17`.
+
+For a regular triple link G put d = |G|, n = |points G|, qᵧ = degree of y in G, S = Σ qᵧ² and O = the ordered disjoint count in G. The rebate identity and second-layer Mantel estimate give
+
+    4d² − 4O + 2d ≤ 3S.
+
+Indeed the same token sum is 12d² + 6O + 2d − 3S by the intersection sizes and at most 8d² + 10O by Mantel in each pair link. At peak at most six, O ≤ 6d. Also d − 13 ≤ qᵧ ≤ M ≤ 6 for any upper bound M in this interval on the link degrees. Summing the nonnegative products (M − qᵧ)(qᵧ − d + 13) bounds S above by (M + d − 13)3d − M(d − 13)n. These estimates and Σ qᵧ = 3d give support windows 8–11, 9–10 and exactly 9 at d = 16, 17 and 18. When d ≥ 17, M = 5 would give 3S ≤ 45d < 4d² − 22d.
+
+At d = 18, nine points force qᵧ = 6 everywhere. In any regular triple system with all degrees six, relate two rows when they share at least two points. For A and x in A, the related rows containing x form a group of three, since in the pair link at x these are the edges touching A without x. They intersect each other there by SixEdges.saturated_components. Any two rows related to A share at least one point x of A, so they are related to each other. The relation is symmetric and reflexive. For distinct x,y in A, the two groups cover the class of A and overlap in exactly two rows by SixEdges.saturated_points. The class therefore has four rows. Removing whole classes proves divisibility by four for the whole system, contradicting 18. No solver, fixed support labelling or numerical catalogue of degree-18 systems is used in this step.
+
+`no_short18` rules out degree 18 with peak at most six even without the intersection hypothesis. The previous star dichotomy gives the stated bound for intersecting families. For the remaining cases, see the independent literal enumeration in [Experiments.md](Experiments.md). The [tensor note](Tensor.md) is a separate hand calculation.

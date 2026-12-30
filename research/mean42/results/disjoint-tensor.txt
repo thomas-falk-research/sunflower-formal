@@ -1,0 +1,5 @@
+PASS arithmetic and 20198 parameter tests including ceiling boundaries
+Broadcast 2 sources 19683 assignments 81 accepted
+Broadcast 3 sources 2187 assignments 81 accepted
+REJECT removing equal norms at three sources, explicit false return
+PASS matching correction through 6 bits
