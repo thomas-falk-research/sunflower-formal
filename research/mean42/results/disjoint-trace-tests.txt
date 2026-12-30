@@ -1,0 +1,6 @@
+11113 736 minus 53 leaves 683 projections 63977 [('cycle', 5142), ('paid', 51721), ('prior', 219), ('sunflower', 6895)]
+12122 562 minus 3 leaves 559 projections 2382 [('cycle', 162), ('paid', 1918), ('sunflower', 302)]
+PASS cut identities, dependence order, integer charges and empty-price controls
+PASS original and REJECT mutation missing earlier cuts
+PASS original and REJECT mutation dropped fee
+PASS original and REJECT mutation reversed dependencies

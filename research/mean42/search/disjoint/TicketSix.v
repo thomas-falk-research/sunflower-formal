@@ -1,5 +1,7 @@
 Require Export ScreenSix.
 Import ListNotations. Local Open Scope nat_scope.
+Section Indexed.
+Context {avoid : Family}.
 Inductive fee6 := Pass6 (p:row) | Meet6 (p:row) | Cell6 (p t:row).
 Definition worth6 z := match z with
  | Pass6 p=>match length p with 1=>20|3=>2|_=>1 end
@@ -34,7 +36,7 @@ Proof.
  assert (E:a=b) by (apply (@SetNoDup_setEq_eq F a b);[apply U|auto|auto|eapply SetEq_trans;[apply SetEq_sym,I|exact J]]).
  subst;inversion T;subst;exfalso;intuition.
 Qed.
-Lemma pass_bound F g W L p : numbered F g W L -> valid6 W L (Pass6 p)=true ->
+Lemma pass_bound F g W L p : numbered_for avoid F g W L -> valid6 W L (Pass6 p)=true ->
  length (earns6 F g W (Pass6 p))<=worth6 (Pass6 p).
 Proof.
  intros (U&N&NW&(h&J)&S) Y. cbn [valid6] in Y.
@@ -56,7 +58,7 @@ Proof.
  - apply three_limit;auto;unfold rmap;rewrite map_length;auto.
  - apply through_four;auto;unfold rmap;rewrite map_length;auto.
 Qed.
-Lemma meet_bound F g W L p : numbered F g W L -> In p L ->
+Lemma meet_bound F g W L p : numbered_for avoid F g W L -> In p L ->
  length (earns6 F g W (Meet6 p))<=50.
 Proof.
  intros (U&N&NW&(h&J)&S) Y;destruct (S _ Y) as (Q&I&a&A&E).
@@ -67,3 +69,4 @@ Proof.
   (vis_width _ _ _ _ _ _ J Q I (proj2 (member_size _ _ U _ A)) E),width_zero,
   <-disjointb_correct,Bool.not_true_iff_false,<-negb_true_iff in H;auto.
 Qed.
+End Indexed.

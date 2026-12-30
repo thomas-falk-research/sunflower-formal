@@ -1,12 +1,14 @@
 Require Export ProjectSix.
 Import ListNotations. Local Open Scope nat_scope.
-Definition chain6 a b c d q :=
+Section Indexed.
+Context {avoid : Family}.
+Definition screened_path a b c d q :=
  if disjointb a c && disjointb b d && disjointb c q && disjointb d a && disjointb b q then
- avoid_six (width a b) (width b c) (width c d) (width d q) (width a q)
+ avoids_table avoid (width a b) (width b c) (width c d) (width d q) (width a q)
  else true.
-Lemma chain_ok F g W L a b c d r : numbered F g W L ->
+Lemma chain_ok F g W L a b c d r : numbered_for avoid F g W L ->
  In a L -> In b L -> In c L -> In d L -> In r F ->
- chain6 a b c d (pull g r W)=true.
+ screened_path a b c d (pull g r W)=true.
 Proof.
  intros (U&N&_&(h&J)&S) A B C D R.
  destruct (S _ A) as (NA&IA&u&I&K).
@@ -17,7 +19,7 @@ Proof.
  pose proof (proj2 (member_size _ _ U _ V)) as DV.
  pose proof (proj2 (member_size _ _ U _ Z)) as DW.
  pose proof (proj2 (member_size _ _ U _ Y)) as DZ.
- unfold chain6. destruct (_ && _) eqn:E;[|auto].
+ unfold screened_path. destruct (_ && _) eqn:E;[|auto].
  rewrite !andb_true_iff,!disjointb_correct,<- !width_zero in E.
  rewrite (vis_pair _ _ _ _ _ _ J NA DU K O),(vis_pair _ _ _ _ _ _ J NB DV M P),
   (vis_width _ _ _ _ _ _ J NC IC DW O),(vis_pair _ _ _ _ _ _ J ND DZ P K),
@@ -42,7 +44,7 @@ Proof.
  - intros [(i&A&->) B];exists i;rewrite in_inter_iff,ipull;auto.
  - intros (i&A&->);rewrite in_inter_iff,ipull in A;split;[exists i;tauto|tauto].
 Qed.
-Lemma two_ok F g W L a b r : numbered F g W L -> In a L -> In b L -> In r F ->
+Lemma two_ok F g W L a b r : numbered_for avoid F g W L -> In a L -> In b L -> In r F ->
  two6 a b (pull g r W)=true.
 Proof.
  intros (U&N&_&(h&J)&S) A B R.
@@ -74,3 +76,5 @@ Proof.
  - intros [C _];apply D,SetEq_sym,Y;auto;intros x X.
    assert (Z:In x (inter v r)) by (apply in_inter_iff;auto). apply (proj1 T),in_inter_iff in Z;tauto.
 Qed.
+End Indexed.
+Definition chain6 := @screened_path sixrep.

@@ -1,6 +1,8 @@
 Require Export TicketSix.
 Import ListNotations. Local Open Scope nat_scope.
-Lemma fee_bound F g W L z : numbered F g W L -> valid6 W L z=true ->
+Section Indexed.
+Context {avoid : Family}.
+Lemma fee_bound F g W L z : numbered_for avoid F g W L -> valid6 W L z=true ->
  length (earns6 F g W z)<=worth6 z.
 Proof.
  intros H Y;destruct z as [p|p|p t].
@@ -27,7 +29,7 @@ Proof.
      * apply Y;right;left;auto.
      * inversion R;subst;simpl in *;intuition congruence.
 Qed.
-Lemma bonus_lower F g W L p : numbered F g W L -> In p L ->
+Lemma bonus_lower F g W L p : numbered_for avoid F g W L -> In p L ->
  1<=length (earns6 F g W (Pass6 p)).
 Proof.
  intros (U&N&NW&(h&J)&S) Y;destruct (S _ Y) as (Q&I&a&A&E).
@@ -40,7 +42,7 @@ Fixpoint cost6 z q := match z with
  | []=>0 | p::t=>Pentagon.bit (pay6 p q)+cost6 t q end.
 Fixpoint total6 z := match z with
  | []=>0 | p::t=>Z.of_nat (worth6 p)+total6 t end.
-Lemma upper_six F g W L z : numbered F g W L -> forallb (valid6 W L) z=true ->
+Lemma upper_six F g W L z : numbered_for avoid F g W L -> forallb (valid6 W L) z=true ->
  tally (fun r=>cost6 z (pull g r W)) F<=total6 z.
 Proof.
  intro H;induction z as [|p t IH];intro P.
@@ -49,7 +51,7 @@ Proof.
    cbn [cost6 total6];rewrite linear_add,counted.
    pose proof (fee_bound _ _ _ _ _ H A);unfold earns6,mass in *;lia.
 Qed.
-Lemma lower_six F g W L z : numbered F g W L -> forallb (seedb L) z=true ->
+Lemma lower_six F g W L z : numbered_for avoid F g W L -> forallb (seedb L) z=true ->
  mass z<=tally (fun r=>cost6 (map Pass6 z) (pull g r W)) F.
 Proof.
  intro H;induction z as [|p t IH];intro P.
@@ -58,3 +60,4 @@ Proof.
    cbn [map cost6];rewrite linear_add,counted. apply seedb_spec in A.
    pose proof (bonus_lower _ _ _ _ _ H A);unfold earns6,mass in *;cbn [length];lia.
 Qed.
+End Indexed.

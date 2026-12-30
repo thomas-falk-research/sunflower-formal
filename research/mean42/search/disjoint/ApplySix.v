@@ -1,12 +1,14 @@
 Require Export PaySix.
 Import ListNotations. Local Open Scope nat_scope.
+Section Indexed.
+Context {avoid : Family}.
 Definition target12:=seq 0 12.
 Definition four6 L q t := match t with
- | [a;b;c;d] => if forallb (seedb L) t then chain6 a b c d q else true
+ | [a;b;c;d] => if forallb (seedb L) t then @screened_path avoid a b c d q else true
  | _=>true end.
 Definition all6 L paths q :=
  forallb (fun p=>forallb (fun t=>two6 p t q) L) L && forallb (four6 L q) paths.
-Lemma all6_sound F g W L paths r : numbered F g W L -> In r F ->
+Lemma all6_sound F g W L paths r : numbered_for avoid F g W L -> In r F ->
  all6 L paths (pull g r W)=true.
 Proof.
  intros H R;apply andb_true_iff;split;apply forallb_forall.
@@ -16,22 +18,22 @@ Proof.
    cbn [forallb] in E;rewrite !andb_true_iff,!seedb_spec in E.
    apply (chain_ok _ _ _ _ _ _ _ _ _ H);tauto.
 Qed.
-Definition hits6 blocks q := existsb (fun t=>seteqf (inter target12 q) t) blocks.
+Definition hits_on base blocks q := existsb (fun t=>seteqf (inter base q) t) blocks.
 Local Open Scope Z_scope.
-Definition check6 W L paths blocks fees bonus scale :=
+Definition check_on base W L paths blocks fees bonus scale :=
  forallb (valid6 W L) fees && forallb (seedb L) bonus &&
  (total6 fees <? scale*69+mass bonus) &&
  forallb (fun q=> if (scale + cost6 (map Pass6 bonus) q <=? cost6 fees q)
-  then true else if hits6 blocks q then true else negb (all6 L paths q))
+  then true else if hits_on base blocks q then true else negb (all6 L paths q))
   (subs_le 4 W).
-Lemma force6 F g W L paths blocks fees bonus scale :
- numbered F g W L -> length F=69%nat -> check6 W L paths blocks fees bonus scale=true ->
- exists r,In r F /\ hits6 blocks (pull g r W)=true.
+Lemma force_on base F g W L paths blocks fees bonus scale :
+ numbered_for avoid F g W L -> length F=69%nat -> check_on base W L paths blocks fees bonus scale=true ->
+ exists r,In r F /\ hits_on base blocks (pull g r W)=true.
 Proof.
- intros H D M;unfold check6 in M;rewrite !andb_true_iff,Z.ltb_lt in M.
+ intros H D M;unfold check_on in M;rewrite !andb_true_iff,Z.ltb_lt in M.
  destruct M as (((P&B)&N)&K).
- destruct (split_list F (fun r=>hits6 blocks (pull g r W)=true)) as [R|R];auto.
- - intros r I;destruct (hits6 _ _);intuition discriminate.
+ destruct (split_list F (fun r=>hits_on base blocks (pull g r W)=true)) as [R|R];auto.
+ - intros r I;destruct (hits_on _ _ _);intuition discriminate.
  - exfalso.
    assert (J:tally (fun r=>scale+cost6 (map Pass6 bonus) (pull g r W)) F<=
      tally (fun r=>cost6 fees (pull g r W)) F).
@@ -49,3 +51,10 @@ Proof.
    pose proof (upper_six _ _ _ _ _ H P). pose proof (lower_six _ _ _ _ _ H B).
    unfold mass in *;rewrite D in J;lia.
 Qed.
+End Indexed.
+Definition hits6 := hits_on target12.
+Definition check6 := @check_on sixrep target12.
+Lemma force6 F g W L paths blocks fees bonus scale :
+ numbered F g W L -> length F=69%nat -> check6 W L paths blocks fees bonus scale=true ->
+ exists r,In r F /\ hits6 blocks (pull g r W)=true.
+Proof. exact (@force_on sixrep target12 F g W L paths blocks fees bonus scale). Qed.

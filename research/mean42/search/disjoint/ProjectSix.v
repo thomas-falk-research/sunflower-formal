@@ -3,12 +3,14 @@ Import ListNotations. Local Open Scope nat_scope.
 
 Definition sixrep := [ [1;2;1;2;2]; [1;1;1;1;3]; [1;1;1;2;2];
  [1;1;2;1;2]; [1;1;1;1;2]; [1;1;1;1;1] ].
-Definition six_choice F := exists a b c d e,circuit F a b c d e /\
- exists r,In r sixrep /\ In (sides a b c d e) (orbit r).
-Definition numbered F g W L :=
- Regular 4 F /\ ~six_choice F /\ NoDup W /\
+Definition cycle_in shapes F := exists a b c d e,circuit F a b c d e /\
+ exists r,In r shapes /\ In (sides a b c d e) (orbit r).
+Definition six_choice := cycle_in sixrep.
+Definition numbered_for shapes F g W L :=
+ Regular 4 F /\ ~cycle_in shapes F /\ NoDup W /\
  (exists h,forall i,h (g i)=i) /\
  (forall p, In p L -> NoDup p /\ incl p W /\ present F (rmap g p)).
+Definition numbered := numbered_for sixrep.
 Lemma vis_width g h W p r u :
  (forall i,h (g i)=i) -> NoDup p -> incl p W -> NoDup u -> SetEq (rmap g p) u ->
  width p (pull g r W)=width u r.
@@ -49,12 +51,13 @@ Proof.
    assert (I:In x (inter p q)) by (rewrite J;left;auto).
    apply in_inter_iff in I;apply (D x);tauto.
 Qed.
-Definition avoid_six x y z u v :=
- negb (existsb (fun l=>seedb (orbit l) [x;y;z;u;v]) sixrep).
-Lemma avoid_six_ok F a b c d e : circuit F a b c d e -> ~six_choice F ->
- avoid_six (width a b) (width b c) (width c d) (width d e) (width e a)=true.
+Definition avoids_table shapes x y z u v :=
+ negb (existsb (fun l=>seedb (orbit l) [x;y;z;u;v]) shapes).
+Definition avoid_six := avoids_table sixrep.
+Lemma avoid_six_ok {shapes} F a b c d e : circuit F a b c d e -> ~cycle_in shapes F ->
+ avoids_table shapes (width a b) (width b c) (width c d) (width d e) (width e a)=true.
 Proof.
- intros P N. unfold avoid_six;apply negb_true_iff,Bool.not_true_iff_false.
+ intros P N. unfold avoids_table;apply negb_true_iff,Bool.not_true_iff_false.
  rewrite existsb_exists. intros (r&J&K). apply N;exists a,b,c,d,e;split;auto.
  exists r;split;auto;apply seedb_spec,K.
 Qed.

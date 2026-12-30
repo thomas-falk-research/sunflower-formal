@@ -1,0 +1,252 @@
+unpack_hit
+     : forall (base : list nat) (blocks : list (list nat)) (q : list nat),
+       hits_on base blocks q = true ->
+       exists p : list nat, In p blocks /\ SetEq (inter base q) p
+Closed under the global context
+restrict_labels
+     : forall (H X : list nat) (g f : nat -> nat) (r : list nat) (n : nat),
+       length H = n ->
+       label6 H g ->
+       label6 (H ++ X) f ->
+       SetEq (pull g r (seq 0 n))
+         (inter (seq 0 n) (pull f r (seq 0 (n + length X))))
+Closed under the global context
+cut_price
+     : forall (avoid : list (list nat)) (n : nat)
+         (F : Family) (g : nat -> nat) (H : list nat)
+         (L : list (list nat)) (c : offer_cut),
+       length H = n ->
+       label6 H g ->
+       numbered_for avoid F g (seq 0 n) L ->
+       length F = 69%nat ->
+       check_cut avoid n L c = true ->
+       omits F g n (prior_cuts c) ->
+       forall r : list nat,
+       In r F -> ~ SetEq (pull g r (seq 0 n)) (pivot_trace c)
+Closed under the global context
+check_order_sound
+     : forall (avoid : list (list nat)) (n : nat)
+         (F : Family) (g : nat -> nat) (H : list nat)
+         (L : list (list nat)) (cert : list offer_cut)
+         (gone : Family),
+       length H = n ->
+       label6 H g ->
+       numbered_for avoid F g (seq 0 n) L ->
+       length F = 69%nat ->
+       forallb (check_cut avoid n L) cert = true ->
+       check_order gone cert = true ->
+       omits F g n gone -> omits F g n (map pivot_trace cert)
+Closed under the global context
+projected_row
+     : forall (avoid : list (list nat)) (F : Family)
+         (g : nat -> nat) (W : list nat) (L : list (list nat))
+         (r : list nat),
+       numbered_for avoid F g W L -> In r F -> In (pull g r W) (subs_le 4 W)
+Closed under the global context
+domain_sound
+     : forall (avoid : list (list nat)) (n : nat)
+         (F : Family) (g : nat -> nat) (L gone : list (list nat)),
+       numbered_for avoid F g (seq 0 n) L ->
+       omits F g n gone ->
+       forall r : list nat,
+       In r F -> In (pull g r (seq 0 n)) (domain avoid n L gone)
+Closed under the global context
+trace_cut
+     : forall (avoid : list (list nat)) (n : nat)
+         (F : Family) (g : nat -> nat) (H : list nat)
+         (L : list (list nat)) (cert : list offer_cut),
+       length H = n ->
+       label6 H g ->
+       numbered_for avoid F g (seq 0 n) L ->
+       length F = 69%nat ->
+       priced avoid n L cert ->
+       omits F g n (map pivot_trace cert) /\
+       (forall r : list nat,
+        In r F ->
+        In (pull g r (seq 0 n)) L \/
+        In (pull g r (seq 0 n))
+          (extra_domain avoid n L (map pivot_trace cert)))
+Closed under the global context
+checked11113a
+     : forallb (check_cut earlier11113 13 seeds11113) batch11113a = true
+Closed under the global context
+checked11113b
+     : forallb (check_cut earlier11113 13 seeds11113) batch11113b = true
+Closed under the global context
+checked11113c
+     : forallb (check_cut earlier11113 13 seeds11113) batch11113c = true
+Closed under the global context
+checked11113d
+     : forallb (check_cut earlier11113 13 seeds11113) batch11113d = true
+Closed under the global context
+checked12122a
+     : forallb (check_cut earlier12122 12 seeds12122) batch12122a = true
+Closed under the global context
+certified11113
+     : priced earlier11113 13 seeds11113 book11113
+Closed under the global context
+certified12122
+     : priced earlier12122 12 seeds12122 book12122
+Closed under the global context
+cuts11113
+     : forall (F : Family) (H : list nat) (g : nat -> nat),
+       length H = 13%nat ->
+       label6 H g ->
+       numbered_for earlier11113 F g (seq 0 13) seeds11113 ->
+       length F = 69%nat ->
+       omits F g 13 cut11113 /\
+       (forall r : list nat,
+        In r F ->
+        In (pull g r (seq 0 13)) seeds11113 \/
+        In (pull g r (seq 0 13)) live11113)
+Closed under the global context
+cuts12122
+     : forall (F : Family) (H : list nat) (g : nat -> nat),
+       length H = 12%nat ->
+       label6 H g ->
+       numbered_for earlier12122 F g (seq 0 12) seeds12122 ->
+       length F = 69%nat ->
+       omits F g 12 cut12122 /\
+       (forall r : list nat,
+        In r F ->
+        In (pull g r (seq 0 12)) seeds12122 \/
+        In (pull g r (seq 0 12)) live12122)
+Closed under the global context
+size11113
+     : exact_pool (extra_domain earlier11113 13 seeds11113 []) live11113
+         cut11113 736 683 53 = true
+Closed under the global context
+size12122
+     : exact_pool (extra_domain earlier12122 12 seeds12122 []) live12122
+         cut12122 562 559 3 = true
+Closed under the global context
+force_on
+     : forall (base : list nat) (F : Family) (g : nat -> nat)
+         (W : list nat) (L : list (list nat)) (paths : list (list row))
+         (blocks : list (list nat)) (fees : list fee6)
+         (bonus : list row) (scale : Z),
+       numbered_for ?avoid F g W L ->
+       length F = 69%nat ->
+       check_on base W L paths blocks fees bonus scale = true ->
+       exists r : list nat, In r F /\ hits_on base blocks (pull g r W) = true
+where
+?avoid : [ |- Family]
+Closed under the global context
+avoid_six_ok
+     : forall (F : list (list nat)) (a b c d e : list nat),
+       circuit F a b c d e ->
+       ~ cycle_in ?shapes F ->
+       avoids_table ?shapes (width a b) (width b c)
+         (width c d) (width d e) (width e a) = true
+where
+?shapes : [ |- list (list nat)]
+Closed under the global context
+chain_ok
+     : forall (F : Family) (g : nat -> nat) (W : list nat)
+         (L : list (list nat)) (a b c d r : list nat),
+       numbered_for ?avoid F g W L ->
+       In a L ->
+       In b L ->
+       In c L ->
+       In d L -> In r F -> screened_path a b c d (pull g r W) = true
+where
+?avoid : [ |- Family]
+Closed under the global context
+two_ok
+     : forall (F : Family) (g : nat -> nat) (W : list nat)
+         (L : list (list nat)) (a b r : list nat),
+       numbered_for ?avoid F g W L ->
+       In a L -> In b L -> In r F -> two6 a b (pull g r W) = true
+where
+?avoid : [ |- Family]
+Closed under the global context
+pass_bound
+     : forall (F : Family) (g : nat -> nat) (W : list nat)
+         (L : list (list nat)) (p : row),
+       numbered_for ?avoid F g W L ->
+       valid6 W L (Pass6 p) = true ->
+       (length (earns6 F g W (Pass6 p)) <= worth6 (Pass6 p))%nat
+where
+?avoid : [ |- Family]
+Closed under the global context
+meet_bound
+     : forall (F : Family) (g : nat -> nat) (W : list nat)
+         (L : list (list nat)) (p : list nat),
+       numbered_for ?avoid F g W L ->
+       In p L -> (length (earns6 F g W (Meet6 p)) <= 50)%nat
+where
+?avoid : [ |- Family]
+Closed under the global context
+fee_bound
+     : forall (F : list (list nat)) (f : nat -> bool)
+         (R : list nat) (x : nat), Ledger.fee F f R x <= 120
+Closed under the global context
+bonus_lower
+     : forall (F : Family) (g : nat -> nat) (W : list nat)
+         (L : list (list nat)) (p : list nat),
+       numbered_for ?avoid F g W L ->
+       In p L -> (1 <= length (earns6 F g W (Pass6 p)))%nat
+where
+?avoid : [ |- Family]
+Closed under the global context
+upper_six
+     : forall (F : Family) (g : nat -> nat) (W : list nat)
+         (L : list (list nat)) (z : list fee6),
+       numbered_for ?avoid F g W L ->
+       forallb (valid6 W L) z = true ->
+       tally (fun r : list nat => cost6 z (pull g r W)) F <= total6 z
+where
+?avoid : [ |- Family]
+Closed under the global context
+lower_six
+     : forall (F : Family) (g : nat -> nat) (W : list nat)
+         (L : list (list nat)) (z : list row),
+       numbered_for ?avoid F g W L ->
+       forallb (seedb L) z = true ->
+       mass z <=
+       tally (fun r : list nat => cost6 (map Pass6 z) (pull g r W)) F
+where
+?avoid : [ |- Family]
+Closed under the global context
+all6_sound
+     : forall (F : Family) (g : nat -> nat) (W : list nat)
+         (L : list (list nat)) (paths : list (list row))
+         (r : list nat),
+       numbered_for ?avoid F g W L ->
+       In r F -> all6 L paths (pull g r W) = true
+where
+?avoid : [ |- Family]
+Closed under the global context
+force6
+     : forall (F : Family) (g : nat -> nat) (W : list nat)
+         (L : list (list nat)) (paths : list (list row))
+         (blocks : list (list nat)) (fees : list fee6)
+         (bonus : list row) (scale : Z),
+       numbered F g W L ->
+       length F = 69%nat ->
+       check6 W L paths blocks fees bonus scale = true ->
+       exists r : list nat, In r F /\ hits6 blocks (pull g r W) = true
+Closed under the global context
+add_numbers6
+     : forall (F : Family) (H : list nat) (g : nat -> nat)
+         (L : list (list nat)) (r t : list nat),
+       numbered_for ?avoid F g (seq 0 (length H)) L ->
+       label6 H g ->
+       In r F ->
+       SetEq (pull g r (seq 0 (length H))) t ->
+       NoDup t ->
+       exists (X : list nat) (f : nat -> nat),
+         length X = (4 - length t)%nat /\
+         label6 (H ++ X) f /\
+         numbered_for ?avoid F f (seq 0 (length H + length X))
+           ((t ++ seq (length H) (length X)) :: L)
+where
+?avoid : [ |- Family]
+Closed under the global context
+six69
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       six_types F /\
+       (forall r : list nat, In r F -> (19 <= num r F <= 34)%nat)
+Closed under the global context

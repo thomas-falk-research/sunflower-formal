@@ -1,9 +1,11 @@
 Require Export NumberSix ScreenSix.
 Import ListNotations. Local Open Scope nat_scope.
-Lemma add_numbers6 F H g L r t : numbered F g (seq 0 (length H)) L ->
+Section Indexed.
+Context {avoid : Family}.
+Lemma add_numbers6 F H g L r t : numbered_for avoid F g (seq 0 (length H)) L ->
  label6 H g -> In r F -> SetEq (pull g r (seq 0 (length H))) t -> NoDup t ->
  exists X f, length X=4-length t /\ label6 (H++X) f /\
- numbered F f (seq 0 (length H+length X)) ((t++seq (length H) (length X))::L).
+ numbered_for avoid F f (seq 0 (length H+length X)) ((t++seq (length H) (length X))::L).
 Proof.
  intros (U&N&D&(h&J)&S) G R E K.
  destruct (member_size _ _ U _ R) as (M&V).
@@ -40,3 +42,4 @@ Proof.
      unfold X;rewrite in_setminus_iff;destruct (in_dec Nat.eq_dec z H);tauto.
  - destruct (S _ P) as (W&C&Q);rewrite (Z _ C);split;auto;split;auto;apply incl_appl,C.
 Qed.
+End Indexed.

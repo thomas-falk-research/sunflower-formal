@@ -1,5 +1,7 @@
 # Testing two extra rows on all seven cycles
 
+Update. [TraceCuts](TraceCuts.md) subsequently certified the 53 and 3 cuts in Coq under the stated cycle exclusions.
+
 This note reports discovery experiments, exact integer replay and a counterexample to sufficiency of the relaxation. Only the separately proved [six-cycle reduction](Six.md) and the local [exterior equality lemma](ForcedExterior.v) below are new Coq conclusions in this part of the work. The extra trace cuts for 11113 and 12122 are computational.
 
 ## Ordering and projection
