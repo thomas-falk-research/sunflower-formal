@@ -27,3 +27,13 @@ Any row has at most two neighbours on a seven-walk, and two must be at distance 
 The last sum is bounded by xy + yz + zx ≤ 48, grouping positions by a proper three-colouring. Coq implements maximization by descending the upper bound until it is negative. The existing cap16 meeting bound forces ordered ≥ 1656. The finite script finds a tighter arithmetic maximum of 1494, which is unnecessary for the formal result.
 
 The first historical kernel log covers the initial neighbourhood theorem. The subsequent recursive check includes the strengthened neighbourhood interface, pentagons and seven-walk estimates, with 294 libraries. The additional graph arguments are independent of the expensive marked-link search.
+
+## Intersecting families
+
+`Transversals.star_dichotomy` applies to any regular intersecting family with at least 21 members. Each point has degree at most 16 or has degree at most 18 with link disjointness peak at most 6. In particular, a 30-row solution must have maximum degree between 11 and 18. Point degrees 19 and 20 have been excluded here, including the case in which such a point is not maximal.
+
+For a point x an outside row exists by the general degree cap 20. It hits every member of the triple link. At link peak at least 9, partition the link at a maximum disjointness triple. The two blocks are intersecting on disjoint supports. If the point degree is at least 17, their sizes are at least 9 and 7 since each has size at most 10. The formal catalogue check shows that the outside row would need at least three points in one block and two in the other. Peaks 7 and 8 already give the degree cap 16 by Links.cap16. At degree 19 or higher, Dense.peak19 rules out peak at most 6.
+
+In an intersecting 30 all 900 ordered meetings occur. The existing total_value lower bound gives at least 16260. At maximum degree b the sum of local values is at most 13b times the 120 incidences, forcing b ≥ 11. This argument uses the family itself, without requiring it to be a particular neighbourhood in a larger family.
+
+The disjointness replay requires the main dependencies through Dense, including Tests, Matching, Gluing and Band. The recursive audit including Transversals checks 303 libraries.

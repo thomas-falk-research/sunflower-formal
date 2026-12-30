@@ -92,10 +92,10 @@ charge_sum
        length F = 69%nat ->
        ~ loop5 F ->
        dense18 F ->
-       (forall a0 : list nat, In a0 F -> extra F a0 <= 12) ->
+       (forall a0 : list nat, In a0 F -> Seventh.extra F a0 <= 12) ->
        ceiling7 F n ->
        seven F a b c d e f g ->
-       n <= level F a b c d e f g -> ordered F <= 1506
+       n <= Seventh.level F a b c d e f g -> ordered F <= 1506
 Closed under the global context
 dense_graph
      : forall F : Family,
@@ -111,4 +111,38 @@ capped_pentagon
      : forall F : Family,
        Regular 4 F ->
        length F = 69%nat -> capped F 16 -> bipartite F \/ seeded F
+Closed under the global context
+catalogue_covers
+     : forallb check_need catalogue = true
+Closed under the global context
+transversal_min
+     : forall (G : Family) (R : list nat),
+       PB 3 G -> meets G R -> (need (length G) <= length R)%nat
+Closed under the global context
+separated_min
+     : forall (L : Family) (Y R : list nat),
+       Regular 3 L ->
+       In Y L ->
+       (9 <= num Y L)%nat ->
+       meets L R ->
+       (need (num Y L) + need (length (touch Y L)) <= length R)%nat
+Closed under the global context
+star_dichotomy
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       Intersecting F ->
+       (21 <= length F)%nat ->
+       In x (points F) ->
+       (length (starF x F) <= 16)%nat \/
+       (mx F x <= 6)%nat /\ (length (starF x F) <= 18)%nat
+Closed under the global context
+intersecting30
+     : forall F : Family,
+       Regular 4 F ->
+       Intersecting F ->
+       length F = 30%nat ->
+       capped F 18 /\
+       (exists x : nat,
+          In x (points F) /\
+          11 <= deg F x /\ (17 <= deg F x -> (mx F x <= 6)%nat))
 Closed under the global context
