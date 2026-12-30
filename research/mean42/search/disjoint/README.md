@@ -2,6 +2,8 @@
 
 **Current status.** [MeetingBound 4 50](Overlap.md) and [IotaAtMost 4 34](Coverage.md) imply that all disjoint degrees at order 69 are between 19 and 34. The [11213 argument](Seven.md) leaves seven possible cycle choices in Coq. The unrestricted bound of 68 remains open. The sections below record the arguments in the order developed.
 
+The [two-row tests](Joint.md) give a computational reduction for 11222 and two false positives for 11111. The exterior equality used to reject those examples is checked in Coq.
+
 For a clean build with Python 3 and g++ run `bash search/disjoint/fresh.sh` from research/mean42. Run `bash search/disjoint/check.sh` from research/mean42 after compiling the main proof dependencies through SplitLinks and Dense. The top-level check also calls this test. Coq 8.18.0 is the reference toolchain.
 
 For any family F of 69 distinct four-sets with no three-petal sunflower, `edges69` proves at least 1450 ordered disjoint pairs. `graph69` proves an intersecting subfamily of size 30 or a closed disjoint walk of length five. No restriction on point degrees, support or intersection number is assumed. In a loopless triangle-free graph this walk is necessarily an induced cycle. The formal classification of that cycle is a separate step.

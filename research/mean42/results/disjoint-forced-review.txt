@@ -1,0 +1,34 @@
+outside_same
+     : forall (F : Sunflower.Family) (s a b : list nat) (x y : nat),
+       ~ Sunflower.ContainsKSunflower 3 F ->
+       occurs6 F s ->
+       occurs6 F (x :: a) ->
+       occurs6 F (y :: b) ->
+       ~ List.In x s ->
+       ~ List.In y s ->
+       ~ List.In x b -> ~ List.In y a -> contact6 s a b -> x = y
+Closed under the global context
+duplicated_trace
+     : forall (F : Sunflower.Family) (s a b : list nat) (x y z : nat),
+       ~ Sunflower.ContainsKSunflower 3 F ->
+       occurs6 F s ->
+       occurs6 F (x :: a) ->
+       occurs6 F (y :: a) ->
+       occurs6 F (z :: b) ->
+       ~ List.In x s ->
+       ~ List.In y s ->
+       ~ List.In z s ->
+       ~ List.In x b ->
+       ~ List.In y b ->
+       ~ List.In z a ->
+       contact6 s a b -> ~ Sets.SetEq (x :: a) (y :: a) -> False
+Closed under the global context
+control_contact
+     : contact6 (0 :: 1 :: 7 :: 8 :: nil) (0 :: 1 :: 10 :: nil)
+         (0 :: 1 :: 11 :: nil)
+Closed under the global context
+control_noncontact
+     : ~
+       contact6 (0 :: 1 :: 7 :: 8 :: nil) (0 :: 1 :: 10 :: nil)
+         (0 :: 2 :: 11 :: nil)
+Closed under the global context

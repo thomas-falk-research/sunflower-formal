@@ -1,0 +1,7 @@
+{"name":"11222","version":"9.15.6755","pool":547,"conflicts":22689,"need_extra":8013,"limit":8,"status":"INFEASIBLE","branches":6004,"seconds":14.665,"sample":[]}
+{"name":"12122","version":"9.15.6755","pool":562,"conflicts":22925,"need_extra":7878,"limit":8,"status":"UNKNOWN","branches":36180,"seconds":44.815,"sample":[]}
+{"name":"11113","version":"9.15.6755","pool":736,"conflicts":48350,"need_extra":11449,"limit":8,"status":"UNKNOWN","branches":31576,"seconds":55.441,"sample":[]}
+{"name":"11122","version":"9.15.6755","pool":728,"conflicts":45228,"need_extra":10710,"limit":8,"status":"UNKNOWN","branches":34976,"seconds":109.836,"sample":[]}
+{"name":"11212","version":"9.15.6755","pool":747,"conflicts":43334,"need_extra":10397,"limit":8,"status":"UNKNOWN","branches":19145,"seconds":46.786,"sample":[]}
+{"name":"11112","version":"9.15.6755","pool":935,"conflicts":72728,"need_extra":11413,"limit":8,"status":"UNKNOWN","branches":16284,"seconds":45.463,"sample":[]}
+{"name":"11111","version":"9.15.6755","pool":1095,"conflicts":109590,"need_extra":11595,"limit":8,"status":"UNKNOWN","branches":25888,"seconds":72.059,"sample":[]}

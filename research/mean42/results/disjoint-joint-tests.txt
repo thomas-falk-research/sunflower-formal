@@ -1,0 +1,37 @@
+joint7 11222 547 22689 8013
+joint7 12122 562 22925 7878
+joint7 11113 736 48350 11449
+joint7 11122 728 45228 10710
+joint7 11212 747 43334 10397
+joint7 11112 935 72728 11413
+joint7 11111 1095 109590 11595
+narrow7 11111 180 10 11595
+narrow7 11112 175 78 11413
+narrow7 11113 151 6 11449
+narrow7 11122 149 6 10710
+narrow7 11212 161 87 10397
+narrow7 11222 135 4 8013
+narrow7 12122 138 32 7878
+11222 547 281/4 7 206/3 below
+12122 562 805/11 3 805/11 open
+PASS adjacent-pair restrictions on 11113 after 49 cuts
+11113 736 214/3 49 212/3 open
+11122 728 217/3 0 217/3 open
+11212 747 639/8 0 639/8 open
+11112 935 250/3 0 250/3 open
+11111 1095 250/3 0 250/3 open
+11222 no witness supplied, no deduction from solver status
+12122 no witness supplied, no deduction from solver status
+11113 no witness supplied, no deduction from solver status
+11122 no witness supplied, no deduction from solver status
+11212 no witness supplied, no deduction from solver status
+11112 no witness supplied, no deduction from solver status
+11111 no witness supplied, no deduction from solver status
+Fully named probes 687 integer floors [(68, 4), (69, 155), (70, 528)]
+Checked integer prices below 69 [([0, 1, 9], '68'), ([0, 1, 10], '68'), ([2, 3, 9], '68'), ([2, 3, 10], '68')]
+PASS modified totals and empty prices rejected on every cut
+Fully named probes 683 integer floors [(69, 155), (70, 528)]
+Checked integer prices below 69 []
+pool 180 trace widths [(3, 64)] forced equalities 408 components [64]
+pool 1095 trace widths [(3, 64)] forced equalities 442 components [64]
+PASS both relaxation witnesses, both negative controls and two lift obstructions
