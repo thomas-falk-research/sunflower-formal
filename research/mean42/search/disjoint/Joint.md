@@ -1,10 +1,10 @@
 # Testing two extra rows on all seven cycles
 
-This note reports discovery experiments, exact integer replay and a counterexample to sufficiency of the relaxation. The local [exterior equality lemma](ForcedExterior.v) below is a Coq conclusion. The extra trace cuts are computational.
+This note reports discovery experiments, exact integer replay and a counterexample to sufficiency of the relaxation. Only the separately proved [six-cycle reduction](Six.md) and the local [exterior equality lemma](ForcedExterior.v) below are new Coq conclusions in this part of the work. The extra trace cuts for 11113 and 12122 are computational.
 
 ## Ordering and projection
 
-As in [the prior experiments](Experiments.md), choose minimum total intersection width, breaking ties in favor of the **largest** canonical digit string. Here the minimum is taken among all cycles in the family. The seven rows in the table are seven separate tests under this selection rule. The [seven-choice theorem](Seven.md) on its own gives an existential choice. The counts of remaining projections under a particular choice cannot be applied to an arbitrary cycle of that type.
+As in [the prior experiments](Experiments.md), choose minimum total intersection width, breaking ties in favor of the **largest** canonical digit string. Here the minimum is taken among all cycles in the family. The seven rows in the table are seven separate tests under this selection rule. The [seven-choice theorem](Seven.md) on its own gives an existential choice. The [six-choice theorem](Six.md) needs no tie-break. The counts of remaining projections under a particular choice cannot be applied to an arbitrary cycle of that type.
 
 Take a row outside the five seeds and intersect it with their union. The trace has size 2, 3 or 4. Use the one-row restrictions of mincheck.generate, including the tests with two planted rows for a sunflower and the tests with four planted rows for a better cycle. For two extra rows of traces t and u let h be the number of common points outside the union. Once the trace sizes are fixed the possible overlaps are completely described by
 
@@ -28,7 +28,7 @@ Fixing one trace provisionally, [cascade7.py](cascade7.py) removes traces incomp
 | 11222 | 547 | 22689 | 281/4 | 7 | 206/3 |
 | 12122 | 562 | 22925 | 805/11 | 3 | 805/11 |
 
-The seven strict steps on 11222 bound the family by 206/3 in four cases and 271/4 in three. The final price falls below 69.
+The seven strict steps on 11222 bound the family by 206/3 in four cases and 271/4 in three. The final price falls below 69. The later Coq proof uses its own counts on every projection and both orientations. It dispenses with the selection rule.
 
 ### Further probes for 11113
 
@@ -59,6 +59,7 @@ python3 joint_counts.py
 python3 joint_check.py
 python3 lift_check.py
 python3 components7.py
+python3 count_six.py
 ```
 
 The [results](../../results/) with prefix disjoint- contain joint7 and narrow7 solver transcripts, cascade7 price sequences, lift13 and lift13-next price tables, the reroot7 diagnostic, rotation7 witnesses and the joint replay log. Solver output includes case sizes, parameters, wall seconds and branch counts. Inputs are covered by [the manifest](../../SHA256SUMS). Replay checks omitted deletions, zero prices, wrong totals, invalid multiplicities and missing rows. The discovery runs used Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0 with HiGHS, and OR-Tools 9.15.6755. The following commands print the discovery results. Times vary.

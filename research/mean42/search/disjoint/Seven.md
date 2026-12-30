@@ -1,5 +1,7 @@
 # Seven cycle choices at order 69
 
+The subsequent [11222 argument](Six.md) narrows this list to six.
+
 [Seven69.seven69](Seven69.v) assumes only regularity of a family of four-sets and length 69. It gives disjoint degree in [19,34] at every member and the following existential conclusion. There are five members in cyclic intersection order with shape, up to rotation and reflection, in
 
     11111   11112   11113   11122   11212   11222   12122

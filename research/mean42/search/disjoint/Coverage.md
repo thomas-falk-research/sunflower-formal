@@ -1,5 +1,7 @@
 # Closing the intersecting branch
 
+The later [11213](Seven.md) and [11222](Six.md) arguments narrow the eight choices below to six.
+
 [Coverage13.v](Coverage13.v) proves the following statements over the original family definitions.
 
 * Every regular family of 13 triples in which each member is disjoint from at most six members is listed up to a bijective relabeling in the [guarded table](Guards13.v).

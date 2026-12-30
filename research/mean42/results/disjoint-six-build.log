@@ -1,0 +1,403 @@
+Coq 8.18.0 with OCaml 4.14.1. Independent staged clean build.
+The upstream source archive was 5d4e847b. Later additions were compiled
+from the matching final source files into the same clean dependency tree.
+The graph tests were replayed from the assembled source archive.
+All 195 source files and matching .vo digests were compared with the
+inputs of the recursive kernel reviews. See disjoint-six-objects.csv.
+The recursive checks used coqchk -bytecode-compiler yes. The log for the
+independent ForcedExterior root is disjoint-forced-kernel.log.gz.
+The other 106 graph roots are covered by disjoint-six-kernel.log.gz.
+The aggregate assumptions run used the clean objects.
+314 closed declarations. 18 original/corrupted Coq pairs.
+Full replay command from repository root
+bash research/mean42/search/disjoint/fresh.sh
+
+Clean upstream log
+COQDEP VFILES
+COQC coq/Sets.v
+COQC coq/LPCert.v
+COQC coq/CensusGen.v
+COQC coq/Sunflower.v
+COQC coq/HallCore.v
+COQC coq/Pigeonhole.v
+COQC coq/LowerBound.v
+COQC coq/ErdosRado.v
+COQC coq/Spread.v
+COQC coq/ProductLowerBound.v
+COQC coq/SmallCases.v
+COQC coq/Reflect.v
+COQC coq/SpreadReduction.v
+COQC coq/Counting.v
+COQC coq/TwoUniform.v
+COQC coq/Conjecture.v
+COQC coq/F23.v
+COQC coq/CliqueLowerBound.v
+COQC coq/LinkCharacterisation.v
+COQC coq/LinkCeiling.v
+COQC coq/DirectSum.v
+COQC coq/SliceRank.v
+COQC coq/Intersecting.v
+COQC coq/IotaRate.v
+COQC coq/Compression.v
+COQC coq/IotaGround.v
+COQC coq/Product.v
+COQC coq/PureLink.v
+COQC coq/Stability4.v
+COQC coq/LinkCombine.v
+make: 'coq/LinkCombine.vo' is up to date.
+COQC coq/LinkLP.v
+COQC coq/Link23.v
+COQC coq/CensusSearch.v
+COQC coq/CensusDemo.v
+Compiling Cut
+Closed under the global context
+Compiling WeightedRoot
+Closed under the global context
+Closed under the global context
+conditional_68
+     : CoversFour -> LinkDescent 4 21 54 -> GAtMost 4 68
+conditional_75
+     : CoversFour -> IotaAtMost 4 27 -> GAtMost 4 75
+Compiling TripleCensus
+Closed under the global context
+Closed under the global context
+Compiling Views
+Closed under the global context
+Compiling Profiles
+Closed under the global context
+Compiling Bridge
+Closed under the global context
+Closed under the global context
+Compiling Core
+Compiling Trace
+Compiling Plans
+Compiling Selected
+Closed under the global context
+Compiling Links
+Closed under the global context
+Closed under the global context
+Compiling Weights
+Closed under the global context
+Closed under the global context
+Compiling Frame
+Compiling Book
+Compiling Cells
+Compiling Transport
+Compiling Templates
+Compiling Atlas
+Closed under the global context
+Compiling Force
+Compiling Caps
+Compiling Colors
+Compiling Tips
+Closed under the global context
+Compiling Block
+Compiling Three
+Closed under the global context
+Compiling Special
+Closed under the global context
+Compiling Accept
+Closed under the global context
+Compiling Order
+Compiling Encoding
+Closed under the global context
+Compiling Transfer48
+transfer_proved
+     : Transfer
+Closed under the global context
+average48
+     : forall F : Family,
+       Uniform 4 F ->
+       Distinct F ->
+       ~ ContainsKSunflower 3 F ->
+       (tally (fun R : list nat => mass (Meeting R F)) F <= 48 * mass F)%Z
+Closed under the global context
+root48
+     : forall F : Family,
+       Uniform 4 F ->
+       Distinct F ->
+       ~ ContainsKSunflower 3 F ->
+       F <> [] -> exists R : list nat, In R F /\ length (Meeting R F) <= 48
+Closed under the global context
+with_descent
+     : LinkDescent 4 21 54 -> GAtMost 4 68
+Closed under the global context
+with_iota
+     : IotaAtMost 4 27 -> GAtMost 4 75
+Closed under the global context
+Compiling Concrete
+Closed under the global context
+Compiling Controls
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Sharp
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Parity
+force28_at75
+     : forall (F : Family) (R : list nat),
+       Regular 4 F -> win F R -> length F = 75 -> 28 <= num R F
+Closed under the global context
+conditional74
+     : IotaAtMost 4 27 -> GAtMost 4 74
+Closed under the global context
+threshold69
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       win F R ->
+       length F = 69 -> num R F <= 27 -> (2899 <= total_meetings F)%Z
+Closed under the global context
+mean42_at69 =
+forall F : Family,
+Regular 4 F -> length F = 69 -> (total_meetings F <= 42 * mass F)%Z
+     : Prop
+conditional68_via_mean
+     : IotaAtMost 4 27 -> mean42_at69 -> GAtMost 4 68
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Pressure
+Closed under the global context
+Compiling Energy
+Closed under the global context
+Compiling Lift
+Closed under the global context
+Closed under the global context
+Compiling Dual
+global_dual
+     : forall F : Family,
+       Regular 4 F ->
+       9 * total_meetings F + mass F <= tally (credit F) (points F)
+Closed under the global context
+Compiling Blocks
+Closed under the global context
+Compiling SplitCost
+Closed under the global context
+Closed under the global context
+Compiling Rebate
+Closed under the global context
+Closed under the global context
+Compiling Mean15
+bounded_total
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> capped F 15 -> total_meetings F <= 2897
+Closed under the global context
+mean42_bounded
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> capped F 15 -> total_meetings F <= 42 * mass F
+Closed under the global context
+necessary_high
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       42 * mass F < total_meetings F ->
+       exists x : nat, In x (points F) /\ 16 <= deg F x
+Closed under the global context
+Compiling Spectrum
+all_degrees
+     : forall F : Family, Regular 4 F -> capped F 20
+Closed under the global context
+value_bound
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       In x (points F) -> (value F x <= ceiling (length (starF x F)))%Z
+Closed under the global context
+Compiling Tables
+Compiling Integer
+Closed under the global context
+Compiling Bounds
+cap16
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> capped F 16 -> total_meetings F <= 3105
+Closed under the global context
+cap17
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> capped F 17 -> total_meetings F <= 3295
+Closed under the global context
+support16
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 16 -> 37 <= mass (points F) -> total_meetings F <= 2895
+Closed under the global context
+support17
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 17 -> 49 <= mass (points F) -> total_meetings F <= 2893
+Closed under the global context
+support18
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 18 -> 61 <= mass (points F) -> total_meetings F <= 2881
+Closed under the global context
+support19
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 19 -> 70 <= mass (points F) -> total_meetings F <= 2897
+Closed under the global context
+support20
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       capped F 20 -> 81 <= mass (points F) -> total_meetings F <= 2893
+Closed under the global context
+remaining_cases
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> 42 * mass F < total_meetings F -> residual F
+Closed under the global context
+exact_reduction
+     : mean42_at69 <-> (forall F : Family, ~ residual F)
+Closed under the global context
+Compiling Tests
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Compiling Matching
+matching_cut
+     : forall F : Family,
+       Regular 4 F ->
+       (forall R : list nat, In R F -> coherent F R) ->
+       tally (frequency F) (points F) <= mass F
+Closed under the global context
+cannot_glue
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       (forall R : list nat, In R F -> coherent F R) ->
+       tally (frequency F) (points F) = 12 * 3 + 6 * 6 -> False
+Closed under the global context
+Compiling Gluing
+Closed under the global context
+reject_assembly
+     : forall F : Family, Regular 4 F -> length F = 69 -> ~ candidate F
+Closed under the global context
+Compiling Band
+band_bound
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F -> 19 <= mass (points F) -> total_meetings F <= 2895
+Closed under the global context
+matching_band
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       (forall R : list nat, In R F -> coherent F R) ->
+       frequent F -> total_meetings F <= 2895
+Closed under the global context
+band_obstruction
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       in_band F ->
+       42 * mass F < total_meetings F ->
+       mass (points F) = 18 /\
+       ~ ((forall R : list nat, In R F -> coherent F R) /\ frequent F)
+Closed under the global context
+Compiling Dense
+Closed under the global context
+Compiling Rates
+Compiling Ledger
+Closed under the global context
+Compiling SplitLinks
+Closed under the global context
+Closed under the global context
+Compiling SixEdges
+six_completions
+     : forall (F : Family) (x y : nat),
+       Regular 4 F ->
+       let G := Lx y (Lx x F) in
+       length G = 6 ->
+       (forall z : nat, In z (points G) -> length (starF z G) = 2) /\
+       (forall A : list nat,
+        In A G ->
+        length (miss A G) = 3 /\
+        length (touch A G) = 3 /\
+        Intersecting (miss A G) /\
+        Intersecting (touch A G) /\
+        (forall B C : list nat,
+         In B (miss A G) -> In C (touch A G) -> Disjoint B C))
+Closed under the global context
+triangle_partition
+     : forall (F : Family) (x y : nat),
+       Regular 4 F ->
+       let G := Lx y (Lx x F) in
+       length G = 6 ->
+       exists V : list nat,
+         length V = 3 /\
+         NoDup V /\
+         incl V (points G) /\
+         (forall A : list nat, In A G -> incl A V \/ Disjoint V A)
+Closed under the global context
+
+Graph compilation order, first stream
+Neighbourhoods Pentagon Seventh Transversals Offers Tolls SplitThirty Exterior Trials Moment Quartets Ceiling Exchange Endpoint Crowns Design Petals Crossing Venn Spokes Labels Triangle Wedge Permuter Ranking Scoring FiftyOne Graph51 Multiplicity Corners Fifty Graph50 Slide TenSeeds Partial Islands Thin Branches Witness Grid GridCount GridBase NineSeeds Loads EightSeeds PointPrice LocalToll MarkedCovers PeakSix Short35 Guard Guards13 Residual13 CensusStep CensusNode CensusAdvance CensusWalk Order00 Order01 Order02 Order03 Order04 Order05 Order06 Order07 Order08 Order09 Order10 Order11 Order12 Order13 Order14 Order15 Order16 Order17 Order18 CensusPaths Identify Coverage13
+
+Graph compilation order, second stream with final joins
+Compiling FortySeven
+Compiling Row47
+Compiling Choice7
+Compiling CornerCount
+Compiling Tip
+Compiling SixBound
+Compiling SplitPair
+Compiling Bare
+Compiling ThreeTips
+Compiling MustTip
+Compiling Limited
+Compiling CutFour
+Compiling SeventhChoice
+Compiling ProjectSix
+Compiling ScreenSix
+Compiling TicketSix
+Compiling PaySix
+Compiling ApplySix
+Compiling TableSix
+Compiling NumberSix
+Compiling NewLabels
+Compiling PivotSix
+Compiling BlocksSix
+Compiling AnchorSix
+Compiling SixChoice
+Compiling Seven69
+Compiling Six69
+Compiling ForcedExterior
+
+Comparison build of the six-choice proof
+Building ProjectSix
+Building ScreenSix
+Building TicketSix
+Building PaySix
+Building ApplySix
+Building TableSix
+Building NumberSix
+Building NewLabels
+Building BlocksSix
+Building AnchorSix
+Building PivotSix
+Building SixChoice
+Building Six69
+SIX_OK

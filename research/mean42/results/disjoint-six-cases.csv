@@ -1,0 +1,8 @@
+cycle,Coq_choice_status,selected_cycle_initial_traces,incompatible_pairs_including_diagonal,first_price,pair_price_cuts,last_pair_price,named_sixth_row_cuts,surviving_selected_cycle_traces_if_open
+11111,open,1095,109590,250/3,0,250/3,,1095
+11112,open,935,72728,250/3,0,250/3,,935
+11113,open,736,48350,214/3,49,212/3,4,683
+11122,open,728,45228,217/3,0,217/3,,728
+11212,open,747,43334,639/8,0,639/8,,747
+11222,forces_another_choice,547,22689,281/4,7,206/3,,
+12122,open,562,22925,805/11,3,805/11,,559
