@@ -57,10 +57,10 @@ Definition reaches (X:Family) a := existsb (fun b=>disjointb b a) X.
 Lemma reaches_spec X a : reaches X a=true <-> exists b, In b X /\ Disjoint b a.
 Proof. unfold reaches. rewrite existsb_exists. setoid_rewrite disjointb_correct. tauto. Qed.
 Definition sealed X Z := forall a b, In a X -> In b Z -> ~Disjoint a b.
-Lemma divide F v : Regular 4 F -> ~loop5 F -> In v F ->
+Lemma layers F v : Regular 4 F -> ~loop5 F -> In v F ->
  exists X Y Z, Permutation F (X++Y++Z) /\ length X=num v F /\
    Intersecting X /\ Intersecting Y /\ sealed X Z /\
-   (forall y, In y Y -> exists x, In x X /\ Disjoint x y).
+   (forall y, In y Y -> exists x, In x X /\ Disjoint x y) /\ X=miss v F.
 Proof.
  intros U N I. set (X:=miss v F). set (L:=touch v F).
  exists X,(filter (reaches X) L),(filter (fun a=> negb (reaches X a)) L).
@@ -75,7 +75,7 @@ Proof.
  - split.
    + intros a b A B K. apply filter_In in B as [_ B]. rewrite negb_true_iff in B.
      apply Bool.not_true_iff_false in B. apply B,reaches_spec. exists a;auto.
-   + intros y J;apply filter_In in J as [_ J];apply reaches_spec,J.
+   + split;[|reflexivity]. intros y J;apply filter_In in J as [_ J];apply reaches_spec,J.
 Qed.
 
 From Coq Require Import ListDec.
@@ -181,7 +181,7 @@ Proof.
  destruct (le_lt_dec (num v F) 2).
  - pose proof (small_order k 2 F U C (ltac:(intros a A;specialize (D a A);lia))).
    do 6 (destruct k;[cbn [bound Nat.min] in *;lia|]);lia.
- - destruct (divide _ _ U N V) as (X&Y&Z&P&E&I&J&H&_).
+ - destruct (layers _ _ U N V) as (X&Y&Z&P&E&I&J&H&_).
    destruct (pieces _ _ _ _ _ U C P I J H) as (L&A&B&_&_&R&S).
    assert (Q:stable_cap Z 2) by (intros G G1 G2 G3;specialize (S _ G1 G2 G3);lia).
    pose proof (small_order 2 2 Z R Q (fun x=>num_cap Z x 2 R Q)).
@@ -228,7 +228,7 @@ Proof.
  intros U L. destruct (loop_dec F) as [N|N];auto.
  destruct (stable_choice F 29) as [C|C];[auto|]. exfalso.
  destruct (choose_win F ltac:(intro E;rewrite E in L;discriminate)) as (v&W).
- destruct (divide _ _ U N (proj1 W)) as (X&Y&Z&P&E&I&J&H&_).
+ destruct (layers _ _ U N (proj1 W)) as (X&Y&Z&P&E&I&J&H&_).
  destruct (pieces _ _ _ _ _ U C P I J H) as (Len&A&B&YI&ZI&R&S).
  destruct (le_lt_dec 24 (length X)).
  - pose proof (residual _ _ R (shrink _ _ ZI N) S ltac:(lia));lia.

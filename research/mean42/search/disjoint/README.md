@@ -7,3 +7,23 @@ For any family F of 69 distinct four-sets with no three-petal sunflower, `edges6
 The argument partitions at a maximum-degree vertex. Under the negation of both alternatives let X and Y be its first and second neighbourhoods, and Z the remainder. Both neighbourhoods are stable. Every edge touches Y or stays in Z. For maximum degree d equal to 22 or 23 this bounds twice the edge count by 1402 or 1436 respectively. For d at least 24 the stable subsets of Z have size at most k = 29 − d, yet |Z| ≥ 11 + k. The recursive bound in `small_order` deletes a vertex and its neighbours, and `residual` uses a second partition when the degree in Z exceeds two.
 
 This is a necessary condition on a counterexample. Neither branch has been eliminated.
+
+## Exact reduction and a larger domain
+
+`Pentagon.v` orders the five rows by intersection. The disjoint walk forces five distinct rows and forbids every chord. Consecutive intersections have positive weights with adjacent sums at most four. No point occurs three times. The weights therefore fix every two-row block and the remaining private multiplicities. `classify` proves coverage by the twelve dihedral representatives. `table_checked` checks the 57 ordered vectors and uniqueness of the representative per vector. `finite.py` independently constructs actual seeds, checks all triples and takes minima over all 120 row orders. The Coq coverage statement is about vectors, not a constructed relabelling function.
+
+Every row misses at most two cycle members and uses at least two points on their union. `support_size` gives the exact size of the union as 20 less the weight sum. `via_pentagons` shows that excluding a regular intersecting 30 and excluding regular seeded 69s suffices for GAtMost 4 68. The former is weaker than IotaAtMost 4 27.
+
+### The seven-cycle estimate
+
+`Seventh.capped_pentagon` proves the bipartite-or-seeded alternative at 69 under **only** an upper bound of 16 on point degrees. It uses neither the 18-point hypothesis nor a lower bound on point degrees. In particular it covers the entire 1,129-profile ledger without removing any profiles. A bipartition gives an intersecting part of size at least 35 by counting.
+
+Here are details of the strengthened estimate. The row bill and the bound 10 on each singleton cell give disjoint degree at least 18. Assume no five-cycle. From any vertex v the first two pieces have sizes at least 18, so the remaining set Z has size at most 33. Let B consist of vertices in Z reaching the second piece, and let C be the others. An edge in C would require two disjoint neighbourhoods of size at least 18 inside Z. If B has no edge then the first piece with B and the second with C are stable. Otherwise there is a closed seven-walk through v. Thus in the nonbipartite case **every** vertex lies on such a walk.
+
+Any row has at most two neighbours on a seven-walk, and two must be at distance two. Write h for disjoint degree and e = h − 18. On any such walk the sum E of the seven excesses is at most 138 − 126 = 12. Hence e ≤ 12 globally. Consider a walk maximizing E. A vertex with two neighbours can replace the middle position i and its excess is at most eᵢ. With fewer neighbours charge 12 per missing incidence. Charging every neighbour of position i−1 by eᵢ only increases the bound. Thus
+
+    ordered ≤ 69·18 + 12(12 − E) + 18E + Σ eᵢ eᵢ₋₁ ≤ 1506.
+
+The last sum is bounded by xy + yz + zx ≤ 48, grouping positions by a proper three-colouring. Coq implements maximization by descending the upper bound until it is negative. The existing cap16 meeting bound forces ordered ≥ 1656. The finite script finds a tighter arithmetic maximum of 1494, which is unnecessary for the formal result.
+
+The first historical kernel log covers the initial neighbourhood theorem. The subsequent recursive check includes the strengthened neighbourhood interface, pentagons and seven-walk estimates, with 294 libraries. The additional graph arguments are independent of the expensive marked-link search.

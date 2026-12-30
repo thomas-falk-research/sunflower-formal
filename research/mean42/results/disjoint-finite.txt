@@ -1,0 +1,22 @@
+Degree profiles, initial and remaining 4529 1129
+Automatic passes by number of exceptions [(12, 1), (13, 13), (14, 31), (15, 38), (16, 35), (17, 26), (18, 19)]
+Maximum edge bound at degree 22 701
+Maximum edge bound at degree 23 718
+Odd cycle length, upper and required degree sums 7 1522 1656
+Odd cycle length, upper and required degree sums 11 1218 1450
+Ordered weight vectors 57
+Types verified by all 120 permutations 12
+11111 support 15 orbit 1
+11112 support 14 orbit 5
+11113 support 13 orbit 5
+11122 support 13 orbit 5
+11212 support 13 orbit 5
+11213 support 12 orbit 10
+11222 support 12 orbit 5
+11313 support 11 orbit 5
+12122 support 12 orbit 5
+12213 support 11 orbit 5
+12222 support 11 orbit 5
+22222 support 10 orbit 1
+PASS finite checks only
+PASS charge check 50388 vectors, maximum 1494

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-roots=(Neighbourhoods)
-audit=(edges69 graph69)
+roots=(Neighbourhoods Pentagon Seventh)
+audit=(edges69 graph69 induced table_checked classify point_count support_size trace seeds twelve_or_thirty via_pentagons fourth_layer max12 charge_sum dense_graph floor18 capped_pentagon)
+python3 finite.py
 tmp=$(mktemp -d)
 for f in "${roots[@]}"; do
     cp "$f.v" "$tmp/"

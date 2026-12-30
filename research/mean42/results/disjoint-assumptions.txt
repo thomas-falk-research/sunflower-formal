@@ -6,3 +6,109 @@ graph69
      : forall F : Family,
        Regular 4 F -> length F = 69%nat -> large_stable F 30 \/ loop5 F
 Closed under the global context
+induced
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       circuit F a b c d e ->
+       NoDup [a; b; c; d; e] /\
+       ~ Disjoint a b /\
+       ~ Disjoint b c /\ ~ Disjoint c d /\ ~ Disjoint d e /\ ~ Disjoint e a
+Closed under the global context
+table_checked
+     : length vectors = 57%nat /\
+       length shapes = 12%nat /\
+       forallb
+         (fun w : list nat =>
+          (length (filter (Pentagon.matches w) shapes) =? 1)%nat) vectors =
+       true /\
+       forallb
+         (fun w : list nat =>
+          if in_dec (list_eq_dec Nat.eq_dec) w vectors then true else false)
+         shapes = true
+Closed under the global context
+classify
+     : forall k : list N,
+       In k catalogue ->
+       (7 <= length k)%nat ->
+       (exists A : list nat, Key (fam k) A (fee (length k))) /\
+       ((9 <= length k)%nat ->
+        forall A : list nat, In A (fam k) -> Key (fam k) A 0)
+Closed under the global context
+point_count
+     : forall (F : list (list nat)) (a b c d e : list nat) (x : nat),
+       circuit F a b c d e ->
+       let n := pt x a + pt x b + pt x c + pt x d + pt x e in
+       n <= 2 /\
+       n <= 2 * pt x (points [a; b; c; d; e]) /\
+       n -
+       (pt x (inter a b) + pt x (inter b c) + pt x (inter c d) +
+        pt x (inter d e) + pt x (inter e a)) = pt x (points [a; b; c; d; e])
+Closed under the global context
+support_size
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       circuit F a b c d e ->
+       (length (points [a; b; c; d; e]) +
+        fold_right Nat.add 0 (sides a b c d e))%nat = 20%nat
+Closed under the global context
+trace
+     : forall (F : Family) (a b c d e R : list nat),
+       Regular 4 F ->
+       circuit F a b c d e ->
+       In R F ->
+       (num R [a; b; c; d; e] <= 2)%nat /\
+       (2 <= width R (points [a; b; c; d; e]) <= 4)%nat
+Closed under the global context
+seeds
+     : forall F : Family, Regular 4 F -> loop5 F -> seeded F
+Closed under the global context
+twelve_or_thirty
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> large_stable F 30 \/ seeded F
+Closed under the global context
+via_pentagons
+     : (forall L : Family,
+        Regular 4 L -> Intersecting L -> length L = 30%nat -> False) ->
+       (forall F : Family,
+        Regular 4 F -> length F = 69%nat -> seeded F -> False) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
+fourth_layer
+     : forall (F : Family) (v : list nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       dense18 F ->
+       ~ loop5 F ->
+       In v F ->
+       bipartite F \/ (exists b c d e f g : list nat, seven F v b c d e f g)
+Closed under the global context
+max12
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> ~ loop5 F -> ceiling7 F 12
+Closed under the global context
+charge_sum
+     : forall (F : Family) (n : Z) (a b c d e f g : list nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       ~ loop5 F ->
+       dense18 F ->
+       (forall a0 : list nat, In a0 F -> extra F a0 <= 12) ->
+       ceiling7 F n ->
+       seven F a b c d e f g ->
+       n <= level F a b c d e f g -> ordered F <= 1506
+Closed under the global context
+dense_graph
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       ~ loop5 F -> dense18 F -> bipartite F \/ ordered F <= 1506
+Closed under the global context
+floor18
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> capped F 16 -> dense18 F
+Closed under the global context
+capped_pentagon
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> capped F 16 -> bipartite F \/ seeded F
+Closed under the global context
