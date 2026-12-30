@@ -1,6 +1,6 @@
 # Disjointness graph at 69 rows
 
-**Current status.** [MeetingBound 4 50](Overlap.md) and [IotaAtMost 4 34](Coverage.md) give disjoint degrees between 19 and 34 at order 69. The [11213 argument](Seven.md) and [11222 argument](Six.md) force one of six cycle choices in Coq. The unrestricted bound of 68 remains open. The sections below record the arguments in the order developed.
+**Current status.** [MeetingBound 4 50](Overlap.md) and [IotaAtMost 4 34](Coverage.md) give disjoint degrees between 19 and 34 at order 69. The [11213 argument](Seven.md), [11222 argument](Six.md) and [11113 tree](Five.md) force one of five cycle choices in Coq. The [trace cuts](TraceCuts.md) are proved. The [global label tests](Global.md) and [four-row computation](Bundles.md) go further numerically. The unrestricted bound of 68 remains open. The sections below record the arguments in the order developed.
 
 The [two-row tests](Joint.md) include exact price checks for all seven starting types and two false positives for 11111. The exterior equality used to reject those examples is checked in Coq.
 

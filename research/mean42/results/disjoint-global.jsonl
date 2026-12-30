@@ -1,0 +1,6 @@
+{"name":"11113","version":"9.15.6755","restricted":false,"pool":683,"conflicts":41700,"slots":300,"equalities":4716,"limit":5,"rounds":[{"status":"UNKNOWN","branches":30401}],"seconds":46.656,"used":5.001}
+{"name":"12122","version":"9.15.6755","restricted":false,"pool":559,"conflicts":22692,"slots":356,"equalities":18240,"limit":5,"rounds":[{"status":"UNKNOWN","branches":4008}],"seconds":34.427,"used":5.226}
+{"name":"11122","version":"9.15.6755","restricted":false,"pool":728,"conflicts":45228,"slots":318,"equalities":3912,"limit":5,"rounds":[{"status":"UNKNOWN","branches":29685}],"seconds":87.825,"used":5.001}
+{"name":"11212","version":"9.15.6755","restricted":false,"pool":747,"conflicts":43334,"slots":372,"equalities":12588,"limit":5,"rounds":[{"status":"UNKNOWN","branches":5067}],"seconds":192.215,"used":5.615}
+{"name":"11112","version":"9.15.6755","restricted":false,"pool":935,"conflicts":72728,"slots":380,"equalities":5652,"limit":5,"rounds":[{"status":"UNKNOWN","branches":12219}],"seconds":114.341,"used":5.0}
+{"name":"11111","version":"9.15.6755","restricted":false,"pool":1095,"conflicts":109590,"slots":410,"equalities":8220,"limit":5,"rounds":[{"status":"UNKNOWN","branches":7104}],"seconds":25.734,"used":5.08}

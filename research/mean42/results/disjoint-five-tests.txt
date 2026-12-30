@@ -1,0 +1,411 @@
+Coq mutation controls
+PASS original and REJECT mutation shapes
+PASS original and REJECT mutation point-price
+PASS original and REJECT mutation trace
+PASS original and REJECT mutation Design
+PASS original and REJECT mutation Crossing
+PASS original and REJECT mutation Witness
+PASS original and REJECT mutation PointPrice
+PASS original and REJECT mutation guard point
+PASS original and REJECT mutation frontier
+PASS original and REJECT mutation permutation
+PASS original and REJECT mutation missing leaf
+PASS original and REJECT mutation invalid prune
+PASS original and REJECT mutation 47 threshold
+PASS original and REJECT mutation split design
+PASS original and REJECT mutation cycle selection
+PASS original and REJECT mutation entry with missing trace
+PASS original and REJECT mutation two-point charge removed
+PASS original and REJECT mutation missing chain at three points
+PASS original and REJECT mutation missing earlier cuts
+PASS original and REJECT mutation dropped fee
+PASS original and REJECT mutation reversed dependencies
+PASS original and REJECT mutation wrong prefix length
+PASS original and REJECT mutation unjustified parent cut
+PASS original and REJECT mutation lost parent table
+
+Standard-library replay
+python3 finite.py
+python3 tickets.py
+python3 audit.py
+python3 ceiling.py
+python3 cells.py
+python3 ranking.py
+python3 partial_check.py
+python3 grid_check.py
+python3 point_check.py
+python3 rooted13.py
+python3 orderly.py
+python3 identification.py
+python3 boundary.py
+python3 mincheck.py
+python3 joint_check.py
+python3 joint_counts.py
+python3 lift_check.py
+python3 components7.py
+python3 count_six.py
+python3 emit_cuts.py
+python3 verify_prices.py
+python3 emit_branch.py
+python3 verify_branch.py
+python3 bundle_check.py
+python3 verify_global.py
+python3 slack11213.py
+python3 spaces.py
+python3 tensor.py
+
+Degree profiles, initial and remaining 4529 1129
+Automatic passes by number of exceptions [(12, 1), (13, 13), (14, 31), (15, 38), (16, 35), (17, 26), (18, 19)]
+Maximum edge bound at degree 22 701
+Maximum edge bound at degree 23 718
+Odd cycle length, upper and required degree sums 7 1522 1656
+Odd cycle length, upper and required degree sums 11 1218 1450
+Ordered weight vectors 57
+Types verified by all 120 permutations 12
+11111 support 15 orbit 1
+11112 support 14 orbit 5
+11113 support 13 orbit 5
+11122 support 13 orbit 5
+11212 support 13 orbit 5
+11213 support 12 orbit 10
+11222 support 12 orbit 5
+11313 support 11 orbit 5
+12122 support 12 orbit 5
+12213 support 11 orbit 5
+12222 support 11 orbit 5
+22222 support 10 orbit 1
+PASS finite checks only
+PASS charge check 50388 vectors, maximum 1494
+Orders 2609 by degree [(11, 924), (12, 764), (13, 458), (14, 244), (15, 122), (16, 65), (17, 22), (18, 7), (19, 2), (20, 1)]
+Worst certified ceiling available [(11, 29), (12, 29), (13, 23), (14, 24), (15, 25), (16, 26), (17, 17), (18, 18), (19, 19), (20, 20)]
+Initial tests Counter({'raw': 1172, 'budget': 131, 'INFEASIBLE': 1})
+PASS ordinary sets, including rejection of the missing two-point price
+All 36 walks pass direct intersections and independent incidence tests
+name  support raw  primal dual  sample excess  best walk   retry counts
+11111 15 1295 93 93 7 37 {'OPTIMAL': 5, 'UNKNOWN': 1}
+11112 14 1230 93 93 7 38 {'OPTIMAL': 7, 'UNKNOWN': 1}
+11113 13 1097 88 88 9 41 {'OPTIMAL': 8}
+11122 13 1097 92 92 7 41 {'OPTIMAL': 6, 'UNKNOWN': 1}
+11212 13 1108 92 92 7 41 {'OPTIMAL': 6, 'UNKNOWN': 1}
+11213 12 951 86 87 8 40 {'OPTIMAL': 7, 'UNKNOWN': 1}
+11222 12 938 90 90 4 36 {'OPTIMAL': 5, 'UNKNOWN': 1}
+12122 12 948 90 90 6 40 {'OPTIMAL': 7, 'UNKNOWN': 1}
+11313 11 793 84 85 6 40 {'OPTIMAL': 8}
+12213 11 787 85 85 7 40 {'OPTIMAL': 5, 'UNKNOWN': 1}
+12222 11 776 88 88 3 40 {'OPTIMAL': 7, 'UNKNOWN': 1}
+22222 10 620 85 86 4 40 {'OPTIMAL': 8}
+Column statuses [(('capacity', 'INFEASIBLE'), 10), (('capacity', 'UNKNOWN'), 2), (('plus', 'INFEASIBLE'), 16), (('plus', 'UNKNOWN'), 4), (('plus', 'literal'), 124), (('seed', 'OPTIMAL'), 12), (('walk', 'OPTIMAL'), 12)]
+Replay statuses [('OPTIMAL', 79), ('UNKNOWN', 9)]
+Rejections counted per candidate may overlap
+loads 79
+types 79
+triples 79
+Pointed low-peak probes [((16, 'INFEASIBLE'), 16), ((16, 'moment'), 28), ((17, 'INFEASIBLE'), 5), ((17, 'moment'), 3), ((18, 'INFEASIBLE'), 2)]
+PASS positive and negative controls. No infeasibility inference from solver statuses.
+52 label patterns and 5 mark counts over 4096 candidate pair vectors
+Projected signatures 340
+marks 0 accepted 212992 maximum 51 ties 15 sample ((1, 2, 3, 4), (3, 3, 3, 3, 3, 3))
+marks 1 accepted 72768 maximum 51 ties 4 sample ((1, 2, 3, 4), (2, 2, 2, 3, 3, 3))
+marks 2 accepted 34916 maximum 52 ties 3 sample ((1, 2, 0, 0), (0, 3, 3, 3, 3, 3))
+marks 3 accepted 20169 maximum 52 ties 12 sample ((1, 2, 2, 3), (1, 1, 2, 2, 2, 2))
+marks 4 accepted 13163 maximum 54 ties 10 sample ((1, 2, 0, 0), (1, 2, 2, 2, 2, 2))
+PASS ceiling 54. Ceiling 53 fails in the local relaxation.
+Verified the two large designs and their pair counts
+10 10 0 6 []
+10 10 1 9 []
+10 10 2 10 []
+10 10 3 10 []
+10 10 4 10 [(0, 2, 0), (0, 1, 1), (0, 0, 2)]
+10 10 5 8 [(0, 1, 1), (0, 1, 0), (0, 0, 1)]
+10 10 6 3 [(0, 0, 0)]
+10 9 0 6 []
+10 9 1 9 []
+10 9 2 10 []
+10 9 3 10 [(0, 0, 2)]
+10 9 4 10 [(0, 2, 0), (0, 1, 1), (0, 0, 2)]
+10 9 5 8 [(0, 1, 1), (0, 1, 0), (0, 0, 1)]
+10 9 6 3 [(0, 0, 0)]
+Scores after unmarked size restriction and overlap tests
+51 3 False 94
+51 4 False 3220
+51 4 True 64 ((1, 2, 0, 0), (1, 2, 2, 2, 2, 2), (9, 9, 9, 10), (7, 7, 9, 9))
+52 3 False 6
+52 4 False 750
+53 4 False 117
+54 4 False 10
+Remaining singleton sizes at 51 [((9, 9, 9, 10), 40), ((9, 9, 10, 10), 24)]
+54 wedge 10
+53 wedge 117
+52 wedge 756
+51 wedge 3326
+51 square 12
+51 fan 40
+50 wedge 11020
+50 square 48
+50 open 219
+50 fan 370
+Subfamily price checks at degree, ordered tests, worst total
+13 1748 32
+14 1353 30
+15 810 25
+16 463 26
+Countertest to a strict 32 for this price rule (42, 32, 13, 32)
+Isolated triples at peak eight [(67, 6), (68, 8), (69, 8)]
+Unresolved miss types at peak seven (zero based) [59, 60, 65]
+Tag 67 size 8 tests 280 grid upper 6 disjoint degree upper 16
+Tag 68 size 8 tests 160 grid upper 5 disjoint degree upper 15
+Tag 69 size 8 tests 160 grid upper 6 disjoint degree upper 16
+Tag 70 size 9 tests 180 grid upper 4 disjoint degree upper 15
+Tag 71 size 10 tests 200 grid upper 3 disjoint degree upper 15
+Failed stronger one-label test [67, 69]
+Feasible 57 orbits 12 sufficient choices 11111 11112 11113 11122 11212 11213 11222 12122
+Masks 11 failures without wraparound 1 load floor at degree 18 and 19 21 26 against 24
+Tag 59 projection loss 1 cover counts 2 3 tests 80 worst by degree {13: 30, 14: 28, 15: 25, 16: 21}
+Without marked point 1 failures, first [(13, 32, 38)]
+Tag 60 projection loss 3 cover counts 1 3 tests 193 worst by degree {13: 32, 14: 29, 15: 29, 16: 27}
+Without marked point 13 failures, first [(13, 4, 35)]
+Tag 65 projection loss 1 cover counts 2 3 tests 80 worst by degree {13: 30, 14: 28, 15: 25, 16: 21}
+Without marked point 1 failures, first [(13, 32, 38)]
+Literal controls positive 13 negative 2
+rooted13 size 13 jobs 58 nodes 317746 outputs 411 normalized 217
+order13 size 13 jobs 58 nodes 3403612 outputs 6793 normalized 217
+Normalized counts by peak [(5, 37), (6, 180)]
+Peak and avoiding-cover counts [((5, 1), 8), ((5, 2), 4), ((5, 3), 8), ((5, 4), 9), ((5, 5), 8), ((6, 0), 17), ((6, 2), 14), ((6, 3), 110), ((6, 4), 24), ((6, 5), 11), ((6, 6), 4)]
+Absent-label mutation fails for 217 records
+rooted13 size 14 jobs 58 nodes 238771 outputs 30 normalized 21
+order13 size 14 jobs 58 nodes 3404554 outputs 942 normalized 21
+Normalized counts by peak [(5, 3), (6, 18)]
+rooted13 size 15 jobs 58 nodes 156414 outputs 0 normalized 0
+order13 size 15 jobs 58 nodes 3404554 outputs 0 normalized 0
+Normalized counts by peak []
+rooted13 size 16 jobs 58 nodes 93412 outputs 0 normalized 0
+order13 size 16 jobs 58 nodes 3404554 outputs 0 normalized 0
+Normalized counts by peak []
+rooted13 size 17 jobs 58 nodes 50151 outputs 0 normalized 0
+order13 size 17 jobs 58 nodes 3404554 outputs 0 normalized 0
+Normalized counts by peak []
+PASS both searches and exact Coq table comparison
+Depth, children passing local tests, retained
+1 1 1
+2 7 3
+3 50 9
+4 175 43
+5 842 181
+6 2930 858
+7 9658 3157
+8 21394 8478
+9 30800 12969
+10 25012 11415
+11 12440 5393
+12 3789 1956
+13 83 46
+Total 107181 retained 44509
+Permutation batches 19
+Matched every one of 46 leaves to the table and all 217 records to unique leaves
+Surviving label-list patterns 90
+Pairs of multiplicity one form a triple with three distinct outside completions
+9 and 9, overlap 0 incompatible assignments checked 86400
+9 and 9, overlap 1 incompatible assignments checked 129600
+9 and 9, overlap 2 incompatible assignments checked 144000
+10-9-9 cardinality tests 29
+10-10-9-9 overlap inequalities checked
+Signatures at 51 Counter({'one full': 40, (0, 3, 3, 3, 3, 0): 6, (3, 0, 3, 3, 0, 3): 6, (3, 3, 0, 0, 3, 3): 6, (0, 2, 2, 2, 2, 2): 6})
+First price tests and 11113 with additional rows
+cap  seed   pool   initial     cuts   final     bound for target-69 test
+16   11111  1095      245/3      0     245/3      81  open
+16   11112   935         76      0        76      76  open
+16   11113   736      415/6     10     413/6      68  below
+16   11122   728      137/2      0     137/2      68  below
+16   11212   747         73      0        73      73  open
+16   11213   559      271/4      0     271/4      67  below
+16   11222   547      202/3      0     202/3      67  below
+16   12122   562      135/2      0     135/2      67  below
+16   11313   396      121/2      0     121/2      60  below
+16   12213   399     641/10      0    641/10      64  below
+16   12222   406      327/5      0     327/5      65  below
+16   22222   280         65      0        65      65  below
+17   11111  1095      515/6      0     515/6      85  open
+17   11112   935      242/3      0     242/3      80  open
+17   11113   736      145/2      0     145/2      72  open
+17   11122   728         72      0        72      72  open
+17   11212   747      309/4      0     309/4      77  open
+17   11213   559         71      0        71      71  open
+17   11222   547      141/2      0     141/2      70  open
+17   12122   562      285/4      0     285/4      71  open
+17   11313   396         63      0        63      63  below
+17   12213   399     939/14      0    939/14      67  below
+17   12222   406      273/4      0     273/4      68  below
+17   22222   280      135/2      0     135/2      67  below
+20   11111  1095         90      0        90      90  open
+20   11112   935      268/3      0     268/3      89  open
+20   11113   736      230/3      0     230/3      76  open
+20   11122   728      233/3      0     233/3      77  open
+20   11212   747      671/8      0     671/8      83  open
+20   11213   559         75      0        75      75  open
+20   11222   547      376/5      0     376/5      75  open
+20   12122   562    1233/16      0   1233/16      77  open
+20   11313   396         66      0        66      66  below
+20   12213   399      285/4      0     285/4      71  open
+20   12222   406         72      0        72      72  open
+20   22222   280      275/4      0     275/4      68  below
+PASS all integer prices, order of deletion, zero dual, altered total and omitted deletion controls
+Extra passes for the remaining cap-16 seeds
+cap  seed   pool   initial     cuts   final     bound for target-69 test
+16   11111  1095      245/3      0     245/3      81  open
+16   11112   935         76      0        76      76  open
+16   11212   747         73     25        73      73  open
+PASS all integer prices, order of deletion, zero dual, altered total and omitted deletion controls
+Separate conditional test using the hand ceiling of 51
+cap  seed   pool   initial     cuts   final     bound for target-69 test
+20   11111  1095         85      0        85      85  open
+20   11112   935         85      0        85      85  open
+20   11113   736      218/3      0     218/3      72  open
+20   11122   728      221/3      0     221/3      73  open
+20   11212   747         81      0        81      81  open
+20   11213   559         71      0        71      71  open
+20   11222   547      143/2      0     143/2      71  open
+20   12122   562     817/11      0    817/11      74  open
+20   11313   396         63      0        63      63  below
+20   12213   399      135/2      0     135/2      67  below
+20   12222   406      137/2      0     137/2      68  below
+20   22222   280         65      0        65      65  below
+PASS all integer prices, order of deletion, zero dual, altered total and omitted deletion controls
+Separate conditional test using the hand ceiling of 50
+cap  seed   pool   initial     cuts   final     bound for target-69 test
+20   11111  1095      250/3      0     250/3      83  open
+20   11112   935      250/3      0     250/3      83  open
+20   11113   736      214/3      0     214/3      71  open
+20   11122   728      217/3      0     217/3      72  open
+20   11212   747      639/8      0     639/8      79  open
+20   11213   559      209/3      0     209/3      69  open
+20   11222   547      281/4      0     281/4      70  open
+20   12122   562     805/11      0    805/11      73  open
+20   11313   396         62      0        62      62  below
+20   12213   399      265/4      0     265/4      66  below
+20   12222   406      269/4      0     269/4      67  below
+20   22222   280      255/4      0     255/4      63  below
+PASS all integer prices, order of deletion, zero dual, altered total and omitted deletion controls
+11222 547 281/4 7 206/3 below
+12122 562 805/11 3 805/11 open
+PASS adjacent-pair restrictions on 11113 after 49 cuts
+11113 736 214/3 49 212/3 open
+11122 728 217/3 0 217/3 open
+11212 747 639/8 0 639/8 open
+11112 935 250/3 0 250/3 open
+11111 1095 250/3 0 250/3 open
+11222 no witness supplied, no deduction from solver status
+12122 no witness supplied, no deduction from solver status
+11113 no witness supplied, no deduction from solver status
+11122 no witness supplied, no deduction from solver status
+11212 no witness supplied, no deduction from solver status
+11112 no witness supplied, no deduction from solver status
+11111 no witness supplied, no deduction from solver status
+joint7 11222 547 22689 8013
+joint7 12122 562 22925 7878
+joint7 11113 736 48350 11449
+joint7 11122 728 45228 10710
+joint7 11212 747 43334 10397
+joint7 11112 935 72728 11413
+joint7 11111 1095 109590 11595
+narrow7 11111 180 10 11595
+narrow7 11112 175 78 11413
+narrow7 11113 151 6 11449
+narrow7 11122 149 6 10710
+narrow7 11212 161 87 10397
+narrow7 11222 135 4 8013
+narrow7 12122 138 32 7878
+Fully named probes 687 integer floors [(68, 4), (69, 155), (70, 528)]
+Checked integer prices below 69 [([0, 1, 9], '68'), ([0, 1, 10], '68'), ([2, 3, 9], '68'), ([2, 3, 10], '68')]
+PASS modified totals and empty prices rejected on every cut
+Fully named probes 683 integer floors [(69, 155), (70, 528)]
+Checked integer prices below 69 []
+pool 180 trace widths [(3, 64)] forced equalities 408 components [64]
+pool 1095 trace widths [(3, 64)] forced equalities 442 components [64]
+PASS both relaxation witnesses, both negative controls and two lift obstructions
+pivot points expense need covered next flower choice total
+entry 12 208 209 657 8 67 62 794
+26 14 208 209 1091 0 200 180 1471
+27 14 208 209 1091 0 200 180 1471
+36 14 208 209 1091 0 200 180 1471
+37 14 208 209 1091 0 200 180 1471
+268 13 274 276 817 1 150 125 1093
+278 13 274 276 817 1 150 125 1093
+368 13 274 276 817 1 150 125 1093
+378 13 274 276 817 1 150 125 1093
+Matched Prices11113a.v
+Matched Prices11113b.v
+Matched Prices11113c.v
+Matched Prices11113d.v
+Matched Prices12122a.v
+11113 736 minus 53 leaves 683 projections 63977 [('cycle', 5142), ('paid', 51721), ('prior', 219), ('sunflower', 6895)]
+12122 562 minus 3 leaves 559 projections 2382 [('cycle', 162), ('paid', 1918), ('sunflower', 302)]
+PASS cut identities, dependence order, integer charges and empty-price controls
+Matched Side0.v
+Matched Side1.v
+Matched Side2.v
+Matched Side3.v
+Matched Side4.v
+Matched Side5.v
+Matched Search11113.v
+Price tests by number of visible labels [(13, 6), (14, 60), (15, 19), (16, 2)]
+Price tests by number of planted extras [(0, 1), (1, 6), (2, 41), (3, 39)]
+Projections 136731 [('cycle', 12525), ('paid', 98431), ('prior', 1099), ('sunflower', 24676)]
+PASS branch replay, unjustified trace, lost fees and absent prior controls
+11122 2780 labelled, 207 representatives, 138140 projections checked, left 22 representatives, 392 labelled
+Simultaneous round 19 prices, 14076 projections, left 3 representatives, 32 labelled
+Representative 59 additional cuts 20 projections 16734 last price 274/4
+Representative 88 additional cuts 6 projections 5727 last price 137/2
+Representative 127 additional cuts 8 projections 7193 last price 136/2
+PASS 11122 all prices, orbits, branch dependencies and mutations
+12122 24954 labelled, 1007 representatives, 655648 projections checked, left 23 representatives, 136 labelled
+Simultaneous round 22 prices, 12960 projections, left 1 representatives, 2 labelled
+Simultaneous round 1 prices, 564 projections, left 0 representatives, 0 labelled
+PASS 12122 all prices, orbits, branch dependencies and mutations
+11111 Counter({4: 915, 3: 175, 2: 5}) pair conflicts 109590 forbidden triples 23680
+11112 Counter({4: 760, 3: 172, 2: 3}) pair conflicts 72728 forbidden triples 15664
+11113 Counter({4: 548, 3: 132, 2: 3}) pair conflicts 41700 forbidden triples 4546
+11122 Counter({4: 579, 3: 147, 2: 2}) pair conflicts 45228 forbidden triples 7036
+11212 Counter({4: 586, 3: 156, 2: 5}) pair conflicts 43334 forbidden triples 10752
+12122 Counter({4: 421, 3: 130, 2: 8}) pair conflicts 22692 forbidden triples 5720
+Trace excess histogram [(0, 300), (1, 256), (2, 3)] slack 2
+Index, degree, slot, injection counts with excess 0, 1, 2
+Partial injections 93289
+70 9 1 0 0 0
+70 9 8 0 144 828
+70 9 9 0 144 828
+Partial injections 93289
+71 10 0 0 0 0
+71 10 1 0 0 0
+71 10 8 0 0 360
+71 10 9 0 0 360
+By mark count, profiles, adjusted maximum, without unmarked discount
+0 212992 47 51
+1 72768 47 50
+2 34916 47 49
+3 20169 47 47
+4 13163 47 47
+Adjusted price upper 205 required 206
+Neighbour masks 15 including seven replacement positions
+Charge upper bounds [1386, 1389, 1392, 1395, 1398, 1401, 1404, 1407, 1410, 1413, 1416, 1419, 1422]
+PASS triangle-only relaxation admits three neighbours
+PASS arithmetic and 20198 parameter tests including ceiling boundaries
+Broadcast 2 sources 19683 assignments 81 accepted
+Broadcast 3 sources 2187 assignments 81 accepted
+REJECT removing equal norms at three sources, explicit false return
+PASS matching correction through 6 bits
+
+Optional OR-Tools tests with direct enumeration
+11111 overlap sizes checked 32595 pairwise admissible 26605
+11111 two distinct witness tests pass 5 width-two traces
+11112 overlap sizes checked 30806 pairwise admissible 24775
+11112 two distinct witness tests pass 3 width-two traces
+11113 overlap sizes checked 18366 pairwise admissible 13803
+11113 two distinct witness tests pass 3 width-two traces
+11122 overlap sizes checked 22353 pairwise admissible 16842
+11122 two distinct witness tests pass 2 width-two traces
+11212 overlap sizes checked 26097 pairwise admissible 20569
+11212 two distinct witness tests pass 5 width-two traces
+12122 overlap sizes checked 19218 pairwise admissible 15081
+12122 two distinct witness tests pass 8 width-two traces
+Direct enumeration and CP-SAT agree [(False, 27), (True, 93)]
+PASS both old 64-row lifts rejected and 20/6/2 boundary and one-past tests

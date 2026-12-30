@@ -1,0 +1,7 @@
+cycle,Coq_choice,selected_initial_traces,Coq_cuts,trace_pool,forbidden_triads,global_solver,strengthened_solver,four_row_labelled,four_row_orbits,after_initial_prices,after_consistency,after_final_trace_cuts
+11111,open,1095,0,1095,23680,UNKNOWN,UNKNOWN,,,,,
+11112,open,935,0,935,15664,UNKNOWN,UNKNOWN,,,,,
+11113,forces_another_choice,736,53,683,4546,UNKNOWN,UNKNOWN,,,,,
+11122,open,728,0,728,7036,UNKNOWN,UNKNOWN,2780,207,22,3,0
+11212,open,747,0,747,10752,UNKNOWN,UNKNOWN,,,,,
+12122,open,562,3,559,5720,UNKNOWN,UNKNOWN,24954,1007,23,0,0
