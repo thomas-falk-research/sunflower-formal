@@ -1,0 +1,8 @@
+Subfamily price checks at degree, ordered tests, worst total
+13 1748 32
+14 1353 30
+15 810 25
+16 463 26
+Countertest to a strict 32 for this price rule (42, 32, 13, 32)
+Isolated triples at peak eight [(67, 6), (68, 8), (69, 8)]
+Unresolved miss types at peak seven (zero based) [59, 60, 65]
