@@ -1,6 +1,6 @@
 # Testing whether every member meets at most 51 rows
 
-**Status.** The kernel-checked bound here is 54. The following argument for 51 combines mathematical reasoning with small finite checks. Its steps beyond 54 have no completed Coq verification. The assumption MeetingBound 4 51 in Crowns.if_meeting51 is explicit. No statement below asserts a bound of 51 on the size of an arbitrary family.
+**Historical hand argument.** See [the Coq development](Overlap.md) for the subsequent certification of 51. All status remarks below describe the earlier experiment. A meeting bound counts the row itself.
 
 Fix a row R of a regular family F of four-sets. Number its points 0 through 3 in the order of Profiles.v. Write Uᵢ for the family of triples obtained from rows meeting R in exactly i by deleting i. Put sᵢ = |Uᵢ| and Xᵢ = supp Uᵢ. Each Uᵢ is regular and intersecting. This follows by taking the triples disjoint from R without i in the link at i. Three pairwise disjoint triples there would contradict regularity, so two disjoint members of Uᵢ are already impossible. Write pᵢⱼ for the number of rows meeting R exactly in the indicated two points.
 

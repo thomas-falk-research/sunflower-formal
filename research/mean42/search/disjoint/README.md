@@ -118,3 +118,7 @@ The [86 statements with assumptions](../../results/disjoint-assumptions.txt) and
 ## Remaining obligations
 
 The formal path via eleven types requires excluding a regular intersecting 30 and regular 69s with one of the eleven specified cycles. The strongest formal intersecting reduction here is Quartets.focus17. The [extremal projection certificates](Experiments.md) narrow the chosen cycle further in the numerical model. Their arithmetic and trace generation are independently replayed. A proof in Coq connecting these dynamic deletions to arbitrary families is outstanding. None of these statements settles GAtMost 4 68, IotaAtMost 4 27, the full degree-profile ledger, or the proposed equality at 54.
+
+## Unrestricted dichotomy
+
+The [overlap proof](Overlap.md) now supersedes the earlier 54 cutoff. Graph51.meeting51 proves MeetingBound 4 51, including the root. Graph51.unrestricted69 proves the bipartite or eleven-type alternative without any point cap. The previous hand notes and conditional tests are retained for reproducibility.
