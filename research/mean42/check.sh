@@ -59,3 +59,6 @@ python3 search/eight/check_cycle.py
 
 # Include both exceptional catalogues, zero slack and the marked completion graphs.
 bash search/nine/check.sh --with-range
+
+# Disjointness graph on unrestricted support.
+bash search/disjoint/check.sh

@@ -1,0 +1,8 @@
+edges69
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> 1450 <= ordered F
+Closed under the global context
+graph69
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> large_stable F 30 \/ loop5 F
+Closed under the global context
