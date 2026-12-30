@@ -1,0 +1,54 @@
+{"d": 18, "n": 9, "maxq": 6, "status": "INFEASIBLE", "edges": [], "rows": [], "branches": 732}
+{"d": 18, "n": 10, "maxq": 6, "status": "INFEASIBLE", "edges": [], "rows": [], "branches": 1053}
+{"d": 17, "n": 9, "maxq": 6, "status": "INFEASIBLE", "edges": [], "rows": [], "branches": 1017}
+{"d": 17, "n": 10, "maxq": 6, "status": "INFEASIBLE", "edges": [], "rows": [], "branches": 2123}
+{"d": 17, "n": 11, "maxq": 5, "status": "INFEASIBLE", "edges": [3, 5, 6, 24, 40], "rows": [], "branches": 3048}
+{"d": 17, "n": 11, "maxq": 5, "status": "INFEASIBLE", "edges": [3, 5, 10, 20, 24], "rows": [], "branches": 4499}
+{"d": 17, "n": 11, "maxq": 6, "status": "INFEASIBLE", "edges": [], "rows": [], "branches": 2491}
+{"d": 17, "n": 12, "maxq": 5, "status": "moment", "edges": [3, 5, 6, 24, 40]}
+{"d": 17, "n": 12, "maxq": 5, "status": "moment", "edges": [3, 5, 10, 20, 24]}
+{"d": 17, "n": 12, "maxq": 6, "status": "moment", "edges": []}
+{"d": 16, "n": 8, "maxq": 6, "status": "INFEASIBLE", "edges": [], "rows": [], "branches": 558}
+{"d": 16, "n": 9, "maxq": 6, "status": "INFEASIBLE", "edges": [], "rows": [], "branches": 1110}
+{"d": 16, "n": 10, "maxq": 5, "status": "INFEASIBLE", "edges": [3, 5, 6, 24, 40], "rows": [], "branches": 2307}
+{"d": 16, "n": 10, "maxq": 5, "status": "INFEASIBLE", "edges": [3, 5, 10, 20, 24], "rows": [], "branches": 3920}
+{"d": 16, "n": 10, "maxq": 6, "status": "INFEASIBLE", "edges": [], "rows": [], "branches": 3329}
+{"d": 16, "n": 11, "maxq": 5, "status": "INFEASIBLE", "edges": [3, 5, 6, 24, 40], "rows": [], "branches": 9438}
+{"d": 16, "n": 11, "maxq": 5, "status": "INFEASIBLE", "edges": [3, 5, 10, 20, 24], "rows": [], "branches": 11108}
+{"d": 16, "n": 11, "maxq": 6, "status": "INFEASIBLE", "edges": [], "rows": [], "branches": 4710}
+{"d": 16, "n": 12, "maxq": 4, "status": "INFEASIBLE", "edges": [3, 5, 6, 24], "rows": [], "branches": 24343}
+{"d": 16, "n": 12, "maxq": 4, "status": "INFEASIBLE", "edges": [3, 5, 10, 12], "rows": [], "branches": 11569}
+{"d": 16, "n": 12, "maxq": 4, "status": "INFEASIBLE", "edges": [3, 5, 10, 20], "rows": [], "branches": 11319}
+{"d": 16, "n": 12, "maxq": 4, "status": "INFEASIBLE", "edges": [3, 5, 24, 40], "rows": [], "branches": 11031}
+{"d": 16, "n": 12, "maxq": 5, "status": "INFEASIBLE", "edges": [3, 5, 6, 24, 40], "rows": [], "branches": 7858}
+{"d": 16, "n": 12, "maxq": 5, "status": "INFEASIBLE", "edges": [3, 5, 10, 20, 24], "rows": [], "branches": 12305}
+{"d": 16, "n": 12, "maxq": 6, "status": "INFEASIBLE", "edges": [], "rows": [], "branches": 6534}
+{"d": 16, "n": 13, "maxq": 4, "status": "moment", "edges": [3, 5, 6, 24]}
+{"d": 16, "n": 13, "maxq": 4, "status": "moment", "edges": [3, 5, 10, 12]}
+{"d": 16, "n": 13, "maxq": 4, "status": "moment", "edges": [3, 5, 10, 20]}
+{"d": 16, "n": 13, "maxq": 4, "status": "moment", "edges": [3, 5, 24, 40]}
+{"d": 16, "n": 13, "maxq": 5, "status": "moment", "edges": [3, 5, 6, 24, 40]}
+{"d": 16, "n": 13, "maxq": 5, "status": "moment", "edges": [3, 5, 10, 20, 24]}
+{"d": 16, "n": 13, "maxq": 6, "status": "INFEASIBLE", "edges": [], "rows": [], "branches": 10319}
+{"d": 16, "n": 14, "maxq": 4, "status": "moment", "edges": [3, 5, 6, 24]}
+{"d": 16, "n": 14, "maxq": 4, "status": "moment", "edges": [3, 5, 10, 12]}
+{"d": 16, "n": 14, "maxq": 4, "status": "moment", "edges": [3, 5, 10, 20]}
+{"d": 16, "n": 14, "maxq": 4, "status": "moment", "edges": [3, 5, 24, 40]}
+{"d": 16, "n": 14, "maxq": 5, "status": "moment", "edges": [3, 5, 6, 24, 40]}
+{"d": 16, "n": 14, "maxq": 5, "status": "moment", "edges": [3, 5, 10, 20, 24]}
+{"d": 16, "n": 14, "maxq": 6, "status": "moment", "edges": []}
+{"d": 16, "n": 15, "maxq": 4, "status": "moment", "edges": [3, 5, 6, 24]}
+{"d": 16, "n": 15, "maxq": 4, "status": "moment", "edges": [3, 5, 10, 12]}
+{"d": 16, "n": 15, "maxq": 4, "status": "moment", "edges": [3, 5, 10, 20]}
+{"d": 16, "n": 15, "maxq": 4, "status": "moment", "edges": [3, 5, 24, 40]}
+{"d": 16, "n": 15, "maxq": 5, "status": "moment", "edges": [3, 5, 6, 24, 40]}
+{"d": 16, "n": 15, "maxq": 5, "status": "moment", "edges": [3, 5, 10, 20, 24]}
+{"d": 16, "n": 15, "maxq": 6, "status": "moment", "edges": []}
+{"d": 16, "n": 16, "maxq": 3, "status": "moment", "edges": []}
+{"d": 16, "n": 16, "maxq": 4, "status": "moment", "edges": [3, 5, 6, 24]}
+{"d": 16, "n": 16, "maxq": 4, "status": "moment", "edges": [3, 5, 10, 12]}
+{"d": 16, "n": 16, "maxq": 4, "status": "moment", "edges": [3, 5, 10, 20]}
+{"d": 16, "n": 16, "maxq": 4, "status": "moment", "edges": [3, 5, 24, 40]}
+{"d": 16, "n": 16, "maxq": 5, "status": "moment", "edges": [3, 5, 6, 24, 40]}
+{"d": 16, "n": 16, "maxq": 5, "status": "moment", "edges": [3, 5, 10, 20, 24]}
+{"d": 16, "n": 16, "maxq": 6, "status": "moment", "edges": []}

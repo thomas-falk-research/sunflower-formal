@@ -56,3 +56,15 @@ For a block of size 1–2, 3–8 or 9–10, respectively, the table asks that al
 * `short_link` and `short_support` show that at peak at most six each neighbour has link degree between d − 13 and six. With n points in that link, n(d − 13) ≤ 3d ≤ 6n. Thus d = 17 leaves n = 9–12, and d = 18 leaves n = 9–10.
 
 Run `python3 split30.py > /tmp/split.jsonl` to rediscover the initial projection results. The replay check needs only Python's standard library and Coq after the main dependencies including Rates, Ledger and SplitLinks have compiled. See the 309-library audit in results/disjoint-split.log.gz and the exact statements and assumptions in results/disjoint-assumptions.txt.
+
+## Lifting fixed projections
+
+For a subset V of the support, take the trace of every row on V, with multiplicity. Suppose S consists of fully internal rows and a is one trace. For an internal point x, count all traces b containing x for which a, b and some s in S are distinct as sets and have equal pairwise intersections. Then
+
+    count ≤ 6 (4 − |a|).
+
+Indeed the original rows of a and b must share an exterior point, since s cannot change the three intersections outside V. Charge each b to such a point paired with x. Each pair occurs at most six times. This applies even if different b have different witnesses s. The proof needs neither the degree band nor a cycle.
+
+`Exterior.exterior_load` proves this for any regular family. `Trials.no_trial` excludes all 91 listed trace multisets with their planted seeds. The exact predicate `realizes` uses a permutation of the projected rows and the ordered point list 0 through support − 1 for taking traces. Every rejection is for this specified data. No exhaustive generation theorem for the projections of any seed is asserted.
+
+See [experiments and replay](Experiments.md) for the status of each branch, the orthogonal solver checks and the construction searches. The branch objectives GAtMost 4 68 and IotaAtMost 4 27 both remain open.

@@ -1,0 +1,7 @@
+Exact ordered trace checks {(True, True): 13, (False, True): 46, (True, False): 51, (False, False): 18} both with and without label symmetry
+All size 0..4 seed traces 11085
+Anchors 4 4
+Anchors 5 2
+Anchors 6 1
+Pointed graphs checked 287 valid with edge 01. Partial signatures 779
+PASS product controls, pair graphs and bit-exact regeneration of the Coq projections

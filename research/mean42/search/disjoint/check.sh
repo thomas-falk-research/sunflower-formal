@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-roots=(Neighbourhoods Pentagon Seventh Transversals Offers Tolls SplitThirty)
-audit=(edges69 graph69 induced table_checked classify point_count support_size trace seeds twelve_or_thirty via_pentagons fourth_layer max12 charge_sum dense_graph floor18 capped_pentagon catalogue_covers transversal_min separated_min star_dichotomy intersecting30 Offers.checked rules cut_limit named_star toll residual_pairs two_blocks maximum_exception focus30 short_link short_support)
+roots=(Neighbourhoods Pentagon Seventh Transversals Offers Tolls SplitThirty Exterior Trials)
+audit=(edges69 graph69 induced table_checked classify point_count support_size trace seeds twelve_or_thirty via_pentagons fourth_layer max12 charge_sum dense_graph floor18 capped_pentagon catalogue_covers transversal_min separated_min star_dichotomy intersecting30 Offers.checked rules cut_limit named_star toll residual_pairs two_blocks maximum_exception focus30 short_link short_support forced both_points exterior_sum exterior_load test_sound fixed_inputs no_trial)
 python3 finite.py
 python3 tickets.py
+python3 audit.py
 tmp=$(mktemp -d)
 for f in "${roots[@]}"; do
     cp "$f.v" "$tmp/"
@@ -13,6 +14,7 @@ here=$PWD
 args=(-Q "$here/../../proof" '' -Q "$here/../../../../coq" Sunflower)
 cd "$tmp"
 for f in "${roots[@]}"; do coqc "${args[@]}" "$f.v"; done
+python3 "$here/mutations.py" "${args[@]}"
 {
     echo "Require Import ${roots[*]}."
     for f in "${audit[@]}"; do

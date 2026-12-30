@@ -1,0 +1,22 @@
+All 36 walks pass direct intersections and independent incidence tests
+name  support raw  primal dual  sample excess  best walk   retry counts
+11111 15 1295 93 93 7 37 {'OPTIMAL': 5, 'UNKNOWN': 1}
+11112 14 1230 93 93 7 38 {'OPTIMAL': 7, 'UNKNOWN': 1}
+11113 13 1097 88 88 9 41 {'OPTIMAL': 8}
+11122 13 1097 92 92 7 41 {'OPTIMAL': 6, 'UNKNOWN': 1}
+11212 13 1108 92 92 7 41 {'OPTIMAL': 6, 'UNKNOWN': 1}
+11213 12 951 86 87 8 40 {'OPTIMAL': 7, 'UNKNOWN': 1}
+11222 12 938 90 90 4 36 {'OPTIMAL': 5, 'UNKNOWN': 1}
+12122 12 948 90 90 6 40 {'OPTIMAL': 7, 'UNKNOWN': 1}
+11313 11 793 84 85 6 40 {'OPTIMAL': 8}
+12213 11 787 85 85 7 40 {'OPTIMAL': 5, 'UNKNOWN': 1}
+12222 11 776 88 88 3 40 {'OPTIMAL': 7, 'UNKNOWN': 1}
+22222 10 620 85 86 4 40 {'OPTIMAL': 8}
+Column statuses [(('capacity', 'INFEASIBLE'), 10), (('capacity', 'UNKNOWN'), 2), (('plus', 'INFEASIBLE'), 16), (('plus', 'UNKNOWN'), 4), (('plus', 'literal'), 124), (('seed', 'OPTIMAL'), 12), (('walk', 'OPTIMAL'), 12)]
+Replay statuses [('OPTIMAL', 79), ('UNKNOWN', 9)]
+Rejections counted per candidate may overlap
+loads 79
+types 79
+triples 79
+Pointed low-peak probes [((16, 'INFEASIBLE'), 16), ((16, 'moment'), 28), ((17, 'INFEASIBLE'), 5), ((17, 'moment'), 3), ((18, 'INFEASIBLE'), 2)]
+PASS positive and negative controls. No infeasibility inference from solver statuses.

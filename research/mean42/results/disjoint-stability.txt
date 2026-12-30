@@ -1,0 +1,5 @@
+27 old rows, deletion costs capped at 6 [(5, 54), (6, 175)] packing capped at 5 [(5, 229)]
+54 old rows, deletion costs capped at 6 [(5, 108), (6, 3886)] packing capped at 5 [(5, 3994)]
+78 old rows, deletion costs capped at 6 [(1, 18), (3, 6), (5, 40), (6, 4802)] packing capped at 5 [(1, 18), (3, 6), (5, 4842)]
+24 allowed traces after <=4 deletions, all hit a saturated four-core
+Nine cores [101, 609, 612, 2085, 2117, 2593, 2596, 2625, 2628]

@@ -30,7 +30,7 @@ classify
      : forall k : list N,
        In k catalogue ->
        (7 <= length k)%nat ->
-       (exists A : list nat, Key (fam k) A (Links.fee (length k))) /\
+       (exists A : list nat, Key (fam k) A (fee (length k))) /\
        ((9 <= length k)%nat ->
         forall A : list nat, In A (fam k) -> Key (fam k) A 0)
 Closed under the global context
@@ -169,7 +169,7 @@ Closed under the global context
 cut_limit
      : forall (G : list (list nat)) (K : list N) (g h : nat -> nat)
          (R p : list nat),
-       names G K g h ->
+       Tolls.names G K g h ->
        meets G R ->
        qualified (fam K) p (rate K) = true ->
        Disjoint (rmap g p) R ->
@@ -181,28 +181,19 @@ named_star
      : forall (G : list (list nat)) (K : list N) (g h : nat -> nat) (p : nat),
        SetNoDup G ->
        In K catalogue ->
-       names G K g h -> length (starF (g p) G) = length (starF p (fam K))
+       Tolls.names G K g h ->
+       length (starF (g p) G) = length (starF p (fam K))
 Closed under the global context
 toll
-     : forall (F : Family) (x d : nat) (G : list (list nat))
-         (K : list N) (g h : nat -> nat) (p : list nat)
-         (H : list (list nat)),
-       SetNoDup G ->
-       incl G (Lx x F) ->
-       In K catalogue ->
-       names G K g h ->
-       (forall z : nat, (length (starF z F) <= d)%nat) ->
-       NoDup H ->
-       incl H (outside x F) ->
-       (length H <= tax (fam K) d p + length (miss (rmap g p) H))%nat
+     : Z -> Z
 Closed under the global context
 residual_pairs
      : forall (H A B : Family) (K L : list N) (g h u v : nat -> nat)
          (p q : list nat),
        Regular 4 H ->
        Disjoint (points A) (points B) ->
-       names A K g h ->
-       names B L u v ->
+       Tolls.names A K g h ->
+       Tolls.names B L u v ->
        qualified (fam K) p (rate K) = true ->
        qualified (fam L) q (rate L) = true ->
        (4 <= rate K + rate L)%nat ->
@@ -262,4 +253,51 @@ short_support
        (mx F x <= 6)%nat ->
        let n := mass (points (Lx x F)) in
        n * (deg F x - 13) <= 3 * deg F x <= 6 * n
+Closed under the global context
+forced
+     : forall (F : Family) (V A B C s : list nat),
+       Regular 4 F ->
+       In A F ->
+       In B F ->
+       In C F ->
+       SetEq s C ->
+       incl s V ->
+       conflict (cutrow V A) (cutrow V B) s = true ->
+       ~ Disjoint (setminus A V) B
+Closed under the global context
+both_points
+     : forall (L : Family) (x y : nat),
+       Regular 4 L ->
+       x <> y ->
+       (forall A : list nat, In A L -> In x A /\ In y A) ->
+       (length L <= 6)%nat
+Closed under the global context
+exterior_sum
+     : forall (V : list nat) (L : Family) (x : nat) (E : list nat),
+       Regular 4 L ->
+       In x V ->
+       Disjoint E V ->
+       (forall A : list nat, In A L -> In x A /\ ~ Disjoint E A) ->
+       (length L <= 6 * length E)%nat
+Closed under the global context
+exterior_load
+     : forall (F : Family) (S0 T : list (list nat))
+         (V a : list nat) (x : nat),
+       Regular 4 F ->
+       SubFamilySetEq S0 F ->
+       NoDup V ->
+       (forall s : list nat, In s S0 -> incl s V) ->
+       In x V ->
+       Permutation T (map (cutrow V) F) ->
+       In a T ->
+       (length (filter (selected S0 a x) T) <= 6 * (4 - length a))%nat
+Closed under the global context
+test_sound
+     : forall z : sample, test z = true -> forall F : Family, ~ realizes F z
+Closed under the global context
+fixed_inputs
+     : length trials = 91%nat /\ forallb test trials = true
+Closed under the global context
+no_trial
+     : forall (F : Family) (z : sample), In z trials -> ~ realizes F z
 Closed under the global context

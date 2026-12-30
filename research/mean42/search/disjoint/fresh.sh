@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Standalone clean build for the disjointness dependency closure.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+sha256sum -c --quiet SHA256SUMS
+bash build-base.sh
+cd proof
+for mod in Parity Pressure Energy Lift Dual Blocks SplitCost Rebate Mean15 Spectrum Tables Integer Bounds Tests Matching Gluing Band Dense Rates Ledger SplitLinks; do
+    echo "Compiling $mod"
+    coqc -Q ../../../coq Sunflower "$mod.v"
+done
+cd ..
+bash search/disjoint/check.sh
+sha256sum -c --quiet SHA256SUMS
