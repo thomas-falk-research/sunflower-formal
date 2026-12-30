@@ -1,0 +1,8 @@
+52 label patterns and 5 mark counts over 4096 candidate pair vectors
+Projected signatures 340
+marks 0 accepted 212992 maximum 51 ties 15 sample ((1, 2, 3, 4), (3, 3, 3, 3, 3, 3))
+marks 1 accepted 72768 maximum 51 ties 4 sample ((1, 2, 3, 4), (2, 2, 2, 3, 3, 3))
+marks 2 accepted 34916 maximum 52 ties 3 sample ((1, 2, 0, 0), (0, 3, 3, 3, 3, 3))
+marks 3 accepted 20169 maximum 52 ties 12 sample ((1, 2, 2, 3), (1, 1, 2, 2, 2, 2))
+marks 4 accepted 13163 maximum 54 ties 10 sample ((1, 2, 0, 0), (1, 2, 2, 2, 2, 2))
+PASS ceiling 54. Ceiling 53 fails in the local relaxation.

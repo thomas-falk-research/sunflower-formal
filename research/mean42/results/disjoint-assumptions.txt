@@ -433,3 +433,97 @@ focus17
           9 <= mass (points (Lx x F)) <= 10 /\
           (exists y : nat, In y (points (Lx x F)) /\ deg (Lx x F) y = 6))
 Closed under the global context
+ceiling_table
+     : all_rows codes tuples = true
+Closed under the global context
+lookup_ceiling
+     : forall (T : list N) (P : list Counts),
+       all_rows T P = true ->
+       forall (z : Labels) (m : nat) (p : Counts),
+       In z labels ->
+       (m <= 4)%nat ->
+       In p P -> allowed_counts T z m p = true -> (upper_row z m p <= 54)%nat
+Closed under the global context
+row_rule
+     : forall (z : Labels) (m : nat) (p : Counts),
+       compatible z m p -> (upper_row z m p <= 54)%nat
+Closed under the global context
+single_mark
+     : forall (F : Family) (R : list nat) (x : nat),
+       Regular 4 F ->
+       In R F -> In x R -> (s F R x <= (if marked F R x then 10 else 7))%nat
+Closed under the global context
+per_row54
+     : forall (F : Family) (R : list nat),
+       Regular 4 F -> In R F -> (length (Meeting R F) <= 54)%nat
+Closed under the global context
+meeting54
+     : MeetingBound 4 54
+Closed under the global context
+seedb_spec
+     : forall (S : Family) (R : row), seedb S R = true <-> In R S
+Closed under the global context
+exchange_at
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       (forall R : list nat, In R F -> 15 <= mass (miss R F)) ->
+       circuit F a b c d e ->
+       exists R : list nat,
+         In R F /\ ~ In R [a; b; c; d; e] /\ 2 <= hits5 a b c d e R
+Closed under the global context
+fill_side
+     : forall a b c : list nat,
+       length b = 4%nat ->
+       NoDup a ->
+       NoDup b ->
+       Disjoint a c ->
+       width a b = 2%nat ->
+       width b c = 2%nat -> forall x : nat, In x b -> In x a \/ In x c
+Closed under the global context
+shift_row
+     : forall (F : Family) (a b c d e R : list nat),
+       Regular 4 F ->
+       circuit F a b c d e ->
+       In R F -> R <> a -> Disjoint c R -> Disjoint d R -> different F
+Closed under the global context
+next_circuit
+     : forall (F : list (list nat)) (a b c d e : list nat),
+       circuit F a b c d e -> circuit F b c d e a
+Closed under the global context
+shifted
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       (forall R : list nat, In R F -> 15 <= mass (miss R F)) ->
+       circuit F a b c d e -> different F
+Closed under the global context
+different_eleven
+     : forall F : Family, Regular 4 F -> different F -> eleven F
+Closed under the global context
+floor15
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       forall R : list nat, In R F -> 15 <= mass (miss R F)
+Closed under the global context
+reduce_seed
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> seeded F -> eleven F
+Closed under the global context
+eleven_or_thirty
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> large_stable F 30 \/ eleven F
+Closed under the global context
+capped_eleven
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> capped F 16 -> bipartite F \/ eleven F
+Closed under the global context
+via_eleven
+     : (forall L : Family,
+        Regular 4 L -> Intersecting L -> length L = 30%nat -> False) ->
+       (forall F : Family,
+        Regular 4 F -> length F = 69%nat -> eleven F -> False) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context

@@ -82,3 +82,23 @@ Indeed the same token sum is 12d² + 6O + 2d − 3S by the intersection sizes an
 At d = 18, nine points force qᵧ = 6 everywhere. In any regular triple system with all degrees six, relate two rows when they share at least two points. For A and x in A, the related rows containing x form a group of three, since in the pair link at x these are the edges touching A without x. They intersect each other there by SixEdges.saturated_components. Any two rows related to A share at least one point x of A, so they are related to each other. The relation is symmetric and reflexive. For distinct x,y in A, the two groups cover the class of A and overlap in exactly two rows by SixEdges.saturated_points. The class therefore has four rows. Removing whole classes proves divisibility by four for the whole system, contradicting 18. No solver, fixed support labelling or numerical catalogue of degree-18 systems is used in this step.
 
 `no_short18` rules out degree 18 with peak at most six even without the intersection hypothesis. The previous star dichotomy gives the stated bound for intersecting families. For the remaining cases, see the independent literal enumeration in [Experiments.md](Experiments.md). The [tensor note](Tensor.md) is a separate hand calculation.
+
+## An individual ceiling and eleven sufficient cycle types
+
+`Ceiling.meeting54` proves **MeetingBound 4 54**. In any regular family of four-sets every member meets at most 54 rows including itself. This is an individual bound. The stronger previously proved mean bound of 48 still supplies the global edge count. No support or point-degree hypothesis is added.
+
+At a row write m for the number of marked points, p for the six exact pair cell counts and z for the four triple-cell labels, with zero for absence. A singleton cell has at most ten rows and an unmarked one has at most seven by definition. Thus the meeting count is bounded by
+
+    1 + sum(p) + number of nonzero entries of z + 28 + 3m.
+
+The existing map from arbitrary regular rows to compatible profiles is used unchanged. The new kernel computation checks this expression against 54 over every compatible entry. Independently, `python3 ceiling.py` rebuilds the triple views from sets and takes maxima 51, 51, 52, 52 and 54 for m from zero to four. Ten local records attain the final maximum before joint realizability is imposed. They refute lowering the cutoff to 53 **in this test alone**.
+
+At 69 each row therefore has at least 15 disjoint neighbours. Every five-cycle has at least 75 incidences with its neighbours, of which ten are internal. With 64 remaining vertices some exterior row has two neighbours on the cycle. It replaces the unique row with those same two neighbours. This yields another induced cycle.
+
+If both cycles had pattern 22222, every middle row would be covered by its two adjacent intersections in intersection order. In particular, for consecutive rows e, a, b with a replaced by R, every point of R is in e or b. In e it cannot be in d, so it is in a. In b it cannot be in c, so it is again in a. Hence R equals a as a set, impossible. Consequently the eleven other types suffice, even if a cycle of type 22222 also occurs.
+
+* `Endpoint.eleven_or_thirty` proves the intersecting-30 or eleven-type alternative with no extra hypotheses.
+* `Endpoint.capped_eleven` gives the bipartite or eleven-type alternative under the cap 16.
+* `Endpoint.via_eleven` gives GAtMost 4 68 conditional on excluding regular intersecting 30s and regular 69s having a cycle among these eleven types.
+
+The 14-module build and the 317-library recursive audit are in results/disjoint-exchange-{build,kernel}.log.gz. The 78 assumption reports are closed, and all 102 object digests match between builds. The final clean stage took 415.94 seconds. The earlier reductions remain available for comparison.
