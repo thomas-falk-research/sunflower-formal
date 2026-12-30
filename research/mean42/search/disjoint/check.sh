@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-roots=(Neighbourhoods Pentagon Seventh Transversals Offers Tolls SplitThirty Exterior Trials Moment Quartets Ceiling Exchange Endpoint Crowns)
-audit=(edges69 graph69 induced table_checked classify point_count support_size trace seeds twelve_or_thirty via_pentagons fourth_layer max12 charge_sum dense_graph floor18 capped_pentagon catalogue_covers transversal_min separated_min star_dichotomy intersecting30 Offers.checked rules cut_limit named_star toll residual_pairs two_blocks maximum_exception focus30 short_link short_support forced both_points exterior_sum exterior_load test_sound fixed_inputs no_trial meeting_square lower_short upper_short short_window wing_iff near_iff wing_here wing_two wing_pair wing_size wing_common quartet_size same_wing quartet_closure near_sym quartets constant_if_tight no_short18 intersecting_cap17 focus17 ceiling_table lookup_ceiling row_rule single_mark per_row54 meeting54 seedb_spec exchange_at fill_side shift_row next_circuit shifted different_eleven floor15 reduce_seed eleven_or_thirty capped_eleven via_eleven space3_ok space3_total pay_space reserve_sum tight_limit tight_graph dense_eleven if_meeting51)
+roots=(Neighbourhoods Pentagon Seventh Transversals Offers Tolls SplitThirty Exterior Trials Moment Quartets Ceiling Exchange Endpoint Crowns Design Petals Crossing Venn)
+audit=(edges69 graph69 induced table_checked classify point_count support_size trace seeds twelve_or_thirty via_pentagons fourth_layer max12 charge_sum dense_graph floor18 capped_pentagon catalogue_covers transversal_min separated_min star_dichotomy intersecting30 Offers.checked rules cut_limit named_star toll residual_pairs two_blocks maximum_exception focus30 short_link short_support forced both_points exterior_sum exterior_load test_sound fixed_inputs no_trial meeting_square lower_short upper_short short_window wing_iff near_iff wing_here wing_two wing_pair wing_size wing_common quartet_size same_wing quartet_closure near_sym quartets constant_if_tight no_short18 intersecting_cap17 focus17 ceiling_table lookup_ceiling row_rule single_mark per_row54 meeting54 seedb_spec exchange_at fill_side shift_row next_circuit shifted different_eleven floor15 reduce_seed eleven_or_thirty capped_eleven via_eleven space3_ok space3_total pay_space reserve_sum tight_limit tight_graph dense_eleven if_meeting51 few_table six_points few_hit restore collision tail_size avoids_third forced_hit cross_table cross_result accounting join_rule)
 python3 finite.py
 python3 tickets.py
 python3 audit.py
@@ -21,6 +21,7 @@ args=(-Q "$here/../../proof" '' -Q "$here/../../../../coq" Sunflower)
 cd "$tmp"
 for f in "${roots[@]}"; do coqc "${args[@]}" "$f.v"; done
 python3 "$here/mutations.py" "${args[@]}"
+python3 "$here/overlap_controls.py" "${args[@]}"
 {
     echo "Require Import ${roots[*]}."
     for f in "${audit[@]}"; do

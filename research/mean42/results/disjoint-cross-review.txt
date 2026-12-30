@@ -1,0 +1,116 @@
+few_table
+     : forallb test_few catalogue = true
+Closed under the global context
+six_points
+     : forall (F : Family) (R : list nat) (x : nat),
+       large F R x -> length (supp F R x) = 6%nat
+Closed under the global context
+few_hit
+     : forall (F : Family) (R : list nat) (x : nat) (D C S0 : list nat),
+       large F R x ->
+       NoDup D ->
+       incl D (supp F R x) ->
+       (length D <= 2)%nat ->
+       NoDup C ->
+       incl C D ->
+       NoDup S0 ->
+       incl S0 (supp F R x) ->
+       Disjoint S0 D ->
+       exists A : list nat,
+         present (singletons F R x) A /\
+         SetEq (inter A D) C /\
+         (length (inter S0 A) <=
+          few (s F R x) (length D) (length C) (length S0))%nat
+Closed under the global context
+restore
+     : forall (F : Family) (R : list nat) (x : nat) (A : list nat),
+       present (singletons F R x) A ->
+       Disjoint R A /\
+       (exists U : list nat,
+          In U F /\ (forall z : nat, In z U <-> z = x \/ In z A))
+Closed under the global context
+collision
+     : forall (F : Family) (R : list nat) (a b : nat) (A B E D C : list nat),
+       Regular 4 F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       present (singletons F R a) A ->
+       present (singletons F R b) B ->
+       In E F ->
+       ~ In a E ->
+       ~ In b E ->
+       Disjoint R D ->
+       (forall z : nat, ~ In z R -> In z E <-> In z D) ->
+       SetEq (inter A B) C ->
+       SetEq (inter A D) C -> SetEq (inter B D) C -> False
+Closed under the global context
+tail_size
+     : forall (F : Family) (R : list nat) (a b : nat) (D : list nat),
+       Regular 4 F ->
+       a <> b -> edge_tail F R a b D -> NoDup D /\ length D = 2%nat
+Closed under the global context
+avoids_third
+     : forall (F : Family) (R : list nat) (x y : nat) (D : list nat),
+       large F R x ->
+       In y R -> x <> y -> edge_tail F R x y D -> Disjoint D (supp F R x)
+Closed under the global context
+forced_hit
+     : forall (F : Family) (R : list nat) (x y z w : nat) (D : list nat),
+       Frame R x y z w ->
+       large F R x ->
+       large F R y ->
+       edge_tail F R z w D ->
+       let X := supp F R x in
+       let Y := supp F R y in
+       let h := length (setminus (inter X Y) D) in
+       let C := inter (inter X Y) D in
+       exists t : nat,
+         (t <= few (s F R x) (length (inter D X)) (length C) h)%nat /\
+         (0 < few (s F R y) (length (inter D Y)) (length C) t)%nat
+Closed under the global context
+cross_table
+     : crossings = true
+Closed under the global context
+cross_result
+     : forall n m r t c h j : nat,
+       (9 <= n <= 10)%nat ->
+       (9 <= m <= 10)%nat ->
+       (r <= 2)%nat ->
+       (t <= 2)%nat ->
+       (c <= r)%nat ->
+       (c <= t)%nat ->
+       (r + t <= 2 + c)%nat ->
+       j = (c + h)%nat ->
+       (j <= 6)%nat ->
+       can_hit n m r t c h = true ->
+       can_hit m n t r c h = true ->
+       (3 <= j)%nat /\
+       (n = 10%nat ->
+        (m = 10%nat -> (4 <= j)%nat) /\
+        (j = 3%nat -> t = 2%nat /\ r = 0%nat) /\
+        (j = 4%nat -> (r + t)%nat = 2%nat /\ c = 0%nat) /\
+        (j = 5%nat -> (2 * c < r + t)%nat))
+Closed under the global context
+accounting
+     : forall X Y Z : list nat,
+       NoDup X ->
+       (length (own X Y Z) + ov X Y + ov X Z)%nat =
+       (length X + tri X Y Z)%nat
+Closed under the global context
+join_rule
+     : forall (F : Family) (R : list nat) (x y z w : nat) (D : list nat),
+       Frame R x y z w ->
+       large F R x ->
+       large F R y ->
+       edge_tail F R z w D ->
+       let X := supp F R x in
+       let Y := supp F R y in
+       let j := ov X Y in
+       (3 <= j)%nat /\
+       (s F R x = 10%nat ->
+        (s F R y = 10%nat -> (4 <= j)%nat) /\
+        (j = 3%nat -> ov D Y = 2%nat /\ ov D X = 0%nat) /\
+        (j = 4%nat -> (ov D X + ov D Y)%nat = 2%nat /\ tri D X Y = 0%nat) /\
+        (j = 5%nat -> (2 * tri D X Y < ov D X + ov D Y)%nat))
+Closed under the global context
