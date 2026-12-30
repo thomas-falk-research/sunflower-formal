@@ -1,6 +1,8 @@
 # Disjointness graph at 69 rows
 
-Run `bash search/disjoint/check.sh` from research/mean42 after compiling the main proof dependencies through SplitLinks and Dense. The top-level check also calls this test. Coq 8.18.0 is the reference toolchain.
+**Current status.** [The individual meeting bound is 50](Overlap.md), with no point-degree cap. At order 69 this gives minimum disjoint degree 19. [The graph reduction](Reduction.md) and [the 13-triple test](Thirteen.md) leave the coverage of one finite list and the exclusion of eight cycle types in Coq. The [independent extremal search](Slack.md) leaves seven cycle types. The unrestricted bound of 68 remains open. The sections below record the arguments in the order developed.
+
+For a clean build with Python 3 and g++ run `bash search/disjoint/fresh.sh` from research/mean42. Run `bash search/disjoint/check.sh` from research/mean42 after compiling the main proof dependencies through SplitLinks and Dense. The top-level check also calls this test. Coq 8.18.0 is the reference toolchain.
 
 For any family F of 69 distinct four-sets with no three-petal sunflower, `edges69` proves at least 1450 ordered disjoint pairs. `graph69` proves an intersecting subfamily of size 30 or a closed disjoint walk of length five. No restriction on point degrees, support or intersection number is assumed. In a loopless triangle-free graph this walk is necessarily an induced cycle. The formal classification of that cycle is a separate step.
 
@@ -111,13 +113,13 @@ Take the maximizing seven-walk as above. For a middle position i consider the th
 
     ordered ≤ 69·18 + 12(12 − E) + 15E ≤ 1422.
 
-The program spaces.py checks all seven-position masks and the arithmetic. `Crowns.if_meeting51` derives the bipartite or eleven-type alternative from MeetingBound 4 51. The current Coq proof of the individual bound reaches 54. A [separate hand argument](Cells.md) for 51 and then 50 uses the interaction of different singleton cells. The distinction matters because a successful proof at 51 would apply the stronger graph dichotomy to **all** 69-row families.
+The program spaces.py checks all seven-position masks and the arithmetic. `Crowns.if_meeting51` derives the bipartite or eleven-type alternative from MeetingBound 4 51. At that checkpoint the individual bound reached 54. A [separate hand argument](Cells.md) for 51 and then 50 uses the interaction of different singleton cells. The distinction matters because a successful proof at 51 would apply the stronger graph dichotomy to **all** 69-row families.
 
 The [86 statements with assumptions](../../results/disjoint-assumptions.txt) and [recursive audit](../../results/disjoint-crowns-kernel.log.gz) cover all 15 modules in check.sh. The new closure was built in stages, with Crowns added after the preceding 14-module test. The final stage checked all 318 libraries recursively, in a run taking 353.60 seconds including compilation of Crowns and the assumption reports. All 103 project objects matched the second build. Use fresh.sh for the combined clean replay. These counts cover the new proof dependencies. The full historical marked-graph rebuild is a separate experiment recorded at ff80e0c4.
 
-## Remaining obligations
+## Earlier obligations at the 54 checkpoint
 
-The formal path via eleven types requires excluding a regular intersecting 30 and regular 69s with one of the eleven specified cycles. The strongest formal intersecting reduction here is Quartets.focus17. The [extremal projection certificates](Experiments.md) narrow the chosen cycle further in the numerical model. Their arithmetic and trace generation are independently replayed. A proof in Coq connecting these dynamic deletions to arbitrary families is outstanding. None of these statements settles GAtMost 4 68, IotaAtMost 4 27, the full degree-profile ledger, or the proposed equality at 54.
+The formal path via eleven types requires excluding a regular intersecting 30 and regular 69s with one of the eleven specified cycles. At that stage the strongest formal intersecting reduction was Quartets.focus17. The [extremal projection certificates](Experiments.md) narrow the chosen cycle further in the numerical model. Their arithmetic and trace generation are independently replayed. A proof in Coq connecting these dynamic deletions to arbitrary families is outstanding. None of these statements settles GAtMost 4 68, IotaAtMost 4 27, the full degree-profile ledger, or the proposed equality at 54.
 
 ## Unrestricted dichotomy
 

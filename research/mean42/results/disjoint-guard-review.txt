@@ -1,0 +1,908 @@
+few_table
+     : forallb test_few catalogue = true
+Closed under the global context
+six_points
+     : forall (F : Family) (R : list nat) (x : nat),
+       large F R x -> length (supp F R x) = 6%nat
+Closed under the global context
+few_hit
+     : forall (F : Family) (R : list nat) (x : nat) (D C S0 : list nat),
+       large F R x ->
+       NoDup D ->
+       incl D (supp F R x) ->
+       (length D <= 2)%nat ->
+       NoDup C ->
+       incl C D ->
+       NoDup S0 ->
+       incl S0 (supp F R x) ->
+       Disjoint S0 D ->
+       exists A : list nat,
+         present (singletons F R x) A /\
+         SetEq (inter A D) C /\
+         (length (inter S0 A) <=
+          few (s F R x) (length D) (length C) (length S0))%nat
+Closed under the global context
+restore
+     : forall (F : Family) (R : list nat) (x : nat) (A : list nat),
+       present (singletons F R x) A ->
+       Disjoint R A /\
+       (exists U : list nat,
+          In U F /\ (forall z : nat, In z U <-> z = x \/ In z A))
+Closed under the global context
+collision
+     : forall (F : Family) (R : list nat) (a b : nat) (A B E D C : list nat),
+       Regular 4 F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       present (singletons F R a) A ->
+       present (singletons F R b) B ->
+       In E F ->
+       ~ In a E ->
+       ~ In b E ->
+       Disjoint R D ->
+       (forall z : nat, ~ In z R -> In z E <-> In z D) ->
+       SetEq (inter A B) C ->
+       SetEq (inter A D) C -> SetEq (inter B D) C -> False
+Closed under the global context
+tail_size
+     : forall (F : Family) (R : list nat) (a b : nat) (D : list nat),
+       Regular 4 F ->
+       a <> b -> edge_tail F R a b D -> NoDup D /\ length D = 2%nat
+Closed under the global context
+avoids_third
+     : forall (F : Family) (R : list nat) (x y : nat) (D : list nat),
+       large F R x ->
+       In y R -> x <> y -> edge_tail F R x y D -> Disjoint D (supp F R x)
+Closed under the global context
+forced_hit
+     : forall (F : Family) (R : list nat) (x y z w : nat) (D : list nat),
+       Frame R x y z w ->
+       large F R x ->
+       large F R y ->
+       edge_tail F R z w D ->
+       let X := supp F R x in
+       let Y := supp F R y in
+       let h := length (setminus (inter X Y) D) in
+       let C := inter (inter X Y) D in
+       exists t : nat,
+         (t <= few (s F R x) (length (inter D X)) (length C) h)%nat /\
+         (0 < few (s F R y) (length (inter D Y)) (length C) t)%nat
+Closed under the global context
+cross_table
+     : crossings = true
+Closed under the global context
+cross_result
+     : forall n m r t c h j : nat,
+       (9 <= n <= 10)%nat ->
+       (9 <= m <= 10)%nat ->
+       (r <= 2)%nat ->
+       (t <= 2)%nat ->
+       (c <= r)%nat ->
+       (c <= t)%nat ->
+       (r + t <= 2 + c)%nat ->
+       j = (c + h)%nat ->
+       (j <= 6)%nat ->
+       can_hit n m r t c h = true ->
+       can_hit m n t r c h = true ->
+       (3 <= j)%nat /\
+       (n = 10%nat ->
+        (m = 10%nat -> (4 <= j)%nat) /\
+        (j = 3%nat -> t = 2%nat /\ r = 0%nat) /\
+        (j = 4%nat -> (r + t)%nat = 2%nat /\ c = 0%nat) /\
+        (j = 5%nat -> (2 * c < r + t)%nat))
+Closed under the global context
+accounting
+     : forall X Y Z : list nat,
+       NoDup X ->
+       (length (own X Y Z) + ov X Y + ov X Z)%nat =
+       (length X + tri X Y Z)%nat
+Closed under the global context
+join_rule
+     : forall (F : Family) (R : list nat) (x y z w : nat) (D : list nat),
+       Frame R x y z w ->
+       large F R x ->
+       large F R y ->
+       edge_tail F R z w D ->
+       let X := supp F R x in
+       let Y := supp F R y in
+       let j := ov X Y in
+       (3 <= j)%nat /\
+       (s F R x = 10%nat ->
+        (s F R y = 10%nat -> (4 <= j)%nat) /\
+        (j = 3%nat -> ov D Y = 2%nat /\ ov D X = 0%nat) /\
+        (j = 4%nat -> (ov D X + ov D Y)%nat = 2%nat /\ tri D X Y = 0%nat) /\
+        (j = 5%nat -> (2 * tri D X Y < ov D X + ov D Y)%nat))
+Closed under the global context
+label_table
+     : forallb labels_at catalogue = true
+Closed under the global context
+label_entry
+     : forall K : list N,
+       In K catalogue ->
+       (9 <= length K)%nat ->
+       let G := fam K in
+       let X := points G in
+       (forall P : list nat,
+        In P (subs_le 2 X) ->
+        length P = 2%nat ->
+        (exists u : nat, completes G P u) /\
+        (length K = 10%nat -> doubled G P)) /\
+       (forall H : list nat,
+        In H (subs_le 6 X) ->
+        (3 <= length H)%nat ->
+        forall u : nat,
+        In u X ->
+        exists P : list nat,
+          length P = 2%nat /\
+          incl P H /\
+          NoDup P /\
+          (doubled G P \/ length H = 3%nat /\ (In u H \/ completes G P u)))
+Closed under the global context
+all_pairs
+     : forall (F : Family) (R : list nat) (x : nat) (P : list nat),
+       large F R x ->
+       NoDup P ->
+       length P = 2%nat ->
+       incl P (supp F R x) ->
+       (exists u : nat, completes (singletons F R x) P u) /\
+       (s F R x = 10%nat -> doubled (singletons F R x) P)
+Closed under the global context
+spread_three
+     : forall (F : Family) (R : list nat) (x : nat) (H : list nat) (t : nat),
+       large F R x ->
+       NoDup H ->
+       (3 <= length H)%nat ->
+       incl H (supp F R x) ->
+       In t (supp F R x) ->
+       exists P : list nat,
+         NoDup P /\
+         length P = 2%nat /\
+         incl P H /\
+         (doubled (singletons F R x) P \/
+          length H = 3%nat /\ (In t H \/ completes (singletons F R x) P t))
+Closed under the global context
+reps
+     : forall (F : Family) (R : list nat) (a b c : nat)
+         (P : list nat) (u v w : nat),
+       In a R ->
+       In b R ->
+       In c R ->
+       a <> b ->
+       a <> c ->
+       b <> c ->
+       Regular 4 F ->
+       finish F R a P u ->
+       finish F R b P v ->
+       finish F R c P w ->
+       (u = v -> v = w -> False) /\ (u = v \/ u = w \/ v = w)
+Closed under the global context
+forbidden_double
+     : forall (F : Family) (R : list nat) (a b c d : nat) (P : list nat),
+       Frame R a b c d ->
+       large F R a ->
+       doubled (singletons F R a) P ->
+       doubled (singletons F R b) P ->
+       (exists w : nat, finish F R c P w) -> False
+Closed under the global context
+two_full
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Frame R a b c d ->
+       full F R a ->
+       full F R b ->
+       large F R c -> (tri (supp F R a) (supp F R b) (supp F R c) <= 1)%nat
+Closed under the global context
+three_or_more
+     : forall (F : Family) (R : list nat) (a b c d : nat) (T : list nat),
+       Frame R a b c d ->
+       full F R a ->
+       large F R b ->
+       large F R c ->
+       NoDup T ->
+       (3 <= length T)%nat ->
+       incl T (supp F R a) ->
+       incl T (supp F R b) ->
+       incl T (supp F R c) ->
+       length T = 3%nat /\
+       (incl (inter (supp F R b) (supp F R c)) T ->
+        incl (supp F R b) (supp F R a))
+Closed under the global context
+one_full
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Frame R a b c d ->
+       full F R a ->
+       large F R b ->
+       large F R c ->
+       let X := supp F R a in
+       let Y := supp F R b in
+       let Z := supp F R c in
+       (tri X Y Z <= 3)%nat /\ (tri X Y Z = 3%nat -> (3 < ov Y Z)%nat)
+Closed under the global context
+overlap
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Frame R a b c d ->
+       large F R a ->
+       large F R b ->
+       (0 < pair F R c d)%nat ->
+       (3 <= ov (supp F R a) (supp F R b))%nat /\
+       (s F R a = 10%nat ->
+        s F R b = 10%nat -> (4 <= ov (supp F R a) (supp F R b))%nat)
+Closed under the global context
+tail_three
+     : forall (F : Family) (R : list nat) (a b c d : nat) (D : list nat),
+       Frame R a b c d ->
+       full F R a ->
+       large F R b ->
+       large F R c ->
+       edge_tail F R c d D ->
+       ov (supp F R a) (supp F R b) = 3%nat ->
+       incl D (own (supp F R b) (supp F R a) (supp F R c))
+Closed under the global context
+wedge
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Frame R a b c d ->
+       full F R a ->
+       full F R b ->
+       large F R c ->
+       (0 < pair F R b d)%nat -> (0 < pair F R a d)%nat -> False
+Closed under the global context
+safe_fork
+     : safe fork
+Closed under the global context
+safe_orders
+     : forall q : policy, safe q -> safe (any_order q)
+Closed under the global context
+quota_bound
+     : forall (F : Family) (R : list nat) (x : nat),
+       Regular 4 F ->
+       In R F -> In x R -> (s F R x <= quota (marked F R x) (k F R x))%nat
+Closed under the global context
+loss_sound
+     : forall (q : policy) (lim : nat) (z : Labels)
+         (m : nat) (p : Counts) (a b c d : nat),
+       (a <= quota (0 <? m) (ka z p))%nat ->
+       (b <= quota (1 <? m) (kb z p))%nat ->
+       (c <= quota (2 <? m) (kc z p))%nat ->
+       (d <= quota (3 <? m) (kd z p))%nat ->
+       loss_check q lim z m p = true ->
+       q a b c d p = false ->
+       (1 + Profiles.pairs p + tr z + a + b + c + d <= lim)%nat
+Closed under the global context
+score_sound
+     : forall (T : list N) (P : list Counts) (q : policy) (lim : nat),
+       high_scores q lim T P = true ->
+       forall (z : Labels) (m : nat) (p : Counts) (a b c d : nat),
+       In z labels ->
+       (m <= 4)%nat ->
+       In p P ->
+       allowed_counts T z m p = true ->
+       (a <= quota (0 <? m) (ka z p))%nat ->
+       (b <= quota (1 <? m) (kb z p))%nat ->
+       (c <= quota (2 <? m) (kc z p))%nat ->
+       (d <= quota (3 <? m) (kd z p))%nat ->
+       q a b c d p = false ->
+       (1 + Profiles.pairs p + tr z + a + b + c + d <= lim)%nat
+Closed under the global context
+cap_from_table
+     : forall (q : policy) (lim : nat),
+       safe q -> high_scores q lim codes tuples = true -> MeetingBound 4 lim
+Closed under the global context
+table51
+     : high_scores (any_order fork) 51 codes tuples = true
+Closed under the global context
+meeting51
+     : MeetingBound 4 51
+Closed under the global context
+unrestricted69
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> bipartite F \/ eleven F
+Closed under the global context
+many_tails
+     : forall (F : Family) (R : list nat) (c d : nat) (V : list nat),
+       Regular 4 F ->
+       c <> d ->
+       (2 <= pair F R c d)%nat ->
+       (forall D : list nat, edge_tail F R c d D -> incl D V) ->
+       (3 <= length V)%nat
+Closed under the global context
+one_private
+     : forall X Y Z D : list nat,
+       NoDup D ->
+       Disjoint D Z ->
+       (2 * tri D X Y < ov D X + ov D Y)%nat ->
+       (1 <= length (room X Y Z))%nat
+Closed under the global context
+multiple
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Frame R a b c d ->
+       full F R a ->
+       large F R b ->
+       large F R c ->
+       (2 <= pair F R c d)%nat ->
+       let X := supp F R a in
+       let Y := supp F R b in
+       let Z := supp F R c in
+       enough (ov X Y) (length (own X Y Z)) (length (own Y X Z))
+Closed under the global context
+fan_arithmetic
+     : forall a b c h x y z : nat,
+       (3 <= a)%nat ->
+       (3 <= b)%nat ->
+       (3 <= c)%nat ->
+       (h <= 3)%nat ->
+       (h = 3%nat -> (3 < c)%nat) ->
+       (x + a + b)%nat = (6 + h)%nat ->
+       (y + a + c)%nat = (6 + h)%nat ->
+       (z + b + c)%nat = (6 + h)%nat -> enough a x y -> enough b x z -> False
+Closed under the global context
+no_fan
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Frame R a b c d ->
+       full F R a ->
+       large F R b ->
+       large F R c ->
+       (2 <= pair F R c d)%nat ->
+       (2 <= pair F R b d)%nat -> (0 < pair F R a d)%nat -> False
+Closed under the global context
+inside_corner
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Frame R a b c d ->
+       full F R a ->
+       full F R b ->
+       large F R c ->
+       large F R d ->
+       (0 < pair F R c d)%nat ->
+       (2 <= pair F R b d)%nat ->
+       incl (inter (supp F R c) (supp F R d)) (supp F R a)
+Closed under the global context
+no_square
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Frame R a b c d ->
+       full F R a ->
+       full F R b ->
+       large F R c ->
+       large F R d ->
+       (0 < pair F R c d)%nat ->
+       (0 < pair F R a b)%nat ->
+       (2 <= pair F R b d)%nat -> (2 <= pair F R a c)%nat -> False
+Closed under the global context
+table50
+     : high_scores final_test 50 codes tuples = true
+Closed under the global context
+safe_fan
+     : safe fan
+Closed under the global context
+safe_square
+     : safe square_test
+Closed under the global context
+meeting50
+     : MeetingBound 4 50
+Closed under the global context
+floor19
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       forall R : list nat, In R F -> (19 <= num R F)%nat
+Closed under the global context
+seven_free
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       circuit F a b c d e ->
+       width c d = 3%nat -> (7 <= length (free F b c d e))%nat
+Closed under the global context
+replaceable
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       length F = 69%nat -> circuit F a b c d e -> width c d = 3%nat -> ten F
+Closed under the global context
+rotate_three
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       circuit F a b c d e -> In 3%nat (sides a b c d e) -> ten F
+Closed under the global context
+ten_types
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> eleven F -> ten F
+Closed under the global context
+bipartite_or_ten
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> bipartite F \/ ten F
+Closed under the global context
+check35
+     : book35 = true
+Closed under the global context
+rules35
+     : forall (K L : list N) (d : nat),
+       In K catalogue ->
+       In L catalogue ->
+       window (length K) (length L) d = true ->
+       (13 <= d <= 16)%nat ->
+       exists p q : list nat,
+         qualified (fam K) p (rate K) = true /\
+         qualified (fam L) q (rate L) = true /\
+         (4 <= rate K + rate L)%nat /\
+         (d + tax (fam K) d p + tax (fam L) d q +
+          (if rate K + rate L =? 4
+           then
+            length (covers_in (fam K) p (rate K)) *
+            length (covers_in (fam L) q (rate L))
+           else 0) < 35)%nat
+Closed under the global context
+partial_blocks
+     : forall (F : Family) (x : nat) (A B : Family),
+       Regular 4 F ->
+       Intersecting F ->
+       maximal F x ->
+       (13 <= length (starF x F) <= 16)%nat ->
+       PB 3 A ->
+       PB 3 B ->
+       Disjoint (points A) (points B) ->
+       incl A (Lx x F) ->
+       incl B (Lx x F) ->
+       window (length A) (length B) (length (starF x F)) = true ->
+       (length F < 35)%nat
+Closed under the global context
+iso_table
+     : forallb iso_test catalogue = true
+Closed under the global context
+isolated_six
+     : forall (L : Family) (Y : list nat),
+       Regular 3 L ->
+       In Y L ->
+       num Y L = 8%nat -> (6 <= length (isolated (miss Y L) (touch Y L)))%nat
+Closed under the global context
+peak_eight
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       Intersecting F ->
+       maximal F x ->
+       (13 <= length (starF x F) <= 16)%nat ->
+       mx F x = 8%nat -> (length F < 35)%nat
+Closed under the global context
+three_left
+     : left7 =
+       [nth 59 catalogue []; nth 60 catalogue []; nth 65 catalogue []]
+Closed under the global context
+paid_rows
+     : forall (L : Family) (Y : list nat) (H : Family),
+       Regular 3 L ->
+       SubFamilySetEq (miss Y L) H ->
+       SubFamilySetEq H (miss Y L) ->
+       Trace.price H (points H) 3 = true ->
+       (length (touch (points (miss Y L)) (touch Y L)) <= 3)%nat
+Closed under the global context
+paid_transport
+     : forall (L : Family) (Y : list nat) (K : list N) (g h : nat -> nat),
+       Regular 3 L ->
+       (forall x : nat, g (h x) = x) ->
+       SubFamilySetEq (miss (rmap h Y) (rmapF h L)) (fam K) ->
+       SubFamilySetEq (fam K) (miss (rmap h Y) (rmapF h L)) ->
+       all_paid K = true ->
+       (length (touch (points (miss Y L)) (touch Y L)) <= 3)%nat
+Closed under the global context
+peak_seven
+     : forall (F : Family) (x : nat) (Y : list nat),
+       Regular 4 F ->
+       Intersecting F ->
+       maximal F x ->
+       (13 <= length (starF x F) <= 16)%nat ->
+       (35 <= length F)%nat ->
+       In Y (Lx x F) ->
+       num Y (Lx x F) = 7%nat ->
+       exists (K : list N) (g h : nat -> nat),
+         In K left7 /\ Tolls.names (miss Y (Lx x F)) K g h
+Closed under the global context
+stable35
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> bipartite F -> large_stable F 35
+Closed under the global context
+focus35
+     : forall L : Family,
+       Regular 4 L ->
+       Intersecting L -> length L = 35%nat -> exists x : nat, narrow L x
+Closed under the global context
+both_branches
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       (exists (L : list (list nat)) (x : nat),
+          incl L F /\
+          Regular 4 L /\ Intersecting L /\ length L = 35%nat /\ narrow L x) \/
+       ten F /\ (forall R : list nat, In R F -> (19 <= num R F)%nat)
+Closed under the global context
+via_ten_and_35
+     : (forall (L : Family) (x : nat),
+        Regular 4 L ->
+        Intersecting L -> length L = 35%nat -> narrow L x -> False) ->
+       (forall F : Family,
+        Regular 4 F ->
+        length F = 69%nat ->
+        ten F ->
+        (forall R : list nat, In R F -> (19 <= num R F)%nat) -> False) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
+thin_table
+     : forallb thin_test catalogue = true
+Closed under the global context
+outside_witness
+     : forall (F : Family) (R : list nat) (x : nat) (B T : list nat),
+       Regular 4 F ->
+       In R F ->
+       In x R ->
+       (8 <= s F R x)%nat ->
+       In B (singletons F R x) ->
+       incl T (supp F R x) ->
+       NoDup T ->
+       (length T <= Nat.min 1 (s F R x - 8))%nat ->
+       exists (A : list nat) (b : nat),
+         present (singletons F R x) A /\
+         Disjoint A T /\ (forall z : nat, In z A -> In z B -> z = b)
+Closed under the global context
+column_le
+     : forall (F : Family) (G : list (list nat)) (E : list nat) (u v : nat),
+       Regular 4 F ->
+       In E F ->
+       NoDup G ->
+       incl G F -> In u E -> In v E -> u <> v -> (pair G E u v <= 3)%nat
+Closed under the global context
+ripe_excludes
+     : forall (F H : Family) (G : list (list nat))
+         (c : list nat) (x : nat) (B E : list nat)
+         (u v : nat),
+       box F H G c x B E ->
+       In u E ->
+       In v E ->
+       u <> v ->
+       ripe G E u v ->
+       forall A : list nat,
+       present (singletons H c x) A -> In u A -> In v A -> False
+Closed under the global context
+column_hit
+     : forall (F H : Family) (G : list (list nat))
+         (c : list nat) (x : nat) (B E : list nat)
+         (u v : nat),
+       box F H G c x B E ->
+       In u E ->
+       In v E ->
+       u <> v ->
+       ripe G E u v ->
+       forall (A : list nat) (b : nat),
+       present (singletons H c x) A ->
+       (forall z : nat, In z A -> In z (strip x B) -> z = b) ->
+       In u A \/ In v A
+Closed under the global context
+ripe_small
+     : forall (F H : Family) (G : list (list nat))
+         (c : list nat) (x : nat) (B E : list nat)
+         (u v : nat),
+       box F H G c x B E ->
+       In u E -> In v E -> u <> v -> ripe G E u v -> (s H c x <= 8)%nat
+Closed under the global context
+two_in_three
+     : forall (T : list nat) (u v w : nat),
+       NoDup T ->
+       length T = 2%nat ->
+       incl T [u; v; w] -> SetEq T [u; v] \/ SetEq T [u; w] \/ SetEq T [v; w]
+Closed under the global context
+no_grid
+     : forall (F H : Family) (G : list (list nat))
+         (c : list nat) (x : nat) (B E : list nat)
+         (y : nat),
+       box F H G c x B E ->
+       In y E ->
+       (forall R : list nat, In R G -> ~ In y R) ->
+       (7 <= length G)%nat -> (17 <= s H c x + length G)%nat -> False
+Closed under the global context
+cross_point
+     : forall (c d : list nat) (x : nat),
+       length c = 4%nat ->
+       width c d = 3%nat -> In x c -> ~ In x d -> setminus c d = [x]
+Closed under the global context
+host_count
+     : forall (F : Family) (a b c d e : list nat) (x y : nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       circuit F a b c d e ->
+       width c d = 3%nat ->
+       In x b ->
+       In x c ->
+       In y d ->
+       In y e -> (17 <= s (host F c d) c x + length (free F b c d e))%nat
+Closed under the global context
+host_box
+     : forall (F : Family) (a b c d e : list nat) (x : nat),
+       Regular 4 F ->
+       circuit F a b c d e ->
+       width c d = 3%nat ->
+       In x b ->
+       In x c ->
+       (forall R : list nat,
+        In R (free F b c d e) -> width R b = 2%nat /\ width e R = 2%nat) ->
+       box F (host F c d) (free F b c d e) c x b e
+Closed under the global context
+low_corner
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       circuit F a b c d e -> width c d = 3%nat -> eight_types F
+Closed under the global context
+lower_three
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       circuit F a b c d e -> In 3%nat (sides a b c d e) -> eight_types F
+Closed under the global context
+lower_ten
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> ten F -> nine_types F
+Closed under the global context
+branches69
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       (exists (L : list (list nat)) (x : nat),
+          incl L F /\
+          Regular 4 L /\ Intersecting L /\ length L = 35%nat /\ narrow L x) \/
+       nine_types F /\ (forall R : list nat, In R F -> (19 <= num R F)%nat)
+Closed under the global context
+via_nine_and_35
+     : (forall (L : Family) (x : nat),
+        Regular 4 L ->
+        Intersecting L -> length L = 35%nat -> narrow L x -> False) ->
+       (forall F : Family,
+        Regular 4 F ->
+        length F = 69%nat ->
+        nine_types F ->
+        (forall R : list nat, In R F -> (19 <= num R F)%nat) -> False) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
+double_limit
+     : forall (F : Family) (B C : list nat),
+       Regular 4 F -> In B F -> (length (double_cell F B C) <= pay2 B C)%nat
+Closed under the global context
+paid2
+     : forall (F : Family) (B C R : list nat),
+       Regular 4 F ->
+       In B F ->
+       In R F ->
+       Disjoint C R ->
+       width B C = 2%nat -> width B R = 2%nat -> In R (double_cell F B C)
+Closed under the global context
+pay_or_eight
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       circuit F a b c d e ->
+       eight_types F \/
+       width a b = 2%nat /\ width b c = 2%nat \/
+       width d e = 2%nat /\ width e a = 2%nat
+Closed under the global context
+common_limit
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       circuit F a b c d e ->
+       eight_types F \/ (length (common F c d) <= pay2 b c + pay2 d e)%nat
+Closed under the global context
+count_both
+     : forall (F : list (list nat)) (a b : list nat),
+       tally (twice5 a b) F = mass (common F a b)
+Closed under the global context
+load26
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       circuit F a b c d e ->
+       (26 <=
+        length (common F a b) + length (common F b c) + length (common F c d) +
+        length (common F d e) + length (common F e a))%nat
+Closed under the global context
+pay_sum
+     : forall a b c d e : list nat,
+       In (sides a b c d e) (orbit [1%nat; 2%nat; 2%nat; 2%nat; 2%nat]) ->
+       (pay2 a b + pay2 b c + pay2 c d + pay2 d e + pay2 e a)%nat = 12%nat
+Closed under the global context
+eight_from_nine
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> nine_types F -> eight_types F
+Closed under the global context
+unrestricted_branches
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       (exists (L : list (list nat)) (x : nat),
+          incl L F /\
+          Regular 4 L /\ Intersecting L /\ length L = 35%nat /\ narrow L x) \/
+       eight_types F /\ (forall R : list nat, In R F -> (19 <= num R F)%nat)
+Closed under the global context
+via_eight_and_35
+     : (forall (L : Family) (x : nat),
+        Regular 4 L ->
+        Intersecting L -> length L = 35%nat -> narrow L x -> False) ->
+       (forall F : Family,
+        Regular 4 F ->
+        length F = 69%nat ->
+        eight_types F ->
+        (forall R : list nat, In R F -> (19 <= num R F)%nat) -> False) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
+small_all
+     : forallb small_ok left7 = true
+Closed under the global context
+width1_bound
+     : forall (G : list (list nat)) (x : nat),
+       (length (starF x G) <= width1 G)%nat
+Closed under the global context
+table7
+     : prices7 = true
+Closed under the global context
+prices_ok
+     : forall (K L : list N) (d : nat),
+       In K left7 ->
+       In L catalogue ->
+       (13 <= d <= 16)%nat ->
+       (d <= 7 + length L + loss7 K)%nat ->
+       (7 + length L <= d)%nat ->
+       exists p : list nat,
+         qualified (fam L) p (rate L) = true /\
+         (2 <= rate L)%nat /\
+         (d + tax (fam L) d p + residual7 K L p < 35)%nat
+Closed under the global context
+pay_subset
+     : forall (L : Family) (Y : list nat) (H : Family)
+         (W : list nat) (n : nat),
+       Regular 3 L ->
+       SubFamilySetEq (miss Y L) H ->
+       SubFamilySetEq H (miss Y L) ->
+       incl W (points H) ->
+       Trace.price H W n = true -> (length (touch W (touch Y L)) <= n)%nat
+Closed under the global context
+map_payment
+     : forall (L : Family) (Y : list nat) (K : list N)
+         (g h : nat -> nat) (W : list nat) (n : nat),
+       Regular 3 L ->
+       Tolls.names (miss Y L) K g h ->
+       incl W (points (fam K)) ->
+       Trace.price (fam K) W n = true ->
+       (length (touch (rmap g W) (touch Y L)) <= n)%nat
+Closed under the global context
+force_five
+     : forall (K : list N) (g h : nat -> nat) (R : list nat),
+       (forall x : nat, h (g x) = x) ->
+       meets (rmapF g (fam K)) R ->
+       need5 K (cut (small K) h R) = true -> In (g 5%nat) R
+Closed under the global context
+constrained_pairs
+     : forall (H : Family) (K : list N) (g h : nat -> nat)
+         (B : list (list nat)) (L : list N) (u v : nat -> nat)
+         (p : list nat),
+       Regular 4 H ->
+       In K left7 ->
+       (forall x : nat, h (g x) = x) ->
+       (forall x : nat, g (h x) = x) ->
+       Tolls.names B L u v ->
+       Disjoint (rmap g (base K)) (points B) ->
+       qualified (fam L) p (rate L) = true ->
+       (2 <= rate L)%nat ->
+       (forall R : list nat,
+        In R H ->
+        meets (rmapF g (fam K)) R /\ meets B R /\ Disjoint (rmap u p) R) ->
+       (length H <= residual7 K L p)%nat
+Closed under the global context
+covered_block
+     : forall (L : Family) (Y : list nat) (K : list N) (g h : nat -> nat),
+       Regular 3 L ->
+       In K left7 ->
+       Tolls.names (miss Y L) K g h ->
+       let B := miss (rmap g (base K)) (touch Y L) in
+       PB 3 B /\
+       incl B L /\
+       Disjoint (rmap g (base K)) (points B) /\
+       (length (touch Y L) <= length B + loss7 K)%nat
+Closed under the global context
+eliminate_seven
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       Intersecting F ->
+       maximal F x ->
+       (13 <= length (starF x F) <= 16)%nat ->
+       (35 <= length F)%nat -> mx F x <> 7%nat
+Closed under the global context
+only_short
+     : forall (L : Family) (x : nat),
+       Regular 4 L ->
+       Intersecting L -> length L = 35%nat -> narrow L x -> focused L x
+Closed under the global context
+intersecting35
+     : forall L : Family,
+       Regular 4 L ->
+       Intersecting L -> length L = 35%nat -> exists x : nat, focused L x
+Closed under the global context
+reduction69
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       (exists (L : list (list nat)) (x : nat),
+          incl L F /\
+          Regular 4 L /\ Intersecting L /\ length L = 35%nat /\ focused L x) \/
+       eight_types F /\ (forall R : list nat, In R F -> (19 <= num R F)%nat)
+Closed under the global context
+via_eight_short
+     : (forall (L : Family) (x : nat),
+        Regular 4 L ->
+        Intersecting L -> length L = 35%nat -> focused L x -> False) ->
+       (forall F : Family,
+        Regular 4 F ->
+        length F = 69%nat ->
+        eight_types F ->
+        (forall R : list nat, In R F -> (19 <= num R F)%nat) -> False) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
+guard_star
+     : forall (G : list (list nat)) (K : list N) (g h : nat -> nat) (p : nat),
+       SetNoDup G ->
+       SetNoDup (fam K) ->
+       Tolls.names G K g h ->
+       length (starF (g p) G) = length (starF p (fam K))
+Closed under the global context
+guard_count
+     : forall (H : Family) (G : list (list nat)) (K : list N)
+         (g h : nat -> nat) (y : nat),
+       Regular 4 H ->
+       Tolls.names G K g h ->
+       qualified (fam K) [y] 4 = true ->
+       (forall R : list nat, In R H -> meets G R /\ ~ In (g y) R) ->
+       (length H <= length (covers_in (fam K) [y] 4))%nat
+Closed under the global context
+guarded_subfamily
+     : forall (F : Family) (x : nat) (G : Family)
+         (K : list N) (g h : nat -> nat) (y : nat),
+       Regular 4 F ->
+       Intersecting F ->
+       maximal F x ->
+       Regular 3 G ->
+       incl G (Lx x F) ->
+       Tolls.names G K g h ->
+       guard K y = true -> (length F <= 2 * length (starF x F))%nat
+Closed under the global context
+checked13
+     : guarded13_ok = true
+Closed under the global context
+price13
+     : forall (F : Family) (x : nat) (G : Family),
+       Regular 4 F ->
+       Intersecting F ->
+       maximal F x ->
+       Regular 3 G ->
+       incl G (Lx x F) ->
+       listed13 G -> (length F <= 2 * length (starF x F))%nat
+Closed under the global context
+must_escape
+     : forall (F : Family) (x : nat),
+       Regular 4 F ->
+       Intersecting F ->
+       length F = 35%nat ->
+       focused F x ->
+       exists G : list (list nat), incl G (Lx x F) /\ escape13 G
+Closed under the global context
+remaining69
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       (exists G : Family, escape13 G) \/
+       eight_types F /\ (forall R : list nat, In R F -> (19 <= num R F)%nat)
+Closed under the global context
+via_coverage_and_eight
+     : (forall G : Family,
+        Regular 3 G ->
+        length G = 13%nat ->
+        (forall A : list nat, In A G -> (num A G <= 6)%nat) -> listed13 G) ->
+       (forall F : Family,
+        Regular 4 F ->
+        length F = 69%nat ->
+        eight_types F ->
+        (forall R : list nat, In R F -> (19 <= num R F)%nat) -> False) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
