@@ -102,3 +102,19 @@ If both cycles had pattern 22222, every middle row would be covered by its two a
 * `Endpoint.via_eleven` gives GAtMost 4 68 conditional on excluding regular intersecting 30s and regular 69s having a cycle among these eleven types.
 
 The 14-module build and the 317-library recursive audit are in results/disjoint-exchange-{build,kernel}.log.gz. The 78 assumption reports are closed, and all 102 object digests match between builds. The final clean stage took 415.94 seconds. The earlier reductions remain available for comparison.
+
+## The seven-cycle estimate at minimum disjoint degree 18
+
+`Crowns.tight_graph` strengthens the upper bound from 1,506 to **1,422 ordered disjoint pairs**. It needs Regular 4, exactly 69 rows, no five-walk, and at least 18 disjoint neighbours per vertex, in the nonbipartite case. The unconditional lower bound of 1,450 therefore suffices for `Crowns.dense_eleven`. No point-degree cap is needed in that implication.
+
+Take the maximizing seven-walk as above. For a middle position i consider the three neighbourhoods of i, i+3 and i+4 (indices modulo seven). They are pairwise disjoint by the absence of triangles and five-walks. Their complement has size at most 69 − 3·18 = 15. A vertex adjacent to both i−1 and i+1 lies in that complement. Charge its excess to the middle position, where replacement bounds it by the middle excess. Vertices with at most one neighbour still pay at most 12 per missing incidence. Using E ≤ 12 gives
+
+    ordered ≤ 69·18 + 12(12 − E) + 15E ≤ 1422.
+
+The program spaces.py checks all seven-position masks and the arithmetic. `Crowns.if_meeting51` derives the bipartite or eleven-type alternative from MeetingBound 4 51. The current Coq proof of the individual bound reaches 54. A [separate hand argument](Cells.md) for 51 and then 50 uses the interaction of different singleton cells. The distinction matters because a successful proof at 51 would apply the stronger graph dichotomy to **all** 69-row families.
+
+The [86 statements with assumptions](../../results/disjoint-assumptions.txt) and [recursive audit](../../results/disjoint-crowns-kernel.log.gz) cover all 15 modules in check.sh. The new closure was built in stages, with Crowns added after the preceding 14-module test. The final stage checked all 318 libraries recursively, in a run taking 353.60 seconds including compilation of Crowns and the assumption reports. All 103 project objects matched the second build. Use fresh.sh for the combined clean replay. These counts cover the new proof dependencies. The full historical marked-graph rebuild is a separate experiment recorded at ff80e0c4.
+
+## Remaining obligations
+
+The formal path via eleven types requires excluding a regular intersecting 30 and regular 69s with one of the eleven specified cycles. The strongest formal intersecting reduction here is Quartets.focus17. The [extremal projection certificates](Experiments.md) narrow the chosen cycle further in the numerical model. Their arithmetic and trace generation are independently replayed. A proof in Coq connecting these dynamic deletions to arbitrary families is outstanding. None of these statements settles GAtMost 4 68, IotaAtMost 4 27, the full degree-profile ledger, or the proposed equality at 54.

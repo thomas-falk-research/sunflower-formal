@@ -1,0 +1,75 @@
+First price tests and 11113 with additional rows
+cap  seed   pool   initial     cuts   final     bound for target-69 test
+16   11111  1095      245/3      0     245/3      81  open
+16   11112   935         76      0        76      76  open
+16   11113   736      415/6     10     413/6      68  below
+16   11122   728      137/2      0     137/2      68  below
+16   11212   747         73      0        73      73  open
+16   11213   559      271/4      0     271/4      67  below
+16   11222   547      202/3      0     202/3      67  below
+16   12122   562      135/2      0     135/2      67  below
+16   11313   396      121/2      0     121/2      60  below
+16   12213   399     641/10      0    641/10      64  below
+16   12222   406      327/5      0     327/5      65  below
+16   22222   280         65      0        65      65  below
+17   11111  1095      515/6      0     515/6      85  open
+17   11112   935      242/3      0     242/3      80  open
+17   11113   736      145/2      0     145/2      72  open
+17   11122   728         72      0        72      72  open
+17   11212   747      309/4      0     309/4      77  open
+17   11213   559         71      0        71      71  open
+17   11222   547      141/2      0     141/2      70  open
+17   12122   562      285/4      0     285/4      71  open
+17   11313   396         63      0        63      63  below
+17   12213   399     939/14      0    939/14      67  below
+17   12222   406      273/4      0     273/4      68  below
+17   22222   280      135/2      0     135/2      67  below
+20   11111  1095         90      0        90      90  open
+20   11112   935      268/3      0     268/3      89  open
+20   11113   736      230/3      0     230/3      76  open
+20   11122   728      233/3      0     233/3      77  open
+20   11212   747      671/8      0     671/8      83  open
+20   11213   559         75      0        75      75  open
+20   11222   547      376/5      0     376/5      75  open
+20   12122   562    1233/16      0   1233/16      77  open
+20   11313   396         66      0        66      66  below
+20   12213   399      285/4      0     285/4      71  open
+20   12222   406         72      0        72      72  open
+20   22222   280      275/4      0     275/4      68  below
+PASS all integer prices, order of deletion, zero dual, altered total and omitted deletion controls
+Extra passes for the remaining cap-16 seeds
+cap  seed   pool   initial     cuts   final     bound for target-69 test
+16   11111  1095      245/3      0     245/3      81  open
+16   11112   935         76      0        76      76  open
+16   11212   747         73     25        73      73  open
+PASS all integer prices, order of deletion, zero dual, altered total and omitted deletion controls
+Separate conditional test using the hand ceiling of 51
+cap  seed   pool   initial     cuts   final     bound for target-69 test
+20   11111  1095         85      0        85      85  open
+20   11112   935         85      0        85      85  open
+20   11113   736      218/3      0     218/3      72  open
+20   11122   728      221/3      0     221/3      73  open
+20   11212   747         81      0        81      81  open
+20   11213   559         71      0        71      71  open
+20   11222   547      143/2      0     143/2      71  open
+20   12122   562     817/11      0    817/11      74  open
+20   11313   396         63      0        63      63  below
+20   12213   399      135/2      0     135/2      67  below
+20   12222   406      137/2      0     137/2      68  below
+20   22222   280         65      0        65      65  below
+PASS all integer prices, order of deletion, zero dual, altered total and omitted deletion controls
+Separate conditional test using the hand ceiling of 50
+cap  seed   pool   initial     cuts   final     bound for target-69 test
+20   11111  1095      250/3      0     250/3      83  open
+20   11112   935      250/3      0     250/3      83  open
+20   11113   736      214/3      0     214/3      71  open
+20   11122   728      217/3      0     217/3      72  open
+20   11212   747      639/8      0     639/8      79  open
+20   11213   559      209/3      0     209/3      69  open
+20   11222   547      281/4      0     281/4      70  open
+20   12122   562     805/11      0    805/11      73  open
+20   11313   396         62      0        62      62  below
+20   12213   399      265/4      0     265/4      66  below
+20   12222   406      269/4      0     269/4      67  below
+20   22222   280      255/4      0     255/4      63  below
+PASS all integer prices, order of deletion, zero dual, altered total and omitted deletion controls

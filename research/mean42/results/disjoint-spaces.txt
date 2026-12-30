@@ -1,0 +1,3 @@
+Neighbour masks 15 including seven replacement positions
+Charge upper bounds [1386, 1389, 1392, 1395, 1398, 1401, 1404, 1407, 1410, 1413, 1416, 1419, 1422]
+PASS triangle-only relaxation admits three neighbours

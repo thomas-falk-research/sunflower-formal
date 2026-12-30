@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-roots=(Neighbourhoods Pentagon Seventh Transversals Offers Tolls SplitThirty Exterior Trials Moment Quartets Ceiling Exchange Endpoint)
-audit=(edges69 graph69 induced table_checked classify point_count support_size trace seeds twelve_or_thirty via_pentagons fourth_layer max12 charge_sum dense_graph floor18 capped_pentagon catalogue_covers transversal_min separated_min star_dichotomy intersecting30 Offers.checked rules cut_limit named_star toll residual_pairs two_blocks maximum_exception focus30 short_link short_support forced both_points exterior_sum exterior_load test_sound fixed_inputs no_trial meeting_square lower_short upper_short short_window wing_iff near_iff wing_here wing_two wing_pair wing_size wing_common quartet_size same_wing quartet_closure near_sym quartets constant_if_tight no_short18 intersecting_cap17 focus17 ceiling_table lookup_ceiling row_rule single_mark per_row54 meeting54 seedb_spec exchange_at fill_side shift_row next_circuit shifted different_eleven floor15 reduce_seed eleven_or_thirty capped_eleven via_eleven)
+roots=(Neighbourhoods Pentagon Seventh Transversals Offers Tolls SplitThirty Exterior Trials Moment Quartets Ceiling Exchange Endpoint Crowns)
+audit=(edges69 graph69 induced table_checked classify point_count support_size trace seeds twelve_or_thirty via_pentagons fourth_layer max12 charge_sum dense_graph floor18 capped_pentagon catalogue_covers transversal_min separated_min star_dichotomy intersecting30 Offers.checked rules cut_limit named_star toll residual_pairs two_blocks maximum_exception focus30 short_link short_support forced both_points exterior_sum exterior_load test_sound fixed_inputs no_trial meeting_square lower_short upper_short short_window wing_iff near_iff wing_here wing_two wing_pair wing_size wing_common quartet_size same_wing quartet_closure near_sym quartets constant_if_tight no_short18 intersecting_cap17 focus17 ceiling_table lookup_ceiling row_rule single_mark per_row54 meeting54 seedb_spec exchange_at fill_side shift_row next_circuit shifted different_eleven floor15 reduce_seed eleven_or_thirty capped_eleven via_eleven space3_ok space3_total pay_space reserve_sum tight_limit tight_graph dense_eleven if_meeting51)
 python3 finite.py
 python3 tickets.py
 python3 audit.py
+python3 ceiling.py
+python3 cells.py
+python3 boundary.py
+python3 mincheck.py
+python3 spaces.py
+python3 tensor.py
 tmp=$(mktemp -d)
 for f in "${roots[@]}"; do
     cp "$f.v" "$tmp/"

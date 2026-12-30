@@ -66,3 +66,38 @@ python3 literal.py /tmp/sun-enum | cmp - ../../results/disjoint-literal.txt
 The search and its coverage have no verified Coq bridge yet. In particular the machine-checked degree bound for the intersecting case is still 17. At degree 16 the computation concerns only peak at most six.
 
 The expanded replay in results/disjoint-quartets-{build,kernel}.log.gz supersedes the nine-root replay above. It adds SixEdges to the base and checks all eleven disjointness modules, including Moment and Quartets. The 88 dependency digests and 11 module digests in disjoint-quartets-objects.csv match both builds. The clean final stage took 349.74 seconds. All 60 audited statements are closed under the global context. The recursive check covered 314 libraries.
+
+## Extremal cycle selection and sixth-row tests
+
+Fix a 69-row family containing a five-cycle. Among all its cycles choose minimum sum of the five intersection widths, breaking ties by the **largest** canonical digit string. A canonical string is itself the least rotation or reflection. A projected row that can replace a cycle row and improve that choice cannot occur. The row being replaced is determined by the two disjoint seed rows. Every relevant meeting with a retained seed is visible inside the trace. The discovery script detects that pair. The verifier separately tests all choices of four retained rows and all cyclic orders of the resulting five when their intersection graph is 2-regular. The latter test is valid since a simple 2-regular graph on five vertices must be a five-cycle.
+
+The inputs in results/disjoint-extremal.jsonl use the same trace, degree, pair, triple and exact-cell capacities as before. Use 16, 17 or 20 as the overall point-degree bound. The case 20 uses the unconditional point ceiling. In that case Heavy.row19 also bounds the sum of degrees on any k = 3 or 4 vertices of a planted row by 18k + 4. A point of degree above 18 costs at most two more than 18 and there are at most two such points in the row. The meeting caps for planted rows are 51, 53 and 54 respectively. The first two follow from Energy.row_bill by bounding each singleton cell by ten, the incident point degrees by 16 or 17, and dropping the nonnegative triple term. The last is Ceiling.per_row54.
+
+For a test with five planted rows, each positive integer price multiplies a valid capacity inequality. Their combined price on each possible added trace is at least the scale. Divide the total expense by the scale, round down, and add the planted count. A bound below 69 contradicts a target family having that extremal seed and the current set of admissible traces. All fields of every price certificate are interpreted with integer arithmetic by mincheck.py, using ordinary sets.
+
+If a trace t is provisionally present, plant one actual row projecting to t and name all its previously unseen points. Every remaining trace in the current pool gains every possible subset of those new points up to width four. Forbid the new planted row itself and any trace already making a sunflower with two planted rows. The same price calculation on this enlarged support can eliminate t. This is valid even when t occurs with multiplicity in the initial projection. The new points are determined up to relabelling, and projecting back recovers the entire original pool except for previous exclusions. Each step is replayed before deleting its pivot. Mutations test a zero price vector, a changed numerator and a final certificate with earlier deletions skipped.
+
+The exact [replay table](../../results/disjoint-minimum.txt) separates four experiments. Its rational columns count planted rows as well as the allowance for added rows. These are tests at 69 with a particular cycle choice. A high upper bound gives no construction or feasibility guarantee.
+
+* With cap 16, the eight direct bounds below 69 are supplemented by 11113. Its initial price is 415/6. Ten sixth-row cuts from 30 probes reduce it to 413/6. The remaining extremal types are 11111, 11112 and 11212.
+* With cap 17 the test leaves eight choices. With cap 20 it leaves ten, testing below 69 for 11313 and 22222. The formal exchange argument already dispenses with the need to analyze 22222 as a separate initial seed.
+* Additional passes on the three remaining cap-16 types in results/disjoint-pivots.jsonl tested 1,095, 935 and 1,469 pivots. On 11212 they removed 25 additional traces, insufficient to close the type. These counts concern one selected seed and degree cap. No whole degree profile is declared eliminated.
+* The last two tables in the replay conditionally use the hand bounds of [Cells.md](Cells.md). Either reduces the number of computed unrestricted extremal possibilities to eight. Neither premise is used to check the first two tables.
+
+The numerical certificates use abstractly numbered seed points. A formal proof still has to transport the cycle and its traces, prove the ordering argument, and validate the whole sequence of prices against an actual hypothetical family. In particular these tests do not show that the removed shapes cannot occur as other, nonextremal cycles.
+
+The following commands reproduce the input streams from search/disjoint in order. The base and extra searches ran concurrently. Observed wall times were 5.80 seconds for the base, up to 96.11 seconds per deep pass and around two seconds per hand-bound run. HiGHS is used only in price discovery. Basic replay requires no solver.
+
+```sh
+python3 extremal.py > /tmp/extremal.jsonl
+for i in 0 1 4; do python3 extremal.py deep "$i"; done > /tmp/pivots.jsonl
+python3 extremal.py conditional > /tmp/hand51.jsonl
+python3 extremal.py fifty > /tmp/hand50.jsonl
+for n in extremal pivots hand51 hand50; do cmp "/tmp/$n.jsonl" "../../results/disjoint-$n.jsonl"; done
+python3 mincheck.py
+python3 ceiling.py
+python3 cells.py
+python3 boundary.py
+python3 spaces.py
+python3 tensor.py
+```

@@ -1,0 +1,8 @@
+Surviving label-list patterns 90
+Pairs of multiplicity one form a triple with three distinct outside completions
+9 and 9, overlap 0 incompatible assignments checked 86400
+9 and 9, overlap 1 incompatible assignments checked 129600
+9 and 9, overlap 2 incompatible assignments checked 144000
+10-9-9 cardinality tests 29
+10-10-9-9 overlap inequalities checked
+Signatures at 51 Counter({'one full': 40, (0, 3, 3, 3, 3, 0): 6, (3, 0, 3, 3, 0, 3): 6, (3, 3, 0, 0, 3, 3): 6, (0, 2, 2, 2, 2, 2): 6})

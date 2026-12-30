@@ -527,3 +527,69 @@ via_eleven
         Regular 4 F -> length F = 69%nat -> eleven F -> False) ->
        IotaRate.GAtMost 4 68
 Closed under the global context
+space3_ok
+     : forall (F : Family) (a b c d e f g v : list nat),
+       Regular 4 F ->
+       ~ loop5 F ->
+       In v F ->
+       seven F a b c d e f g ->
+       0 <= space3 b e f v /\ (adj a v + adj c v = 2 -> space3 b e f v = 1)
+Closed under the global context
+space3_total
+     : forall (F : list (list nat)) (x y z : list nat),
+       length F = 69%nat ->
+       dense18 F ->
+       In x F ->
+       In y F ->
+       In z F ->
+       Seventh.extra F x * tally (space3 x y z) F <= 15 * Seventh.extra F x
+Closed under the global context
+pay_space
+     : forall (F : Family) (n : Z) (a b c d e f g : list nat),
+       Regular 4 F ->
+       ~ loop5 F ->
+       dense18 F ->
+       ceiling7 F n ->
+       seven F a b c d e f g ->
+       n <= Seventh.level F a b c d e f g ->
+       forall v : list nat,
+       In v F ->
+       Seventh.extra F v <= 12 ->
+       Seventh.extra F v <= reserve F a b c d e f g v
+Closed under the global context
+reserve_sum
+     : forall (F : Family) (n : Z) (a b c d e f g : list nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       ~ loop5 F ->
+       dense18 F ->
+       (forall a0 : list nat, In a0 F -> Seventh.extra F a0 <= 12) ->
+       ceiling7 F n ->
+       seven F a b c d e f g ->
+       n <= Seventh.level F a b c d e f g -> ordered F <= 1422
+Closed under the global context
+tight_limit
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       ~ loop5 F ->
+       dense18 F ->
+       (forall a : list nat, In a F -> Seventh.extra F a <= 12) ->
+       1422 < ordered F -> forall k : nat, ceiling7 F (12 - Z.of_nat k)
+Closed under the global context
+tight_graph
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       ~ loop5 F -> dense18 F -> bipartite F \/ ordered F <= 1422
+Closed under the global context
+dense_eleven
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> dense18 F -> bipartite F \/ eleven F
+Closed under the global context
+if_meeting51
+     : MeetingBound 4 51 ->
+       forall F : Family,
+       Regular 4 F -> length F = 69%nat -> bipartite F \/ eleven F
+Closed under the global context
