@@ -128,3 +128,5 @@ Graph50.meeting50 strengthens the meeting bound to 50. Graph50.floor19 therefore
 [The two branches](Reduction.md) now reduce to a restricted intersecting family of 35 rows or a pentagon chosen from eight types. The earlier 30-row target remains of independent interest.
 
 [The forced-point count](Reduction.md#excluding-peak-seven) excludes peak seven at the maximum point of the intersecting 35. The resulting formal dichotomy is Short35.reduction69. The 13 through 17 remaining degrees all have peak at most six.
+
+The [two-unit slack argument](Slack.md) removes 11213 as the chosen extremal cycle in the independent numerical analysis. This leaves seven computational choices and eight in Coq.

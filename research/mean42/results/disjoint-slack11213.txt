@@ -1,0 +1,18 @@
+Trace excess histogram [(0, 300), (1, 256), (2, 3)] slack 2
+Index, degree, slot, injection counts with excess 0, 1, 2
+Partial injections 93289
+70 9 1 0 0 0
+70 9 8 0 144 828
+70 9 9 0 144 828
+Partial injections 93289
+71 10 0 0 0 0
+71 10 1 0 0 0
+71 10 8 0 0 360
+71 10 9 0 0 360
+By mark count, profiles, adjusted maximum, without unmarked discount
+0 212992 47 51
+1 72768 47 50
+2 34916 47 49
+3 20169 47 47
+4 13163 47 47
+Adjusted price upper 205 required 206

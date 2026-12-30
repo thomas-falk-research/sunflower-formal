@@ -14,6 +14,7 @@ python3 grid_check.py
 python3 point_check.py
 python3 boundary.py
 python3 mincheck.py
+python3 slack11213.py
 python3 spaces.py
 python3 tensor.py
 tmp=$(mktemp -d)
