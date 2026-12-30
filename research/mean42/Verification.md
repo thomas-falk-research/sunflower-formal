@@ -25,6 +25,17 @@ uses placeholders for checkout, build and OCaml paths. The
 the global context. The driver compared the ten CSV slices to evaluated
 Coq lists and rejected a deletion from each slice.
 
+The [clean baseline](results/graph-baseline.txt.gz) at `6b199797`
+passed in 268m 35s. The [new clean checkout](results/graph-build.txt.gz)
+at `b82c8331` passed the end-to-end replay in 298m 46s. Its
+[combined kernel log](results/graph-kernel.log.gz) covers 589 libraries,
+including all 45 modules under `search/nine` and all 171 temporary
+modules. Both builds used Coq 8.18.0. Checksums passed before and
+after the clean replay. All [377 proof objects](results/graph-objects.csv)
+matched byte for byte, including the 349 previously archived objects
+and 28 new objects compiled independently. The subsequent evidence
+and documentation commits leave the formal build inputs unchanged.
+
 The [mathematical argument](search/graph/Proof.md) gives both schedules
 and the exact open problem. The [run ledger](results/graph-runs.txt)
 compares all 121 labelled runs with and without the new histogram bound.

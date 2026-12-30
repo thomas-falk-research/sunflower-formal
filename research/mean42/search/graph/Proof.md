@@ -144,3 +144,16 @@ caps in integers. The [reconstruction](../../results/graph-discovery.txt)
 checks 89,432 inequalities per saved vector. Solvers can return
 different optimal vectors. The proof checks the saved integers
 independently of either objective.
+
+## Next finite case
+
+At twelve exceptions the 184 remaining rows of the CSV represent 55
+exceptional histograms. The smallest margin on the second test occurs
+at twelve degree-16 exceptions and six degree-14 split points. It is
+12·2388 − 28584 = 72. One way to exploit that small margin is to
+enumerate the marked split components and row configurations that
+lose at most 72 in this table. Any larger loss at one component or
+one row already exceeds the entire budget. For the remaining choices,
+require a single assignment of the six split names to all the shared
+completion graphs, including the zero pairs. Extending this test to
+each histogram with its own margin would retain the mixed cases.
