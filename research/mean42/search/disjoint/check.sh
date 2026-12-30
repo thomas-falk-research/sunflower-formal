@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-roots=(Neighbourhoods Pentagon Seventh Transversals)
-audit=(edges69 graph69 induced table_checked classify point_count support_size trace seeds twelve_or_thirty via_pentagons fourth_layer max12 charge_sum dense_graph floor18 capped_pentagon catalogue_covers transversal_min separated_min star_dichotomy intersecting30)
+roots=(Neighbourhoods Pentagon Seventh Transversals Offers Tolls SplitThirty)
+audit=(edges69 graph69 induced table_checked classify point_count support_size trace seeds twelve_or_thirty via_pentagons fourth_layer max12 charge_sum dense_graph floor18 capped_pentagon catalogue_covers transversal_min separated_min star_dichotomy intersecting30 Offers.checked rules cut_limit named_star toll residual_pairs two_blocks maximum_exception focus30 short_link short_support)
 python3 finite.py
+python3 tickets.py
 tmp=$(mktemp -d)
 for f in "${roots[@]}"; do
     cp "$f.v" "$tmp/"

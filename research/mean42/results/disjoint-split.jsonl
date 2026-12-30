@@ -1,0 +1,1304 @@
+{"i": 1, "j": 71, "d": 11, "need": 19, "raw": 30, "reason": "INFEASIBLE", "primal": []}
+{"i": 2, "j": 70, "d": 11, "need": 19, "raw": 22, "reason": "budget", "mask": 16}
+{"i": 2, "j": 71, "d": 12, "need": 18, "raw": 20, "reason": "budget", "mask": 16}
+{"i": 3, "j": 70, "d": 11, "need": 19, "raw": 11, "reason": "raw"}
+{"i": 3, "j": 71, "d": 12, "need": 18, "raw": 10, "reason": "raw"}
+{"i": 4, "j": 67, "d": 11, "need": 19, "raw": 19, "reason": "budget", "mask": 1}
+{"i": 4, "j": 68, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 4, "j": 69, "d": 11, "need": 19, "raw": 20, "reason": "budget", "mask": 1}
+{"i": 4, "j": 70, "d": 12, "need": 18, "raw": 11, "reason": "raw"}
+{"i": 4, "j": 71, "d": 13, "need": 17, "raw": 10, "reason": "raw"}
+{"i": 5, "j": 67, "d": 11, "need": 19, "raw": 20, "reason": "budget", "mask": 1}
+{"i": 5, "j": 68, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 5, "j": 69, "d": 11, "need": 19, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 5, "j": 70, "d": 12, "need": 18, "raw": 11, "reason": "raw"}
+{"i": 5, "j": 71, "d": 13, "need": 17, "raw": 10, "reason": "raw"}
+{"i": 6, "j": 67, "d": 11, "need": 19, "raw": 20, "reason": "budget", "mask": 1}
+{"i": 6, "j": 68, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 6, "j": 69, "d": 11, "need": 19, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 6, "j": 70, "d": 12, "need": 18, "raw": 11, "reason": "raw"}
+{"i": 6, "j": 71, "d": 13, "need": 17, "raw": 10, "reason": "raw"}
+{"i": 7, "j": 67, "d": 11, "need": 19, "raw": 7, "reason": "raw"}
+{"i": 7, "j": 68, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 7, "j": 69, "d": 11, "need": 19, "raw": 7, "reason": "raw"}
+{"i": 7, "j": 70, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 7, "j": 71, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 8, "j": 67, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 8, "j": 68, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 8, "j": 69, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 8, "j": 70, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 8, "j": 71, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 9, "j": 59, "d": 11, "need": 19, "raw": 27, "reason": "budget", "mask": 1}
+{"i": 9, "j": 60, "d": 11, "need": 19, "raw": 20, "reason": "budget", "mask": 1}
+{"i": 9, "j": 61, "d": 11, "need": 19, "raw": 13, "reason": "raw"}
+{"i": 9, "j": 62, "d": 11, "need": 19, "raw": 20, "reason": "budget", "mask": 1}
+{"i": 9, "j": 63, "d": 11, "need": 19, "raw": 13, "reason": "raw"}
+{"i": 9, "j": 64, "d": 11, "need": 19, "raw": 20, "reason": "budget", "mask": 1}
+{"i": 9, "j": 65, "d": 11, "need": 19, "raw": 27, "reason": "budget", "mask": 1}
+{"i": 9, "j": 66, "d": 11, "need": 19, "raw": 13, "reason": "raw"}
+{"i": 9, "j": 67, "d": 12, "need": 18, "raw": 18, "reason": "budget", "mask": 1}
+{"i": 9, "j": 68, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 9, "j": 69, "d": 12, "need": 18, "raw": 19, "reason": "budget", "mask": 1}
+{"i": 9, "j": 70, "d": 13, "need": 17, "raw": 11, "reason": "raw"}
+{"i": 9, "j": 71, "d": 14, "need": 16, "raw": 10, "reason": "raw"}
+{"i": 10, "j": 59, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 10, "j": 60, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 10, "j": 61, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 10, "j": 62, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 10, "j": 63, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 10, "j": 64, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 10, "j": 65, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 10, "j": 66, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 10, "j": 67, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 10, "j": 68, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 10, "j": 69, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 10, "j": 70, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 10, "j": 71, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 11, "j": 59, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 11, "j": 60, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 11, "j": 61, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 11, "j": 62, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 11, "j": 63, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 11, "j": 64, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 11, "j": 65, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 11, "j": 66, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 11, "j": 67, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 11, "j": 68, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 11, "j": 69, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 11, "j": 70, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 11, "j": 71, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 12, "j": 59, "d": 11, "need": 19, "raw": 29, "reason": "budget", "mask": 1}
+{"i": 12, "j": 60, "d": 11, "need": 19, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 12, "j": 61, "d": 11, "need": 19, "raw": 13, "reason": "raw"}
+{"i": 12, "j": 62, "d": 11, "need": 19, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 12, "j": 63, "d": 11, "need": 19, "raw": 13, "reason": "raw"}
+{"i": 12, "j": 64, "d": 11, "need": 19, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 12, "j": 65, "d": 11, "need": 19, "raw": 29, "reason": "budget", "mask": 1}
+{"i": 12, "j": 66, "d": 11, "need": 19, "raw": 13, "reason": "raw"}
+{"i": 12, "j": 67, "d": 12, "need": 18, "raw": 19, "reason": "budget", "mask": 1}
+{"i": 12, "j": 68, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 12, "j": 69, "d": 12, "need": 18, "raw": 20, "reason": "budget", "mask": 1}
+{"i": 12, "j": 70, "d": 13, "need": 17, "raw": 11, "reason": "raw"}
+{"i": 12, "j": 71, "d": 14, "need": 16, "raw": 10, "reason": "raw"}
+{"i": 13, "j": 59, "d": 11, "need": 19, "raw": 29, "reason": "budget", "mask": 1}
+{"i": 13, "j": 60, "d": 11, "need": 19, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 13, "j": 61, "d": 11, "need": 19, "raw": 13, "reason": "raw"}
+{"i": 13, "j": 62, "d": 11, "need": 19, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 13, "j": 63, "d": 11, "need": 19, "raw": 13, "reason": "raw"}
+{"i": 13, "j": 64, "d": 11, "need": 19, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 13, "j": 65, "d": 11, "need": 19, "raw": 29, "reason": "budget", "mask": 1}
+{"i": 13, "j": 66, "d": 11, "need": 19, "raw": 13, "reason": "raw"}
+{"i": 13, "j": 67, "d": 12, "need": 18, "raw": 19, "reason": "budget", "mask": 1}
+{"i": 13, "j": 68, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 13, "j": 69, "d": 12, "need": 18, "raw": 20, "reason": "budget", "mask": 1}
+{"i": 13, "j": 70, "d": 13, "need": 17, "raw": 11, "reason": "raw"}
+{"i": 13, "j": 71, "d": 14, "need": 16, "raw": 10, "reason": "raw"}
+{"i": 14, "j": 59, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 14, "j": 60, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 14, "j": 61, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 14, "j": 62, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 14, "j": 63, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 14, "j": 64, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 14, "j": 65, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 14, "j": 66, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 14, "j": 67, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 14, "j": 68, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 14, "j": 69, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 14, "j": 70, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 14, "j": 71, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 15, "j": 59, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 15, "j": 60, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 15, "j": 61, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 15, "j": 62, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 15, "j": 63, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 15, "j": 64, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 15, "j": 65, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 15, "j": 66, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 15, "j": 67, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 15, "j": 68, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 15, "j": 69, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 15, "j": 70, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 15, "j": 71, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 16, "j": 59, "d": 11, "need": 19, "raw": 10, "reason": "raw"}
+{"i": 16, "j": 60, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 16, "j": 61, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 16, "j": 62, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 16, "j": 63, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 16, "j": 64, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 16, "j": 65, "d": 11, "need": 19, "raw": 10, "reason": "raw"}
+{"i": 16, "j": 66, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 16, "j": 67, "d": 12, "need": 18, "raw": 5, "reason": "raw"}
+{"i": 16, "j": 68, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 16, "j": 69, "d": 12, "need": 18, "raw": 5, "reason": "raw"}
+{"i": 16, "j": 70, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 16, "j": 71, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 17, "j": 59, "d": 11, "need": 19, "raw": 31, "reason": "budget", "mask": 1}
+{"i": 17, "j": 60, "d": 11, "need": 19, "raw": 22, "reason": "budget", "mask": 1}
+{"i": 17, "j": 61, "d": 11, "need": 19, "raw": 13, "reason": "raw"}
+{"i": 17, "j": 62, "d": 11, "need": 19, "raw": 22, "reason": "budget", "mask": 1}
+{"i": 17, "j": 63, "d": 11, "need": 19, "raw": 13, "reason": "raw"}
+{"i": 17, "j": 64, "d": 11, "need": 19, "raw": 22, "reason": "budget", "mask": 1}
+{"i": 17, "j": 65, "d": 11, "need": 19, "raw": 31, "reason": "budget", "mask": 1}
+{"i": 17, "j": 66, "d": 11, "need": 19, "raw": 13, "reason": "raw"}
+{"i": 17, "j": 67, "d": 12, "need": 18, "raw": 20, "reason": "budget", "mask": 1}
+{"i": 17, "j": 68, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 17, "j": 69, "d": 12, "need": 18, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 17, "j": 70, "d": 13, "need": 17, "raw": 11, "reason": "raw"}
+{"i": 17, "j": 71, "d": 14, "need": 16, "raw": 10, "reason": "raw"}
+{"i": 18, "j": 59, "d": 11, "need": 19, "raw": 10, "reason": "raw"}
+{"i": 18, "j": 60, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 18, "j": 61, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 18, "j": 62, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 18, "j": 63, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 18, "j": 64, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 18, "j": 65, "d": 11, "need": 19, "raw": 10, "reason": "raw"}
+{"i": 18, "j": 66, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 18, "j": 67, "d": 12, "need": 18, "raw": 5, "reason": "raw"}
+{"i": 18, "j": 68, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 18, "j": 69, "d": 12, "need": 18, "raw": 5, "reason": "raw"}
+{"i": 18, "j": 70, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 18, "j": 71, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 19, "j": 59, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 19, "j": 60, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 19, "j": 61, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 19, "j": 62, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 19, "j": 63, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 19, "j": 64, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 19, "j": 65, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 19, "j": 66, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 19, "j": 67, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 19, "j": 68, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 19, "j": 69, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 19, "j": 70, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 19, "j": 71, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 20, "j": 59, "d": 11, "need": 19, "raw": 10, "reason": "raw"}
+{"i": 20, "j": 60, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 20, "j": 61, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 20, "j": 62, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 20, "j": 63, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 20, "j": 64, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 20, "j": 65, "d": 11, "need": 19, "raw": 10, "reason": "raw"}
+{"i": 20, "j": 66, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 20, "j": 67, "d": 12, "need": 18, "raw": 5, "reason": "raw"}
+{"i": 20, "j": 68, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 20, "j": 69, "d": 12, "need": 18, "raw": 5, "reason": "raw"}
+{"i": 20, "j": 70, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 20, "j": 71, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 21, "j": 59, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 21, "j": 60, "d": 11, "need": 19, "raw": 3, "reason": "raw"}
+{"i": 21, "j": 61, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 21, "j": 62, "d": 11, "need": 19, "raw": 3, "reason": "raw"}
+{"i": 21, "j": 63, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 21, "j": 64, "d": 11, "need": 19, "raw": 3, "reason": "raw"}
+{"i": 21, "j": 65, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 21, "j": 66, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 21, "j": 67, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 21, "j": 68, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 21, "j": 69, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 21, "j": 70, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 21, "j": 71, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 22, "j": 39, "d": 11, "need": 19, "raw": 99, "reason": "budget", "mask": 1}
+{"i": 22, "j": 40, "d": 11, "need": 19, "raw": 39, "reason": "budget", "mask": 1}
+{"i": 22, "j": 41, "d": 11, "need": 19, "raw": 30, "reason": "budget", "mask": 1}
+{"i": 22, "j": 42, "d": 11, "need": 19, "raw": 42, "reason": "budget", "mask": 1}
+{"i": 22, "j": 43, "d": 11, "need": 19, "raw": 38, "reason": "budget", "mask": 1}
+{"i": 22, "j": 44, "d": 11, "need": 19, "raw": 22, "reason": "budget", "mask": 1}
+{"i": 22, "j": 45, "d": 11, "need": 19, "raw": 40, "reason": "budget", "mask": 1}
+{"i": 22, "j": 46, "d": 11, "need": 19, "raw": 22, "reason": "budget", "mask": 1}
+{"i": 22, "j": 47, "d": 11, "need": 19, "raw": 40, "reason": "budget", "mask": 1}
+{"i": 22, "j": 48, "d": 11, "need": 19, "raw": 43, "reason": "budget", "mask": 1}
+{"i": 22, "j": 49, "d": 11, "need": 19, "raw": 38, "reason": "budget", "mask": 1}
+{"i": 22, "j": 50, "d": 11, "need": 19, "raw": 40, "reason": "budget", "mask": 1}
+{"i": 22, "j": 51, "d": 11, "need": 19, "raw": 30, "reason": "budget", "mask": 1}
+{"i": 22, "j": 52, "d": 11, "need": 19, "raw": 38, "reason": "budget", "mask": 1}
+{"i": 22, "j": 53, "d": 11, "need": 19, "raw": 30, "reason": "budget", "mask": 1}
+{"i": 22, "j": 54, "d": 11, "need": 19, "raw": 38, "reason": "budget", "mask": 1}
+{"i": 22, "j": 55, "d": 11, "need": 19, "raw": 22, "reason": "budget", "mask": 1}
+{"i": 22, "j": 56, "d": 11, "need": 19, "raw": 39, "reason": "budget", "mask": 1}
+{"i": 22, "j": 57, "d": 11, "need": 19, "raw": 46, "reason": "budget", "mask": 1}
+{"i": 22, "j": 58, "d": 11, "need": 19, "raw": 14, "reason": "raw"}
+{"i": 22, "j": 59, "d": 12, "need": 18, "raw": 29, "reason": "budget", "mask": 1}
+{"i": 22, "j": 60, "d": 12, "need": 18, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 22, "j": 61, "d": 12, "need": 18, "raw": 13, "reason": "raw"}
+{"i": 22, "j": 62, "d": 12, "need": 18, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 22, "j": 63, "d": 12, "need": 18, "raw": 13, "reason": "raw"}
+{"i": 22, "j": 64, "d": 12, "need": 18, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 22, "j": 65, "d": 12, "need": 18, "raw": 29, "reason": "budget", "mask": 1}
+{"i": 22, "j": 66, "d": 12, "need": 18, "raw": 13, "reason": "raw"}
+{"i": 22, "j": 67, "d": 13, "need": 17, "raw": 19, "reason": "budget", "mask": 1}
+{"i": 22, "j": 68, "d": 13, "need": 17, "raw": 12, "reason": "raw"}
+{"i": 22, "j": 69, "d": 13, "need": 17, "raw": 20, "reason": "budget", "mask": 1}
+{"i": 22, "j": 70, "d": 14, "need": 16, "raw": 11, "reason": "raw"}
+{"i": 22, "j": 71, "d": 15, "need": 15, "raw": 10, "reason": "raw"}
+{"i": 23, "j": 39, "d": 11, "need": 19, "raw": 39, "reason": "budget", "mask": 1}
+{"i": 23, "j": 40, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 23, "j": 41, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 23, "j": 42, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 23, "j": 43, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 23, "j": 44, "d": 11, "need": 19, "raw": 3, "reason": "raw"}
+{"i": 23, "j": 45, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 23, "j": 46, "d": 11, "need": 19, "raw": 3, "reason": "raw"}
+{"i": 23, "j": 47, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 23, "j": 48, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 23, "j": 49, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 23, "j": 50, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 23, "j": 51, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 23, "j": 52, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 23, "j": 53, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 23, "j": 54, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 23, "j": 55, "d": 11, "need": 19, "raw": 3, "reason": "raw"}
+{"i": 23, "j": 56, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 23, "j": 57, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 23, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 23, "j": 59, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 23, "j": 60, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 23, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 23, "j": 62, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 23, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 23, "j": 64, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 23, "j": 65, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 23, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 23, "j": 67, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 23, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 23, "j": 69, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 23, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 23, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 24, "j": 39, "d": 11, "need": 19, "raw": 50, "reason": "budget", "mask": 32}
+{"i": 24, "j": 40, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 24, "j": 41, "d": 11, "need": 19, "raw": 10, "reason": "raw"}
+{"i": 24, "j": 42, "d": 11, "need": 19, "raw": 20, "reason": "budget", "mask": 2}
+{"i": 24, "j": 43, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 24, "j": 44, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 24, "j": 45, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 24, "j": 46, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 24, "j": 47, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 24, "j": 48, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 24, "j": 49, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 24, "j": 50, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 24, "j": 51, "d": 11, "need": 19, "raw": 10, "reason": "raw"}
+{"i": 24, "j": 52, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 24, "j": 53, "d": 11, "need": 19, "raw": 10, "reason": "raw"}
+{"i": 24, "j": 54, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 24, "j": 55, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 24, "j": 56, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 24, "j": 57, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 24, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 24, "j": 59, "d": 12, "need": 18, "raw": 10, "reason": "raw"}
+{"i": 24, "j": 60, "d": 12, "need": 18, "raw": 5, "reason": "raw"}
+{"i": 24, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 24, "j": 62, "d": 12, "need": 18, "raw": 5, "reason": "raw"}
+{"i": 24, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 24, "j": 64, "d": 12, "need": 18, "raw": 5, "reason": "raw"}
+{"i": 24, "j": 65, "d": 12, "need": 18, "raw": 10, "reason": "raw"}
+{"i": 24, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 24, "j": 67, "d": 13, "need": 17, "raw": 5, "reason": "raw"}
+{"i": 24, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 24, "j": 69, "d": 13, "need": 17, "raw": 5, "reason": "raw"}
+{"i": 24, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 24, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 25, "j": 39, "d": 11, "need": 19, "raw": 47, "reason": "budget", "mask": 64}
+{"i": 25, "j": 40, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 25, "j": 41, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 25, "j": 42, "d": 11, "need": 19, "raw": 16, "reason": "raw"}
+{"i": 25, "j": 43, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 25, "j": 44, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 25, "j": 45, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 25, "j": 46, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 25, "j": 47, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 25, "j": 48, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 25, "j": 49, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 25, "j": 50, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 25, "j": 51, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 25, "j": 52, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 25, "j": 53, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 25, "j": 54, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 25, "j": 55, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 25, "j": 56, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 25, "j": 57, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 25, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 25, "j": 59, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 25, "j": 60, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 25, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 25, "j": 62, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 25, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 25, "j": 64, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 25, "j": 65, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 25, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 25, "j": 67, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 25, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 25, "j": 69, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 25, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 25, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 26, "j": 39, "d": 11, "need": 19, "raw": 47, "reason": "budget", "mask": 64}
+{"i": 26, "j": 40, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 26, "j": 41, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 26, "j": 42, "d": 11, "need": 19, "raw": 16, "reason": "raw"}
+{"i": 26, "j": 43, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 26, "j": 44, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 26, "j": 45, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 26, "j": 46, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 26, "j": 47, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 26, "j": 48, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 26, "j": 49, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 26, "j": 50, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 26, "j": 51, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 26, "j": 52, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 26, "j": 53, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 26, "j": 54, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 26, "j": 55, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 26, "j": 56, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 26, "j": 57, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 26, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 26, "j": 59, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 26, "j": 60, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 26, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 26, "j": 62, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 26, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 26, "j": 64, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 26, "j": 65, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 26, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 26, "j": 67, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 26, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 26, "j": 69, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 26, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 26, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 27, "j": 39, "d": 11, "need": 19, "raw": 88, "reason": "budget", "mask": 1}
+{"i": 27, "j": 40, "d": 11, "need": 19, "raw": 36, "reason": "budget", "mask": 1}
+{"i": 27, "j": 41, "d": 11, "need": 19, "raw": 28, "reason": "budget", "mask": 1}
+{"i": 27, "j": 42, "d": 11, "need": 19, "raw": 38, "reason": "budget", "mask": 1}
+{"i": 27, "j": 43, "d": 11, "need": 19, "raw": 35, "reason": "budget", "mask": 1}
+{"i": 27, "j": 44, "d": 11, "need": 19, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 27, "j": 45, "d": 11, "need": 19, "raw": 37, "reason": "budget", "mask": 1}
+{"i": 27, "j": 46, "d": 11, "need": 19, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 27, "j": 47, "d": 11, "need": 19, "raw": 37, "reason": "budget", "mask": 1}
+{"i": 27, "j": 48, "d": 11, "need": 19, "raw": 40, "reason": "budget", "mask": 1}
+{"i": 27, "j": 49, "d": 11, "need": 19, "raw": 35, "reason": "budget", "mask": 1}
+{"i": 27, "j": 50, "d": 11, "need": 19, "raw": 37, "reason": "budget", "mask": 1}
+{"i": 27, "j": 51, "d": 11, "need": 19, "raw": 28, "reason": "budget", "mask": 1}
+{"i": 27, "j": 52, "d": 11, "need": 19, "raw": 35, "reason": "budget", "mask": 1}
+{"i": 27, "j": 53, "d": 11, "need": 19, "raw": 28, "reason": "budget", "mask": 1}
+{"i": 27, "j": 54, "d": 11, "need": 19, "raw": 35, "reason": "budget", "mask": 1}
+{"i": 27, "j": 55, "d": 11, "need": 19, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 27, "j": 56, "d": 11, "need": 19, "raw": 36, "reason": "budget", "mask": 1}
+{"i": 27, "j": 57, "d": 11, "need": 19, "raw": 43, "reason": "budget", "mask": 1}
+{"i": 27, "j": 58, "d": 11, "need": 19, "raw": 14, "reason": "raw"}
+{"i": 27, "j": 59, "d": 12, "need": 18, "raw": 27, "reason": "budget", "mask": 1}
+{"i": 27, "j": 60, "d": 12, "need": 18, "raw": 20, "reason": "budget", "mask": 1}
+{"i": 27, "j": 61, "d": 12, "need": 18, "raw": 13, "reason": "raw"}
+{"i": 27, "j": 62, "d": 12, "need": 18, "raw": 20, "reason": "budget", "mask": 1}
+{"i": 27, "j": 63, "d": 12, "need": 18, "raw": 13, "reason": "raw"}
+{"i": 27, "j": 64, "d": 12, "need": 18, "raw": 20, "reason": "budget", "mask": 1}
+{"i": 27, "j": 65, "d": 12, "need": 18, "raw": 27, "reason": "budget", "mask": 1}
+{"i": 27, "j": 66, "d": 12, "need": 18, "raw": 13, "reason": "raw"}
+{"i": 27, "j": 67, "d": 13, "need": 17, "raw": 18, "reason": "budget", "mask": 1}
+{"i": 27, "j": 68, "d": 13, "need": 17, "raw": 12, "reason": "raw"}
+{"i": 27, "j": 69, "d": 13, "need": 17, "raw": 19, "reason": "budget", "mask": 1}
+{"i": 27, "j": 70, "d": 14, "need": 16, "raw": 11, "reason": "raw"}
+{"i": 27, "j": 71, "d": 15, "need": 15, "raw": 10, "reason": "raw"}
+{"i": 28, "j": 39, "d": 11, "need": 19, "raw": 39, "reason": "budget", "mask": 1}
+{"i": 28, "j": 40, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 28, "j": 41, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 28, "j": 42, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 28, "j": 43, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 28, "j": 44, "d": 11, "need": 19, "raw": 3, "reason": "raw"}
+{"i": 28, "j": 45, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 28, "j": 46, "d": 11, "need": 19, "raw": 3, "reason": "raw"}
+{"i": 28, "j": 47, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 28, "j": 48, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 28, "j": 49, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 28, "j": 50, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 28, "j": 51, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 28, "j": 52, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 28, "j": 53, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 28, "j": 54, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 28, "j": 55, "d": 11, "need": 19, "raw": 3, "reason": "raw"}
+{"i": 28, "j": 56, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 28, "j": 57, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 28, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 28, "j": 59, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 28, "j": 60, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 28, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 28, "j": 62, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 28, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 28, "j": 64, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 28, "j": 65, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 28, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 28, "j": 67, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 28, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 28, "j": 69, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 28, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 28, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 29, "j": 39, "d": 11, "need": 19, "raw": 50, "reason": "budget", "mask": 128}
+{"i": 29, "j": 40, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 29, "j": 41, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 29, "j": 42, "d": 11, "need": 19, "raw": 16, "reason": "raw"}
+{"i": 29, "j": 43, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 29, "j": 44, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 29, "j": 45, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 29, "j": 46, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 29, "j": 47, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 29, "j": 48, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 29, "j": 49, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 29, "j": 50, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 29, "j": 51, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 29, "j": 52, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 29, "j": 53, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 29, "j": 54, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 29, "j": 55, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 29, "j": 56, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 29, "j": 57, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 29, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 29, "j": 59, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 29, "j": 60, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 29, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 29, "j": 62, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 29, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 29, "j": 64, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 29, "j": 65, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 29, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 29, "j": 67, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 29, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 29, "j": 69, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 29, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 29, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 30, "j": 39, "d": 11, "need": 19, "raw": 47, "reason": "budget", "mask": 64}
+{"i": 30, "j": 40, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 30, "j": 41, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 30, "j": 42, "d": 11, "need": 19, "raw": 16, "reason": "raw"}
+{"i": 30, "j": 43, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 30, "j": 44, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 30, "j": 45, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 30, "j": 46, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 30, "j": 47, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 30, "j": 48, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 30, "j": 49, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 30, "j": 50, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 30, "j": 51, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 30, "j": 52, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 30, "j": 53, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 30, "j": 54, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 30, "j": 55, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 30, "j": 56, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 30, "j": 57, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 30, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 30, "j": 59, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 30, "j": 60, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 30, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 30, "j": 62, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 30, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 30, "j": 64, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 30, "j": 65, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 30, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 30, "j": 67, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 30, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 30, "j": 69, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 30, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 30, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 31, "j": 39, "d": 11, "need": 19, "raw": 47, "reason": "budget", "mask": 64}
+{"i": 31, "j": 40, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 31, "j": 41, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 31, "j": 42, "d": 11, "need": 19, "raw": 16, "reason": "raw"}
+{"i": 31, "j": 43, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 31, "j": 44, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 31, "j": 45, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 31, "j": 46, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 31, "j": 47, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 31, "j": 48, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 31, "j": 49, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 31, "j": 50, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 31, "j": 51, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 31, "j": 52, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 31, "j": 53, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 31, "j": 54, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 31, "j": 55, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 31, "j": 56, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 31, "j": 57, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 31, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 31, "j": 59, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 31, "j": 60, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 31, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 31, "j": 62, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 31, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 31, "j": 64, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 31, "j": 65, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 31, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 31, "j": 67, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 31, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 31, "j": 69, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 31, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 31, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 32, "j": 39, "d": 11, "need": 19, "raw": 50, "reason": "budget", "mask": 32}
+{"i": 32, "j": 40, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 32, "j": 41, "d": 11, "need": 19, "raw": 10, "reason": "raw"}
+{"i": 32, "j": 42, "d": 11, "need": 19, "raw": 20, "reason": "budget", "mask": 64}
+{"i": 32, "j": 43, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 32, "j": 44, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 32, "j": 45, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 32, "j": 46, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 32, "j": 47, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 32, "j": 48, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 32, "j": 49, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 32, "j": 50, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 32, "j": 51, "d": 11, "need": 19, "raw": 10, "reason": "raw"}
+{"i": 32, "j": 52, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 32, "j": 53, "d": 11, "need": 19, "raw": 10, "reason": "raw"}
+{"i": 32, "j": 54, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 32, "j": 55, "d": 11, "need": 19, "raw": 5, "reason": "raw"}
+{"i": 32, "j": 56, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 32, "j": 57, "d": 11, "need": 19, "raw": 15, "reason": "raw"}
+{"i": 32, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 32, "j": 59, "d": 12, "need": 18, "raw": 10, "reason": "raw"}
+{"i": 32, "j": 60, "d": 12, "need": 18, "raw": 5, "reason": "raw"}
+{"i": 32, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 32, "j": 62, "d": 12, "need": 18, "raw": 5, "reason": "raw"}
+{"i": 32, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 32, "j": 64, "d": 12, "need": 18, "raw": 5, "reason": "raw"}
+{"i": 32, "j": 65, "d": 12, "need": 18, "raw": 10, "reason": "raw"}
+{"i": 32, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 32, "j": 67, "d": 13, "need": 17, "raw": 5, "reason": "raw"}
+{"i": 32, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 32, "j": 69, "d": 13, "need": 17, "raw": 5, "reason": "raw"}
+{"i": 32, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 32, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 33, "j": 39, "d": 11, "need": 19, "raw": 39, "reason": "budget", "mask": 64}
+{"i": 33, "j": 40, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 33, "j": 41, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 33, "j": 42, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 33, "j": 43, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 33, "j": 44, "d": 11, "need": 19, "raw": 3, "reason": "raw"}
+{"i": 33, "j": 45, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 33, "j": 46, "d": 11, "need": 19, "raw": 3, "reason": "raw"}
+{"i": 33, "j": 47, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 33, "j": 48, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 33, "j": 49, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 33, "j": 50, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 33, "j": 51, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 33, "j": 52, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 33, "j": 53, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 33, "j": 54, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 33, "j": 55, "d": 11, "need": 19, "raw": 3, "reason": "raw"}
+{"i": 33, "j": 56, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 33, "j": 57, "d": 11, "need": 19, "raw": 9, "reason": "raw"}
+{"i": 33, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 33, "j": 59, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 33, "j": 60, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 33, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 33, "j": 62, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 33, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 33, "j": 64, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 33, "j": 65, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 33, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 33, "j": 67, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 33, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 33, "j": 69, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 33, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 33, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 34, "j": 39, "d": 11, "need": 19, "raw": 31, "reason": "budget", "mask": 64}
+{"i": 34, "j": 40, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 34, "j": 41, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 34, "j": 42, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 34, "j": 43, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 34, "j": 44, "d": 11, "need": 19, "raw": 2, "reason": "raw"}
+{"i": 34, "j": 45, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 34, "j": 46, "d": 11, "need": 19, "raw": 2, "reason": "raw"}
+{"i": 34, "j": 47, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 34, "j": 48, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 34, "j": 49, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 34, "j": 50, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 34, "j": 51, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 34, "j": 52, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 34, "j": 53, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 34, "j": 54, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 34, "j": 55, "d": 11, "need": 19, "raw": 2, "reason": "raw"}
+{"i": 34, "j": 56, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 34, "j": 57, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 34, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 34, "j": 59, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 34, "j": 60, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 34, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 34, "j": 62, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 34, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 34, "j": 64, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 34, "j": 65, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 34, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 34, "j": 67, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 34, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 34, "j": 69, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 34, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 34, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 35, "j": 39, "d": 11, "need": 19, "raw": 50, "reason": "budget", "mask": 128}
+{"i": 35, "j": 40, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 35, "j": 41, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 35, "j": 42, "d": 11, "need": 19, "raw": 16, "reason": "raw"}
+{"i": 35, "j": 43, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 35, "j": 44, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 35, "j": 45, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 35, "j": 46, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 35, "j": 47, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 35, "j": 48, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 35, "j": 49, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 35, "j": 50, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 35, "j": 51, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 35, "j": 52, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 35, "j": 53, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 35, "j": 54, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 35, "j": 55, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 35, "j": 56, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 35, "j": 57, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 35, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 35, "j": 59, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 35, "j": 60, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 35, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 35, "j": 62, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 35, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 35, "j": 64, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 35, "j": 65, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 35, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 35, "j": 67, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 35, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 35, "j": 69, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 35, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 35, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 36, "j": 39, "d": 11, "need": 19, "raw": 54, "reason": "budget", "mask": 256}
+{"i": 36, "j": 40, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 36, "j": 41, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 36, "j": 42, "d": 11, "need": 19, "raw": 16, "reason": "raw"}
+{"i": 36, "j": 43, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 36, "j": 44, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 36, "j": 45, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 36, "j": 46, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 36, "j": 47, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 36, "j": 48, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 36, "j": 49, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 36, "j": 50, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 36, "j": 51, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 36, "j": 52, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 36, "j": 53, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 36, "j": 54, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 36, "j": 55, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 36, "j": 56, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 36, "j": 57, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 36, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 36, "j": 59, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 36, "j": 60, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 36, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 36, "j": 62, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 36, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 36, "j": 64, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 36, "j": 65, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 36, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 36, "j": 67, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 36, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 36, "j": 69, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 36, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 36, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 37, "j": 39, "d": 11, "need": 19, "raw": 49, "reason": "budget", "mask": 128}
+{"i": 37, "j": 40, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 37, "j": 41, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 37, "j": 42, "d": 11, "need": 19, "raw": 16, "reason": "raw"}
+{"i": 37, "j": 43, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 37, "j": 44, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 37, "j": 45, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 37, "j": 46, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 37, "j": 47, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 37, "j": 48, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 37, "j": 49, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 37, "j": 50, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 37, "j": 51, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 37, "j": 52, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 37, "j": 53, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 37, "j": 54, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 37, "j": 55, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 37, "j": 56, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 37, "j": 57, "d": 11, "need": 19, "raw": 12, "reason": "raw"}
+{"i": 37, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 37, "j": 59, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 37, "j": 60, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 37, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 37, "j": 62, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 37, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 37, "j": 64, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 37, "j": 65, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 37, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 37, "j": 67, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 37, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 37, "j": 69, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 37, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 37, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 38, "j": 39, "d": 11, "need": 19, "raw": 31, "reason": "budget", "mask": 1}
+{"i": 38, "j": 40, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 38, "j": 41, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 38, "j": 42, "d": 11, "need": 19, "raw": 8, "reason": "raw"}
+{"i": 38, "j": 43, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 38, "j": 44, "d": 11, "need": 19, "raw": 2, "reason": "raw"}
+{"i": 38, "j": 45, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 38, "j": 46, "d": 11, "need": 19, "raw": 2, "reason": "raw"}
+{"i": 38, "j": 47, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 38, "j": 48, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 38, "j": 49, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 38, "j": 50, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 38, "j": 51, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 38, "j": 52, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 38, "j": 53, "d": 11, "need": 19, "raw": 4, "reason": "raw"}
+{"i": 38, "j": 54, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 38, "j": 55, "d": 11, "need": 19, "raw": 2, "reason": "raw"}
+{"i": 38, "j": 56, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 38, "j": 57, "d": 11, "need": 19, "raw": 6, "reason": "raw"}
+{"i": 38, "j": 58, "d": 11, "need": 19, "raw": 0, "reason": "raw"}
+{"i": 38, "j": 59, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 38, "j": 60, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 38, "j": 61, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 38, "j": 62, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 38, "j": 63, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 38, "j": 64, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 38, "j": 65, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 38, "j": 66, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 38, "j": 67, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 38, "j": 68, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 38, "j": 69, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 38, "j": 70, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 38, "j": 71, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 39, "j": 39, "d": 12, "need": 18, "raw": 96, "reason": "budget", "mask": 1}
+{"i": 39, "j": 40, "d": 12, "need": 18, "raw": 39, "reason": "budget", "mask": 1}
+{"i": 39, "j": 41, "d": 12, "need": 18, "raw": 30, "reason": "budget", "mask": 1}
+{"i": 39, "j": 42, "d": 12, "need": 18, "raw": 42, "reason": "budget", "mask": 1}
+{"i": 39, "j": 43, "d": 12, "need": 18, "raw": 38, "reason": "budget", "mask": 1}
+{"i": 39, "j": 44, "d": 12, "need": 18, "raw": 22, "reason": "budget", "mask": 1}
+{"i": 39, "j": 45, "d": 12, "need": 18, "raw": 40, "reason": "budget", "mask": 1}
+{"i": 39, "j": 46, "d": 12, "need": 18, "raw": 22, "reason": "budget", "mask": 1}
+{"i": 39, "j": 47, "d": 12, "need": 18, "raw": 40, "reason": "budget", "mask": 1}
+{"i": 39, "j": 48, "d": 12, "need": 18, "raw": 43, "reason": "budget", "mask": 1}
+{"i": 39, "j": 49, "d": 12, "need": 18, "raw": 38, "reason": "budget", "mask": 1}
+{"i": 39, "j": 50, "d": 12, "need": 18, "raw": 40, "reason": "budget", "mask": 1}
+{"i": 39, "j": 51, "d": 12, "need": 18, "raw": 30, "reason": "budget", "mask": 1}
+{"i": 39, "j": 52, "d": 12, "need": 18, "raw": 38, "reason": "budget", "mask": 1}
+{"i": 39, "j": 53, "d": 12, "need": 18, "raw": 30, "reason": "budget", "mask": 1}
+{"i": 39, "j": 54, "d": 12, "need": 18, "raw": 38, "reason": "budget", "mask": 1}
+{"i": 39, "j": 55, "d": 12, "need": 18, "raw": 22, "reason": "budget", "mask": 1}
+{"i": 39, "j": 56, "d": 12, "need": 18, "raw": 39, "reason": "budget", "mask": 1}
+{"i": 39, "j": 57, "d": 12, "need": 18, "raw": 46, "reason": "budget", "mask": 1}
+{"i": 39, "j": 58, "d": 12, "need": 18, "raw": 14, "reason": "raw"}
+{"i": 39, "j": 59, "d": 13, "need": 17, "raw": 29, "reason": "budget", "mask": 1}
+{"i": 39, "j": 60, "d": 13, "need": 17, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 39, "j": 61, "d": 13, "need": 17, "raw": 13, "reason": "raw"}
+{"i": 39, "j": 62, "d": 13, "need": 17, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 39, "j": 63, "d": 13, "need": 17, "raw": 13, "reason": "raw"}
+{"i": 39, "j": 64, "d": 13, "need": 17, "raw": 21, "reason": "budget", "mask": 1}
+{"i": 39, "j": 65, "d": 13, "need": 17, "raw": 29, "reason": "budget", "mask": 1}
+{"i": 39, "j": 66, "d": 13, "need": 17, "raw": 13, "reason": "raw"}
+{"i": 39, "j": 67, "d": 14, "need": 16, "raw": 19, "reason": "budget", "mask": 1}
+{"i": 39, "j": 68, "d": 14, "need": 16, "raw": 12, "reason": "raw"}
+{"i": 39, "j": 69, "d": 14, "need": 16, "raw": 20, "reason": "budget", "mask": 1}
+{"i": 39, "j": 70, "d": 15, "need": 15, "raw": 11, "reason": "raw"}
+{"i": 39, "j": 71, "d": 16, "need": 14, "raw": 10, "reason": "raw"}
+{"i": 40, "j": 40, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 40, "j": 41, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 40, "j": 42, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 40, "j": 43, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 40, "j": 44, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 40, "j": 45, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 40, "j": 46, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 40, "j": 47, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 40, "j": 48, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 40, "j": 49, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 40, "j": 50, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 40, "j": 51, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 40, "j": 52, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 40, "j": 53, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 40, "j": 54, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 40, "j": 55, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 40, "j": 56, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 40, "j": 57, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 40, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 40, "j": 59, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 40, "j": 60, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 40, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 40, "j": 62, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 40, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 40, "j": 64, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 40, "j": 65, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 40, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 40, "j": 67, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 40, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 40, "j": 69, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 40, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 40, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 41, "j": 41, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 41, "j": 42, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 41, "j": 43, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 41, "j": 44, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 41, "j": 45, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 41, "j": 46, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 41, "j": 47, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 41, "j": 48, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 41, "j": 49, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 41, "j": 50, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 41, "j": 51, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 41, "j": 52, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 41, "j": 53, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 41, "j": 54, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 41, "j": 55, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 41, "j": 56, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 41, "j": 57, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 41, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 41, "j": 59, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 41, "j": 60, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 41, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 41, "j": 62, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 41, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 41, "j": 64, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 41, "j": 65, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 41, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 41, "j": 67, "d": 14, "need": 16, "raw": 2, "reason": "raw"}
+{"i": 41, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 41, "j": 69, "d": 14, "need": 16, "raw": 2, "reason": "raw"}
+{"i": 41, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 41, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 42, "j": 42, "d": 12, "need": 18, "raw": 16, "reason": "raw"}
+{"i": 42, "j": 43, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 42, "j": 44, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 42, "j": 45, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 42, "j": 46, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 42, "j": 47, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 42, "j": 48, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 42, "j": 49, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 42, "j": 50, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 42, "j": 51, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 42, "j": 52, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 42, "j": 53, "d": 12, "need": 18, "raw": 8, "reason": "raw"}
+{"i": 42, "j": 54, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 42, "j": 55, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 42, "j": 56, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 42, "j": 57, "d": 12, "need": 18, "raw": 12, "reason": "raw"}
+{"i": 42, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 42, "j": 59, "d": 13, "need": 17, "raw": 8, "reason": "raw"}
+{"i": 42, "j": 60, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 42, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 42, "j": 62, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 42, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 42, "j": 64, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 42, "j": 65, "d": 13, "need": 17, "raw": 8, "reason": "raw"}
+{"i": 42, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 42, "j": 67, "d": 14, "need": 16, "raw": 4, "reason": "raw"}
+{"i": 42, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 42, "j": 69, "d": 14, "need": 16, "raw": 4, "reason": "raw"}
+{"i": 42, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 42, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 43, "j": 43, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 43, "j": 44, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 43, "j": 45, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 43, "j": 46, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 43, "j": 47, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 43, "j": 48, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 43, "j": 49, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 43, "j": 50, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 43, "j": 51, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 43, "j": 52, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 43, "j": 53, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 43, "j": 54, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 43, "j": 55, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 43, "j": 56, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 43, "j": 57, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 43, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 43, "j": 59, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 43, "j": 60, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 43, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 43, "j": 62, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 43, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 43, "j": 64, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 43, "j": 65, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 43, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 43, "j": 67, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 43, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 43, "j": 69, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 43, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 43, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 44, "j": 44, "d": 12, "need": 18, "raw": 1, "reason": "raw"}
+{"i": 44, "j": 45, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 44, "j": 46, "d": 12, "need": 18, "raw": 1, "reason": "raw"}
+{"i": 44, "j": 47, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 44, "j": 48, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 44, "j": 49, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 44, "j": 50, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 44, "j": 51, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 44, "j": 52, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 44, "j": 53, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 44, "j": 54, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 44, "j": 55, "d": 12, "need": 18, "raw": 1, "reason": "raw"}
+{"i": 44, "j": 56, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 44, "j": 57, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 44, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 44, "j": 59, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 44, "j": 60, "d": 13, "need": 17, "raw": 1, "reason": "raw"}
+{"i": 44, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 44, "j": 62, "d": 13, "need": 17, "raw": 1, "reason": "raw"}
+{"i": 44, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 44, "j": 64, "d": 13, "need": 17, "raw": 1, "reason": "raw"}
+{"i": 44, "j": 65, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 44, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 44, "j": 67, "d": 14, "need": 16, "raw": 1, "reason": "raw"}
+{"i": 44, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 44, "j": 69, "d": 14, "need": 16, "raw": 1, "reason": "raw"}
+{"i": 44, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 44, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 45, "j": 45, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 45, "j": 46, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 45, "j": 47, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 45, "j": 48, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 45, "j": 49, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 45, "j": 50, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 45, "j": 51, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 45, "j": 52, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 45, "j": 53, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 45, "j": 54, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 45, "j": 55, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 45, "j": 56, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 45, "j": 57, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 45, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 45, "j": 59, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 45, "j": 60, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 45, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 45, "j": 62, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 45, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 45, "j": 64, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 45, "j": 65, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 45, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 45, "j": 67, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 45, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 45, "j": 69, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 45, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 45, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 46, "j": 46, "d": 12, "need": 18, "raw": 1, "reason": "raw"}
+{"i": 46, "j": 47, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 46, "j": 48, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 46, "j": 49, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 46, "j": 50, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 46, "j": 51, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 46, "j": 52, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 46, "j": 53, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 46, "j": 54, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 46, "j": 55, "d": 12, "need": 18, "raw": 1, "reason": "raw"}
+{"i": 46, "j": 56, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 46, "j": 57, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 46, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 46, "j": 59, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 46, "j": 60, "d": 13, "need": 17, "raw": 1, "reason": "raw"}
+{"i": 46, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 46, "j": 62, "d": 13, "need": 17, "raw": 1, "reason": "raw"}
+{"i": 46, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 46, "j": 64, "d": 13, "need": 17, "raw": 1, "reason": "raw"}
+{"i": 46, "j": 65, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 46, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 46, "j": 67, "d": 14, "need": 16, "raw": 1, "reason": "raw"}
+{"i": 46, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 46, "j": 69, "d": 14, "need": 16, "raw": 1, "reason": "raw"}
+{"i": 46, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 46, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 47, "j": 47, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 47, "j": 48, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 47, "j": 49, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 47, "j": 50, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 47, "j": 51, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 47, "j": 52, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 47, "j": 53, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 47, "j": 54, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 47, "j": 55, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 47, "j": 56, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 47, "j": 57, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 47, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 47, "j": 59, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 47, "j": 60, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 47, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 47, "j": 62, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 47, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 47, "j": 64, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 47, "j": 65, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 47, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 47, "j": 67, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 47, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 47, "j": 69, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 47, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 47, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 48, "j": 48, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 48, "j": 49, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 48, "j": 50, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 48, "j": 51, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 48, "j": 52, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 48, "j": 53, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 48, "j": 54, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 48, "j": 55, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 48, "j": 56, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 48, "j": 57, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 48, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 48, "j": 59, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 48, "j": 60, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 48, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 48, "j": 62, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 48, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 48, "j": 64, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 48, "j": 65, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 48, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 48, "j": 67, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 48, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 48, "j": 69, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 48, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 48, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 49, "j": 49, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 49, "j": 50, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 49, "j": 51, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 49, "j": 52, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 49, "j": 53, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 49, "j": 54, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 49, "j": 55, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 49, "j": 56, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 49, "j": 57, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 49, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 49, "j": 59, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 49, "j": 60, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 49, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 49, "j": 62, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 49, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 49, "j": 64, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 49, "j": 65, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 49, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 49, "j": 67, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 49, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 49, "j": 69, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 49, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 49, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 50, "j": 50, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 50, "j": 51, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 50, "j": 52, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 50, "j": 53, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 50, "j": 54, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 50, "j": 55, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 50, "j": 56, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 50, "j": 57, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 50, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 50, "j": 59, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 50, "j": 60, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 50, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 50, "j": 62, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 50, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 50, "j": 64, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 50, "j": 65, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 50, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 50, "j": 67, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 50, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 50, "j": 69, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 50, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 50, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 51, "j": 51, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 51, "j": 52, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 51, "j": 53, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 51, "j": 54, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 51, "j": 55, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 51, "j": 56, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 51, "j": 57, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 51, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 51, "j": 59, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 51, "j": 60, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 51, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 51, "j": 62, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 51, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 51, "j": 64, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 51, "j": 65, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 51, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 51, "j": 67, "d": 14, "need": 16, "raw": 2, "reason": "raw"}
+{"i": 51, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 51, "j": 69, "d": 14, "need": 16, "raw": 2, "reason": "raw"}
+{"i": 51, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 51, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 52, "j": 52, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 52, "j": 53, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 52, "j": 54, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 52, "j": 55, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 52, "j": 56, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 52, "j": 57, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 52, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 52, "j": 59, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 52, "j": 60, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 52, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 52, "j": 62, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 52, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 52, "j": 64, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 52, "j": 65, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 52, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 52, "j": 67, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 52, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 52, "j": 69, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 52, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 52, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 53, "j": 53, "d": 12, "need": 18, "raw": 4, "reason": "raw"}
+{"i": 53, "j": 54, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 53, "j": 55, "d": 12, "need": 18, "raw": 2, "reason": "raw"}
+{"i": 53, "j": 56, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 53, "j": 57, "d": 12, "need": 18, "raw": 6, "reason": "raw"}
+{"i": 53, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 53, "j": 59, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 53, "j": 60, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 53, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 53, "j": 62, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 53, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 53, "j": 64, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 53, "j": 65, "d": 13, "need": 17, "raw": 4, "reason": "raw"}
+{"i": 53, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 53, "j": 67, "d": 14, "need": 16, "raw": 2, "reason": "raw"}
+{"i": 53, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 53, "j": 69, "d": 14, "need": 16, "raw": 2, "reason": "raw"}
+{"i": 53, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 53, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 54, "j": 54, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 54, "j": 55, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 54, "j": 56, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 54, "j": 57, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 54, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 54, "j": 59, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 54, "j": 60, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 54, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 54, "j": 62, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 54, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 54, "j": 64, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 54, "j": 65, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 54, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 54, "j": 67, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 54, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 54, "j": 69, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 54, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 54, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 55, "j": 55, "d": 12, "need": 18, "raw": 1, "reason": "raw"}
+{"i": 55, "j": 56, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 55, "j": 57, "d": 12, "need": 18, "raw": 3, "reason": "raw"}
+{"i": 55, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 55, "j": 59, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 55, "j": 60, "d": 13, "need": 17, "raw": 1, "reason": "raw"}
+{"i": 55, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 55, "j": 62, "d": 13, "need": 17, "raw": 1, "reason": "raw"}
+{"i": 55, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 55, "j": 64, "d": 13, "need": 17, "raw": 1, "reason": "raw"}
+{"i": 55, "j": 65, "d": 13, "need": 17, "raw": 2, "reason": "raw"}
+{"i": 55, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 55, "j": 67, "d": 14, "need": 16, "raw": 1, "reason": "raw"}
+{"i": 55, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 55, "j": 69, "d": 14, "need": 16, "raw": 1, "reason": "raw"}
+{"i": 55, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 55, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 56, "j": 56, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 56, "j": 57, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 56, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 56, "j": 59, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 56, "j": 60, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 56, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 56, "j": 62, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 56, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 56, "j": 64, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 56, "j": 65, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 56, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 56, "j": 67, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 56, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 56, "j": 69, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 56, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 56, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 57, "j": 57, "d": 12, "need": 18, "raw": 9, "reason": "raw"}
+{"i": 57, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 57, "j": 59, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 57, "j": 60, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 57, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 57, "j": 62, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 57, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 57, "j": 64, "d": 13, "need": 17, "raw": 3, "reason": "raw"}
+{"i": 57, "j": 65, "d": 13, "need": 17, "raw": 6, "reason": "raw"}
+{"i": 57, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 57, "j": 67, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 57, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 57, "j": 69, "d": 14, "need": 16, "raw": 3, "reason": "raw"}
+{"i": 57, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 57, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 58, "j": 58, "d": 12, "need": 18, "raw": 0, "reason": "raw"}
+{"i": 58, "j": 59, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 58, "j": 60, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 58, "j": 61, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 58, "j": 62, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 58, "j": 63, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 58, "j": 64, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 58, "j": 65, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 58, "j": 66, "d": 13, "need": 17, "raw": 0, "reason": "raw"}
+{"i": 58, "j": 67, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 58, "j": 68, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 58, "j": 69, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 58, "j": 70, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 58, "j": 71, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 59, "j": 59, "d": 14, "need": 16, "raw": 4, "reason": "raw"}
+{"i": 59, "j": 60, "d": 14, "need": 16, "raw": 2, "reason": "raw"}
+{"i": 59, "j": 61, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 59, "j": 62, "d": 14, "need": 16, "raw": 2, "reason": "raw"}
+{"i": 59, "j": 63, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 59, "j": 64, "d": 14, "need": 16, "raw": 2, "reason": "raw"}
+{"i": 59, "j": 65, "d": 14, "need": 16, "raw": 4, "reason": "raw"}
+{"i": 59, "j": 66, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 59, "j": 67, "d": 15, "need": 15, "raw": 2, "reason": "raw"}
+{"i": 59, "j": 68, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 59, "j": 69, "d": 15, "need": 15, "raw": 2, "reason": "raw"}
+{"i": 59, "j": 70, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 60, "j": 60, "d": 14, "need": 16, "raw": 1, "reason": "raw"}
+{"i": 60, "j": 61, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 60, "j": 62, "d": 14, "need": 16, "raw": 1, "reason": "raw"}
+{"i": 60, "j": 63, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 60, "j": 64, "d": 14, "need": 16, "raw": 1, "reason": "raw"}
+{"i": 60, "j": 65, "d": 14, "need": 16, "raw": 2, "reason": "raw"}
+{"i": 60, "j": 66, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 60, "j": 67, "d": 15, "need": 15, "raw": 1, "reason": "raw"}
+{"i": 60, "j": 68, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 60, "j": 69, "d": 15, "need": 15, "raw": 1, "reason": "raw"}
+{"i": 60, "j": 70, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 61, "j": 61, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 61, "j": 62, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 61, "j": 63, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 61, "j": 64, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 61, "j": 65, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 61, "j": 66, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 61, "j": 67, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 61, "j": 68, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 61, "j": 69, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 61, "j": 70, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 62, "j": 62, "d": 14, "need": 16, "raw": 1, "reason": "raw"}
+{"i": 62, "j": 63, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 62, "j": 64, "d": 14, "need": 16, "raw": 1, "reason": "raw"}
+{"i": 62, "j": 65, "d": 14, "need": 16, "raw": 2, "reason": "raw"}
+{"i": 62, "j": 66, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 62, "j": 67, "d": 15, "need": 15, "raw": 1, "reason": "raw"}
+{"i": 62, "j": 68, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 62, "j": 69, "d": 15, "need": 15, "raw": 1, "reason": "raw"}
+{"i": 62, "j": 70, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 63, "j": 63, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 63, "j": 64, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 63, "j": 65, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 63, "j": 66, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 63, "j": 67, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 63, "j": 68, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 63, "j": 69, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 63, "j": 70, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 64, "j": 64, "d": 14, "need": 16, "raw": 1, "reason": "raw"}
+{"i": 64, "j": 65, "d": 14, "need": 16, "raw": 2, "reason": "raw"}
+{"i": 64, "j": 66, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 64, "j": 67, "d": 15, "need": 15, "raw": 1, "reason": "raw"}
+{"i": 64, "j": 68, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 64, "j": 69, "d": 15, "need": 15, "raw": 1, "reason": "raw"}
+{"i": 64, "j": 70, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 65, "j": 65, "d": 14, "need": 16, "raw": 4, "reason": "raw"}
+{"i": 65, "j": 66, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 65, "j": 67, "d": 15, "need": 15, "raw": 2, "reason": "raw"}
+{"i": 65, "j": 68, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 65, "j": 69, "d": 15, "need": 15, "raw": 2, "reason": "raw"}
+{"i": 65, "j": 70, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 66, "j": 66, "d": 14, "need": 16, "raw": 0, "reason": "raw"}
+{"i": 66, "j": 67, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 66, "j": 68, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 66, "j": 69, "d": 15, "need": 15, "raw": 0, "reason": "raw"}
+{"i": 66, "j": 70, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 67, "j": 67, "d": 16, "need": 14, "raw": 1, "reason": "raw"}
+{"i": 67, "j": 68, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 67, "j": 69, "d": 16, "need": 14, "raw": 1, "reason": "raw"}
+{"i": 68, "j": 68, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 68, "j": 69, "d": 16, "need": 14, "raw": 0, "reason": "raw"}
+{"i": 69, "j": 69, "d": 16, "need": 14, "raw": 1, "reason": "raw"}

@@ -1,0 +1,4 @@
+Orders 2609 by degree [(11, 924), (12, 764), (13, 458), (14, 244), (15, 122), (16, 65), (17, 22), (18, 7), (19, 2), (20, 1)]
+Worst certified ceiling available [(11, 29), (12, 29), (13, 23), (14, 24), (15, 25), (16, 26), (17, 17), (18, 18), (19, 19), (20, 20)]
+Initial tests Counter({'raw': 1172, 'budget': 131, 'INFEASIBLE': 1})
+PASS ordinary sets, including rejection of the missing two-point price

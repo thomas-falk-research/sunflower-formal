@@ -1,6 +1,6 @@
 # Disjointness graph at 69 rows
 
-Run `bash search/disjoint/check.sh` from research/mean42 after compiling the main proof dependencies through Energy. The top-level check also calls this test. Coq 8.18.0 is the reference toolchain.
+Run `bash search/disjoint/check.sh` from research/mean42 after compiling the main proof dependencies through SplitLinks and Dense. The top-level check also calls this test. Coq 8.18.0 is the reference toolchain.
 
 For any family F of 69 distinct four-sets with no three-petal sunflower, `edges69` proves at least 1450 ordered disjoint pairs. `graph69` proves an intersecting subfamily of size 30 or a closed disjoint walk of length five. No restriction on point degrees, support or intersection number is assumed. In a loopless triangle-free graph this walk is necessarily an induced cycle. The formal classification of that cycle is a separate step.
 
@@ -37,3 +37,22 @@ For a point x an outside row exists by the general degree cap 20. It hits every 
 In an intersecting 30 all 900 ordered meetings occur. The existing total_value lower bound gives at least 16260. At maximum degree b the sum of local values is at most 13b times the 120 incidences, forcing b ≥ 11. This argument uses the family itself, without requiring it to be a particular neighbourhood in a larger family.
 
 The disjointness replay requires the main dependencies through Dense, including Tests, Matching, Gluing and Band. The recursive audit including Transversals checks 303 libraries.
+
+### No split maximum in the intersecting case
+
+`SplitThirty.focus30` proves that any regular intersecting family of at least 30 four-sets has a maximum point x of degree 11 through 18, with an exceptional triple link. **Every** maximum point is exceptional by `maximum_exception` and the lower bound. Its peak is at most eight, or at most six at degrees 17 and 18. At family size at least 35 the lower endpoint increases to 13. Thus this also constrains the larger part of the bipartite branch when degrees are measured **in that part**. No inference about exception status in a larger ambient family follows.
+
+Suppose the link at a maximum point of degree d splits into two intersecting blocks A and B with disjoint supports. A row avoiding x must hit every triple in each block. Each block is represented independently by the existing 72-entry catalogue. For one side choose a short list P of priced points. At most
+
+    Σ over y in P of (d − number of triples on that side containing y)
+
+outside rows can use those points. Maximality gives the first term, and the corresponding original rows containing x have already used the second. The proof transports these counts and traces across the two independent point bijections. Use price lists chosen among the empty list, the first or second point, or both, in the catalogue numbering starting at zero.
+
+For a block of size 1–2, 3–8 or 9–10, respectively, the table asks that all transversals avoiding the chosen points have size at least 1, 2 or 3. It computes the number achieving that lower bound. When the two lower bounds add to more than four no rows remain. At equality the product of the two counts bounds the remainder, since the two traces then exhaust the four-set. This last step uses distinctness as sets. All prices are witnesses to upper bounds. Optimality is unnecessary.
+
+* `Offers.checked` verifies sufficient prices for every ordered pair with sum at least 11. The Coq computation checks 2,609 ordered pairs at sums 11–20. It also checks distinctness of the catalogue representatives.
+* `tickets.py` independently verifies this calculation by ordinary sets. Removing the two-point option fails on the singleton block paired with entry 71. The worst upper bound supplied by the best available prices is 29.
+* `split30.py` records the initial search using unordered pairs at 11–16. Of 1,304 pairs, raw capacities handled 1,172 and one point handled 131. The final pair initially needed an integer solve. The formal two-point argument supersedes that solve.
+* `short_link` and `short_support` show that at peak at most six each neighbour has link degree between d − 13 and six. With n points in that link, n(d − 13) ≤ 3d ≤ 6n. Thus d = 17 leaves n = 9–12, and d = 18 leaves n = 9–10.
+
+Run `python3 split30.py > /tmp/split.jsonl` to rediscover the initial projection results. The replay check needs only Python's standard library and Coq after the main dependencies including Rates, Ledger and SplitLinks have compiled. See the 309-library audit in results/disjoint-split.log.gz and the exact statements and assumptions in results/disjoint-assumptions.txt.
