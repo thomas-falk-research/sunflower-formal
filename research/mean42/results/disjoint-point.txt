@@ -1,0 +1,6 @@
+Tag 59 projection loss 1 cover counts 2 3 tests 80 worst by degree {13: 30, 14: 28, 15: 25, 16: 21}
+Without marked point 1 failures, first [(13, 32, 38)]
+Tag 60 projection loss 3 cover counts 1 3 tests 193 worst by degree {13: 32, 14: 29, 15: 29, 16: 27}
+Without marked point 13 failures, first [(13, 4, 35)]
+Tag 65 projection loss 1 cover counts 2 3 tests 80 worst by degree {13: 30, 14: 28, 15: 25, 16: 21}
+Without marked point 1 failures, first [(13, 32, 38)]
