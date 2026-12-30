@@ -122,3 +122,5 @@ The formal path via eleven types requires excluding a regular intersecting 30 an
 ## Unrestricted dichotomy
 
 The [overlap proof](Overlap.md) now supersedes the earlier 54 cutoff. Graph51.meeting51 proves MeetingBound 4 51, including the root. Graph51.unrestricted69 proves the bipartite or eleven-type alternative without any point cap. The previous hand notes and conditional tests are retained for reproducibility.
+
+Graph50.meeting50 strengthens the meeting bound to 50. Graph50.floor19 therefore gives minimum disjoint degree 19 at order 69. See [the proof and audit](Overlap.md) and [the independent score counts](../../results/disjoint-ranking.txt).

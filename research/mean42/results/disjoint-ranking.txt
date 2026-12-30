@@ -1,0 +1,10 @@
+54 wedge 10
+53 wedge 117
+52 wedge 756
+51 wedge 3326
+51 square 12
+51 fan 40
+50 wedge 11020
+50 square 48
+50 open 219
+50 fan 370
