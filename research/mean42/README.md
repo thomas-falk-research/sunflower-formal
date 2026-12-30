@@ -8,7 +8,7 @@
 
 Let F consist of 69 distinct four-element sets, with no three distinct members having equal pairwise intersections. The empty common intersection is allowed in the definition of a sunflower. The support consists only of points appearing in some member. Write d(x) for the number of members containing x, Δ for the maximum degree, and M for the number of **ordered** meeting pairs including the diagonal. There are 276 point incidences. M is odd because the 69 diagonal entries contribute 69 and the rest occur in symmetric pairs. The first violation of the mean bound would be M = 2,899.
 
-**Unrestricted graph route.** [MeetingBound 4 50](search/disjoint/Overlap.md) implies at least 19 disjoint neighbours for each row in a hypothetical family of 69. The [two branches](search/disjoint/Reduction.md) now lead to the [13-triple coverage problem and eight cycle choices](search/disjoint/Thirteen.md). This route to 68 does not require the mean hypothesis or IotaAtMost 4 27. Neither of those earlier targets nor unconditional 68 is proved here.
+**Unrestricted graph route.** [MeetingBound 4 50](search/disjoint/Overlap.md) implies at least 19 disjoint neighbours for each row in a hypothetical family of 69. [IotaAtMost 4 34 and the eight-cycle reduction](search/disjoint/Coverage.md) close the intersecting branch. This route to 68 does not require the mean hypothesis or IotaAtMost 4 27. Both of those earlier targets and unconditional 68 remain open.
 
 ## What a violation would require
 

@@ -1,0 +1,108 @@
+short_node
+     : forall D : Family,
+       short6 D ->
+       exists K : list N,
+         eligible13 K /\ length K = length D /\ Covered D (fam K)
+Closed under the global context
+covered_short
+     : forall L G : Family,
+       Regular 3 G -> short6 L -> Covered L G -> short6 G
+Closed under the global context
+past
+     : forall (K : list N) (y : N), eligible13 (K ++ [y]) -> eligible13 K
+Closed under the global context
+no_core
+     : forall (K' : list N) (y z w : N),
+       Regular 3 (fam (K' ++ [y])) ->
+       In z K' ->
+       In w K' ->
+       z <> w -> N.land z w = N.land z y -> N.land z y = N.land w y -> False
+Closed under the global context
+avoids_ok
+     : forall (K : list N) (y : N),
+       Regular 3 (fam (K ++ [y])) -> avoids K y = true
+Closed under the global context
+cap_degree
+     : forall (K : list N) (x : N), degree K x = num (bits x) (fam K)
+Closed under the global context
+fresh_choice
+     : forall (K : list N) (y : N),
+       eligible13 (K ++ [y]) -> In y (CensusStep.choices (nl (fam K)))
+Closed under the global context
+next_complete
+     : forall (K : list N) (y : N),
+       eligible13 (K ++ [y]) -> In (K ++ [y]) (next_rows K)
+Closed under the global context
+protected
+     : forall (K : list N) (u : N), eligible13 K -> retain K u = true
+Closed under the global context
+screen_keeps
+     : forall (K : list N) (L : list (list N)) (c : list N),
+       eligible13 K -> In K L -> In K (screen L c)
+Closed under the global context
+walk_covers
+     : forall codes A B : list (list N),
+       walk13 codes A = B -> passes13 (length codes) A B
+Closed under the global context
+passes_merge
+     : forall (n : nat) (A B C D : list (list N)),
+       passes13 n A B -> passes13 n C D -> passes13 n (A ++ C) (B ++ D)
+Closed under the global context
+passes_comp
+     : forall (n m : nat) (A B C : list (list N)),
+       passes13 n A B -> passes13 m B C -> passes13 (n + m) A C
+Closed under the global context
+finish13
+     : forall L : list (list N),
+       passes13 13 [[]] L ->
+       forall G : Family,
+       short6 G ->
+       length G = 13%nat -> exists K : list N, In K L /\ Covered G (fam K)
+Closed under the global context
+complete_paths
+     : passes13 13 [[]] leaves13
+Closed under the global context
+reach46
+     : forall G : Family,
+       short6 G ->
+       length G = 13%nat ->
+       exists K : list N, In K leaves13 /\ Covered G (fam K)
+Closed under the global context
+all_ids
+     : ids_ok leaves13 matches13 = true
+Closed under the global context
+covered_key
+     : forall (L : list N) (p : list nat),
+       is_permb p = true -> Covered (fam (rkey (fam L) p)) (fam L)
+Closed under the global context
+ids_sound
+     : forall (T : list (list N)) (W : list (nat * list nat)),
+       ids_ok T W = true -> forall K : list N, In K T -> listed13 (fam K)
+Closed under the global context
+coverage13
+     : forall G : Family,
+       Regular 3 G ->
+       length G = 13%nat ->
+       (forall A : list nat, In A G -> (num A G <= 6)%nat) -> listed13 G
+Closed under the global context
+no_intersecting35
+     : forall F : Family,
+       Regular 4 F -> Intersecting F -> length F = 35%nat -> False
+Closed under the global context
+iota34
+     : IotaRate.IotaAtMost 4 34
+Closed under the global context
+eight69
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       eight_types F /\ (forall R : list nat, In R F -> (19 <= num R F)%nat)
+Closed under the global context
+via_eight
+     : (forall F : Family,
+        Regular 4 F ->
+        length F = 69%nat ->
+        eight_types F ->
+        (forall R : list nat, In R F -> (19 <= num R F)%nat) -> False) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context

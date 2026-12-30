@@ -1,0 +1,40 @@
+Depth, children passing local tests, retained
+1 1 1
+2 7 3
+3 50 9
+4 175 43
+5 842 181
+6 2930 858
+7 9658 3157
+8 21394 8478
+9 30800 12969
+10 25012 11415
+11 12440 5393
+12 3789 1956
+13 83 46
+Total 107181 retained 44509
+Permutation batches 19
+Matched every one of 46 leaves to the table and all 217 records to unique leaves
+Literal controls positive 13 negative 2
+rooted13 size 13 jobs 58 nodes 317746 outputs 411 normalized 217
+order13 size 13 jobs 58 nodes 3403612 outputs 6793 normalized 217
+Normalized counts by peak [(5, 37), (6, 180)]
+Peak and avoiding-cover counts [((5, 1), 8), ((5, 2), 4), ((5, 3), 8), ((5, 4), 9), ((5, 5), 8), ((6, 0), 17), ((6, 2), 14), ((6, 3), 110), ((6, 4), 24), ((6, 5), 11), ((6, 6), 4)]
+Absent-label mutation fails for 217 records
+rooted13 size 14 jobs 58 nodes 238771 outputs 30 normalized 21
+order13 size 14 jobs 58 nodes 3404554 outputs 942 normalized 21
+Normalized counts by peak [(5, 3), (6, 18)]
+rooted13 size 15 jobs 58 nodes 156414 outputs 0 normalized 0
+order13 size 15 jobs 58 nodes 3404554 outputs 0 normalized 0
+Normalized counts by peak []
+rooted13 size 16 jobs 58 nodes 93412 outputs 0 normalized 0
+order13 size 16 jobs 58 nodes 3404554 outputs 0 normalized 0
+Normalized counts by peak []
+rooted13 size 17 jobs 58 nodes 50151 outputs 0 normalized 0
+order13 size 17 jobs 58 nodes 3404554 outputs 0 normalized 0
+Normalized counts by peak []
+PASS both searches and exact Coq table comparison
+PASS original and REJECT mutation frontier
+PASS original and REJECT mutation permutation
+PASS original and REJECT mutation missing leaf
+PASS original and REJECT mutation invalid prune

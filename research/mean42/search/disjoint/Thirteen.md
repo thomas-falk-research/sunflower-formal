@@ -2,7 +2,7 @@
 
 [Residual13.remaining69](Residual13.v) gives two alternatives for a regular family of 69 four-sets. One is a regular family of 13 triples, each missing at most six others, escaping the list in [Guards13.v](Guards13.v) even after relabelling. The other is the [eight-cycle alternative](Reduction.md#reducing-the-choice-to-eight-cycles) with minimum disjoint degree 19. A regular family here consists of distinct sets of the given size with no sunflower of three distinct members.
 
-**Status.** Coq proves the reduction and excludes all 217 listed records in the intersecting branch. Two executable searches agree on the list. Neither search has a Coq proof of coverage. The exact outstanding statement is the first premise of Residual13.via_coverage_and_eight. The second premise excludes the eight kinds of cycle at order 69. The independent [calculation at 11213](Slack.md) narrows the computational extremal choices to seven.
+**Status.** The [subsequent Coq coverage proof](Coverage.md) supplies the first premise of via_coverage_and_eight and closes the intersecting branch. The two earlier executable searches below remain independent cross-checks.
 
 ## Why one label suffices
 
