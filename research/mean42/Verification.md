@@ -14,7 +14,37 @@ candidate replays require only the Python standard library. Numerical
 rediscovery is optional. See the [root search](search/nine/README.md) and
 [profile refinement](search/range/README.md) for the separate commands.
 
-## Final proof and profile replay
+## Marked completion graphs and the twelve-exception bound
+
+The [proof tree](https://github.com/thomas-falk-research/sunflower-formal/commit/b82c83313890bac5f97e1e428e4305cf4c8b46d2)
+adds 28 modules. The [independent recursive check](results/graph-independent.log.gz)
+of `MoreMarks` and `StampTests` with `coqchk -bytecode-compiler yes`
+passed all 28 and their dependencies, 581 libraries in total. The log
+uses placeholders for checkout, build and OCaml paths. The
+[47 assumption audits](results/graph-assumptions.txt) all closed under
+the global context. The driver compared the ten CSV slices to evaluated
+Coq lists and rejected a deletion from each slice.
+
+The [mathematical argument](search/graph/Proof.md) gives both schedules
+and the exact open problem. The [run ledger](results/graph-runs.txt)
+compares all 121 labelled runs with and without the new histogram bound.
+The [independent degree checks](results/graph-spectra.txt) distinguish
+a path from a cycle at equal codegree. The [Coq controls](search/graph/StampTests.v)
+include wrong caps at both high degrees, a decreased split payment and
+a change in the mark of one shared replacement. All computations use
+the same functions as the positive tests.
+
+Additional checks from `research/mean42` use Python's standard library.
+The object comparison requires the recorded toolchain and a completed
+`bash check.sh` run.
+
+```sh
+python3 search/graph/audit_runs.py
+python3 search/graph/spectra.py
+python3 search/graph/objects.py
+```
+
+## Earlier proof and profile replay through the small components
 
 The [end-to-end build](results/eleven-build.txt.gz) completed in 270m 52s
 and ended with `PASS clean end-to-end`. Its clean checkout began at
