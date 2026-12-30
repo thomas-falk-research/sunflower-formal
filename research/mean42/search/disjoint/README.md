@@ -1,6 +1,6 @@
 # Disjointness graph at 69 rows
 
-**Current status.** [MeetingBound 4 50](Overlap.md) implies minimum disjoint degree 19 at order 69. The [coverage proof](Coverage.md) gives IotaAtMost 4 34 and leaves eight cycle choices in Coq. The [independent extremal search](Slack.md) leaves seven. The unrestricted bound of 68 remains open. The sections below record the arguments in the order developed.
+**Current status.** [MeetingBound 4 50](Overlap.md) and [IotaAtMost 4 34](Coverage.md) imply that all disjoint degrees at order 69 are between 19 and 34. The [11213 argument](Seven.md) leaves seven possible cycle choices in Coq. The unrestricted bound of 68 remains open. The sections below record the arguments in the order developed.
 
 For a clean build with Python 3 and g++ run `bash search/disjoint/fresh.sh` from research/mean42. Run `bash search/disjoint/check.sh` from research/mean42 after compiling the main proof dependencies through SplitLinks and Dense. The top-level check also calls this test. Coq 8.18.0 is the reference toolchain.
 

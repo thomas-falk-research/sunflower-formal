@@ -1,6 +1,6 @@
 # Charging the excess of the 11213 cycle
 
-This is an exact finite calculation and a hand argument. The unrestricted Coq reduction still has eight choices. The improvement here applies to the extremal choice of cycle in [the earlier experiment](Experiments.md#extremal-cycle-selection-and-sixth-row-tests). It does not prohibit a second cycle of this type. No solver status is used.
+**Historical calculation.** The subsequent [Coq proof](Seven.md) removes the need to select an extremal cycle. The original calculation here uses the ordering in [the earlier experiment](Experiments.md#extremal-cycle-selection-and-sixth-row-tests). Both arguments allow a second cycle of this type.
 
 Choose a cycle of minimum sum of intersection widths, breaking ties by the **largest** canonical string. Canonicalization takes the smallest rotation or reflection. The [previous prices](../../results/disjoint-hand50.jsonl) together with the now proved MeetingBound 4 50 leave eight extremal choices, as checked by mincheck.py. Suppose 11213 is the chosen string. Write its five rows in intersection order using the following labels.
 
@@ -40,4 +40,4 @@ Consequently the total price minus W is at most 3·50 + 47 + 4·2 = 205. It equa
 
     11111   11112   11113   11122   11212   11222   12122
 
-For a formal proof one still needs to connect the extremal selection, the trace test, partial injections and adjusted score calculation to actual families in Coq. The only unconditional cycle reduction claimed here as Coq-verified is the eight-type one.
+The seven-choice reduction is now certified by [Seven69.v](Seven69.v) using a separate proof.
