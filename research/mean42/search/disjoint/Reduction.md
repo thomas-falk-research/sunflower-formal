@@ -26,3 +26,24 @@ At peak seven keep the whole disjoint part. Discard meeting triples touching its
 Use intersection order a,b,c,d,e around the pentagon. Nonconsecutive rows are disjoint. If c and d share three points, at most ten of the at least 19 rows missing d can meet c. Such rows meet c only in its one private point. Among those missing both, a triple trace on b has to be the three points outside c and is unique if present. The same holds for e outside d. Slide.seven_free therefore gives at least seven choices R missing c and d with both new widths below three. Replacing a by R preserves the circuit. This gives a seed different from 11313 and 22222, including when the original triple edge is in a different position. The statement concerns the availability of an alternative seed.
 
 The disjoint-branches audit includes 126 matching project objects, 64 closed assumption reports and the recursive check of the proof through Branches.via_ten_and_35. Both premises of that implication are open.
+
+## Reducing the choice to eight cycles
+
+The stronger argument at a triple side uses the same seven or more replacement rows. Write x for the point of b in c and y for the point of e in d. Let H consist of c and the rows missing d. Write K for the singleton triples at x relative to c in H, formed by deleting x. It contains B = b ∖ {x}. Let G denote the free replacements of a above. The count gives |K| + |G| ≥ 17.
+
+Suppose that every free replacement has both new widths two. It uses two points of B and two points of E = e ∖ {y}. It meets every member of K, since otherwise it and the restored singleton row and d would be a disjoint triangle. Group G by its three possible pairs Q in E. Each column has at most three members by the exact pair-cell bound at e. One must have three.
+
+* For a full column, no member of K contains Q. Such a member must hit B, so restoring x gives an additional row meeting e in exactly Q.
+* Each member A of K with at most one point of B must meet Q. Otherwise the three rows of the full column must all contain the same point of B as well as Q, exceeding the triple codegree bound of two.
+* If |K| ≥ 9, every pair of its support occurs in K by Labels.all_pairs. Thus at most one point of Q belongs to this support. Witness.outside_witness supplies an A as above avoiding that point, a contradiction.
+* Otherwise |G| ≤ 9 forces |K| = 8 and all columns full. Take the same witness with no forbidden point. It meets all three pairs of E, so it contains one, also impossible.
+
+Hence some replacement has a side of width one and both new widths below three. NineSeeds.lower_three proves directly that any circuit with a triple side permits one of the last eight types of Pentagon.shapes.
+
+For the remaining case 12222, suppose no such choice is possible. For each R missing c and d, the circuit R,b,c,d,e can only have shape 12222 or 22222. Either both widths Rb and bc equal two or both widths de and eR equal two. Thus R belongs to at least one of the exact pair cells on b ∖ c and e ∖ d when the corresponding side has width two. Each such cell costs at most three. Over five rotations each width-two side is used twice, giving an upper bound of 24. On the other hand each row misses at most two of the five cycle rows, and a missed pair must be consecutive in intersection order. Consequently the sum of common disjoint neighbours over those pairs is at least 5·19 − 69 = 26 by EightSeeds.load26. At degree 18 the corresponding lower bound would be only 21.
+
+EightSeeds.unrestricted_branches suffices with the following choices, up to rotation and reversal.
+
+    11111   11112   11113   11122   11212   11213   11222   12122
+
+All rows still use at least two points of the chosen cycle support. This is an existence theorem for the choice of seed. It allows additional circuits of the other four shapes in the same hypothetical family. The [independent check](grid_check.py) directly counts possible pairs for each column in 980 cases, tests the width and adjacency masks and rejects two false strengthenings. See [the counts](../../results/disjoint-grid.txt), [90 statements](../../results/disjoint-eight-review.txt) and [recursive check](../../results/disjoint-eight-kernel.log.gz) covering 348 libraries with 133 matching project objects.

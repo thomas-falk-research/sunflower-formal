@@ -1,0 +1,8 @@
+Tag 67 size 8 tests 280 grid upper 6 disjoint degree upper 16
+Tag 68 size 8 tests 160 grid upper 5 disjoint degree upper 15
+Tag 69 size 8 tests 160 grid upper 6 disjoint degree upper 16
+Tag 70 size 9 tests 180 grid upper 4 disjoint degree upper 15
+Tag 71 size 10 tests 200 grid upper 3 disjoint degree upper 15
+Failed stronger one-label test [67, 69]
+Feasible 57 orbits 12 sufficient choices 11111 11112 11113 11122 11212 11213 11222 12122
+Masks 11 failures without wraparound 1 load floor at degree 18 and 19 21 26 against 24

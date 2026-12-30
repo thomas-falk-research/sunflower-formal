@@ -125,4 +125,4 @@ The [overlap proof](Overlap.md) now supersedes the earlier 54 cutoff. Graph51.me
 
 Graph50.meeting50 strengthens the meeting bound to 50. Graph50.floor19 therefore gives minimum disjoint degree 19 at order 69. See [the proof and audit](Overlap.md) and [the independent score counts](../../results/disjoint-ranking.txt).
 
-[The two branches](Reduction.md) now reduce to a restricted intersecting family of 35 rows or a pentagon chosen from ten types. The earlier 30-row target remains of independent interest.
+[The two branches](Reduction.md) now reduce to a restricted intersecting family of 35 rows or a pentagon chosen from eight types. The earlier 30-row target remains of independent interest.
