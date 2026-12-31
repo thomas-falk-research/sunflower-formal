@@ -1,0 +1,126 @@
+move_denied
+     : forall (avoid L T : list (list nat)) (p : list nat),
+       moves L T p = true -> denied avoid T -> denied avoid L
+Closed under the global context
+lookup_denied
+     : forall (avoid : list (list nat)) (db : list (list (list nat)))
+         (L : list (list nat)) (p : row) (i : N),
+       denials avoid db -> lookup_move db L p i = true -> denied avoid L
+Closed under the global context
+traces_in
+     : forall (c : QuadBase.chart) (F : list (list nat))
+         (g : nat -> nat) (W : list nat) (L : list (list nat))
+         (r : list nat),
+       ready c ->
+       length F = 69%nat ->
+       numbered_for (excluded c) F g W (planted c ++ L) ->
+       In r F -> In (pull g r (seq 0 (prefix c))) (QuadBase.traces c)
+Closed under the global context
+widen_in
+     : forall (c : QuadBase.chart) (F : list (list nat))
+         (g : nat -> nat) (L : list (list nat)) (r : list nat)
+         (m : nat),
+       ready c ->
+       length F = 69%nat ->
+       numbered_for (excluded c) F g (seq 0 (prefix c + m)) (planted c ++ L) ->
+       In r F ->
+       In (pull g r (seq 0 (prefix c + m)))
+         (widen (prefix c) m (QuadBase.traces c))
+Closed under the global context
+bills_upper
+     : forall (avoid : list (list nat)) (F : Family)
+         (g : nat -> nat) (W : list nat) (L : list (list nat))
+         (fees : list weighted),
+       numbered_for avoid F g W L ->
+       forallb (qvalid W L) fees = true ->
+       tally (fun r : list nat => bills fees (pull g r W)) F <= ceiling4 fees
+Closed under the global context
+surplus_lower
+     : forall (avoid : list (list nat)) (F : Family)
+         (g : nat -> nat) (W : list nat) (L : list (list nat))
+         (bonus : list rebate),
+       numbered_for avoid F g W L ->
+       forallb (qplanted L) bonus = true ->
+       tally snd bonus <=
+       tally (fun r : list nat => surplus bonus (pull g r W)) F
+Closed under the global context
+compiled_spec
+     : forall (avoid L : Family) (b : bid) (q : list nat),
+       compiled_pass avoid L b q = qpass avoid L b q
+Closed under the global context
+verify_use_sound
+     : forall (avoid : list (list nat)) (db : list (list (list nat)))
+         (n : nat) (L F : list (list nat)) (g : nat -> nat)
+         (r : list nat) (z : row * row * N),
+       length F = 69%nat ->
+       denials avoid db ->
+       numbered_for avoid F g (seq 0 n) L ->
+       In r F ->
+       verify_use db n L z = true ->
+       seteqf (pull g r (seq 0 n)) (fst (fst z)) = true -> False
+Closed under the global context
+bid_sound
+     : forall (c : QuadBase.chart) (db : list (list (list nat))) (b : bid),
+       ready c ->
+       denials (excluded c) db ->
+       check_bid c (QuadBase.traces c) db b = true ->
+       denied (excluded c) (planted c ++ extras b)
+Closed under the global context
+batch4_sound
+     : forall (c : QuadBase.chart) (db : list (list (list nat)))
+         (jobs : list bid),
+       ready c ->
+       denials (excluded c) db ->
+       batch4 c db jobs = true -> denials (excluded c) (result4 c jobs)
+Closed under the global context
+ready11122
+     : ready base11122
+Closed under the global context
+ready12122
+     : ready base12122
+Closed under the global context
+pick_rows
+     : forall (c : QuadBase.chart) (F : list (list nat)) (g : nat -> nat),
+       ready c ->
+       length F = 69%nat ->
+       numbered_for (excluded c) F g (seq 0 (prefix c)) (planted c) ->
+       square4 (planted c) = true ->
+       exists R : list (list nat),
+         NoDup R /\
+         length R = 4%nat /\
+         incl R F /\
+         (forall r : list nat,
+          In r R -> In (pull g r (seq 0 (prefix c))) (narrow c))
+Closed under the global context
+four_labels
+     : forall (c : QuadBase.chart) (F : Family) (g : nat -> nat)
+         (R : list (list nat)),
+       ready c ->
+       numbered_for (excluded c) F g (seq 0 (prefix c)) (planted c) ->
+       incl R F ->
+       length R = 4%nat ->
+       (forall r : list nat,
+        In r R -> In (pull g r (seq 0 (prefix c))) (narrow c)) ->
+       forallb (fun q : list nat => (3 <=? length q)%nat) (narrow c) = true ->
+       exists f : nat -> nat,
+         numbered_for (excluded c) F f (seq 0 (prefix c + 4)) (planted c) /\
+         (forall r : list nat,
+          In r R ->
+          let q := pull f r (seq 0 (prefix c + 4)) in
+          In q (full4 c) /\ SetEq (rmap f q) r)
+Closed under the global context
+select_four
+     : forall P A : Family,
+       NoDup P ->
+       length P = 4%nat ->
+       incl P A -> exists T : Family, In T (choose_rows 4 A) /\ incl T P
+Closed under the global context
+four_coverage
+     : forall c : QuadBase.chart,
+       ready c ->
+       square4 (planted c) = true ->
+       forallb (fun q : list nat => (3 <=? length q)%nat) (narrow c) = true ->
+       (forall T : Family,
+        In T (quartet_cases c) -> denied (excluded c) (planted c ++ T)) ->
+       denied (excluded c) (planted c)
+Closed under the global context
