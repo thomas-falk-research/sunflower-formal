@@ -1,0 +1,182 @@
+tri_extend
+     : forall (H : list nat) (g : nat -> nat) (n : nat) (S0 : list nat),
+       label6 H g ->
+       (n <= length H)%nat ->
+       NoDup S0 ->
+       length S0 = 3%nat ->
+       Disjoint (rmap g (seq 0 n)) S0 ->
+       exists (X : list nat) (f : nat -> nat) (p : list nat),
+         label6 (H ++ X) f /\
+         In p (subs_le 3 (seq n (length H - n))) /\
+         length X = (3 - length p)%nat /\
+         (let q := p ++ seq (length H) (length X) in
+          NoDup q /\
+          length q = 3%nat /\
+          incl q (seq n (length (H ++ X) - n)) /\ incl (rmap f q) S0)
+Closed under the global context
+tri_plant
+     : forall (F : list (list nat)) (f : nat -> nat)
+         (S0 t : list nat) (n m : nat) (q : list nat),
+       NoDup t ->
+       incl t (seq 0 n) ->
+       NoDup q ->
+       length q = 3%nat ->
+       incl q (seq n (m - n)) ->
+       incl (rmap f q) S0 ->
+       (exists h : nat -> nat, forall i : nat, h (f i) = i) ->
+       (n <= m)%nat ->
+       (forall x y : nat,
+        In x S0 -> In y S0 -> x <> y -> present F (rmap f t ++ [x; y])) ->
+       forall r : list nat,
+       In r (tri_rows t q) ->
+       NoDup r /\ incl r (seq 0 m) /\ present F (rmap f r)
+Closed under the global context
+glue_sound
+     : forall (avoid : list (list nat)) (n : nat)
+         (T : list (list nat)) (F : Family) (g : nat -> nat)
+         (H : list nat) (L : list (list nat)),
+       label6 H g ->
+       (n <= length H)%nat ->
+       numbered_for avoid F g (seq 0 (length H)) L ->
+       (forall t : list nat,
+        In t T -> NoDup t /\ incl t (seq 0 n) /\ hits_tri F g n t) ->
+       length F = 69%nat ->
+       (forall group : Family,
+        In group (glue_tri n (length H) T) -> denied avoid (L ++ group)) ->
+       False
+Closed under the global context
+tri_choose
+     : forall (A P : list (list nat)) (k : nat),
+       NoDup P ->
+       incl P A ->
+       (k <= length P)%nat ->
+       exists T : Family, In T (choose_rows k A) /\ incl T P
+Closed under the global context
+finish_tri
+     : forall (c : QuadBase.chart) (k : nat) (db : list Family)
+         (perms : Family) (words : list N),
+       tri_inputs c = true ->
+       check_tri c k db perms words = true ->
+       denials (excluded c) db -> triangle_limit c k
+Closed under the global context
+triangle_edge
+     : forall (F : Family) (V t s a b : list nat),
+       Regular 4 F ->
+       length t = 2%nat ->
+       In s F ->
+       incl s V ->
+       incl t s ->
+       In a F ->
+       In b F ->
+       a <> b ->
+       SetEq (inter a V) t ->
+       SetEq (inter b V) t -> exists x : nat, ~ In x V /\ In x a /\ In x b
+Closed under the global context
+triple_forces_triangle
+     : forall (F : Family) (V t s : list nat),
+       Regular 4 F ->
+       NoDup t ->
+       length t = 2%nat ->
+       In s F -> incl s V -> incl t s -> triple_cell F V t -> tri_at F V t
+Closed under the global context
+inside_limit
+     : forall (c : QuadBase.chart) (k : nat),
+       cells_inside c = true -> triangle_limit c k -> triple_limit c k
+Closed under the global context
+triangles11212
+     : denials (excluded base11212) (result4 base11212 bids11212tri)
+Closed under the global context
+triangles11112
+     : denials (excluded base11112) (result4 base11112 bids11112tri)
+Closed under the global context
+triangles11111
+     : denials (excluded base11111) (result4 base11111 bids11111tri)
+Closed under the global context
+tri_pass11212
+     : check_tri base11212 2 (result4 base11212 bids11212tri) tri_maps11212
+         tri_steps11212 = true
+Closed under the global context
+limit11212
+     : triangle_limit base11212 2
+Closed under the global context
+tri_pass11112
+     : check_tri base11112 2 (result4 base11112 bids11112tri) tri_maps11112
+         tri_steps11112 = true
+Closed under the global context
+limit11112
+     : triangle_limit base11112 2
+Closed under the global context
+tri_pass11111
+     : check_tri base11111 3 (result4 base11111 bids11111tri) tri_maps11111
+         tri_steps11111 = true
+Closed under the global context
+limit11111
+     : triangle_limit base11111 3
+Closed under the global context
+triples11111
+     : triple_limit base11111 3
+Closed under the global context
+triples11112
+     : triple_limit base11112 2
+Closed under the global context
+constrain
+     : forall (F : list (list nat)) (c : QuadBase.chart) (k : nat),
+       triangle_limit c k ->
+       length F = 69%nat ->
+       (exists g : nat -> nat,
+          numbered_for (excluded c) F g (seq 0 (prefix c)) (planted c)) ->
+       constrained F c k
+Closed under the global context
+triangle69
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> triangle_choices F
+Closed under the global context
+via_triangles
+     : (forall F : Family,
+        Regular 4 F ->
+        length F = 69%nat ->
+        triangle_choices F ->
+        three_types F ->
+        (forall r : list nat, In r F -> (19 <= num r F <= 34)%nat) -> False) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
+copies2_in
+     : forall (F : list (list nat)) (g : nat -> nat) (W t r : list nat),
+       In r (copies2 F g W t) <-> In r F /\ pull g r W = t
+Closed under the global context
+cap_copies
+     : forall (c : QuadBase.chart) (F : Family) (g : nat -> nat)
+         (t : list nat),
+       cells_inside c = true ->
+       In t (two_cells c) ->
+       numbered_for (excluded c) F g (seq 0 (prefix c)) (planted c) ->
+       (length (copies2 F g (seq 0 (prefix c)) t) <= 3)%nat
+Closed under the global context
+three_copies
+     : forall (F : Family) (g : nat -> nat) (W t : list nat),
+       Regular 4 F ->
+       (3 <= length (copies2 F g W t))%nat ->
+       triple_cell F (rmap g W) (rmap g t)
+Closed under the global context
+two_mass
+     : forall (c : QuadBase.chart) (k : nat) (F : list (list nat))
+         (g : nat -> nat),
+       ready c ->
+       cells_inside c = true ->
+       triple_limit c k ->
+       length F = 69%nat ->
+       numbered_for (excluded c) F g (seq 0 (prefix c)) (planted c) ->
+       (length (twice_visible F g (prefix c)) < 2 * length (cell_list c) + k)%nat
+Closed under the global context
+two11111
+     : forall (F : list (list nat)) (g : nat -> nat),
+       length F = 69%nat ->
+       numbered_for [] F g (seq 0 15) seeds11111 ->
+       (length (twice_visible F g 15) <= 12)%nat
+Closed under the global context
+two11112
+     : forall (F : list (list nat)) (g : nat -> nat),
+       length F = 69%nat ->
+       numbered_for one_rep F g (seq 0 14) seeds11112 ->
+       (length (twice_visible F g 14) <= 7)%nat
+Closed under the global context

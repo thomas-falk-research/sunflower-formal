@@ -1,0 +1,25 @@
+Coq 8.18.0. Increment from disjoint-heavy-objects.csv.
+Individual coqchk -bytecode-compiler yes -norec checks on all new modules.
+10 new modules and 28 new closed assumptions queries.
+
+11212 80 groups 34 maps Counter({0: 42, 2: 38})
+Matched TriLimit11212
+11112 24 groups 16 maps Counter({2: 24})
+Matched TriLimit11112
+11111 1730 groups 744 maps Counter({2: 1730})
+Matched TriLimit11111
+
+Matched TriPrice11212
+Matched TriPrice11112
+Matched TriPrice11111
+
+11212 width-two cells 5 selected 2 orbits 3 incompatible 6 priced 6 prior cuts 0 tests 8576
+11112 width-two cells 3 selected 2 orbits 2 incompatible 0 priced 8 prior cuts 17 tests 39082
+11111 width-two cells 5 selected 3 orbits 2 incompatible 0 priced 78 prior cuts 0 tests 174130
+PASS all triangle identifications, missing orbit and omitted pivot controls
+
+PASS original and REJECT mutation missing last support
+PASS original and REJECT mutation unavailable label maps
+PASS original and REJECT mutation missing triangle pivot
+
+11212 six occurrences of trace 36, direct prices admit 69, fully visible forbidden triple [225, 282, 7172]

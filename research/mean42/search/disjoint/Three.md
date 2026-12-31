@@ -13,6 +13,8 @@ In a hypothetical family of 69 distinct four-sets without a three-sunflower, the
 
 The statement via_three gives `GAtMost 4 68` if one can contradict the remaining three choices under these hypotheses. The unrestricted upper bound remains open. There is no assumption of a mean meeting bound.
 
+[Selected69](Selected69.v) numbers the three alternatives. See the [simultaneous triangle bounds](Triangles.md) and [common-neighbor search](Heavy.md) for subsequent restrictions.
+
 ## From actual families to a checked enumeration
 
 [Quad.md](Quad.md) describes the general rules. [QuadRows](QuadRows.v) selects four actual extra rows missing AB, BC or CD. Each has at most one point outside the seed union. Coq numbers the union of the exterior points and takes four different entries in the full list of eligible rows. The check is over every four-subset, including those using fewer than four exterior points.
