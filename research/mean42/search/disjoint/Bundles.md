@@ -1,6 +1,6 @@
 # Four extra rows at once
 
-This is a computational reduction with independently replayable integer prices. The lower bound on the number of rows needed is proved in Coq. Coverage by the specific labelled configurations and the subsequent deletion rounds remain to be formalized. [Five69](Five.md) gives the current kernel-checked boundary.
+This is a computational reduction with independently replayable integer prices. The later [Three69 proof](Three.md) certifies coverage and all the price rounds in Coq.
 
 ## Four common neighbors
 
@@ -38,7 +38,7 @@ Counts in the last three columns are remaining representatives. The 11122 calcul
 | 88 | 3457 5678 356C 357C | 6 | 137/2 |
 | 127 | 3457 356C 347C 357C | 8 | 136/2 |
 
-The combined check has 1,248 price records and 851,042 projection tests with multiplicity. It leaves zero representatives in both selected cases. This supports concentrating the next searches on 11111, 11112 and 11212. It supplies no unconditional 68 and no Coq reduction to three. A remaining proof obligation is to take any four actual common extras, obtain a covered labelled group, and justify the use of every price and every four-subset lookup in Coq. The restriction to a selected cycle is essential.
+The combined check has 1,248 price records and 851,042 projection tests with multiplicity. It leaves zero representatives in both selected cases. This supports concentrating the next searches on 11111, 11112 and 11212. The Coq reduction to three uses these records with explicit checked substitutions. Unconditional 68 remains open. The restriction to a selected cycle is essential.
 
 ## Reproduction
 

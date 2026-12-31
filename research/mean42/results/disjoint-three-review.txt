@@ -1,0 +1,262 @@
+move_denied
+     : forall (avoid L T : list (list nat)) (p : list nat),
+       moves L T p = true -> denied avoid T -> denied avoid L
+Closed under the global context
+lookup_denied
+     : forall (avoid : list (list nat)) (db : list (list (list nat)))
+         (L : list (list nat)) (p : row) (i : N),
+       denials avoid db -> lookup_move db L p i = true -> denied avoid L
+Closed under the global context
+traces_in
+     : forall (c : QuadBase.chart) (F : list (list nat))
+         (g : nat -> nat) (W : list nat) (L : list (list nat))
+         (r : list nat),
+       ready c ->
+       length F = 69%nat ->
+       numbered_for (excluded c) F g W (planted c ++ L) ->
+       In r F -> In (pull g r (seq 0 (prefix c))) (QuadBase.traces c)
+Closed under the global context
+widen_in
+     : forall (c : QuadBase.chart) (F : list (list nat))
+         (g : nat -> nat) (L : list (list nat)) (r : list nat)
+         (m : nat),
+       ready c ->
+       length F = 69%nat ->
+       numbered_for (excluded c) F g (seq 0 (prefix c + m)) (planted c ++ L) ->
+       In r F ->
+       In (pull g r (seq 0 (prefix c + m)))
+         (widen (prefix c) m (QuadBase.traces c))
+Closed under the global context
+bills_upper
+     : forall (avoid : list (list nat)) (F : Family)
+         (g : nat -> nat) (W : list nat) (L : list (list nat))
+         (fees : list weighted),
+       numbered_for avoid F g W L ->
+       forallb (qvalid W L) fees = true ->
+       tally (fun r : list nat => bills fees (pull g r W)) F <= ceiling4 fees
+Closed under the global context
+surplus_lower
+     : forall (avoid : list (list nat)) (F : Family)
+         (g : nat -> nat) (W : list nat) (L : list (list nat))
+         (bonus : list rebate),
+       numbered_for avoid F g W L ->
+       forallb (qplanted L) bonus = true ->
+       tally snd bonus <=
+       tally (fun r : list nat => surplus bonus (pull g r W)) F
+Closed under the global context
+compiled_spec
+     : forall (avoid L : Family) (b : bid) (q : list nat),
+       compiled_pass avoid L b q = qpass avoid L b q
+Closed under the global context
+verify_use_sound
+     : forall (avoid : list (list nat)) (db : list (list (list nat)))
+         (n : nat) (L F : list (list nat)) (g : nat -> nat)
+         (r : list nat) (z : row * row * N),
+       length F = 69%nat ->
+       denials avoid db ->
+       numbered_for avoid F g (seq 0 n) L ->
+       In r F ->
+       verify_use db n L z = true ->
+       seteqf (pull g r (seq 0 n)) (fst (fst z)) = true -> False
+Closed under the global context
+bid_sound
+     : forall (c : QuadBase.chart) (db : list (list (list nat))) (b : bid),
+       ready c ->
+       denials (excluded c) db ->
+       check_bid c (QuadBase.traces c) db b = true ->
+       denied (excluded c) (planted c ++ extras b)
+Closed under the global context
+batch4_sound
+     : forall (c : QuadBase.chart) (db : list (list (list nat)))
+         (jobs : list bid),
+       ready c ->
+       denials (excluded c) db ->
+       batch4 c db jobs = true -> denials (excluded c) (result4 c jobs)
+Closed under the global context
+ready11122
+     : ready base11122
+Closed under the global context
+ready12122
+     : ready base12122
+Closed under the global context
+pick_rows
+     : forall (c : QuadBase.chart) (F : list (list nat)) (g : nat -> nat),
+       ready c ->
+       length F = 69%nat ->
+       numbered_for (excluded c) F g (seq 0 (prefix c)) (planted c) ->
+       square4 (planted c) = true ->
+       exists R : list (list nat),
+         NoDup R /\
+         length R = 4%nat /\
+         incl R F /\
+         (forall r : list nat,
+          In r R -> In (pull g r (seq 0 (prefix c))) (narrow c))
+Closed under the global context
+four_labels
+     : forall (c : QuadBase.chart) (F : Family) (g : nat -> nat)
+         (R : list (list nat)),
+       ready c ->
+       numbered_for (excluded c) F g (seq 0 (prefix c)) (planted c) ->
+       incl R F ->
+       length R = 4%nat ->
+       (forall r : list nat,
+        In r R -> In (pull g r (seq 0 (prefix c))) (narrow c)) ->
+       forallb (fun q : list nat => (3 <=? length q)%nat) (narrow c) = true ->
+       exists f : nat -> nat,
+         numbered_for (excluded c) F f (seq 0 (prefix c + 4)) (planted c) /\
+         (forall r : list nat,
+          In r R ->
+          let q := pull f r (seq 0 (prefix c + 4)) in
+          In q (full4 c) /\ SetEq (rmap f q) r)
+Closed under the global context
+select_four
+     : forall P A : Family,
+       NoDup P ->
+       length P = 4%nat ->
+       incl P A -> exists T : Family, In T (choose_rows 4 A) /\ incl T P
+Closed under the global context
+four_coverage
+     : forall c : QuadBase.chart,
+       ready c ->
+       square4 (planted c) = true ->
+       forallb (fun q : list nat => (3 <=? length q)%nat) (narrow c) = true ->
+       (forall T : Family,
+        In T (quartet_cases c) -> denied (excluded c) (planted c ++ T)) ->
+       denied (excluded c) (planted c)
+Closed under the global context
+replay4_sound
+     : forall (avoid : list (list nat)) (db : list (list (list nat)))
+         (perms L : Family) (v : N),
+       denials avoid db ->
+       replay4 avoid db perms L v = true -> denied avoid L
+Closed under the global context
+sweep4_spec
+     : forall (test : Family -> N -> bool) (groups : list Family)
+         (hints : list N),
+       sweep4 test groups hints = true ->
+       forall T : Family, In T groups -> exists h : N, test T h = true
+Closed under the global context
+complete4_sound
+     : forall (c : QuadBase.chart) (db : list Family)
+         (perms : Family) (groups : list Family) (words : list N),
+       complete4 c db perms groups words = true ->
+       denials (excluded c) db ->
+       forall T : Family, In T groups -> denied (excluded c) (planted c ++ T)
+Closed under the global context
+finish4
+     : forall (c : QuadBase.chart) (db : list Family)
+         (perms : Family) (words : list N),
+       ready c ->
+       square4 (planted c) = true ->
+       forallb (fun q : list nat => (3 <=? length q)%nat) (QuadRows.narrow c) =
+       true ->
+       complete4 c db perms (quartet_cases c) words = true ->
+       denials (excluded c) db -> denied (excluded c) (planted c)
+Closed under the global context
+anchor11122
+     : forall F : Family,
+       Regular 4 F ->
+       oriented F [1%nat; 1%nat; 1%nat; 2%nat; 2%nat] ->
+       ~ cycle_in three_reps F ->
+       exists (H : list nat) (g : nat -> nat),
+         length H = 13%nat /\
+         label6 H g /\ numbered_for three_reps F g (seq 0 13) seeds11122
+Closed under the global context
+local_load4
+     : forall (F : Family) (a b c d e r : list nat),
+       Regular 4 F ->
+       circuit F a b c d e ->
+       In r F ->
+       let S := [a; b; c; d; e] in
+       adj a r + adj b r + adj c r + adj d r + adj e r +
+       Pentagon.bit (through5 a b c d e r) <=
+       1 + Pentagon.bit (seedb S r) + Pentagon.bit (both4 S a b r) +
+       Pentagon.bit (both4 S b c r) + Pentagon.bit (both4 S c d r) +
+       Pentagon.bit (both4 S d e r) + Pentagon.bit (both4 S e a r)
+Closed under the global context
+sum_load4
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       circuit F a b c d e ->
+       let S := [a; b; c; d; e] in
+       Z.of_nat (num a F) + Z.of_nat (num b F) + Z.of_nat (num c F) +
+       Z.of_nat (num d F) + Z.of_nat (num e F) +
+       mass (filter (through5 a b c d e) F) - 74 <=
+       load4 F S a b + load4 F S b c + load4 F S c d + load4 F S d e +
+       load4 F S e a
+Closed under the global context
+heavy_pair
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       length F = 69%nat ->
+       circuit F a b c d e ->
+       let S := [a; b; c; d; e] in
+       21 <=
+       load4 F S a b + load4 F S b c + load4 F S c d + load4 F S d e +
+       load4 F S e a /\
+       (5 <= load4 F S a b \/
+        5 <= load4 F S b c \/
+        5 <= load4 F S c d \/ 5 <= load4 F S d e \/ 5 <= load4 F S e a)
+Closed under the global context
+rounds11122
+     : denials (excluded base11122) catalog11122
+Closed under the global context
+sizes11122
+     : length (QuadRows.narrow base11122) = 28%nat /\
+       length (full4 base11122) = 34%nat /\
+       N.of_nat (length (quartet_cases base11122)) = 46376%N
+Closed under the global context
+checked11122
+     : complete4 base11122 patterns11122 moves11122
+         (quartet_cases base11122) words11122 = true
+Closed under the global context
+rounds12122
+     : denials (excluded base12122) catalog12122
+Closed under the global context
+sizes12122
+     : length (QuadRows.narrow base12122) = 28%nat /\
+       length (full4 base12122) = 46%nat /\
+       N.of_nat (length (quartet_cases base12122)) = 163185%N
+Closed under the global context
+checked12122
+     : complete4 base12122 patterns12122 moves12122
+         (quartet_cases base12122) words12122 = true
+Closed under the global context
+denied11122
+     : denied three_reps seeds11122
+Closed under the global context
+exclude11122
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       oriented F [1%nat; 1%nat; 1%nat; 2%nat; 2%nat] ->
+       cycle_in three_reps F
+Closed under the global context
+refine_four
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat -> cycle_in three_reps F \/ final12122 F
+Closed under the global context
+denied12122
+     : denied earlier12122 seeds12122
+Closed under the global context
+three_choices
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> cycle_in three_reps F
+Closed under the global context
+three69
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       three_types F /\
+       (forall r : list nat, In r F -> (19 <= num r F <= 34)%nat)
+Closed under the global context
+via_three
+     : (forall F : Family,
+        Regular 4 F ->
+        length F = 69%nat ->
+        three_types F ->
+        (forall r : list nat, In r F -> (19 <= num r F <= 34)%nat) -> False) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context

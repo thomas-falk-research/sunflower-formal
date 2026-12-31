@@ -1,0 +1,55 @@
+PASS original and REJECT mutation repeated point in relabeling
+PASS original and REJECT mutation empty weight table
+PASS original and REJECT mutation missing earlier round
+PASS original and REJECT mutation missing coverage word
+PASS original and REJECT mutation wrong representative
+
+Matched Bids11122_0
+Matched Bids11122_1
+Matched Bids11122_2
+Matched Bids11122_3
+Matched Bids11122_4
+11122 rounds [19] prices 241 labelled 2780
+Matched Rounds11122
+11122 eligible rows 34 quartets 46376 Counter({'sunflower': 26828, 'cycle': 16768, 'prices': 2780}) permutations 104
+Matched Cases11122
+Matched Bids12122_0
+Matched Bids12122_1
+Matched Bids12122_2
+Matched Bids12122_3
+Matched Bids12122_4
+Matched Bids12122_5
+Matched Bids12122_6
+Matched Bids12122_7
+Matched Bids12122_8
+Matched Bids12122_9
+Matched Bids12122_10
+Matched Bids12122_11
+Matched Bids12122_12
+Matched Bids12122_13
+Matched Bids12122_14
+Matched Bids12122_15
+Matched Bids12122_16
+Matched Bids12122_17
+Matched Bids12122_18
+Matched Bids12122_19
+Matched Bids12122_20
+Matched Bids12122_21
+Matched Bids12122_22
+Matched Bids12122_23
+Matched Bids12122_24
+12122 rounds [22, 1] prices 1007 labelled 24954
+Matched Rounds12122
+12122 eligible rows 46 quartets 163185 Counter({'sunflower': 90527, 'cycle': 47704, 'prices': 24954}) permutations 192
+Matched Cases12122
+
+11122 2780 labelled, 207 representatives, 138140 projections checked, left 22 representatives, 392 labelled
+Simultaneous round 19 prices, 14076 projections, left 3 representatives, 32 labelled
+Representative 59 additional cuts 20 projections 16734 last price 274/4
+Representative 88 additional cuts 6 projections 5727 last price 137/2
+Representative 127 additional cuts 8 projections 7193 last price 136/2
+PASS 11122 all prices, orbits, branch dependencies and mutations
+12122 24954 labelled, 1007 representatives, 655648 projections checked, left 23 representatives, 136 labelled
+Simultaneous round 22 prices, 12960 projections, left 1 representatives, 2 labelled
+Simultaneous round 1 prices, 564 projections, left 0 representatives, 0 labelled
+PASS 12122 all prices, orbits, branch dependencies and mutations

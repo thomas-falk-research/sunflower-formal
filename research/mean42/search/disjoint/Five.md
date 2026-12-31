@@ -41,7 +41,7 @@ The largest leaf has eight planted rows and the largest prefix has sixteen label
 
 ## Remaining target
 
-The theorem via_five implies `GAtMost 4 68` given a contradiction for all regular families of 69 rows satisfying five_types and the degree interval. That contradiction remains open. [The four-row experiment](Bundles.md) still requires a Coq bridge. [The global tests](Global.md) include every previous six-way branch, including 11113.
+The theorem via_five implies `GAtMost 4 68` given a contradiction for all regular families of 69 rows satisfying five_types and the degree interval. That contradiction remains open. The subsequent [four-row proof](Three.md) reduces the list to three. [The global tests](Global.md) include every previous six-way branch, including 11113.
 
 Run `bash research/mean42/search/disjoint/fresh.sh` from the repository root for the clean Coq and certificate replay. The price discovery commands are optional. From this directory run `python3 find_trace_prices.py /tmp/trace-search` and compare both JSON files with the copies under ../../results. The generator uses the discovery order of the original 53 and 3 cuts. For the tree it tries omitting the full set of traces missing the first two seeds and restoring one trace at a time while a strict price remains. A successful optimizer run alone has no proof status.
 

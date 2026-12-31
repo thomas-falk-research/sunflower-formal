@@ -1,0 +1,201 @@
+Coq 8.18.0 and OCaml 4.14.1. Staged, incremental verification.
+The base archive was 29a82b2b19965cc21962dcd22c6bbf783ca416e4.
+All 88 upstream objects rebuilt from archived source by the upstream
+steps of fresh.sh matched the previous object hashes. The 130 unchanged
+graph modules and all 88 upstream sources and objects were compared
+to the preceding verified inputs. See disjoint-five-objects.csv and the
+two earlier recursive graph kernel logs. The object list in this checkpoint
+adds 43 modules. All 43 were compiled with coqc, and independently checked
+in a separate directory using coqchk -bytecode-compiler yes -norec for
+each new module. Each incremental batch relies on separately checked
+dependencies. Each of the 173 graph inputs was matched byte for byte
+to the compiled objects. This run used staged builds, not a single
+invocation of the full recursive script. All 37 new Print Assumptions
+queries closed. The prior 368 results remain in disjoint-five-review.txt.
+Five new Coq mutation pairs were replayed. All 34 generated sources
+matched on regeneration. Separate ordinary-set and integer replay passed.
+
+Full source-only replay from the repository root
+bash research/mean42/search/disjoint/fresh.sh
+
+Compilation batches, elapsed times include concurrent processes
+Bids11122_0 00:00:02
+
+real	0m28.456s
+user	0m26.629s
+sys	0m1.535s
+OK Bids11122_0 00:00:30
+Bids11122_3 00:00:30
+
+real	0m52.063s
+user	0m49.404s
+sys	0m2.015s
+OK Bids11122_3 00:01:22
+Bids12122_1 00:01:22
+
+real	0m59.076s
+user	0m56.150s
+sys	0m0.811s
+OK Bids12122_1 00:02:21
+Bids12122_4 00:02:21
+
+real	2m1.287s
+user	1m42.853s
+sys	0m2.705s
+OK Bids12122_4 00:04:23
+Bids12122_7 00:04:23
+
+real	2m2.112s
+user	1m15.400s
+sys	0m1.853s
+OK Bids12122_7 00:06:25
+Bids12122_10 00:06:25
+
+real	2m45.100s
+user	1m30.689s
+sys	0m1.709s
+OK Bids12122_10 00:09:10
+Bids12122_13 00:09:10
+
+real	2m18.838s
+user	1m20.674s
+sys	0m2.595s
+OK Bids12122_13 00:11:29
+Bids12122_16 00:11:29
+
+real	1m24.349s
+user	0m45.112s
+sys	0m2.584s
+OK Bids12122_16 00:12:53
+Bids12122_19 00:12:53
+
+real	4m6.388s
+user	1m54.740s
+sys	0m2.994s
+OK Bids12122_19 00:17:00
+Bids12122_22 00:17:00
+
+real	1m38.922s
+user	1m12.628s
+sys	0m2.383s
+OK Bids12122_22 00:18:39
+Bids11122_1 00:00:02
+
+real	0m45.034s
+user	0m42.446s
+sys	0m2.088s
+OK Bids11122_1 00:00:47
+Bids11122_4 00:00:47
+
+real	0m27.019s
+user	0m24.370s
+sys	0m2.554s
+OK Bids11122_4 00:01:14
+Bids12122_2 00:01:14
+
+real	1m10.408s
+user	1m6.227s
+sys	0m1.642s
+OK Bids12122_2 00:02:24
+Bids12122_5 00:02:24
+
+real	0m32.805s
+user	0m28.423s
+sys	0m1.325s
+OK Bids12122_5 00:02:57
+Bids12122_8 00:02:57
+
+real	2m8.519s
+user	1m41.282s
+sys	0m2.360s
+OK Bids12122_8 00:05:06
+Bids12122_11 00:05:06
+
+real	1m49.519s
+user	1m23.606s
+sys	0m1.606s
+OK Bids12122_11 00:06:55
+Bids12122_14 00:06:55
+
+real	2m15.996s
+user	1m15.841s
+sys	0m2.963s
+OK Bids12122_14 00:09:11
+Bids12122_17 00:09:11
+
+real	2m19.142s
+user	1m32.734s
+sys	0m3.512s
+OK Bids12122_17 00:11:30
+Bids12122_20 00:11:30
+
+real	0m53.544s
+user	0m40.584s
+sys	0m0.730s
+OK Bids12122_20 00:12:24
+Bids12122_23 00:12:24
+
+real	2m41.294s
+user	1m21.535s
+sys	0m3.356s
+OK Bids12122_23 00:15:05
+Bids11122_2 00:00:02
+
+real	0m43.682s
+user	0m40.736s
+sys	0m2.489s
+OK Bids11122_2 00:00:45
+Bids12122_0 00:00:45
+
+real	1m49.473s
+user	1m43.219s
+sys	0m2.297s
+OK Bids12122_0 00:02:35
+Bids12122_3 00:02:35
+
+real	1m2.049s
+user	0m56.721s
+sys	0m1.379s
+OK Bids12122_3 00:03:37
+Bids12122_6 00:03:37
+
+real	0m36.936s
+user	0m29.066s
+sys	0m0.831s
+OK Bids12122_6 00:04:14
+Bids12122_9 00:04:14
+
+real	0m50.939s
+user	0m36.984s
+sys	0m0.388s
+OK Bids12122_9 00:05:05
+Bids12122_12 00:05:05
+
+real	0m45.543s
+user	0m36.063s
+sys	0m0.550s
+OK Bids12122_12 00:05:50
+Bids12122_15 00:05:50
+
+real	0m33.145s
+user	0m25.827s
+sys	0m0.968s
+OK Bids12122_15 00:06:24
+Bids12122_18 00:06:24
+
+real	0m39.747s
+user	0m26.859s
+sys	0m0.445s
+OK Bids12122_18 00:07:03
+Bids12122_21 00:07:03
+
+real	2m3.269s
+user	1m6.276s
+sys	0m1.284s
+OK Bids12122_21 00:09:07
+Bids12122_24 00:09:07
+
+real	0m23.718s
+user	0m18.748s
+sys	0m0.528s
+OK Bids12122_24 00:09:30
