@@ -1,0 +1,31 @@
+anchor11111
+     : forall F : Family,
+       Regular 4 F ->
+       oriented F [1%nat; 1%nat; 1%nat; 1%nat; 1%nat] ->
+       ~ cycle_in [] F ->
+       exists (H : list nat) (g : nat -> nat),
+         length H = 15%nat /\
+         label6 H g /\ numbered_for [] F g (seq 0 15) seeds11111
+Closed under the global context
+anchor11112
+     : forall F : Family,
+       Regular 4 F ->
+       oriented F [1%nat; 1%nat; 1%nat; 1%nat; 2%nat] ->
+       ~ cycle_in one_rep F ->
+       exists (H : list nat) (g : nat -> nat),
+         length H = 14%nat /\
+         label6 H g /\ numbered_for one_rep F g (seq 0 14) seeds11112
+Closed under the global context
+anchor11212
+     : forall F : Family,
+       Regular 4 F ->
+       oriented F [1%nat; 1%nat; 2%nat; 1%nat; 2%nat] ->
+       ~ cycle_in two_reps F ->
+       exists (H : list nat) (g : nat -> nat),
+         length H = 13%nat /\
+         label6 H g /\ numbered_for two_reps F g (seq 0 13) seeds11212
+Closed under the global context
+selected69
+     : forall F : Family,
+       Regular 4 F -> length F = 69%nat -> numbered_three F
+Closed under the global context

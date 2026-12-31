@@ -1,0 +1,31 @@
+Coq 8.18.0. Increment from disjoint-three-objects.csv.
+Individual coqchk -bytecode-compiler yes -norec checks on all new modules.
+2 new modules and 4 new closed assumptions queries.
+
+type,edge,traces,full_rows,triples,stranded_triples,five_groups,edge_orbit
+11212,0,21,93,64415,0,3746679,01
+11212,2,46,181,519112,0,185863772,24
+11212,3,25,177,284054,0,41015323,3
+11112,0,48,263,933421,0,290332792,03
+11112,1,46,181,519112,0,185863772,12
+11112,4,89,403,3165784,0,1870567693,4
+11111,0,89,403,3165784,0,1870567693,01234
+
+11212 AB orbits 5559 on five labels 248049 on ten labels 3746679
+Prices 3372 projections 3723997 remaining {'orbits': 2187, 'five': 69572, 'ten': 775742}
+PASS missing, duplicated and altered price controls
+
+Subsets 5 2187 next 761
+Subsets 6 761 next 94
+Subsets 7 94 next 7
+Subsets 8 7 next 0
+Descent 8 priced 7 projections 6391 remaining 0
+Descent 7 priced 92 projections 86506 remaining 2
+Descent 6 priced 694 projections 698931 remaining 67
+Descent 5 priced 1456 projections 1509698 remaining 731
+PASS duplicate group and missing upper-level exclusion controls
+
+Maximum 7 groups 2 additional cuts 16 projections 19432 remaining 0
+Maximum 6 groups 67 additional cuts 921 projections 1067518 remaining 0
+Maximum 5 groups 731 additional cuts 0 projections 52624 remaining 684
+PASS maximum group prices, missing cases and omitted pivot controls

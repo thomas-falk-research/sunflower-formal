@@ -1,6 +1,6 @@
 # Disjointness graph at 69 rows
 
-**Current status.** [MeetingBound 4 50](Overlap.md) and [IotaAtMost 4 34](Coverage.md) give disjoint degrees between 19 and 34 at order 69. The [four-row proof](Three.md) reduces the [previous five choices](Five.md) to **11111, 11112 or 11212** in Coq. The [trace cuts](TraceCuts.md) and the [four-row computation](Bundles.md) are certified. The [global label tests](Global.md) record additional experiments. The unrestricted bound of 68 remains open. The sections below record the arguments in the order developed.
+**Current status.** [MeetingBound 4 50](Overlap.md) and [IotaAtMost 4 34](Coverage.md) give disjoint degrees between 19 and 34 at order 69. The [four-row proof](Three.md) reduces the [previous five choices](Five.md) to **11111, 11112 or 11212** in Coq. The [trace cuts](TraceCuts.md) and the [four-row computation](Bundles.md) are certified. The [global label tests](Global.md) record additional experiments. The [common-neighbor search](Heavy.md) covers seven edge classes. The unrestricted bound of 68 remains open. The sections below record the arguments in the order developed.
 
 The [two-row tests](Joint.md) include exact price checks for all seven starting types and two false positives for 11111. The exterior equality used to reject those examples is checked in Coq.
 
