@@ -52,3 +52,9 @@ python3 emit_tri_cover.py
 The first command independently enumerates ordinary three-subsets of a common exterior universe and uses integer arithmetic. The two emitters compare all six generated Coq files byte for byte. [triangle_controls.py](triangle_controls.py) tests missing support coverage, unavailable permutations and missing prior prices in Coq.
 
 The [tests](../../results/disjoint-triangle-tests.txt), [object hashes](../../results/disjoint-triangle-objects.csv), [incremental kernel logs](../../results/disjoint-triangle-kernel.log.gz) and [assumptions report](../../results/disjoint-triangle-review.txt) extend the [previous checkpoint](Heavy.md).
+
+### Checking the archived evidence
+
+[review_triangles.py](review_triangles.py) compares the recorded object hashes across stages, checks library coverage in the recursive and incremental kernel logs, and matches the closed assumption reports to the order of declarations in check.sh. Run `python3 review_triangles.py` from this directory. With `--objects` it also compares the 273 local .vo files in a matching in-place build. With `--baseline DIR` it additionally checks the source and objects of the 218 older modules in a second repository tree. With `--checked-graph DIR` it compares the 55 new objects against the flat directory used as input to the incremental kernel checks.
+
+See the [verification record](../../results/disjoint-triangle-verification.txt) and [repeat assumptions audit](../../results/disjoint-triangle-recheck.txt.gz). Comparing receipts checks their consistency. Use fresh.sh to rerun the underlying proofs from source.

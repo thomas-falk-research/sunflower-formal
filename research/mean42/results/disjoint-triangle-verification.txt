@@ -1,0 +1,73 @@
+Staged verification through bf8db0e66758dd9f1c721d4bcf0d198c8debfc16.
+Coq 8.18.0 with OCaml 4.14.1, Python 3.12.14.
+The independent baseline build used archive 29a82b2b19965cc21962dcd22c6bbf783ca416e4.
+It recompiled all 88 upstream and 130 graph modules. Each .vo matched
+the corresponding hash from the two earlier recursive coqchk runs.
+An additional 55 compiled modules were individually kernel checked
+against the matching dependencies in a separate graph directory.
+See disjoint-{three,heavy,triangle}-kernel.log.gz and the object CSVs.
+The checks used coqchk -bytecode-compiler yes with -norec for each
+incremental module. No single run of fresh.sh is claimed.
+
+All 437 Print Assumptions queries closed. In addition to the archived
+stage reports, disjoint-triangle-recheck.txt.gz records the repeat
+of the first 431 queries importing through Triangle69 followed by
+the six WidthTwo queries importing WidthTwo.
+Eight new paired Coq controls are recorded in the three and triangle
+test reports. See check.sh for the entire suite.
+
+review_triangles.py with --objects, --baseline and --checked-graph
+five objects 218 new 218 closed reports 368
+three objects 261 new 43 closed reports 37
+heavy objects 263 new 2 closed reports 4
+triangle objects 273 new 10 closed reports 28
+Matched 218 rebuilt baseline source and object pairs
+Matched 55 additional kernel input objects
+Matched all local Coq object hashes
+PASS recorded library coverage, object continuity and declaration order
+
+First 35 Python replays from a clean staged source archive.
+Script, return code, elapsed seconds with concurrent work
+finite.py 0 1.69
+tickets.py 0 2.26
+ceiling.py 0 2.82
+cells.py 0 3.12
+ranking.py 0 3.54
+partial_check.py 0 0.25
+grid_check.py 0 0.28
+point_check.py 0 0.99
+audit.py 0 13.42
+orderly.py 0 10.79
+identification.py 0 1.27
+boundary.py 0 3.54
+mincheck.py 0 8.67
+joint_check.py 0 19.52
+joint_counts.py 0 25.84
+lift_check.py 0 8.28
+components7.py 0 2.37
+count_six.py 0 1.01
+emit_cuts.py 0 0.15
+rooted13.py 0 85.71
+emit_branch.py 0 0.07
+verify_prices.py 0 4.23
+verify_branch.py 0 2.1
+emit_quad.py 0 8.74
+bundle_check.py 0 29.18
+descent_check.py 0 40.07
+heavy_check.py 0 64.96
+triangle_check.py 0 16.25
+emit_triangles.py 0 10.8
+emit_tri_cover.py 0 0.97
+pivot_check.py 0 39.67
+verify_global.py 0 12.58
+spaces.py 0 0.01
+tensor.py 0 0.54
+slack11213.py 0 8.67
+Verified 35
+
+The final price_limit.py was checked in a second archive.
+11212 six occurrences of trace 36, direct prices admit 69, fully visible forbidden triple [225, 282, 7172]
+heavy_five.py independently regenerated disjoint-heavy-five.csv byte for byte.
+
+For a full recursive run from source, execute from the repository root
+bash research/mean42/search/disjoint/fresh.sh
