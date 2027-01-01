@@ -1,0 +1,472 @@
+sizes_table49
+     : high_scores (any_order two_big49) 48 codes tuples = true
+Closed under the global context
+find_pair49_left
+     : forall (F : Family) (R : list nat) (q : policy),
+       finds_pair49 F R q -> finds_pair49 F R (left_swap q)
+Closed under the global context
+find_pair49_mid
+     : forall (F : Family) (R : list nat) (q : policy),
+       finds_pair49 F R q -> finds_pair49 F R (mid_swap q)
+Closed under the global context
+find_pair49_right
+     : forall (F : Family) (R : list nat) (q : policy),
+       finds_pair49 F R q -> finds_pair49 F R (right_swap q)
+Closed under the global context
+find_pair49_either
+     : forall (F : Family) (R : list nat) (q r : policy),
+       finds_pair49 F R q ->
+       finds_pair49 F R r -> finds_pair49 F R (either q r)
+Closed under the global context
+find_pair49_orders
+     : forall (F : Family) (R : list nat) (q : policy),
+       finds_pair49 F R q -> finds_pair49 F R (any_order q)
+Closed under the global context
+find_pair49_here
+     : forall (F : Family) (R : list nat), finds_pair49 F R two_big49
+Closed under the global context
+two_sizes49
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       In R F -> (length (Meeting R F) >= 49)%nat -> large_pair49 F R
+Closed under the global context
+rest_partition49
+     : forall (R : list nat) (a b c d : nat),
+       Frame R a b c d ->
+       forall F : list (list nat),
+       length (rest49 F a b) =
+       (length (miss R F) + s F R c + s F R d + pair F R c d)%nat
+Closed under the global context
+rest_load49
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       In R F ->
+       length (Meeting R F) = 49%nat ->
+       (75 <= length F)%nat ->
+       exists a b c d : nat,
+         Frame R a b c d /\
+         (9 <= s F R a)%nat /\
+         (s F R a <= s F R b)%nat /\
+         (s F R b <= 10)%nat /\
+         (6 <= s F R c)%nat /\
+         (pair_need49 (s F R a) (s F R b) <= s F R c + s F R d + pair F R c d)%nat /\
+         (26 <= length (miss R F))%nat /\ (40 <= length (rest49 F a b))%nat
+Closed under the global context
+floor76
+     : forall (F : Family) (v : list nat),
+       at76 F -> In v F -> 28 <= mass (miss v F)
+Closed under the global context
+directed76
+     : forall F : Family,
+       at76 F -> 2204 <= tally (fun v : list nat => mass (miss v F)) F
+Closed under the global context
+order76
+     : forall F : Family, at76 F -> mass F = 76
+Closed under the global context
+link76
+     : forall (F : Family) (a b : list nat),
+       at76 F -> In a F -> In b F -> Disjoint a b -> apart80 F a b
+Closed under the global context
+corner8_76
+     : forall (F : Family) (a b : list nat),
+       at76 F ->
+       In a F -> In b F -> ~ apart80 F a b -> 8 <= mass (corners F a b)
+Closed under the global context
+no3_76
+     : forall (F : Family) (a b c : list nat),
+       at76 F ->
+       In a F ->
+       In b F ->
+       In c F -> apart80 F a b -> apart80 F b c -> apart80 F a c -> False
+Closed under the global context
+gain_range76
+     : forall (F : Family) (v : list nat),
+       at76 F -> In v F -> 0 <= gain78 F v <= 6
+Closed under the global context
+gain_total76
+     : forall F : Family, at76 F -> 76 <= tally (gain78 F) F
+Closed under the global context
+profit8_min76
+     : forall (F : Family) (a b c d x y z t : row),
+       at76 F -> frame8 F a b c d x y z t -> 0 <= profit8 F a b c d x y z t
+Closed under the global context
+start76
+     : forall F : Family, at76 F -> budget8 F 4
+Closed under the global context
+complete76
+     : forall (F : Family) (a b c d x y z t : row),
+       at76 F ->
+       frame8 F a b c d x y z t ->
+       In y (corners F a d) ->
+       In z (corners F b c) ->
+       ~ apart80 F a d ->
+       ~ apart80 F b c -> exists u v : row, full8 F a b c d x u v t
+Closed under the global context
+positive_bill76
+     : forall (F : Family) (a b c d x y z t : row),
+       at76 F ->
+       full8 F a b c d x y z t ->
+       forall v : list nat, In v F -> 0 <= bill8 F a b c d x y z t v
+Closed under the global context
+bill_sum76
+     : forall (F : Family) (a : list nat) (b c d x y z t : row),
+       at76 F ->
+       tally (bill8 F a b c d x y z t) F =
+       gain78 F a *
+       (12 -
+        (profit8 F a b c d x y z t - gain78 F a - gain78 F x - gain78 F y))
+Closed under the global context
+replace76
+     : forall (F : Family) (a b c d x y z t : row) (v : list nat) (n : Z),
+       at76 F ->
+       budget8 F n ->
+       full8 F a b c d x y z t ->
+       n <= profit8 F a b c d x y z t ->
+       In v F ->
+       adj b v = 1 -> adj x v = 1 -> adj y v = 1 -> gain78 F v <= gain78 F a
+Closed under the global context
+hit_bill76
+     : forall (F : Family) (a b c d x y z t : row),
+       at76 F ->
+       full8 F a b c d x y z t ->
+       forall v : list nat,
+       In v F ->
+       adj b v = 1 ->
+       adj x v = 1 -> adj y v = 1 -> gain78 F a <= bill8 F a b c d x y z t v
+Closed under the global context
+charge76
+     : forall (F : Family) (n : Z) (a b c d x y z t : row),
+       at76 F ->
+       budget8 F n ->
+       full8 F a b c d x y z t ->
+       n <= profit8 F a b c d x y z t ->
+       forall v : list nat, In v F -> gain78 F v <= cost8 F a b c d x y z t v
+Closed under the global context
+cost_sum76
+     : forall (F : Family) (a b c d x y z t : row),
+       at76 F ->
+       tally (cost8 F a b c d x y z t) F =
+       24 + 6 * profit8 F a b c d x y z t -
+       loss8 (gain78 F a) (gain78 F b) (gain78 F c)
+         (gain78 F d) (gain78 F x) (gain78 F y) (gain78 F z)
+         (gain78 F t)
+Closed under the global context
+max_impossible76
+     : forall (F : Family) (n : Z) (a b c d x y z t : row),
+       at76 F ->
+       budget8 F n ->
+       full8 F a b c d x y z t -> n <= profit8 F a b c d x y z t -> False
+Closed under the global context
+no_full76
+     : forall (F : Family) (a b c d x y z t : row),
+       at76 F -> full8 F a b c d x y z t -> False
+Closed under the global context
+opposite76
+     : forall (F : Family) (a b c d : list nat),
+       at76 F ->
+       In a F ->
+       In b F ->
+       In c F ->
+       In d F ->
+       apart80 F a b ->
+       apart80 F c d ->
+       ~ apart80 F a c ->
+       ~ apart80 F a d ->
+       ~ apart80 F b c ->
+       ~ apart80 F b d ->
+       forall x t : list nat,
+       In x (corners F a c) -> In t (corners F b d) -> ~ Disjoint x t
+Closed under the global context
+no2K2_76
+     : forall (F : Family) (a b c d : list nat),
+       at76 F ->
+       In a F ->
+       In b F ->
+       In c F ->
+       In d F ->
+       apart80 F a b ->
+       apart80 F c d ->
+       ~ apart80 F a c ->
+       ~ apart80 F a d -> ~ apart80 F b c -> ~ apart80 F b d -> False
+Closed under the global context
+hconf76
+     : forall (F : Family) (a b v : list nat),
+       at76 F ->
+       In a F ->
+       In b F ->
+       In v F ->
+       Disjoint a b -> Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) <= 1
+Closed under the global context
+hedge76
+     : forall (F : Family) (a b v w : list nat),
+       at76 F ->
+       In a F ->
+       In b F ->
+       In v F ->
+       In w F ->
+       Disjoint a b ->
+       apart80 F v w ->
+       1 <=
+       Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) +
+       Pentagon.bit (hb F a w) + Pentagon.bit (hb F b w)
+Closed under the global context
+hpair76
+     : forall (F : Family) (a b c d e v : list nat),
+       at76 F ->
+       circuit F a b c d e ->
+       In v F ->
+       Pentagon.bit (hb F a v) <=
+       Pentagon.bit (hb F b v) + Pentagon.bit (hb F e v)
+Closed under the global context
+htotal76
+     : forall (F : Family) (a b c d e v : list nat),
+       at76 F ->
+       circuit F a b c d e ->
+       In v F ->
+       2 <=
+       Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) +
+       Pentagon.bit (hb F c v) + Pentagon.bit (hb F d v) +
+       Pentagon.bit (hb F e v)
+Closed under the global context
+partition76
+     : forall (F : Family) (a b c d e : list nat),
+       at76 F ->
+       circuit F a b c d e ->
+       Permutation F
+         (group F c d ++
+          group F d e ++ group F e a ++ group F a b ++ group F b c)
+Closed under the global context
+pair76
+     : forall (F : Family) (a b c : list nat),
+       at76 F -> In b F -> Intersecting (group F a b ++ group F b c)
+Closed under the global context
+occupied76
+     : forall (F : Family) (a b c d e : list nat),
+       at76 F -> circuit F a b c d e -> group F c d <> []
+Closed under the global context
+groups76
+     : forall F : Family,
+       at76 F -> exists A B C D E : list (list nat), five_groups F A B C D E
+Closed under the global context
+empty76
+     : forallb
+         (fun x : Z =>
+          forallb
+            (fun y : Z =>
+             forallb
+               (fun z : Z =>
+                forallb (fun t : Z => forallb (test76 x y z t) span78) span78)
+               span78) span78) span78 = true
+Closed under the global context
+fail76
+     : forall a b c d e : Z,
+       a + b + c + d + e = 76 ->
+       28 <= c + d <= 34 ->
+       28 <= d + e <= 34 ->
+       28 <= e + a <= 34 ->
+       28 <= a + b <= 34 ->
+       28 <= b + c <= 34 -> passes76 a b c d e = true -> False
+Closed under the global context
+price_contradiction76
+     : forall a b c d e r s t u v : Z,
+       a + b + c + d + e = 76 ->
+       28 <= c + d <= 34 ->
+       28 <= d + e <= 34 ->
+       28 <= e + a <= 34 ->
+       28 <= a + b <= 34 ->
+       28 <= b + c <= 34 ->
+       meets_price78 a b c d e r s ->
+       meets_price78 b c d e a s t ->
+       meets_price78 c d e a b t u ->
+       meets_price78 d e a b c u v ->
+       meets_price78 e a b c d v r ->
+       r + u <= a * (c + d - 28) ->
+       s + v <= b * (d + e - 28) ->
+       t + r <= c * (e + a - 28) ->
+       u + s <= d * (a + b - 28) ->
+       v + t <= e * (b + c - 28) ->
+       2204 + 2 * (r + s + t + u + v) <=
+       a * (c + d) + b * (d + e) + c * (e + a) + d * (a + b) + e * (b + c) ->
+       False
+Closed under the global context
+segment76
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at76 F ->
+       five_groups F A B C D E -> joined80 A B /\ mass A + mass B <= 34
+Closed under the global context
+loss_limit76
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at76 F ->
+       five_groups F A B C D E ->
+       limited78 (mass C + mass D - 28) C A /\
+       limited78 (mass C + mass D - 28) D A
+Closed under the global context
+capacity76
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at76 F ->
+       five_groups F A B C D E ->
+       28 <= mass C + mass D <= 34 /\
+       lack A C + lack D A <= mass A * (mass C + mass D - 28)
+Closed under the global context
+path_limit76
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at76 F ->
+       five_groups F A B C D E ->
+       meets_price78 (mass A) (mass B) (mass C) (mass D)
+         (mass E) (lack A C) (lack B D)
+Closed under the global context
+no_groups76
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at76 F -> five_groups F A B C D E -> False
+Closed under the global context
+forced_root76
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 76%nat ->
+       exists R : list nat, In R F /\ length (Meeting R F) = 49%nat
+Closed under the global context
+pair_obligation76
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 76%nat ->
+       exists (R : list nat) (a b c d : nat),
+         In R F /\
+         length (Meeting R F) = 49%nat /\
+         Frame R a b c d /\
+         (9 <= s F R a)%nat /\
+         (s F R a <= s F R b)%nat /\
+         (s F R b <= 10)%nat /\
+         (6 <= s F R c)%nat /\
+         (pair_need49 (s F R a) (s F R b) <= s F R c + s F R d + pair F R c d)%nat /\
+         length (miss R F) = 27%nat /\ (41 <= length (rest49 F a b))%nat
+Closed under the global context
+table23
+     : forallb test23 catalogue = true
+Closed under the global context
+through_four23
+     : forall (F : Family) (p : list nat),
+       Regular 4 F ->
+       NoDup p ->
+       length p = 4%nat -> (length (filter (containsb p) F) <= 1)%nat
+Closed under the global context
+budget23
+     : forall (F : Family) (t : list nat),
+       Regular 4 F ->
+       NoDup t ->
+       (1 <= length t <= 4)%nat ->
+       (length (filter (containsb t) F) <= rate23 t)%nat
+Closed under the global context
+pay_cover23
+     : forall (F : Family) (g h : nat -> nat) (C : list (list nat)),
+       Regular 4 F ->
+       (forall x : nat, h (g x) = x) ->
+       (forall t : list nat, In t C -> NoDup t /\ (1 <= length t <= 4)%nat) ->
+       (forall B : list nat,
+        In B F -> exists t : list nat, In t C /\ Subset (rmap g t) B) ->
+       (length F <= cost23 C)%nat
+Closed under the global context
+transversal23
+     : forall F G : Family,
+       Regular 4 F ->
+       PB 3 G ->
+       (6 <= length G)%nat ->
+       (forall W : list nat, In W F -> meets G W) ->
+       (length F <= length G + 23)%nat
+Closed under the global context
+in_rest49
+     : forall (F : list (list nat)) (a b : nat) (W : list nat),
+       In W (rest49 F a b) <-> In W F /\ ~ In a W /\ ~ In b W
+Closed under the global context
+single_row49
+     : forall (F : list (list nat)) (R : list nat) (c : nat) (X : list nat),
+       In c R ->
+       In X (cell F R [c]) ->
+       In X F /\
+       In c X /\
+       (forall y : nat, In y R -> In y X -> y = c) /\
+       In (strip c X) (singletons F R c)
+Closed under the global context
+single_away49
+     : forall (F : Family) (R : list nat) (a b c d : nat) (S0 : list nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       (6 <= s F R c)%nat ->
+       (length (Meeting S0 (rest49 F a b)) <= 2)%nat ->
+       (forall W : list nat,
+        In W (rest49 F a b) -> ~ Disjoint S0 W -> length (inter W S0) = 3%nat) ->
+       Disjoint R S0 -> Disjoint (supp F R c) S0
+Closed under the global context
+rare_trace49
+     : forall (F : Family) (R : list nat) (a b c d : nat) (S0 : list nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       (6 <= s F R c)%nat ->
+       In a R ->
+       (9 <= s F R a)%nat ->
+       incl (supp F R a) S0 ->
+       (length (Meeting S0 (rest49 F a b)) <= 2)%nat ->
+       (forall W : list nat,
+        In W (rest49 F a b) -> ~ Disjoint S0 W -> length (inter W S0) = 3%nat) ->
+       Disjoint R S0 -> (length (miss R F) <= 25)%nat
+Closed under the global context
+paid_one49
+     : forall (F : Family) (R : row) (a b : nat) (L : Family),
+       Regular 4 F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       NoDup L ->
+       incl L (rest49 F a b) ->
+       forall t : list nat,
+       NoDup t ->
+       (1 <= length t <= 4)%nat ->
+       (length (filter (containsb t) L) <= due49 F R a b t)%nat
+Closed under the global context
+paid_bound49
+     : forall (F : Family) (R : row) (a b : nat) (L : Family),
+       Regular 4 F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       NoDup L ->
+       incl L (rest49 F a b) ->
+       forall n : nat, paid_pair49 F R a b L n -> (length L <= n)%nat
+Closed under the global context
+meet_rest49
+     : forall (F : list (list nat)) (R : list nat) (a b c d : nat),
+       Frame R a b c d ->
+       length (Meeting R (rest49 F a b)) =
+       (s F R c + s F R d + pair F R c d)%nat
+Closed under the global context
+obstruction49
+     : forall (F : Family) (R : list nat) (a b c d : nat) (S0 : list nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       (9 <= s F R a)%nat ->
+       (6 <= s F R c)%nat ->
+       (pair_need49 (s F R a) (s F R b) <= s F R c + s F R d + pair F R c d)%nat ->
+       (26 <= length (miss R F))%nat ->
+       (40 <= length (rest49 F a b))%nat ->
+       incl (supp F R a) S0 -> Disjoint R S0 -> ~ exhausted49 F R a b S0
+Closed under the global context
+domain_away49
+     : forall (F : Family) (R : list nat) (a b : nat),
+       Disjoint R (domain49 F R a b)
+Closed under the global context
+uncovered76
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 76%nat ->
+       exists (R : list nat) (a b : nat),
+         In R F /\
+         length (Meeting R F) = 49%nat /\
+         In a R /\
+         In b R /\
+         a <> b /\
+         (9 <= s F R a)%nat /\
+         (s F R a <= s F R b)%nat /\
+         (s F R b <= 10)%nat /\ ~ exhausted49 F R a b (domain49 F R a b)
+Closed under the global context

@@ -1,0 +1,51 @@
+orbits9_9
+     : orbit_check49 false false autos9 autos9 plans9_9 = true
+Closed under the global context
+finite9_9
+     : List.forallb (check_plan49 false false) plans9_9 = true
+Closed under the global context
+orbits9_10
+     : orbit_check49 false true autos9 autos10 plans9_10 = true
+Closed under the global context
+finite9_10
+     : List.forallb (check_plan49 false true) plans9_10 = true
+Closed under the global context
+orbits10_10
+     : orbit_check49 true true autos10 autos10 plans10_10 = true
+Closed under the global context
+finite10_10
+     : List.forallb (check_plan49 true true) plans10_10 = true
+Closed under the global context
+match_in49
+     : forall t : line49, matching49 t -> List.In t (partial49 6 six49)
+Closed under the global context
+branch_spec49
+     : forall (x : nat) (y : list nat) (V : list line49),
+       List.In y (branch49 x V) <->
+       (exists z : line49, List.In z V /\ List.hd 7 z = x /\ List.tl z = y)
+Closed under the global context
+cover_sound49
+     : forall (n : nat) (W V : list line49),
+       covered49 n W V = true ->
+       (forall v : line49, List.In v V -> length v = n) ->
+       forall t : line49,
+       List.In t W ->
+       length t = n -> (forall x : nat, List.In x t -> x <= 6) -> List.In t V
+Closed under the global context
+matching_ok49
+     : forall t : list nat, matchingb49 t = true -> matching49 t
+Closed under the global context
+via_orbit49
+     : forall (i j : bool) (P Q : list line49) (Z : list plan49_type),
+       orbit_check49 i j P Q Z = true ->
+       List.forallb (check_plan49 i j) Z = true ->
+       List.forallb
+         (fun z : list nat * task49 * list BinNums.N =>
+          matchingb49 (fst (fst z))) Z = true ->
+       forall t : line49, matching49 t -> located49 i j t
+Closed under the global context
+all_matchings49
+     : forall i j : bool,
+       (i = true -> j = true) ->
+       forall t : line49, matching49 t -> located49 i j t
+Closed under the global context

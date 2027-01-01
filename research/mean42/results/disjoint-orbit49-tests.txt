@@ -1,0 +1,12 @@
+Pair 9 9 partial maps 13327 orbits 411 plans [('All49', 405), ('Rare49', 3), ('Short49', 3)]
+Pair 9 10 partial maps 13327 orbits 59 plans [('All49', 57), ('Rare49', 1), ('Short49', 1)]
+Pair 10 10 partial maps 13327 orbits 18 plans [('All49', 17), ('Rare49', 1)]
+PASS OrbitData49
+REJECT OrbitData49 Definition plans9_9 : list plan49_type := [
+ ([0;1;2;3;4;5],Rare49,[50%N]); changed to Definition plans9_9 : list plan49_type := [
+REJECT OrbitData49 Definition plans9_9 : list plan49_type := [
+ ([0;1;2;3;4;5],Rare49,[50%N]); changed to Definition plans9_9 : list plan49_type := [
+ ([0;1;2;3;4;5],Rare49,[]);
+REJECT OrbitData49 Definition autos9 : list line49 := [
+ [0;1;2;3;4;5]; changed to Definition autos9 : list line49 := [
+ [0;1;2;3;4;4];

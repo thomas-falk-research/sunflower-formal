@@ -1,0 +1,24 @@
+Exact matches for all 72 decoded catalogue entries and 7495 profiles before losses
+Scores before overlap exclusions [((49, (9, 9)), 123), ((49, (9, 10)), 2810), ((49, (10, 10)), 30155), ((50, (9, 9)), 10), ((50, (9, 10)), 446), ((50, (10, 10)), 11201), ((51, (9, 10)), 40), ((51, (10, 10)), 3338), ((52, (10, 10)), 756), ((53, (10, 10)), 117), ((54, (10, 10)), 10)]
+Transversal costs for 33 types [(10, 1), (13, 2), (14, 1), (16, 2), (17, 4), (18, 4), (19, 7), (20, 9), (21, 1), (22, 1), (23, 1)]
+9 9 [('all', 7130), ('empty', 10), ('short', 540)] peaks [((0, 'all'), 26), ((1, 'all'), 39), ((1, 'short'), 13), ((2, 'all'), 33), ((3, 'all'), 31), ((4, 'all'), 26), ((5, 'all'), 32), ((6, 'all'), 4), ((6, 'empty'), 2)]
+9 10 [('all', 731), ('empty', 1), ('short', 36)] peaks [((0, 'all'), 23), ((1, 'all'), 37), ((1, 'short'), 11), ((2, 'all'), 27), ((3, 'all'), 25), ((4, 'all'), 21), ((5, 'all'), 31), ((6, 'all'), 3), ((6, 'empty'), 1)]
+10 10 [('all', 767), ('empty', 1)] peaks [((0, 'all'), 20), ((1, 'all'), 35), ((2, 'all'), 21), ((3, 'all'), 19), ((4, 'all'), 20), ((5, 'all'), 30), ((6, 'all'), 3), ((6, 'empty'), 0)]
+Checked every cover and alignment [('all', 8628), ('empty', 12), ('short', 576)]
+Every transversal of size at most four covered, cost at most 23
+Rejected wrong cost, missing cover and truncated second group
+PASS TwoSizes49
+REJECT TwoSizes49 40<=length (rest49 F a b) changed to 41<=length (rest49 F a b)
+PASS Floor76
+REJECT Floor76 (length (Meeting v F)<=48)%nat changed to (length (Meeting v F)<=49)%nat
+PASS Charge76
+REJECT Charge76 24+6*profit8 changed to 24+5*profit8
+PASS Order76
+REJECT Order76 41<=length (rest49 F a b) changed to 42<=length (rest49 F a b)
+PASS Transversal23
+REJECT Transversal23 cost23 L<=?length K+23 changed to cost23 L<=?length K+22
+REJECT Transversal23 2=>6|3=>2 changed to 2=>6|3=>1
+PASS Residual49
+REJECT Residual49 length (miss R F)<=25 changed to length (miss R F)<=24
+PASS PayPair49
+REJECT PayPair49 paid_pair49 F R a b V 39 changed to paid_pair49 F R a b V 40
