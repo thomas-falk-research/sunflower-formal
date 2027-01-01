@@ -1,0 +1,13 @@
+PASS Reprice49
+REJECT Reprice49 if n<?34 then true else changed to if n<?40 then true else
+REJECT Reprice49 20-(nine_ten49 i changed to 19-(nine_ten49 i
+PASS Extra69
+REJECT Extra69 length (setminus W R)<=2. changed to length (setminus W R)<=1.
+REJECT Extra69 length (rest49 F a b)+1<=34 changed to length (rest49 F a b)+2<=34
+PASS Pair69
+REJECT Pair69 34+overhead49 i j <= length changed to 33+overhead49 i j <= length
+PASS Cap69
+REJECT Cap69 length (Meeting R F)<=47. changed to length (Meeting R F)<=46.
+PASS Window69
+REJECT Window69 length (Meeting R F)=47. changed to length (Meeting R F)=48.
+REJECT Window69 GAtMost 4 68. changed to GAtMost 4 67.

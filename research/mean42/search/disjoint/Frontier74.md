@@ -1,5 +1,9 @@
 # A forced large meeting at orders 69 through 74
 
+**Subsequent proof.** The [size-dependent bound](Window69.md) excludes
+48 and 49 meetings at this order in Coq. The text below describes the
+earlier reduction and its external tests.
+
 The unconditional [bound is 74](Bound74.md). If a sunflower-free family of
 74 distinct four-sets exists, some member meets **47, 48 or 49** rows,
 counting itself. The graph reduction and the [maximum of 49](Meeting49.md)
