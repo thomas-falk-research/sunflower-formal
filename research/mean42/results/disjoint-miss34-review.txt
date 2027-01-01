@@ -1,0 +1,37 @@
+partial_cover34
+     : forall (F : Family) (V D : list (list nat)) (X S0 : list nat),
+       Regular 4 F ->
+       In X F ->
+       NoDup V ->
+       incl V F ->
+       NoDup D ->
+       incl D F ->
+       (forall W : list nat, In W D -> ~ In W V) ->
+       (forall W : list nat, In W D -> Disjoint X W) ->
+       (forall W : list nat, In W V -> Disjoint S0 W -> Disjoint X W) ->
+       (length V + length D <= 34 + length (Meeting S0 V))%nat
+Closed under the global context
+avoiding_in34
+     : forall (F : list (list nat)) (a b : nat) (W : list nat),
+       In W (avoiding34 F a b) <-> In W F /\ ~ In a W /\ ~ In b W
+Closed under the global context
+two_group34
+     : forall (F : Family) (a b : nat) (X S0 : list nat)
+         (D : list (list nat)),
+       Regular 4 F ->
+       In X F ->
+       (forall t : nat, In t X -> t = a \/ In t S0) ->
+       NoDup D ->
+       incl D F ->
+       (forall W : list nat, In W D -> In b W /\ Disjoint X W) ->
+       (length (avoiding34 F a b) + length D <=
+        34 + length (Meeting S0 (avoiding34 F a b)))%nat
+Closed under the global context
+few_traces34
+     : forall (F : Family) (a b : nat) (X S0 : list nat),
+       Regular 4 F ->
+       In X F ->
+       (forall t : nat, In t X -> t = a \/ In t S0) ->
+       (length (Meeting S0 (avoiding34 F a b)) <= 3)%nat ->
+       (length (avoiding34 F a b) <= 37)%nat
+Closed under the global context

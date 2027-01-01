@@ -1,0 +1,7 @@
+PASS Band74
+REJECT Band74 (69<=length F<=74)%nat changed to (69<=length F<=75)%nat
+REJECT Band74 28<=mass (miss v F)). changed to 27<=mass (miss v F)).
+PASS Capacity74
+REJECT Capacity74 (length (miss R F)<=27)%nat. changed to (length (miss R F)<=26)%nat.
+REJECT Capacity74 (length (Meeting R F)<=46)%nat changed to (length (Meeting R F)<=47)%nat
+REJECT Capacity74 GAtMost 4 73 changed to GAtMost 4 72

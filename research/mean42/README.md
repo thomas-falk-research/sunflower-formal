@@ -2,6 +2,8 @@
 
 **Unconditional bound.** [The Coq proof of g(4) ≤ 74](search/disjoint/Bound74.md) forces a three-petal sunflower among 75 distinct four-sets on arbitrary support. The [maximum of 49 meetings](search/disjoint/Meeting49.md) and [average of at most 47](search/disjoint/Average47.md) hold for all sunflower-free families of four-sets. Both counts include the row itself. [A verified example](search/disjoint/Sharp49.md) attains 49 and cannot be enlarged. The target of 68 remains open here.
 
+**Orders 69 through 74.** [The graph reduction](search/disjoint/Frontier74.md) forces a row meeting at least n − 27 rows. At order 74 the three possible scores for such a row are 47, 48 and 49. The external search covers all three. The Coq implication for 73 still requires the maximum of 46 at order 74.
+
 **Order 75.** [The order-75 proof](search/disjoint/Bound74.md) first rules out a root meeting 48 rows in a hypothetical family of this size. It uses the one remaining unit of incidence deficit to recover a complete Wagner blow-up from any full frame. Two incompatible common points exclude that blow-up. The five-group calculation rejects all 826 ordered size profiles.
 
 **Order 76.** [Two large singleton groups](search/disjoint/Pair49.md) are forced at a root meeting 49 rows. A [simultaneous labeling](search/disjoint/SharedNames49.v) transfers the finite cover certificates to the original family. This establishes the [previous bound of 75](search/disjoint/Bound75.md).

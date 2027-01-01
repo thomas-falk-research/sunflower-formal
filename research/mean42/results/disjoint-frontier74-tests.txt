@@ -1,0 +1,18 @@
+Meeting 49 total 33088 pairs [((9, 9), 123), ((9, 10), 2810), ((10, 10), 30155)] minima [((9, 9), (9, 7, 18)), ((9, 10), (6, 6, 15)), ((10, 10), (6, 4, 14))] exceptional 0 shapes 0
+Meeting 48 total 80895 pairs [((8, 10), 72), ((9, 9), 851), ((9, 10), 12250), ((10, 10), 67715)] minima [((8, 10), (6, 6, 15)), ((9, 9), (6, 6, 15)), ((9, 10), (6, 5, 14)), ((10, 10), (6, 3, 13))] exceptional 7 shapes 3
+Meeting 47 total 176100 pairs [((7, 10), 55), ((8, 10), 956), ((9, 9), 4088), ((9, 10), 40120), ((10, 10), 130709)] minima [((7, 10), (6, 6, 15)), ((8, 10), (6, 5, 14)), ((9, 9), (6, 5, 14)), ((9, 10), (6, 4, 13)), ((10, 10), (6, 2, 12))] exceptional 172 shapes 28
+Residual shapes 31 bases 1741
+Additional placements 9960 [((7, 'all'), 6619), ((7, 'pair'), 96), ((7, 'rare'), 5), ((7, 'short'), 180), ((8, 'all'), 2980), ((8, 'rare'), 2), ((8, 'short'), 78)]
+Coq inputs down to 47 21022
+Exact scores [(47, 176100), (48, 80895), (49, 33088)] special 179
+Exterior one-row search [('attempts', 1521296), ('certificates', 1741), ('signatures', 296)]
+New placements checked by transpositions 9960 [((7, 10, 'all'), 41), ((7, 10, 'pair'), 0), ((7, 10, 'rare'), 3), ((7, 10, 'short'), 14), ((8, 10, 'all'), 39), ((8, 10, 'rare'), 2), ((8, 10, 'short'), 13)]
+All four cover thresholds hold for 12 score and size combinations
+Rejected four corrupted cover records
+Band 69 ordered 0 classes 0 survive 0
+Band 70 ordered 1 classes 1 survive 0
+Band 71 ordered 15 classes 3 survive 0
+Band 72 ordered 70 classes 10 survive 0
+Band 73 ordered 210 classes 26 survive 0
+Degree 27 ordered 1750 classes 186 survive 6 frame room 6
+Degree 28 ordered 470 classes 54 survive 0 frame room -2

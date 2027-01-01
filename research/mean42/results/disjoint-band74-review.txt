@@ -1,0 +1,196 @@
+order74
+     : forall F : Family, band74 F -> 69 <= mass F <= 74
+Closed under the global context
+floor74
+     : forall (F : Family) (v : list nat),
+       band74 F -> In v F -> 28 <= mass (miss v F)
+Closed under the global context
+link74
+     : forall (F : Family) (a b : list nat),
+       band74 F -> In a F -> In b F -> Disjoint a b -> apart80 F a b
+Closed under the global context
+no_frame74
+     : forall (F : Family) (a b c d x y z t : row),
+       band74 F -> frame8 F a b c d x y z t -> False
+Closed under the global context
+no3_74
+     : forall (F : Family) (a b c : list nat),
+       band74 F ->
+       In a F ->
+       In b F ->
+       In c F -> apart80 F a b -> apart80 F b c -> apart80 F a c -> False
+Closed under the global context
+opposite74
+     : forall (F : Family) (a b c d : list nat),
+       band74 F ->
+       In a F ->
+       In b F ->
+       In c F ->
+       In d F ->
+       apart80 F a b ->
+       apart80 F c d ->
+       ~ apart80 F a c ->
+       ~ apart80 F a d ->
+       ~ apart80 F b c ->
+       ~ apart80 F b d ->
+       forall x t : list nat,
+       In x (corners F a c) -> In t (corners F b d) -> ~ Disjoint x t
+Closed under the global context
+no2K2_74
+     : forall (F : Family) (a b c d : list nat),
+       band74 F ->
+       In a F ->
+       In b F ->
+       In c F ->
+       In d F ->
+       apart80 F a b ->
+       apart80 F c d ->
+       ~ apart80 F a c ->
+       ~ apart80 F a d -> ~ apart80 F b c -> ~ apart80 F b d -> False
+Closed under the global context
+hconf74
+     : forall (F : Family) (a b v : list nat),
+       band74 F ->
+       In a F ->
+       In b F ->
+       In v F ->
+       Disjoint a b -> Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) <= 1
+Closed under the global context
+hedge74
+     : forall (F : Family) (a b v w : list nat),
+       band74 F ->
+       In a F ->
+       In b F ->
+       In v F ->
+       In w F ->
+       Disjoint a b ->
+       apart80 F v w ->
+       1 <=
+       Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) +
+       Pentagon.bit (hb F a w) + Pentagon.bit (hb F b w)
+Closed under the global context
+hpair74
+     : forall (F : Family) (a b c d e v : list nat),
+       band74 F ->
+       circuit F a b c d e ->
+       In v F ->
+       Pentagon.bit (hb F a v) <=
+       Pentagon.bit (hb F b v) + Pentagon.bit (hb F e v)
+Closed under the global context
+htotal74
+     : forall (F : Family) (a b c d e v : list nat),
+       band74 F ->
+       circuit F a b c d e ->
+       In v F ->
+       2 <=
+       Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) +
+       Pentagon.bit (hb F c v) + Pentagon.bit (hb F d v) +
+       Pentagon.bit (hb F e v)
+Closed under the global context
+partition74
+     : forall (F : Family) (a b c d e : list nat),
+       band74 F ->
+       circuit F a b c d e ->
+       Permutation F
+         (group F c d ++
+          group F d e ++ group F e a ++ group F a b ++ group F b c)
+Closed under the global context
+pair74
+     : forall (F : Family) (a b c : list nat),
+       band74 F -> In b F -> Intersecting (group F a b ++ group F b c)
+Closed under the global context
+occupied74
+     : forall (F : Family) (a b c d e : list nat),
+       band74 F -> circuit F a b c d e -> group F c d <> []
+Closed under the global context
+groups74
+     : forall F : Family,
+       band74 F ->
+       exists A B C D E : list (list nat), five_groups F A B C D E
+Closed under the global context
+empty74
+     : forallb
+         (fun x : Z =>
+          forallb
+            (fun y : Z =>
+             forallb
+               (fun z : Z =>
+                forallb (fun t : Z => forallb (test74 x y z t) span78) span78)
+               span78) span78) span78 = true
+Closed under the global context
+fail74
+     : forall a b c d e : Z,
+       69 <= a + b + c + d + e <= 74 ->
+       28 <= c + d <= 34 ->
+       28 <= d + e <= 34 ->
+       28 <= e + a <= 34 ->
+       28 <= a + b <= 34 ->
+       28 <= b + c <= 34 -> passes74 a b c d e = true -> False
+Closed under the global context
+price_contradiction74
+     : forall a b c d e r s t u v : Z,
+       69 <= a + b + c + d + e <= 74 ->
+       28 <= c + d <= 34 ->
+       28 <= d + e <= 34 ->
+       28 <= e + a <= 34 ->
+       28 <= a + b <= 34 ->
+       28 <= b + c <= 34 ->
+       meets_price78 a b c d e r s ->
+       meets_price78 b c d e a s t ->
+       meets_price78 c d e a b t u ->
+       meets_price78 d e a b c u v ->
+       meets_price78 e a b c d v r ->
+       r + u <= a * (c + d - 28) ->
+       s + v <= b * (d + e - 28) ->
+       t + r <= c * (e + a - 28) ->
+       u + s <= d * (a + b - 28) -> v + t <= e * (b + c - 28) -> False
+Closed under the global context
+segment74
+     : forall (F : Family) (A B C D E : list (list nat)),
+       band74 F ->
+       five_groups F A B C D E -> joined80 A B /\ mass A + mass B <= 34
+Closed under the global context
+loss_limit74
+     : forall (F : Family) (A B C D E : list (list nat)),
+       band74 F ->
+       five_groups F A B C D E ->
+       limited78 (mass C + mass D - 28) C A /\
+       limited78 (mass C + mass D - 28) D A
+Closed under the global context
+capacity74
+     : forall (F : Family) (A B C D E : list (list nat)),
+       band74 F ->
+       five_groups F A B C D E ->
+       28 <= mass C + mass D <= 34 /\
+       lack A C + lack D A <= mass A * (mass C + mass D - 28)
+Closed under the global context
+path_limit74
+     : forall (F : Family) (A B C D E : list (list nat)),
+       band74 F ->
+       five_groups F A B C D E ->
+       meets_price78 (mass A) (mass B) (mass C) (mass D)
+         (mass E) (lack A C) (lack B D)
+Closed under the global context
+no_groups74
+     : forall (F : Family) (A B C D E : list (list nat)),
+       band74 F -> five_groups F A B C D E -> False
+Closed under the global context
+sparse_vertex74
+     : forall F : Family,
+       Regular 4 F ->
+       (69 <= length F <= 74)%nat ->
+       exists R : list nat, In R F /\ (length (miss R F) <= 27)%nat
+Closed under the global context
+large_meeting74
+     : forall F : Family,
+       Regular 4 F ->
+       (69 <= length F <= 74)%nat ->
+       exists R : list nat,
+         In R F /\ (length F <= length (Meeting R F) + 27)%nat
+Closed under the global context
+g4_73_of_cap46
+     : (forall (F : Family) (R : list nat),
+        Regular 4 F ->
+        length F = 74%nat -> In R F -> (length (Meeting R F) <= 46)%nat) ->
+       IotaRate.GAtMost 4 73
+Closed under the global context
