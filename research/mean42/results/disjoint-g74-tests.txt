@@ -1,0 +1,24 @@
+Score 48 before overlap exclusions 80895 [((6, 10), 4), ((8, 10), 72), ((9, 9), 851), ((9, 10), 12250), ((10, 10), 67718)]
+Exceptions 79 shapes 14 ordinary minima [((9, 9), 15), ((9, 10), 14), ((10, 10), 13)]
+Exact Coq matches for 72 types, 13224 inputs and 14 shapes
+Exceptional exterior search and one-row replay [('assignments', 196), ('bases', 65), ('leaves', 63392), ('signatures', 29), ('tested additions', 5847592)]
+Repriced 9216 placements [((9, 9, 'all'), 39), ((9, 9, 'empty'), 2), ((9, 9, 'short'), 13), ((9, 10, 'all'), 37), ((9, 10, 'empty'), 1), ((9, 10, 'short'), 11), ((10, 10, 'all'), 35), ((10, 10, 'empty'), 0)]
+Five groups at degree 28 826 ordered and 92 classes, none feasible
+Frame 33 independent subsets, 8 triples and 8 rotated size vectors
+PASS At75
+REJECT At75 47.
+Proof. changed to 46.
+Proof.
+REJECT At75 75<=length F ->
+ length (Meeting R F)=48 changed to 74<=length F ->
+ length (Meeting R F)=48
+PASS Exchange75
+REJECT Exchange75 t v) F<=1. changed to t v) F<=0.
+REJECT Exchange75 t) F<=10. changed to t) F<=9.
+PASS Edges75
+REJECT Edges75 a<>b -> f a+f b<=tally f L. changed to a<>b -> 1+f a+f b<=tally f L.
+PASS Cells75
+REJECT Cells75 mass (miss y F)-75. changed to mass (miss y F)-74.
+PASS SeventyFour
+REJECT SeventyFour GAtMost 4 74 changed to GAtMost 4 73
+REJECT SeventyFour UpperBound 4 3 75 changed to UpperBound 4 3 74
