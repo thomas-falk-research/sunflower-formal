@@ -1,0 +1,54 @@
+Four-uniform three-petal upper bound and general circuit cut
+Coq 8.18.0, OCaml 4.14.1, Python 3.12.14. No sampling or external solver.
+
+Input and scope
+The earlier checkpoint was 415c79ab089e70ef44746bd70520d78d5627ba73.
+The Eighty checkpoint was 06336941d051f87d5f3a7e7108b5784365b31ab9.
+The final input files are identified by research/mean42/SHA256SUMS.
+disjoint-path-objects.csv records the 273 previous objects and ten additions.
+The object hashes can depend on toolchain and build configuration.
+
+Two full recursive kernel checks, with distinct domains
+1. disjoint-through80-kernel.log.gz
+   coqchk -bytecode-compiler yes, all first 186 graph roots in check.sh
+   (through WidthTwo and Eighty). 489 libraries including all 274 project
+   objects in that inventory. About 1423 seconds elapsed. No -norec.
+   This checks the previous 55 additions in the same run as their dependencies.
+   It used the existing objects after verifying hash continuity.
+
+2. disjoint-path-kernel.log.gz
+   coqchk -bytecode-compiler yes, root PathCut, including SeventyNine.
+   391 libraries including 176 project modules. About 320 seconds elapsed.
+   No -norec. The source build began with an archive of 415c79ab. It
+   compiled the base, proof and graph modules through Coverage13, then
+   the ten new modules. For the final refactoring the clean build was
+   copied and the four affected modules recompiled. All project objects in
+   this kernel closure matched the working build byte for byte.
+
+The two checks together cover all 283 project objects. They do not constitute
+a single fresh.sh invocation across the full graph program. Neither the final
+three selected types at 69 nor the conditional bound assuming iota <= 27
+is a premise of g4_79.
+
+Assumptions and tests
+disjoint-path-review.txt records Check and Print Assumptions for all 95
+lemmas and theorems added since 415c79ab, with trailing blanks stripped.
+All closed under the global context. Raw output SHA-256 before trimming
+f5cc976ab3b5241e84fb6bca1156fd42094e18de44e32f6b34aec725e81e274a
+disjoint-path-joined.txt.gz records Check for all 532 declarations after
+importing all 195 graph modules and Print Assumptions for g4_79 and
+circuit_cut in that context. Both closed. The earlier 437 assumption
+queries were checked against the archived records by review_triangles.py.
+disjoint-path-tests.txt records both independent arithmetic tests, the
+earlier pricing example and the four positive/negative Coq controls.
+
+Replay in a clean checkout from repository root
+  bash research/mean42/search/disjoint/fresh.sh --bound
+To include the entire graph program use the same command without --bound.
+Check archived records without compiling
+  cd research/mean42/search/disjoint
+  python3 review_triangles.py
+  python3 review_bounds.py
+The optional --objects checks a fully compiled tree against the inventory.
+Pass --rebuilt ROOT to review_bounds.py to compare a separate checkout
+built through PathCut. Neither receipt script is a kernel checker.

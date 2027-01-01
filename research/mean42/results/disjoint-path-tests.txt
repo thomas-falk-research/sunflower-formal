@@ -1,0 +1,12 @@
+All 32 masks checked, 11 legal, 5632 local inequalities
+Graph only: order 80, triangle free, independence number 32, mean meeting 48
+Eight-vertex and cycle tests passed, including the missing-edge control
+All 3125 degree deviations checked. Ordered size profiles by edge budget [(0, 31), (1, 40), (2, 40), (3, 30), (4, 30), (5, 30), (7, 20), (8, 30), (11, 10), (12, 10)] total 271
+All 2401 square counts checked. Weakening four to five admits 12 + 12
+Order 69 graph controls: complete rejected, 16 missing edges pass all cycle cuts
+Class sizes (14, 14, 14, 14, 13) missing edge counts (0, 6, 5, 0, 5)
+11212 six occurrences of trace 36, direct prices admit 69, fully visible forbidden triple [225, 282, 7172]
+PASS original and REJECT mutation tight upper bound on directed edges
+PASS original and REJECT mutation diagonal threshold with only two nonconsecutive good indices
+PASS original and REJECT mutation remove a visible label from a pair
+PASS original and REJECT mutation allow a common disjoint neighbor

@@ -1,6 +1,6 @@
 # The mean meeting problem at 69 rows
 
-**Unconditional bound.** [The Coq proof of g(4) ≤ 80](search/disjoint/Eighty.md) uses the mean, maximum and intersecting bounds together. The target of 68 remains open here.
+**Unconditional bound.** [The Coq proof of g(4) ≤ 79](search/disjoint/Path79.md) excludes 80 rows on arbitrary support. The [four-group inequality](search/disjoint/PathCut.v) also applies at 69. The target of 68 remains open here. [Research assessment](search/disjoint/FieldCheck.md).
 
 [Ordered completion graphs](search/small/Pairs.md) · [Current results](search/graph/Proof.md) · [Exclusion of ten](search/zero/README.md) · [Verification record](Verification.md) · [Exceptional root classification](search/nine/README.md) · [Named model](Named.md) · [Previous session brief](CONTINUE.md) · [Historical experiment archive](https://github.com/thomas-falk-research/sunflower-formal/tree/1e81fd597df00f6fced3d58b421b8ed08e16264f/research/session-archive)
 
