@@ -4,6 +4,8 @@
 
 **Orders 69 through 74.** [The size-dependent cap](search/disjoint/Window69.md) rules out scores 48 and 49 in any family of at least 69 rows. The [nine-row argument](search/disjoint/ThresholdNine.md) and the [degree-28 reduction](search/disjoint/Frontier74.md) give lower bounds of 44, 44, 45, 46, 46 and 47 on the largest meeting count at the six respective orders. Thus any family at order 74 needs a member meeting exactly 47 rows. The Coq implication for 73 still requires an exclusion of that score at order 74.
 
+**External checks.** The computational tests at [74](search/disjoint/Frontier74.md), [73](search/disjoint/Frontier73.md) and [72](search/disjoint/Frontier72.md) use the outside-row count for each order separately. At order 72 the independent replay checked 16,839 exterior signatures, including five requiring a joint assignment of the labels. These tests alone give no smaller Coq bound.
+
 **Order 75.** [The order-75 proof](search/disjoint/Bound74.md) first rules out a root meeting 48 rows in a hypothetical family of this size. It uses the one remaining unit of incidence deficit to recover a complete Wagner blow-up from any full frame. Two incompatible common points exclude that blow-up. The five-group calculation rejects all 826 ordered size profiles.
 
 **Order 76.** [Two large singleton groups](search/disjoint/Pair49.md) are forced at a root meeting 49 rows. A [simultaneous labeling](search/disjoint/SharedNames49.v) transfers the finite cover certificates to the original family. This establishes the [previous bound of 75](search/disjoint/Bound75.md).

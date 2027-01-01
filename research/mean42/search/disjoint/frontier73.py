@@ -96,7 +96,7 @@ def placements():
                 yield [i, j, list(t), size, list(capacities(g, h))]
 
 
-def partition(rows):
+def partition(rows, order=73):
     table = {}
     for i, j, t, size, caps in rows:
         table.setdefault((len(catalogue[i]), len(catalogue[j])), set()).add(tuple(caps))
@@ -117,7 +117,7 @@ def partition(rows):
                     continue
                 d, c = sorted(set(range(4))-{a, b})
                 t = p[PAIRS.index((d, c))]
-                if s[c]+s[d]+t > limit(key, max(s[c], s[d]), t, 73-m):
+                if s[c]+s[d]+t > limit(key, max(s[c], s[d]), t, order-m):
                     break
             else:
                 special[canon(s, p, z)[:2]] += 1
@@ -163,21 +163,21 @@ def extend(q):
     return [q, stats['attempts'], out]
 
 
-def maps_to_base(signature, g, h):
+def maps_to_base(signature, g, h, left=0, right=3):
     # The base uses points from 4 onward. Every point either occurs on
     # a different support label, or is absent from the aligned groups.
     f = unroll(signature)
     base = list(map(bits, f))
     n = max(g+h).bit_length()
     used = (1 << len(signature))-1
-    choices = [[mask(t) >> 4 for t in patterns([0]*4, f, i)] for i in (0, 3)]
+    choices = [[mask(t) >> 4 for t in patterns([0]*4, f, i)] for i in (left, right)]
 
     def fit(todo, free, names, projected):
         if not todo:
             new = iter(range(4+len(signature), 4+len(signature)+n))
             rename = [x << 4 if x else 1 << next(new) for x in names]
             rows = base[:]
-            for i, group in ((0, g), (3, h)):
+            for i, group in ((left, g), (right, h)):
                 for v in group:
                     r = (1 << i)+sum(rename[j] for j in range(n) if v >> j & 1)
                     if any(x & y == x & r == y & r for x, y in combinations(rows, 2)):

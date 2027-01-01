@@ -1,0 +1,14 @@
+Catalogue pairs 25 raw overlaps 430399 orbits 12147
+Coq catalogue 72 inputs through 46 31532
+Score 49 records 33088 exterior records 0 shapes 0
+Score 48 records 80895 exterior records 4 shapes 1
+Score 47 records 176100 exterior records 119 shapes 16
+Score 46 records 350235 exterior records 1097 shapes 80
+Shared labels [6, 6, 7, 10] [3, 3, 2, 3, 2, 2] positions 2 3 incompatible placements 1
+Shared labels [7, 7, 7, 9] [2, 3, 2, 3, 2, 2] positions 0 3 incompatible placements 9
+Shared labels [7, 7, 7, 9] [3, 3, 2, 3, 2, 2] positions 0 3 incompatible placements 9
+Shared labels [7, 7, 8, 9] [0, 2, 2, 2, 2, 2] positions 0 3 incompatible placements 9
+Shared labels [7, 7, 8, 9] [0, 3, 3, 3, 3, 0] positions 0 3 incompatible placements 3
+Exterior replay [('bases', 51303), ('covers', 16834), ('reported insertions', 75395244), ('shared cases', 5), ('shared placements', 31), ('signatures', 16839)]
+Accepted a compatible base and rejected three corruptions
+Accepted a compatible 7+10 placement at positions 2 and 3

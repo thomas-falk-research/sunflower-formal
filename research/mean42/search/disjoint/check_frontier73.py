@@ -132,7 +132,7 @@ def feasible(caps, key):
     return count <= a and load <= b and load+outside <= u and c <= r
 
 
-def profiles(path, costs):
+def profiles(path, costs, order=73):
     from g74 import input_rows
     decoded, inputs = (ast.literal_eval(block.split(': list')[0].strip().replace(';', ','))
                        for block in path.read_text().split('=')[1:])
@@ -158,7 +158,7 @@ def profiles(path, costs):
             # Choose the complement first. Its root cell gives the two-label demand.
             for (c, d), count in zip(PAIRS, p):
                 pair = tuple(sorted(s[i] for i in range(4) if i not in (c, d)))
-                if not possible(pair, (73-m, count, count+s[c]+s[d], max(s[c], s[d]))):
+                if not possible(pair, (order-m, count, count+s[c]+s[d], max(s[c], s[d]))):
                     break
             else:
                 result[(m,)+canon(s, p, z)[:2]] += 1
@@ -224,7 +224,7 @@ def canonical(f):
     return [frozenset(rename.get(x, x) for x in row) for row in f]
 
 
-def check_exterior(shapes, pending, costs):
+def check_exterior(shapes, pending, costs, match=joint, expected=(64, 7234, 4, 17)):
     total = Counter()
     saved = None
     for q, attempts, data in shapes:
@@ -240,7 +240,7 @@ def check_exterior(shapes, pending, costs):
             f = canonical(actual.pop(key))
             if i == 4:
                 assert not cost and not tickets
-                total['shared placements'] += joint(f, q, costs)
+                total['shared placements'] += match(f, q, costs)
                 total['shared cases'] += 1
                 continue
             record = dict(rows=[sorted(r) for r in f], cut=dict(
@@ -250,8 +250,8 @@ def check_exterior(shapes, pending, costs):
             if cost > 0:
                 saved = s, p, h, record
         assert not actual
-    assert not pending and len(shapes) == 64
-    assert total['covers'] == 7234 and total['shared cases'] == 4
+    assert not pending
+    assert (len(shapes), total['covers'], total['shared cases'], total['shared placements']) == expected
     print('Exterior replay', sorted(total.items()))
     return saved
 

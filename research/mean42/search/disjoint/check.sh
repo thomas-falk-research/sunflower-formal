@@ -114,6 +114,7 @@ python3 "$here/check_frontier74.py" --coq exact47.log
 cp "$here/PrintPair46.v" .
 coqc "${args[@]}" PrintPair46.v > exact46.log
 python3 "$here/check_frontier73.py" --coq exact46.log
+python3 "$here/check_frontier72.py" --coq exact46.log
 {
     echo "Require Import ${roots[*]}."
     for f in "${audit[@]}"; do
