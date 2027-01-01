@@ -1,0 +1,76 @@
+one_contact
+     : forall (P A : list (list nat)) (r : list nat) (x : nat),
+       joined80 P A ->
+       In r A ->
+       universal78 P x ->
+       In x r ->
+       (length (inter r (points P)) < 2)%nat ->
+       PB 3 (Lx x P) /\ length (Lx x P) = length P
+Closed under the global context
+contact_side
+     : forall P A : list (list nat),
+       joined80 P A ->
+       (9 <= length P)%nat ->
+       small_trace77 A P -> ~ bond77 P A -> side_two A (points P)
+Closed under the global context
+touch_nine
+     : forall P A B : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       (9 <= length P)%nat ->
+       (11 <= length B)%nat ->
+       (21 <= length P + length A)%nat -> sep77 P B -> side_two A (points P)
+Closed under the global context
+no_path_nine
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       (9 <= length P)%nat ->
+       (12 <= length A)%nat ->
+       (12 <= length B)%nat ->
+       (9 <= length Q)%nat -> sep77 P B -> sep77 Q A -> False
+Closed under the global context
+no_join_star
+     : forall A B T : list (list nat),
+       joined80 A (B ++ T) ->
+       (9 <= length A)%nat ->
+       (9 <= length B)%nat -> (3 <= length T)%nat -> ~ bond77 A B
+Closed under the global context
+side_inter9
+     : forall (A : list (list nat)) (P : Family) (S : list nat),
+       side_two A (points P) ->
+       (forall t : nat, In t S <-> In t (points A) /\ In t (points P)) ->
+       side_two A S
+Closed under the global context
+through_middle9
+     : forall A C F G : Family,
+       Regular 4 A ->
+       side_two A (points C) ->
+       side_two A (points G) ->
+       sep77 G C ->
+       sep77 G F ->
+       forall t : nat, In t (points A) -> In t (points F) -> In t (points C)
+Closed under the global context
+bridge_upper9
+     : forall (A C : Family) (F D H : list (list nat)),
+       joined80 F D ->
+       joined80 F H ->
+       D <> [] ->
+       H <> [] ->
+       sep77 D H ->
+       sep77 D C ->
+       sep77 H A ->
+       (forall t : nat, In t (points A) -> In t (points F) -> In t (points C)) ->
+       small_trace77 F A
+Closed under the global context
+no_nine_ring
+     : forall (A : list (list nat)) (B : Family) (C D : list (list nat))
+         (E : Family) (F G : list (list nat)) (H : Family),
+       bands77 A B C D E F G H ->
+       (9 <= length A)%nat ->
+       (9 <= length C)%nat ->
+       (9 <= length F)%nat ->
+       (9 <= length G)%nat ->
+       (11 <= length E + length H)%nat -> (3 <= length D)%nat -> False
+Closed under the global context

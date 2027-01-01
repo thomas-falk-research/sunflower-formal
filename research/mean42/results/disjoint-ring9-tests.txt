@@ -1,0 +1,6 @@
+PASS NineContact
+REJECT NineContact 9<=length P -> small_trace77 changed to 8<=length P -> small_trace77
+REJECT NineContact 12<=length B -> 9<=length Q changed to 12<=length B -> 8<=length Q
+PASS RingNine
+REJECT RingNine 3<=length T -> changed to 2<=length T ->
+REJECT RingNine 11<=length E+length H changed to 10<=length E+length H
