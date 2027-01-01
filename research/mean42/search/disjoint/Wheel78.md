@@ -5,8 +5,8 @@
 cyclic order, with each neighboring union intersecting. The support is
 arbitrary. The proof uses the four-set structure to resolve an obstruction
 identified in an external review of cc78dc1e. It leaves the five group
-sizes and their actual point assignments to be resolved. The current
-unconditional upper bound remains [78](Bound78.md).
+sizes and their actual point assignments to be resolved. The later [exclusion at 78](Bound77.md) uses this partition to prove
+the unconditional upper bound of 77.
 
 ## Where the graph argument stops
 
@@ -142,8 +142,8 @@ pairs gave the same minima for all 258 input records.
 
 Only 28 follows here. The [CSV](../../results/disjoint-mixed.csv)
 uses −1 for infeasibility and gives one minimizing vector otherwise.
-These counts describe a Python relaxation. The rows and their point
-labels still need to be realized or excluded.
+These counts describe a Python relaxation. The [subsequent proof](Bound77.md)
+excludes all these profiles by strengthening the path inequalities.
 
 ## Replay
 
