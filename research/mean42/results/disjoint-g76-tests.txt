@@ -1,0 +1,17 @@
+77 full frame vectors 6427 max 98 needed 154 survive 0
+77 ordered profiles 1420 orbits 154 pass capacity 40 max 2266 needed 2310 survive 0 classes 0
+maximizers up to symmetry [(12, 17, 17, 12, 19)]
+76 full frame vectors 122010 max 204 needed 152 survive 8736
+76 ordered profiles 2460 orbits 260 pass capacity 910 max 2376 needed 2204 survive 615 classes 66
+maximizers up to symmetry [(10, 17, 17, 10, 22)]
+76 with degree floor 28, five groups 1190 pass capacity 0
+76 with floor 27 and average meetings 46, surviving profiles 105, classes 11
+PASS FrameBound77
+REJECT FrameBound77 meeting49 F v changed to meeting50 F v
+REJECT FrameBound77 average47 _ U D N changed to average48 _ U D N
+PASS Charge77
+REJECT Charge77 42+8*profit8 changed to 42+7*profit8
+PASS Prices77
+REJECT Prices77 2310+2*(r+s+t+u+v)<=? changed to 2233+2*(r+s+t+u+v)<=?
+PASS SeventySix
+REJECT SeventySix GAtMost 4 76 changed to GAtMost 4 75
