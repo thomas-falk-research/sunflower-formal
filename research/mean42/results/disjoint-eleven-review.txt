@@ -1,0 +1,121 @@
+pair_cover
+     : forall (G : Family) (H : list (list nat)) (u v : nat),
+       Regular 2 G ->
+       meet_across G H ->
+       In [u; v] H ->
+       (length G <= length (starF u G) + length (starF v G))%nat
+Closed under the global context
+cross_four
+     : forall G H : Family,
+       Regular 2 G ->
+       Regular 2 H ->
+       meet_across G H -> (4 <= length G)%nat -> (length H <= 2)%nat
+Closed under the global context
+cross_six
+     : forall G H : Family,
+       Regular 2 G ->
+       Regular 2 H -> meet_across G H -> (length G + length H <= 6)%nat
+Closed under the global context
+tails_count
+     : forall (F : list (list nat)) (S : list nat) (a b : nat),
+       length (tails22 F S a b) = mult80 F S a b
+Closed under the global context
+tails_regular
+     : forall (F : Family) (S0 : list nat) (a b : nat),
+       Regular 4 F -> a <> b -> Regular 2 (tails22 F S0 a b)
+Closed under the global context
+tails_cross
+     : forall (F : Family) (S : list nat) (a b c d : nat),
+       Intersecting F ->
+       side_two F S ->
+       NoDup [a; b; c; d] -> meet_across (tails22 F S a b) (tails22 F S c d)
+Closed under the global context
+complementary_six
+     : forall (F : Family) (S0 : list nat) (a b c d : nat),
+       Regular 4 F ->
+       Intersecting F ->
+       side_two F S0 ->
+       NoDup [a; b; c; d] -> (mult80 F S0 a b + mult80 F S0 c d <= 6)%nat
+Closed under the global context
+split_ge11
+     : forall (P A B : list (list nat)) (S0 : list nat),
+       joined80 P A ->
+       joined80 A B ->
+       (11 <= length P)%nat ->
+       (11 <= length B)%nat ->
+       Disjoint (points P) (points B) ->
+       (forall t : nat, In t S0 <-> In t (points A) /\ In t (points B)) ->
+       side_two A S0
+Closed under the global context
+skips_ge21
+     : forall (L : Family) (x : nat),
+       Regular 4 L ->
+       (21 <= length L)%nat -> exists r : list nat, In r L /\ ~ In x r
+Closed under the global context
+no_star_ge21
+     : forall (L : Family) (S0 : list nat),
+       NoDup S0 ->
+       Regular 4 L ->
+       (21 <= length L)%nat ->
+       side_two L S0 ->
+       incl S0 (points L) ->
+       Intersecting (PathProjection.projected L S0) -> (length S0 <= 4)%nat
+Closed under the global context
+shared_support_cap
+     : forall (A B : list (list nat)) (S0 : list nat),
+       joined80 A B ->
+       side_two A S0 ->
+       side_two B S0 ->
+       NoDup S0 ->
+       (forall t : nat, In t S0 <-> In t (points A) /\ In t (points B)) ->
+       (length A + length B <= 20)%nat
+Closed under the global context
+no_path_ge11
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       (11 <= length P)%nat ->
+       (11 <= length A)%nat ->
+       (11 <= length B)%nat ->
+       (11 <= length Q)%nat ->
+       Disjoint (points P) (points B) ->
+       Disjoint (points Q) (points A) -> False
+Closed under the global context
+no_path_11_11_12_11
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       length P = 11%nat ->
+       length A = 11%nat ->
+       length B = 12%nat ->
+       length Q = 11%nat ->
+       Disjoint (points P) (points B) ->
+       Disjoint (points Q) (points A) -> False
+Closed under the global context
+upper_bound_4_3_80
+     : UpperBound 4 3 80
+Closed under the global context
+clean11
+     : forall A B : Family,
+       Regular 4 A ->
+       Regular 4 B ->
+       room22 A B ->
+       exists X Y : Family,
+         part80 X A /\
+         part80 Y B /\
+         length X = 11%nat /\
+         length Y = 11%nat /\ Disjoint (points X) (points Y)
+Closed under the global context
+path11
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B -> joined80 B Q -> room22 P B -> room22 A Q -> False
+Closed under the global context
+circuit_cut11
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       circuit F a b c d e ->
+       cut11 (corners F c d) (corners F d e) (corners F e a) (corners F a b)
+Closed under the global context

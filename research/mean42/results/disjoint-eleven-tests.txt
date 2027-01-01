@@ -1,0 +1,5 @@
+Legal four-edge graphs on six labelled points by number of covers [(0, 60), (1, 450), (2, 45)]
+Minimum missing edges for (14, 14, 14, 14, 13) old / two asymmetric / symmetric cuts [16, 19, 19]
+Graph only (0, 7, 6, 0, 6) passes every cycle cut. Directed degree sum 1866
+PASS original and REJECT mutation remove a point of the shared pair
+PASS original and REJECT mutation miscount meetings
