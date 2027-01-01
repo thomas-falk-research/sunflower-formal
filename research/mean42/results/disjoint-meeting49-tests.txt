@@ -1,0 +1,5 @@
+PASS RootWalk49
+REJECT RootWalk49 (m<=?3) changed to (m<=?2)
+REJECT RootWalk49 (m<=?1) changed to (m<=?0)
+PASS Meeting49
+REJECT Meeting49 Theorem meeting49 : MeetingBound 4 49. changed to Theorem meeting49 : MeetingBound 4 48.

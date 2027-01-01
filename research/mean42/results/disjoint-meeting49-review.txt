@@ -1,0 +1,337 @@
+cancel49
+     : forall (L : list nat) (x : nat), unpack49 L (pack49 L x) = x
+Closed under the global context
+pack_at49
+     : forall (L : list nat) (i : nat),
+       NoDup L -> (i < length L)%nat -> pack49 L (nth i L 0%nat) = i
+Closed under the global context
+pack_fixed49
+     : forall (n : nat) (T : list nat),
+       NoDup (seq 0 n ++ T) ->
+       forall i : nat, (i < n)%nat -> pack49 (seq 0 n ++ T) i = i
+Closed under the global context
+map_regular49
+     : forall f g : nat -> nat,
+       (forall i : nat, g (f i) = i) ->
+       forall F : Family, Regular 4 F -> Regular 4 (rmapF f F)
+Closed under the global context
+map_face49
+     : forall f g : nat -> nat,
+       (forall i : nat, g (f i) = i) ->
+       forall R T A : list nat,
+       face (rmap f R) (rmap f T) (rmap f A) = face R T A
+Closed under the global context
+map_ct49
+     : forall f g : nat -> nat,
+       (forall i : nat, g (f i) = i) ->
+       forall (F : Family) (R T : list nat),
+       ct (rmapF f F) (rmap f R) (rmap f T) = ct F R T
+Closed under the global context
+map_single49
+     : forall f g : nat -> nat,
+       (forall i : nat, g (f i) = i) ->
+       forall (F : Family) (R : list nat) (i : nat),
+       In i R -> s (rmapF f F) (rmap f R) (f i) = s F R i
+Closed under the global context
+map_same49
+     : forall (f : nat -> nat) (L : list nat),
+       (forall x : nat, In x L -> f x = x) -> rmap f L = L
+Closed under the global context
+equal_ct49
+     : forall (F : list (list nat)) (R T T' : list nat),
+       SetEq T T' -> ct F R T = ct F R T'
+Closed under the global context
+move_root49
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       exists (L : Family) (Y : list nat),
+         marked49 L Y [s F R a; s F R b; s F R c; s F R d] /\
+         ps F R a b c d = ps L Y 0 1 2 3 /\
+         length (Meeting Y L) = length (Meeting R F)
+Closed under the global context
+pack_suffix49
+     : forall (n : nat) (T : list nat),
+       NoDup (seq 0 n ++ T) ->
+       map (pack49 (seq 0 n ++ T)) T = seq n (length T)
+Closed under the global context
+compress49
+     : forall (n : nat) (P : list nat) (k : nat),
+       (4 <= n)%nat ->
+       NoDup P ->
+       (forall x : nat, In x P -> (4 <= x)%nat) ->
+       length P = k ->
+       exists (f g : nat -> nat) (u : list nat),
+         (forall i : nat, g (f i) = i) /\
+         (forall i : nat, (i < n)%nat -> f i = i) /\
+         In u (subs_le k (seq 4 (n - 4))) /\
+         Permutation (map f P) (u ++ seq n (k - length u))
+Closed under the global context
+join49
+     : forall (F : list (list nat)) (R t A P : list nat),
+       In A (cell F R t) -> SetEq (setminus A R) P -> SetEq (t ++ P) A
+Closed under the global context
+lift49
+     : forall (F : list (list nat)) (R t A P : list nat),
+       In A (cell F R t) -> SetEq (setminus A R) P -> present F (t ++ P)
+Closed under the global context
+tail_hit49
+     : forall (F : Family) (R t A B : list nat),
+       Regular 4 F ->
+       In R F ->
+       length t = 2%nat ->
+       NoDup t ->
+       In A (cell F R t) ->
+       In B (cell F R t) ->
+       A <> B -> ~ Disjoint (setminus A R) (setminus B R)
+Closed under the global context
+tail_pair49
+     : forall (F : Family) (R t A : list nat) (x : nat),
+       Regular 4 F ->
+       NoDup t ->
+       length t = 2%nat ->
+       In A (cell F R t) ->
+       In x (setminus A R) ->
+       exists y : nat,
+         In y (setminus A R) /\ x <> y /\ SetEq (setminus A R) [x; y]
+Closed under the global context
+meet49
+     : forall a b : list nat,
+       ~ Disjoint a b -> exists x : nat, In x a /\ In x b
+Closed under the global context
+shared49
+     : forall (F : Family) (R t A B : list nat),
+       Regular 4 F ->
+       In R F ->
+       length t = 2%nat ->
+       NoDup t ->
+       In A (cell F R t) ->
+       In B (cell F R t) ->
+       A <> B ->
+       exists x y z : nat,
+         NoDup [x; y; z] /\
+         (forall i : nat, In i [x; y; z] -> ~ In i R) /\
+         SetEq (setminus A R) [x; y] /\ SetEq (setminus B R) [x; z]
+Closed under the global context
+last49
+     : forall (F : Family) (R t A B C : list nat) (x y z : nat),
+       Regular 4 F ->
+       In R F ->
+       length t = 2%nat ->
+       NoDup t ->
+       In A (cell F R t) ->
+       In B (cell F R t) ->
+       In C (cell F R t) ->
+       NoDup [A; B; C] ->
+       NoDup [x; y; z] ->
+       SetEq (setminus A R) [x; y] ->
+       SetEq (setminus B R) [x; z] -> SetEq (setminus C R) [y; z]
+Closed under the global context
+cell_shape49
+     : forall (F : Family) (R t : list nat) (m : nat),
+       Regular 4 F ->
+       In R F ->
+       SetEq R root4 ->
+       NoDup t ->
+       size49 t m ->
+       ct F R t = m ->
+       exists P : list nat,
+         NoDup P /\
+         (forall i : nat, In i P -> (4 <= i)%nat) /\
+         length P = points_needed49 t m /\ fits49 F t m P
+Closed under the global context
+fit_two49
+     : forall (F : list (list nat)) (t : list nat) (a b c : nat),
+       fits49 F t 2 [a; b; c] <->
+       present F (t ++ [a; b]) /\ present F (t ++ [a; c]) \/
+       present F (t ++ [b; a]) /\ present F (t ++ [b; c]) \/
+       present F (t ++ [c; a]) /\ present F (t ++ [c; b])
+Closed under the global context
+fit_three49
+     : forall (F : list (list nat)) (t : list nat) (a b c : nat),
+       fits49 F t 3 [a; b; c] <->
+       present F (t ++ [a; b]) /\
+       present F (t ++ [a; c]) /\ present F (t ++ [b; c])
+Closed under the global context
+present_rev49
+     : forall (F : list (list nat)) (t : list nat) (a b : nat),
+       present F (t ++ [a; b]) <-> present F (t ++ [b; a])
+Closed under the global context
+swap_bundle49
+     : forall (F : list (list nat)) (t : list nat)
+         (m : nat) (W P : list nat) (a b : nat),
+       fits49 F t m (W ++ b :: a :: P) -> fits49 F t m (W ++ a :: b :: P)
+Closed under the global context
+perm_bundle49
+     : forall (F : list (list nat)) (t : list nat) (m : nat) (P Q : list nat),
+       Permutation P Q -> fits49 F t m P -> fits49 F t m Q
+Closed under the global context
+map_present49
+     : forall (f : nat -> nat) (F : list (list nat)) (b : list nat),
+       present F b -> present (rmapF f F) (map f b)
+Closed under the global context
+map_bundle49
+     : forall (f : nat -> nat) (F : list (list nat))
+         (t : list nat) (m : nat) (P : list nat),
+       fits49 F t m P -> fits49 (rmapF f F) (map f t) m (map f P)
+Closed under the global context
+extend49
+     : forall (F : Family) (R S0 : list nat) (n : nat)
+         (B : list (list nat)) (f g : nat -> nat),
+       marked49 F R S0 ->
+       based49 F n B ->
+       (4 <= n)%nat ->
+       (forall i : nat, g (f i) = i) ->
+       (forall i : nat, (i < n)%nat -> f i = i) ->
+       marked49 (rmapF f F) (rmap f R) S0 /\
+       based49 (rmapF f F) n B /\
+       (forall t : list nat,
+        incl t root4 -> ct (rmapF f F) (rmap f R) t = ct F R t)
+Closed under the global context
+separate49
+     : forall (t : list nat) (a b c : nat),
+       ~ In a t -> a <> b -> a <> c -> ~ SetEq (t ++ [b; a]) (t ++ [b; c])
+Closed under the global context
+triple_dist49
+     : forall (t : list nat) (a b c : nat),
+       ~ In a t ->
+       ~ In b t ->
+       NoDup [a; b; c] -> SetNoDup [t ++ [a; b]; t ++ [a; c]; t ++ [b; c]]
+Closed under the global context
+bundle_rows49
+     : forall (t : list nat) (m : nat) (P : list nat) (L : Family),
+       NoDup P ->
+       (forall x : nat, In x P -> ~ In x t) ->
+       In L (bundle49 t m P) ->
+       SetNoDup L /\
+       (forall b : list nat,
+        In b L -> exists q : list nat, b = t ++ q /\ incl q P)
+Closed under the global context
+through49
+     : forall (F : list (list nat)) (R b X : list nat) (i : nat),
+       SetEq R root4 ->
+       wide_row49 b ->
+       SetEq b X ->
+       In X F -> In i b -> In (strip i X) (touch (strip i R) (Lx i F))
+Closed under the global context
+no_block49
+     : forall (F : Family) (R S0 x y : list nat),
+       marked49 F R S0 ->
+       length S0 = 4%nat ->
+       present F x ->
+       wide_row49 x ->
+       present F y -> wide_row49 y -> blocked49 S0 x y = false
+Closed under the global context
+add_ok49
+     : forall (F : Family) (R S0 : list nat) (n : nat)
+         (L B : list (list nat)),
+       marked49 F R S0 ->
+       length S0 = 4%nat ->
+       based49 F n B ->
+       SetNoDup L ->
+       (forall b : list nat,
+        In b L -> present F b /\ wide_row49 b /\ inside49 n b) ->
+       (forall x y : list nat, In x L -> In y B -> ~ SetEq x y) ->
+       exists G : list (list nat),
+         add49 S0 L B = Some G /\ based49 F n G /\ incl G (L ++ B)
+Closed under the global context
+base_bundle49
+     : forall (n k : nat) (u t : list nat) (m : nat) (L : Family),
+       (4 <= n)%nat ->
+       NoDup t ->
+       incl t root4 ->
+       size49 t m ->
+       In u (subs_le k (seq 4 (n - 4))) ->
+       In L (bundle49 t m (u ++ seq n (k - length u))) ->
+       SetNoDup L /\
+       (forall b : list nat,
+        In b L ->
+        wide_row49 b /\ inside49 (n + (k - length u)) b /\ traces49 t b)
+Closed under the global context
+trace_diff49
+     : forall t x y : list nat, traces49 t x -> ~ traces49 t y -> ~ SetEq x y
+Closed under the global context
+valid_all49
+     : forallb
+         (fun q : list nat * Counts =>
+          forallb (fun H : list nat => valid49 (plan49 (snd q) H))
+            (subs_le 4 root4)) shapes49 = true
+Closed under the global context
+valid_task49
+     : forall (t : list nat) (m : nat),
+       task49 (t, m) = true ->
+       NoDup t /\ incl t root4 /\ ~ SetEq root4 t /\ size49 t m
+Closed under the global context
+tasks49
+     : forall (ts : list (list nat * nat)) (r : list nat * nat),
+       valid49 ts = true -> In r ts -> task49 r = true
+Closed under the global context
+walk_sound49
+     : forall (ts : list (list nat * nat)) (F : Family)
+         (R S0 : list nat) (n : nat) (B : list (list nat)),
+       marked49 F R S0 ->
+       length S0 = 4%nat ->
+       based49 F n B ->
+       (4 <= n)%nat ->
+       valid49 ts = true ->
+       remaining49 F R B ts -> walk49 S0 ts n B = true -> False
+Closed under the global context
+chosen49
+     : forall (F : list (list nat)) (R : list nat),
+       In (missing49 F R) (subs_le 4 root4)
+Closed under the global context
+missing_count49
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       In R F ->
+       SetEq R root4 ->
+       length (missing49 F R) =
+       (ht F R 0 + ht F R 1 + ht F R 2 + ht F R 3)%nat
+Closed under the global context
+plan_counts49
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       In R F ->
+       SetEq R root4 ->
+       forall (t : list nat) (m : nat),
+       In (t, m) (plan49 (ps F R 0 1 2 3) (missing49 F R)) -> ct F R t = m
+Closed under the global context
+root_total49
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       marked49 F R [a; b; c; d] ->
+       length (Meeting R F) = 50%nat ->
+       (1 + Profiles.pairs (ps F R 0 1 2 3) +
+        fold_right Nat.add 0 [a; b; c; d] + length (missing49 F R))%nat =
+       50%nat
+Closed under the global context
+direct49
+     : forallb (fun q : list nat * Counts => try49 (fst q) (snd q)) shapes49 =
+       true
+Closed under the global context
+choose_step49
+     : forall (S0 : list nat) (p : Counts) (H : list nat),
+       In (S0, p) shapes49 ->
+       In H (subs_le 4 root4) ->
+       (1 + Profiles.pairs p + fold_right Nat.add 0 S0 + length H)%nat =
+       50%nat ->
+       valid49 (plan49 p H) = true /\ walk49 S0 (plan49 p H) 4 [root4] = true
+Closed under the global context
+run_root49
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       marked49 F R [a; b; c; d] ->
+       length (Meeting R F) = 50%nat ->
+       In ([a; b; c; d], ps F R 0 1 2 3) shapes49 -> False
+Closed under the global context
+exclude50
+     : forall (F : Family) (R : list nat),
+       Regular 4 F -> In R F -> length (Meeting R F) <> 50%nat
+Closed under the global context
+meeting49
+     : MeetingBound 4 49
+Closed under the global context
+floor49
+     : forall (F : Family) (n : nat),
+       Regular 4 F ->
+       length F = n -> forall R : list nat, In R F -> (n - 49 <= num R F)%nat
+Closed under the global context

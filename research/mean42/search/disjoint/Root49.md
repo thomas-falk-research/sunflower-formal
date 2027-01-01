@@ -58,3 +58,8 @@ is a Coq premise.
 * [Object hashes](../../results/disjoint-root49-objects.csv)
 * [Recursive kernel log](../../results/disjoint-root49-kernel.log.gz)
 * [Record checker](review_root49.py)
+
+## Subsequent proof
+
+[Meeting49.md](Meeting49.md) supplies the missing representation
+argument and obtains the unconditional maximum of 49.
