@@ -1,0 +1,241 @@
+avoid_touch_twice
+     : forall (P : list (list nat)) (A : Family) (X : list (list nat))
+         (x : nat) (r : list nat),
+       joined80 P X ->
+       (7 <= length P)%nat ->
+       universal78 P x ->
+       In x (points A) ->
+       Disjoint (points A) (points X) ->
+       In r X -> (2 <= length (inter r (points P)))%nat
+Closed under the global context
+relay_side
+     : forall (P : list (list nat)) (A : Family) (Q X : list (list nat)),
+       joined80 P X ->
+       joined80 X Q ->
+       (7 <= length P)%nat ->
+       (11 <= length Q)%nat ->
+       (exists x : nat, In x (points A) /\ universal78 P x) ->
+       Disjoint (points A) (points X) ->
+       Disjoint (points P) (points Q) ->
+       forall S : list nat,
+       (forall t : nat, In t S <-> In t (points X) /\ In t (points Q)) ->
+       side_two X S
+Closed under the global context
+universal_relay
+     : forall C2 C3 C4 C5 C6 C7 B4 B5 : list (list nat),
+       joined80 C4 C2 ->
+       joined80 C2 B4 ->
+       joined80 B4 C3 ->
+       joined80 C5 C7 ->
+       joined80 C7 B5 ->
+       joined80 B5 C6 ->
+       joined80 C6 C3 ->
+       joined80 C4 C6 ->
+       joined80 C5 C3 ->
+       (7 <= length C4)%nat ->
+       (7 <= length C5)%nat ->
+       (11 <= length C2)%nat ->
+       (11 <= length C3)%nat ->
+       (11 <= length C6)%nat ->
+       (11 <= length C7)%nat ->
+       (11 <= length B4)%nat ->
+       (11 <= length B5)%nat ->
+       Disjoint (points C4) (points B4) ->
+       Disjoint (points C3) (points C2) ->
+       Disjoint (points C5) (points B5) ->
+       Disjoint (points C6) (points C7) ->
+       Disjoint (points C2) (points C6) ->
+       Disjoint (points C4) (points C3) ->
+       Disjoint (points C7) (points C3) ->
+       Disjoint (points C5) (points C6) -> False
+Closed under the global context
+no_star77
+     : forall (L : Family) (S0 : list nat),
+       NoDup S0 ->
+       Regular 4 L ->
+       (forall x : nat, exists r : list nat, In r L /\ ~ In x r) ->
+       side_two L S0 ->
+       incl S0 (points L) ->
+       Intersecting (PathProjection.projected L S0) -> (length S0 <= 4)%nat
+Closed under the global context
+no_star_cap77
+     : forall (A B : list (list nat)) (S0 : list nat),
+       joined80 A B ->
+       side_two A S0 ->
+       side_two B S0 ->
+       NoDup S0 ->
+       (forall t : nat, In t S0 <-> In t (points A) /\ In t (points B)) ->
+       (forall x : nat, exists r : list nat, In r (A ++ B) /\ ~ In x r) ->
+       (length A + length B <= 18)%nat
+Closed under the global context
+cut_trace77
+     : forall (X Q : list (list nat)) (P : Family),
+       joined80 X Q ->
+       (11 <= length Q)%nat ->
+       Disjoint (points Q) (points P) -> small_trace77 X P
+Closed under the global context
+pair_cover77
+     : forall (P X : list (list nat)) (r : list nat) (x : nat),
+       joined80 P X ->
+       (9 <= length P)%nat ->
+       small_trace77 X P ->
+       universal78 P x ->
+       In r X ->
+       ~ In x r ->
+       length (inter r (points P)) = 2%nat /\
+       (forall p : list nat, In p P -> ~ Disjoint (inter r (points P)) p)
+Closed under the global context
+transfer77
+     : forall (P X : list (list nat)) (x : nat),
+       locked77 P X -> universal78 P x -> In x (points X) -> universal78 X x
+Closed under the global context
+locked_side77
+     : forall (P X : list (list nat)) (S : list nat),
+       locked77 P X ->
+       ~ bond77 P X ->
+       (forall x : nat, In x S <-> In x (points X) /\ In x (points P)) ->
+       side_two X S
+Closed under the global context
+force_bond77
+     : forall P X : list (list nat),
+       locked77 P X ->
+       locked77 X P -> (19 <= length P + length X)%nat -> ~ ~ bond77 P X
+Closed under the global context
+no_big_bond77
+     : forall P X : list (list nat),
+       joined80 P X -> (21 <= length P + length X)%nat -> ~ bond77 P X
+Closed under the global context
+no_double_bond77
+     : forall (P : Family) (X T : list (list nat)),
+       Regular 4 P ->
+       (7 <= length P)%nat ->
+       X <> [] ->
+       T <> [] ->
+       Disjoint (points X) (points T) -> bond77 P X -> ~ bond77 T P
+Closed under the global context
+table77
+     : range77 15 = true
+Closed under the global context
+shift77
+     : forall L A B C D E F G H : list (list nat),
+       ring77 L A B C D E F G H -> ring77 L B C D E F G H A
+Closed under the global context
+triple77
+     : forall (L : Family) (A B C D E F G H : list (list nat)),
+       Regular 4 L -> ring77 L A B C D E F G H -> joined80 A (C ++ F)
+Closed under the global context
+circle_join77
+     : forall X Y Z : list (list nat),
+       joined80 X (Y ++ Z) -> joined80 Y (Z ++ X)
+Closed under the global context
+part_join77
+     : forall X Y Z : list (list nat), joined80 X (Y ++ Z) -> joined80 X Y
+Closed under the global context
+sep_rev77
+     : forall X Y : Family, sep77 X Y -> sep77 Y X
+Closed under the global context
+sep_cat77
+     : forall X Y Z : Family, sep77 X Y -> sep77 X Z -> sep77 X (Y ++ Z)
+Closed under the global context
+wings77
+     : forall (L : Family) (A B C D E F G H : list (list nat)),
+       Regular 4 L -> ring77 L A B C D E F G H -> wing77 A B C D E F G H
+Closed under the global context
+turn77
+     : forall (A : list (list nat)) (B : Family) (C D : list (list nat))
+         (E : Family) (F G : list (list nat)) (H : Family),
+       bands77 A B C D E F G H -> bands77 B C D E F G H A
+Closed under the global context
+get_bands77
+     : forall (L : Family) (A B C D E F G H : list (list nat)),
+       Regular 4 L -> ring77 L A B C D E F G H -> bands77 A B C D E F G H
+Closed under the global context
+edge_bond77
+     : forall (A : list (list nat)) (B : Family) (C D : list (list nat))
+         (E : Family) (F G : list (list nat)) (H : Family),
+       bands77 A B C D E F G H ->
+       strong77 (mass A) (mass B) (mass C) (mass D)
+         (mass E) (mass F) (mass G) (mass H) = true ->
+       ~ ~ bond77 A C
+Closed under the global context
+pattern_impossible77
+     : forall (A : list (list nat)) (B : Family) (C D : list (list nat))
+         (E : Family) (F G : list (list nat)) (H : Family),
+       bands77 A B C D E F G H ->
+       pattern77 (mass A) (mass B) (mass C) (mass D)
+         (mass E) (mass F) (mass G) (mass H) = true -> False
+Closed under the global context
+domain77_in
+     : forall x r : Z, 0 <= x <= 7 -> x <= r -> In x (domain77 r)
+Closed under the global context
+numeric_aux77
+     : forall r i j k l m n p q : Z,
+       r = 15 ->
+       range77 r = true ->
+       0 <= i <= 7 ->
+       0 <= j <= 7 ->
+       0 <= k <= 7 ->
+       0 <= l <= 7 ->
+       0 <= m <= 7 ->
+       0 <= n <= 7 ->
+       0 <= p <= 7 ->
+       0 <= q <= 7 ->
+       i + j + k + l + m + n + p + q = 15 -> decide77 i j k l m n p q = true
+Closed under the global context
+numeric_weights77
+     : forall a b c d e f g h i j k l m n p q : Z,
+       a + b + c + d + e + f + g + h = 77 ->
+       i = b + e + h - 27 ->
+       0 <= i <= 7 ->
+       j = c + f + a - 27 ->
+       0 <= j <= 7 ->
+       k = d + g + b - 27 ->
+       0 <= k <= 7 ->
+       l = e + h + c - 27 ->
+       0 <= l <= 7 ->
+       m = f + a + d - 27 ->
+       0 <= m <= 7 ->
+       n = g + b + e - 27 ->
+       0 <= n <= 7 ->
+       p = h + c + f - 27 ->
+       0 <= p <= 7 ->
+       q = a + d + g - 27 ->
+       0 <= q <= 7 ->
+       154 <= a * i + b * j + c * k + d * l + e * m + f * n + g * p + h * q ->
+       any77 a b c d e f g h = true
+Closed under the global context
+forbid77
+     : forall (A : list (list nat)) (B : Family) (C D : list (list nat))
+         (E : Family) (F G : list (list nat)) (H : Family),
+       bands77 A B C D E F G H ->
+       any77 (mass A) (mass B) (mass C) (mass D) (mass E)
+         (mass F) (mass G) (mass H) = true -> False
+Closed under the global context
+all_adj77
+     : forall (A : list (list nat)) (X : Family) (r : list nat),
+       In r A -> sep77 A X -> tally (adj r) X = mass X
+Closed under the global context
+none_adj77
+     : forall (A Y X : list (list nat)) (r : list nat),
+       In r A ->
+       joined80 A Y ->
+       (forall x : list nat, In x X -> In x (A ++ Y)) -> tally (adj r) X = 0
+Closed under the global context
+degree_ring77
+     : forall (L : Family) (A B C D E F G H : list (list nat)) (r : list nat),
+       Regular 4 L ->
+       ring77 L A B C D E F G H ->
+       In r A -> mass (miss r L) = mass B + mass E + mass H
+Closed under the global context
+data77
+     : forall (L : Family) (A B C D E F G H : list (list nat)),
+       Regular 4 L ->
+       length L = 77%nat ->
+       ring77 L A B C D E F G H ->
+       let i := mass B + mass E + mass H - 27 in
+       0 <= i <= 7 /\ tally (extra77 L) A = mass A * i
+Closed under the global context
+exclude_wagner77
+     : forall (L : Family) (A B C D E F G H : list (list nat)),
+       Regular 4 L -> length L = 77%nat -> ring77 L A B C D E F G H -> False
+Closed under the global context

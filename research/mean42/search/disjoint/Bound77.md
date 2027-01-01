@@ -195,3 +195,8 @@ equality attainable. This test allows all class supports, including
 ones that might have been split between groups. It only concerns paths
 with **both** diagonals complete. No realization by four-sets is known
 from this calculation.
+
+**Follow-up.** [The complete Wagner obstruction](Wagner77.md)
+now excludes realization of that example and every other complete
+Wagner blow-up at order 77. The example still witnesses the limitation
+of the earlier graph and path criteria.

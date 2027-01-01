@@ -1,0 +1,11 @@
+Vectors before sum test, ordered survivors, orbits 143088 94304 5954
+Broader path and propagation diagnostic Counter({'path11': 5084, 'propagation': 848, 'residual': 22}) minimum degree 28 subset Counter({'path11': 62, 'propagation': 7})
+Patterns in the proof, priority large, double, path, relay Counter({'large': 5901, 'double': 27, 'path': 24, 'relay': 2})
+PASS Relay
+REJECT Relay 7 <= length P -> universal78 P x changed to 6 <= length P -> universal78 P x
+PASS PairLock
+REJECT PairLock 19<=length P+length X changed to 18<=length P+length X
+REJECT PairLock 9<=length P /\ joined80 changed to 8<=length P /\ joined80
+PASS WTable
+REJECT WTable 19<=?a+c changed to 21<=?a+c
+REJECT WTable 7<=?e changed to 9<=?e
