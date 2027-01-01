@@ -11,22 +11,24 @@ python3 eighty_check.py
 python3 path79.py
 python3 eleven.py
 python3 g79.py
+python3 ninepath.py
 # The first 185 modules and 437 reports are the previous triangle inventory.
-modules=("${roots[@]:185:21}")
-queries=("${audit[@]:437:166}")
+modules=("${roots[@]:185:22}")
+queries=("${audit[@]:437:178}")
 test "${modules[0]}" = Eighty
-test "${modules[20]}" = SeventyEight
-test "${queries[165]}" = SeventyEight.upper_bound_4_3_79
+test "${modules[21]}" = NinePath
+test "${queries[177]}" = NinePath.no_16_16_16_15
 for f in "${modules[@]}"; do coqc "${args[@]}" "$f.v"; done
 (cd "$tmp"; python3 "$here/path_controls.py" "${args[@]}" -Q "$here" '')
 (cd "$tmp"; python3 "$here/eleven_controls.py" "${args[@]}" -Q "$here" '')
 (cd "$tmp"; python3 "$here/g79_controls.py" "${args[@]}" -Q "$here" '')
+(cd "$tmp"; python3 "$here/nine_controls.py" "${args[@]}" -Q "$here" '')
 {
-    echo 'Require Import SeventyEight.'
+    echo 'Require Import NinePath.'
     for q in "${queries[@]}"; do echo "Check $q. Print Assumptions $q."; done
 } > "$tmp/BoundReview.v"
 coqc "${args[@]}" "$tmp/BoundReview.v" | tee "$tmp/assumptions.log"
 test "$(grep -c '^Closed under the global context' "$tmp/assumptions.log")" = "${#queries[@]}"
-coqchk -bytecode-compiler yes "${args[@]}" SeventyEight >"$tmp/kernel.log" 2>&1
+coqchk -bytecode-compiler yes "${args[@]}" NinePath >"$tmp/kernel.log" 2>&1
 for f in "${modules[@]}"; do grep -Fx "Checking library: $f" "$tmp/kernel.log"; done
 grep -Fx 'Modules were successfully checked' "$tmp/kernel.log"

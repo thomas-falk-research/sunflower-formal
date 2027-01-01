@@ -1,0 +1,105 @@
+nine_cap
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       (11 <= length P)%nat ->
+       length B = 9%nat ->
+       (11 <= length Q)%nat ->
+       Disjoint (points P) (points B) ->
+       Disjoint (points Q) (points A) ->
+       (length (filter (twice79 B) A) <= 11)%nat
+Closed under the global context
+vary9
+     : forall (A B L : list (list nat)) (r u s v : list nat),
+       joined80 A B ->
+       length L = 7%nat ->
+       part80 (r :: u :: s :: v :: L) B ->
+       forall a : list nat,
+       In a A ->
+       twice79 (r :: u :: L) a = true \/ twice79 (s :: v :: L) a = true
+Closed under the global context
+remove_heavy9
+     : forall (P : Family) (B : list (list nat)),
+       mass (cheap79 P B) < mass B ->
+       exists (b : list nat) (X : list (list nat)),
+         Permutation B (b :: X) /\ 2 <= mass (Meeting b P)
+Closed under the global context
+heavy_cut9
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       13 <= mass P ->
+       15 <= mass A ->
+       16 <= mass B ->
+       11 <= mass Q ->
+       lack B P <= mass P + mass B - 20 ->
+       Disjoint (points Q) (points A) -> 15 <= mass (cheap79 P B)
+Closed under the global context
+outside9
+     : forall (T : Family) (L : list (list nat)) (k : nat),
+       NoDup T ->
+       NoDup L ->
+       mass L + Z.of_nat k <= mass T ->
+       exists X : list (list nat), length X = k /\ incl X T /\ NoDup (X ++ L)
+Closed under the global context
+count_pair9
+     : forall (P A B Q L : list (list nat)) (u v : list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       13 <= mass P ->
+       11 <= mass Q ->
+       Disjoint (points Q) (points A) ->
+       length L = 7%nat ->
+       lack L P <= mass P - 13 ->
+       part80 (u :: v :: L) B ->
+       In u (cheap79 P B) ->
+       In v (cheap79 P B) ->
+       (length (filter (twice79 (u :: v :: L)) A) <= 11)%nat
+Closed under the global context
+drop9
+     : forall (x : row) (X : list row) (Y : Family),
+       NoDup (x :: X) -> part80 Y X -> part80 Y (x :: X)
+Closed under the global context
+keep9
+     : forall (x : row) (X : list row) (Y : Family),
+       NoDup (x :: X) -> part80 Y X -> part80 (x :: Y) (x :: X)
+Closed under the global context
+trans9
+     : forall X Y B : Family, part80 X Y -> part80 Y B -> part80 X B
+Closed under the global context
+four_pairs9
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       13 <= mass P ->
+       15 <= mass A ->
+       16 <= mass B ->
+       11 <= mass Q ->
+       lack B P <= mass P + mass B - 20 ->
+       Disjoint (points Q) (points A) -> False
+Closed under the global context
+path20_26
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       13 <= mass P ->
+       15 <= mass A ->
+       16 <= mass B ->
+       11 <= mass Q ->
+       20 <= mass P + mass B - lack P B ->
+       26 <= mass A + mass Q - lack A Q -> False
+Closed under the global context
+no_16_16_16_15
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       mass P = 16 ->
+       mass A = 16 ->
+       mass B = 16 -> mass Q = 15 -> lack P B = 12 -> lack A Q = 0 -> False
+Closed under the global context

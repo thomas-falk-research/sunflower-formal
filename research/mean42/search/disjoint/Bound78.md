@@ -167,7 +167,7 @@ meetings at most 20. This persists on arbitrary subsets because deletions
 remove at most one missing edge per vertex on that diagonal. Both the
 eleven-row cut and the four-choice obstruction therefore leave this
 graph. The example meets the degree inequalities even with a maximum
-meeting count of 49. It supplies no four-sets. A useful next test is to
+meeting count of 49. It supplies no four-sets. The [nine-row test](NinePath.md) now excludes this example. A further step is to
 enforce common point labels across the two different projections of a
 group when its two incident missing matchings are both large.
 
