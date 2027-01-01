@@ -77,7 +77,7 @@ graphs the unique distribution of three extra deletions that does so is
 (1,0,1,1,0). Deleting matchings of sizes (13,0,12,12,0) gives an
 explicit graph meeting the tests. The script also constructs a graph
 with minimum degree 30 on groups (14,17,15,15,17). Both are controls for
-the limits of these tests. Each has 2358 directed disjoint edges.
+the limits of these tests. Each has directed degree sum 2358. The [row-level obstruction](SparsePath.md) rules out both matching patterns for four-sets.
 
 ## Verification
 

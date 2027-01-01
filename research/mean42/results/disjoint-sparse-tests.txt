@@ -1,0 +1,36 @@
+Legal four-edge graphs on six labelled points by number of covers [(0, 60), (1, 450), (2, 45)]
+Minimum missing edges for (14, 14, 14, 14, 13) old / two asymmetric / symmetric cuts [16, 19, 19]
+Graph only (0, 7, 6, 0, 6) passes every cycle cut. Directed degree sum 1866
+Checked all 256 frame masks, including all eight replacements
+Size profiles, then (profile,cover) pairs {'sum': 8725, 'degrees': 780, 'average': 780, 'covered_pairs': 935, 'local_pairs': 20}
+Every remaining pair supplies a path. Fixed orientation [(12, 18, 15, 15, 19), (12, 18, 16, 14, 19), (15, 18, 12, 19, 15), (16, 18, 12, 19, 14)]
+Four choices force at least 42 incidences against capacity 40
+Order 78 graph control (16, 16, 16, 15, 15) (12, 0, 11, 11, 0) minimum degree 29 directed degree sum 2364
+Graph (16, 16, 16, 15, 15) missing (13, 0, 12, 12, 0) minimum degree 29 directed sum 2358
+Excluded (12, 0, 11, 11, 0) unique repair by at most three extra deletions (13, 0, 12, 12, 0)
+Graph (14, 17, 15, 15, 17) missing (0, 13, 13, 0, 14) minimum degree 30 directed sum 2358
+Degree floor 28 profiles 1420 orbits 154 survive by stage [1280, 1280, 1280] final orbits 138 strict cost increases [215, 525]
+Degree floor 29 profiles 735 orbits 81 survive by stage [410, 410, 410] final orbits 45 strict cost increases [30, 350]
+Degree floor 30 profiles 185 orbits 23 survive by stage [5, 5, 5] final orbits 1 strict cost increases [0, 5]
+All three matching graphs violate sparse_path on all five full paths
+Degree floor 28 sparse total / row / trimmed [1235, 1150, 1080] orbits [133, 123, 115] strict increases [620, 250, 1075]
+Degree floor 29 sparse total / row / trimmed [410, 325, 270] orbits [45, 35, 29] strict increases [360, 0, 270]
+Degree floor 30 sparse total / row / trimmed [5, 0, 0] orbits [1, 0, 0] strict increases [5, 0, 0]
+PASS original and REJECT mutation remove a point of the shared pair
+PASS original and REJECT mutation miscount meetings
+PASS original and REJECT mutation change the middle sizes
+PASS original and REJECT mutation suppress the reflected option
+PASS original and REJECT mutation one meeting versus two
+PASS original and REJECT mutation lose a second incidence
+PASS unaltered proof
+REJECT lower P by one
+REJECT allow another P,B meeting
+REJECT allow another A,Q meeting
+PASS unaltered proof
+REJECT allow only thirteen end rows
+REJECT allow only ten low-meeting rows
+REJECT add one to the first diagonal lower bound
+69-row control, minimum in coupled relaxation 26 minimizers [(0, 10, 0, 10, 6), (0, 10, 8, 0, 8), (10, 0, 6, 10, 0), (10, 0, 8, 0, 8)]
+Coupled degree floor 28 ordered 955 orbits 102
+Coupled degree floor 29 ordered 220 orbits 24
+Coupled degree floor 30 ordered 0 orbits 0

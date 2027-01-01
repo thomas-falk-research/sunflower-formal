@@ -1,0 +1,44 @@
+cheap_point
+     : forall (B : list (list nat)) (P : Family) (x : nat),
+       In x (points (cheap79 P B)) ->
+       exists b : list nat, In x b /\ mass (Meeting b P) <= 1
+Closed under the global context
+sparse_upper
+     : forall (P A B : list (list nat)) (r : list nat),
+       joined80 P A ->
+       14 <= mass P ->
+       In r A -> (length (inter r (points (cheap79 P B))) <= 2)%nat
+Closed under the global context
+sparse_side
+     : forall (P A B C : list (list nat)) (S : list nat),
+       joined80 P A ->
+       14 <= mass P ->
+       incl C A ->
+       joined80 C (cheap79 P B) ->
+       11 <= mass (cheap79 P B) ->
+       (forall t : nat,
+        In t S <-> In t (points C) /\ In t (points (cheap79 P B))) ->
+       side_two C S
+Closed under the global context
+sparse_path
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       14 <= mass P ->
+       14 <= mass Q ->
+       11 <= mass (cheap79 Q A) -> 11 <= mass (cheap79 P B) -> False
+Closed under the global context
+two_meetings
+     : forall (P : Family) (B : list (list nat)),
+       2 * (mass B - mass (cheap79 P B)) <= lack B P
+Closed under the global context
+sparse_cut
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       14 <= mass P ->
+       14 <= mass Q ->
+       2 * (mass B - 10) <= lack P B \/ 2 * (mass A - 10) <= lack A Q
+Closed under the global context

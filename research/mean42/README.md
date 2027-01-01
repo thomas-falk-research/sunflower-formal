@@ -1,6 +1,6 @@
 # The mean meeting problem at 69 rows
 
-**Unconditional bound.** [The Coq proof of g(4) ≤ 78](search/disjoint/Bound78.md) forces a three-petal sunflower among 79 distinct four-sets on arbitrary support. The [all-eleven path cut](search/disjoint/Eleven.md) also applies at 69. The target of 68 remains open here. [Previous bound of 79](search/disjoint/Path79.md) · [Earlier research assessment](search/disjoint/FieldCheck.md).
+**Unconditional bound.** [The Coq proof of g(4) ≤ 78](search/disjoint/Bound78.md) forces a three-petal sunflower among 79 distinct four-sets on arbitrary support. The [all-eleven path cut](search/disjoint/Eleven.md) also applies at 69. The target of 68 remains open here. [Further tests at 78](search/disjoint/SparsePath.md) · [Previous bound of 79](search/disjoint/Path79.md) · [Earlier research assessment](search/disjoint/FieldCheck.md).
 
 [Ordered completion graphs](search/small/Pairs.md) · [Current results](search/graph/Proof.md) · [Exclusion of ten](search/zero/README.md) · [Verification record](Verification.md) · [Exceptional root classification](search/nine/README.md) · [Named model](Named.md) · [Previous session brief](CONTINUE.md) · [Historical experiment archive](https://github.com/thomas-falk-research/sunflower-formal/tree/1e81fd597df00f6fced3d58b421b8ed08e16264f/research/session-archive)
 
