@@ -1,0 +1,296 @@
+budget9
+     : forall (F : Family) (k : Z),
+       high9 F k ->
+       69 <= mass F /\
+       mass F < 3 * k /\ 3 * mass F <= 8 * k /\ 3 * k - mass F >= 9
+Closed under the global context
+floor9
+     : forall (F : Family) (k : Z) (v : list nat),
+       high9 F k -> In v F -> k <= mass (miss v F)
+Closed under the global context
+link9
+     : forall (F : Family) (a b : list nat),
+       Regular 4 F -> In a F -> In b F -> Disjoint a b -> apart80 F a b
+Closed under the global context
+no3_9
+     : forall (F : Family) (k : Z) (a b c : list nat),
+       high9 F k ->
+       In a F ->
+       In b F ->
+       In c F -> apart80 F a b -> apart80 F b c -> apart80 F a c -> False
+Closed under the global context
+exact_frame9
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       high9 F k ->
+       frame8 F a b c d x y z t ->
+       forall v : list nat, In v F -> eight_hits a b c d x y z t v = 3
+Closed under the global context
+apart_step9
+     : forall (F : Family) (k : Z) (i j r : list nat),
+       high9 F k ->
+       In i F ->
+       In j F -> In r F -> apart80 F i j -> apart80 F j r -> adj i r = 0
+Closed under the global context
+complete9
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       high9 F k -> frame8 F a b c d x y z t -> full8 F a b c d x y z t
+Closed under the global context
+exchange_edge9
+     : forall (F : Family) (k : Z) (a b c d x y z t : row) (v w : list nat),
+       high9 F k ->
+       full8 F a b c d x y z t ->
+       In v F ->
+       adj b v = 1 ->
+       adj x v = 1 -> adj y v = 1 -> In w F -> adj v w = adj a w
+Closed under the global context
+member9
+     : forall (F : list (list nat)) (b x y v : list nat),
+       In v (cell9 F b x y) <->
+       In v F /\ adj b v = 1 /\ adj x v = 1 /\ adj y v = 1
+Closed under the global context
+size9
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       high9 F k -> full8 F a b c d x y z t -> 9 <= mass (cell9 F b x y)
+Closed under the global context
+sep_all9
+     : forall A B : list (list nat),
+       (forall v w : list nat, In v A -> In w B -> Disjoint v w) -> sep77 A B
+Closed under the global context
+next_edges9
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       high9 F k ->
+       full8 F a b c d x y z t ->
+       sep77 (cell9 F b x y) (cell9 F t c a) /\
+       sep77 (cell9 F b x y) (cell9 F a t z) /\
+       sep77 (cell9 F b x y) (cell9 F z a d)
+Closed under the global context
+block0_9
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       high9 F k ->
+       full8 F a b c d x y z t ->
+       joined80 (cell9 F b x y) (cell9 F d z x ++ cell9 F x d b)
+Closed under the global context
+block1_9
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       high9 F k ->
+       full8 F a b c d x y z t ->
+       joined80 (cell9 F b x y) (cell9 F y b c ++ cell9 F c y t)
+Closed under the global context
+one_wing9
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       high9 F k ->
+       full8 F a b c d x y z t ->
+       wing77 (cell9 F b x y) (cell9 F t c a) (cell9 F d z x)
+         (cell9 F y b c) (cell9 F a t z) (cell9 F x d b)
+         (cell9 F c y t) (cell9 F z a d)
+Closed under the global context
+all_wings9
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       high9 F k ->
+       full8 F a b c d x y z t ->
+       bands77 (cell9 F b x y) (cell9 F t c a) (cell9 F d z x)
+         (cell9 F y b c) (cell9 F a t z) (cell9 F x d b)
+         (cell9 F c y t) (cell9 F z a d)
+Closed under the global context
+no_frame9
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       high9 F k -> frame8 F a b c d x y z t -> False
+Closed under the global context
+opposite9
+     : forall (F : Family) (k : Z) (a b c d : list nat),
+       high9 F k ->
+       In a F ->
+       In b F ->
+       In c F ->
+       In d F ->
+       apart80 F a b ->
+       apart80 F c d ->
+       ~ apart80 F a c ->
+       ~ apart80 F a d ->
+       ~ apart80 F b c ->
+       ~ apart80 F b d ->
+       forall x t : list nat,
+       In x (corners F a c) -> In t (corners F b d) -> ~ Disjoint x t
+Closed under the global context
+no2K2_9
+     : forall (F : Family) (k : Z) (a b c d : list nat),
+       high9 F k ->
+       In a F ->
+       In b F ->
+       In c F ->
+       In d F ->
+       apart80 F a b ->
+       apart80 F c d ->
+       ~ apart80 F a c ->
+       ~ apart80 F a d -> ~ apart80 F b c -> ~ apart80 F b d -> False
+Closed under the global context
+hconf9
+     : forall (F : Family) (k : Z) (a b v : list nat),
+       high9 F k ->
+       In a F ->
+       In b F ->
+       In v F ->
+       Disjoint a b -> Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) <= 1
+Closed under the global context
+hedge9
+     : forall (F : Family) (k : Z) (a b v w : list nat),
+       high9 F k ->
+       In a F ->
+       In b F ->
+       In v F ->
+       In w F ->
+       Disjoint a b ->
+       apart80 F v w ->
+       1 <=
+       Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) +
+       Pentagon.bit (hb F a w) + Pentagon.bit (hb F b w)
+Closed under the global context
+hpair9
+     : forall (F : Family) (k : Z) (a b c d e v : list nat),
+       high9 F k ->
+       circuit F a b c d e ->
+       In v F ->
+       Pentagon.bit (hb F a v) <=
+       Pentagon.bit (hb F b v) + Pentagon.bit (hb F e v)
+Closed under the global context
+htotal9
+     : forall (F : Family) (k : Z) (a b c d e v : list nat),
+       high9 F k ->
+       circuit F a b c d e ->
+       In v F ->
+       2 <=
+       Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) +
+       Pentagon.bit (hb F c v) + Pentagon.bit (hb F d v) +
+       Pentagon.bit (hb F e v)
+Closed under the global context
+partition9
+     : forall (F : Family) (k : Z) (a b c d e : list nat),
+       high9 F k ->
+       circuit F a b c d e ->
+       Permutation F
+         (group F c d ++
+          group F d e ++ group F e a ++ group F a b ++ group F b c)
+Closed under the global context
+pair9
+     : forall (F : Family) (k : Z) (a b c : list nat),
+       high9 F k -> In b F -> Intersecting (group F a b ++ group F b c)
+Closed under the global context
+occupied9
+     : forall (F : Family) (k : Z) (a b c d e : list nat),
+       high9 F k -> circuit F a b c d e -> group F c d <> []
+Closed under the global context
+groups9
+     : forall (F : Family) (k : Z),
+       high9 F k ->
+       exists A B C D E : list (list nat), five_groups F A B C D E
+Closed under the global context
+zero_sep9
+     : forall (k : Z) (P : Family) (B : list (list nat)),
+       limited78 k P B -> k = 0 -> sep77 P B
+Closed under the global context
+choices9
+     : forall (k : Z) (A B C D : list (list nat)) (E : Family),
+       joined80 A B ->
+       joined80 B C ->
+       joined80 C D ->
+       limited78 (mass C + mass D - k) C A ->
+       limited78 (mass E + mass A - k) A C ->
+       limited78 (mass A + mass B - k) B D ->
+       limited78 (mass D + mass E - k) D B ->
+       meets9 k (mass A) (mass B) (mass C) (mass D)
+         (mass E) (lack A C) (lack B D)
+Closed under the global context
+in_span9
+     : forall x : Z, 26 <= x <= 34 -> In x span9
+Closed under the global context
+empty9
+     : forallb
+         (fun x : Z =>
+          forallb
+            (fun y : Z =>
+             forallb
+               (fun z : Z =>
+                forallb (fun t : Z => forallb (test9 x y z t) span9) span9)
+               span9) span9) span9 = true
+Closed under the global context
+fail9
+     : forall k a b c d e : Z,
+       floor_range9 (a + b + c + d + e) k ->
+       k <= c + d <= 34 ->
+       k <= d + e <= 34 ->
+       k <= e + a <= 34 ->
+       k <= a + b <= 34 ->
+       k <= b + c <= 34 -> passes9 k a b c d e = true -> False
+Closed under the global context
+price_contradiction9
+     : forall k a b c d e r s t u v : Z,
+       floor_range9 (a + b + c + d + e) k ->
+       k <= c + d <= 34 ->
+       k <= d + e <= 34 ->
+       k <= e + a <= 34 ->
+       k <= a + b <= 34 ->
+       k <= b + c <= 34 ->
+       meets9 k a b c d e r s ->
+       meets9 k b c d e a s t ->
+       meets9 k c d e a b t u ->
+       meets9 k d e a b c u v ->
+       meets9 k e a b c d v r ->
+       r + u <= a * (c + d - k) ->
+       s + v <= b * (d + e - k) ->
+       t + r <= c * (e + a - k) ->
+       u + s <= d * (a + b - k) -> v + t <= e * (b + c - k) -> False
+Closed under the global context
+segment9
+     : forall (F : Family) (k : Z) (A B C D E : list (list nat)),
+       high9 F k ->
+       five_groups F A B C D E -> joined80 A B /\ mass A + mass B <= 34
+Closed under the global context
+loss_limit9
+     : forall (F : Family) (k : Z) (A B C D E : list (list nat)),
+       high9 F k ->
+       five_groups F A B C D E ->
+       limited78 (mass C + mass D - k) C A /\
+       limited78 (mass C + mass D - k) D A
+Closed under the global context
+capacity9
+     : forall (F : Family) (k : Z) (A B C D E : list (list nat)),
+       high9 F k ->
+       five_groups F A B C D E ->
+       k <= mass C + mass D <= 34 /\
+       lack A C + lack D A <= mass A * (mass C + mass D - k)
+Closed under the global context
+path_limit9
+     : forall (F : Family) (k : Z) (A B C D E : list (list nat)),
+       high9 F k ->
+       five_groups F A B C D E ->
+       meets9 k (mass A) (mass B) (mass C) (mass D)
+         (mass E) (lack A C) (lack B D)
+Closed under the global context
+no_groups9
+     : forall (F : Family) (k : Z) (A B C D E : list (list nat)),
+       high9 F k -> five_groups F A B C D E -> False
+Closed under the global context
+forced9
+     : forall (F : Family) (k : Z),
+       Regular 4 F ->
+       floor_range9 (mass F) k ->
+       exists R : list nat,
+         In R F /\ mass (miss R F) < k /\ mass F < mass (Meeting R F) + k
+Closed under the global context
+sparse69_25
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 69%nat ->
+       exists R : list nat,
+         In R F /\
+         (length (miss R F) <= 25)%nat /\ (44 <= length (Meeting R F))%nat
+Closed under the global context
+large_meeting72
+     : forall F : Family,
+       Regular 4 F ->
+       (70 <= length F <= 72)%nat ->
+       exists R : list nat,
+         In R F /\
+         (length (miss R F) <= 26)%nat /\
+         (length F <= length (Meeting R F) + 26)%nat
+Closed under the global context

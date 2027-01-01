@@ -1,0 +1,12 @@
+Triple systems by size and existence of a two-point transversal [((8, False), 1), ((8, True), 2), ((9, False), 1), ((10, False), 1)]
+Family50 positive control, triples checked 19600 root score 44
+Frame edges 11 independent sets by size [(0, 1), (1, 8), (2, 17), (3, 10)]
+Frame edges 12 independent sets by size [(0, 1), (1, 8), (2, 16), (3, 8)]
+Full frame, 8 cell identities checked, forced sizes at 72 [9, 9, 9, 9, 9, 9, 9, 9]
+Order 69 floor 26 ordered 495 classes 57 old survivors [(9, 17, 9, 17, 17), (9, 17, 10, 16, 17), (10, 16, 10, 16, 17), (10, 16, 16, 10, 17)] after clean paths 0
+Order 69 floor 27 ordered 35 classes 5 old survivors [] after clean paths 0
+Order 70 floor 27 ordered 126 classes 16 old survivors [] after clean paths 0
+Order 71 floor 27 ordered 330 classes 38 old survivors [(10, 17, 10, 17, 17)] after clean paths 0
+Order 72 floor 27 ordered 690 classes 76 old survivors [(10, 17, 17, 10, 18)] after clean paths 0
+Order 73 floor 27 ordered 1190 classes 128 old survivors [(10, 17, 17, 10, 19)] after clean paths 0
+At 73 this checks only the five-group branch. Frame deficit 3

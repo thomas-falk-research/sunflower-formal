@@ -1,0 +1,13 @@
+PASS ZeroFrame
+REJECT ZeroFrame 70<=n<=72 changed to 70<=n<=73
+REJECT ZeroFrame n=69 /\ k=26 changed to n=69 /\ k=25
+PASS CellsNine
+REJECT CellsNine 9<=mass (cell9 F b x y). changed to 10<=mass (cell9 F b x y).
+PASS GroupsNine
+REJECT GroupsNine take_rows F 69 changed to take_rows F 70
+PASS CostNine
+REJECT CostNine (9<=?a) && changed to (11<=?a) &&
+REJECT CostNine [26;27;28;29; changed to [27;28;29;
+PASS ThresholdNine
+REJECT ThresholdNine (44<=length (Meeting R F)) changed to (45<=length (Meeting R F))
+REJECT ThresholdNine (length (miss R F)<=26) changed to (length (miss R F)<=25)
