@@ -1,0 +1,153 @@
+table49
+     : high_scores top49 49 codes tuples = true
+Closed under the global context
+detect49_left
+     : forall (F : Family) (R : list nat) (q : policy),
+       detects49 F R q -> detects49 F R (left_swap q)
+Closed under the global context
+detect49_mid
+     : forall (F : Family) (R : list nat) (q : policy),
+       detects49 F R q -> detects49 F R (mid_swap q)
+Closed under the global context
+detect49_right
+     : forall (F : Family) (R : list nat) (q : policy),
+       detects49 F R q -> detects49 F R (right_swap q)
+Closed under the global context
+detect49_either
+     : forall (F : Family) (R : list nat) (q r : policy),
+       detects49 F R q -> detects49 F R r -> detects49 F R (either q r)
+Closed under the global context
+detect49_orders
+     : forall (F : Family) (R : list nat) (q : policy),
+       detects49 F R q -> detects49 F R (any_order q)
+Closed under the global context
+eq6_sound49
+     : forall p q : Counts, eq6_49 p q = true -> p = q
+Closed under the global context
+detect49_match
+     : forall (F : Family) (R : list nat), detects49 F R match49
+Closed under the global context
+shape_coverage49
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       In R F -> length (Meeting R F) = 50%nat -> attained49 F R
+Closed under the global context
+private49
+     : forall (F : Family) (R : list nat) (x : nat) (D : list nat),
+       large F R x -> seen49 F R x D -> Disjoint D (supp F R x)
+Closed under the global context
+empty49
+     : forall X Y : list nat, Disjoint X Y -> length (inter X Y) = 0%nat
+Closed under the global context
+large_edge49
+     : forall (F : Family) (R : list nat) (a b c d : nat) (D : list nat),
+       Frame R a b c d ->
+       large F R a ->
+       large F R b ->
+       edge_tail F R c d D ->
+       seen49 F R a D -> seen49 F R b D -> SetEq (supp F R a) (supp F R b)
+Closed under the global context
+same_three49
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Frame R a b c d ->
+       full F R a ->
+       large F R b ->
+       large F R c ->
+       SetEq (supp F R a) (supp F R b) ->
+       SetEq (supp F R a) (supp F R c) -> False
+Closed under the global context
+pay49
+     : forall (F : Family) (R : list nat) (x : nat) (t : list nat * bool),
+       Regular 4 F ->
+       valid_cover49 F R x t ->
+       (length (filter (containsb (fst t)) (cell F R [x])) <=
+        (if snd t then 1 else 2))%nat
+Closed under the global context
+cover_bound49
+     : forall (F : Family) (R : list nat) (x : nat)
+         (C : list (list nat * bool)),
+       Regular 4 F ->
+       In x R ->
+       (forall t : list nat * bool, In t C -> valid_cover49 F R x t) ->
+       (forall B : list nat,
+        In B (cell F R [x]) ->
+        exists t : list nat * bool, In t C /\ Subset (fst t) B) ->
+       (s F R x <= cover_cost49 C)%nat
+Closed under the global context
+all_cases49
+     : search49 = true
+Closed under the global context
+root_mem49
+     : forall (R : list nat) (i : nat),
+       SetEq R root4 -> In i R <-> (i < 4)%nat
+Closed under the global context
+proj49
+     : forall x y z : list nat,
+       sun49 x y z = true ->
+       forall t : nat,
+       (In t x /\ In t y <-> In t y /\ In t z) /\
+       (In t x /\ In t z <-> In t y /\ In t z)
+Closed under the global context
+found49
+     : forall (x : list nat) (B : Family),
+       conflict49 x B = true ->
+       exists y z : list nat, In y B /\ In z B /\ sun49 x y z = true
+Closed under the global context
+safe_add49
+     : forall (F : Family) (n : nat) (B : list (list nat)) (X x : list nat),
+       Regular 4 F ->
+       based49 F n B ->
+       In X F ->
+       (forall t : nat, (t < n)%nat -> In t x <-> In t X) ->
+       (forall b : list nat, In b B -> ~ SetEq X b) -> conflict49 x B = false
+Closed under the global context
+wide_out49
+     : forall (R b : list nat) (x : nat),
+       SetEq R root4 -> wide_row49 b -> ~ SetEq (inter R b) [x]
+Closed under the global context
+covers_sound49
+     : forall (F : Family) (R S : list nat) (n : nat)
+         (B : list (list nat)) (fuel : nat) (U : list (list nat))
+         (k : nat),
+       marked49 F R S ->
+       based49 F n B ->
+       (forall t : list nat, In t U -> NoDup t /\ ~ In 0%nat t) ->
+       cover49 fuel B U k = true ->
+       exists C : list (list nat * bool),
+         (cover_cost49 C < k)%nat /\
+         (forall t : list nat * bool, In t C -> valid_cover49 F R 0 t) /\
+         (forall t : list nat,
+          In t U ->
+          exists p : list nat * bool, In p C /\ Subset (fst p) (0%nat :: t))
+Closed under the global context
+small_stop49
+     : forall (F : Family) (R S0 : list nat) (n : nat) (B : list (list nat)),
+       marked49 F R S0 ->
+       based49 F n B ->
+       cover49 4 B
+         (filter (fun t : list nat => negb (conflict49 (0%nat :: t) B))
+            (subs_le 3 (seq 4 (n - 4)))) (nth 0 S0 0%nat) = true -> False
+Closed under the global context
+seen_support49
+     : forall (F : Family) (R S0 : list nat) (n : nat)
+         (B : list (list nat)) (i : nat) (D : list nat),
+       marked49 F R S0 ->
+       based49 F n B ->
+       (i < 4)%nat ->
+       (forall t : nat, In t D -> ~ In t R /\ has49 [i; t] B = true) ->
+       seen49 F R i D
+Closed under the global context
+clear_link49
+     : forall (F : Family) (R S : list nat) (n : nat)
+         (B : list (list nat)) (i j k : nat),
+       marked49 F R S ->
+       based49 F n B ->
+       Frame R i j 0 k ->
+       large F R i ->
+       large F R j ->
+       cleared49 B i j k = true -> SetEq (supp F R i) (supp F R j)
+Closed under the global context
+end_sound49
+     : forall (F : Family) (R S : list nat) (n : nat) (B : list (list nat)),
+       marked49 F R S -> based49 F n B -> end49 S n B = true -> False
+Closed under the global context

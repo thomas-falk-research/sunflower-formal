@@ -1,0 +1,10 @@
+Meeting 50, shapes 21 nonempty 10
+Direct enumeration Counter({'triple assignments': 255, 'cover': 46, 'support': 8})
+219 labeled records, 24 classes, 21 shapes after freeing triple labels
+Independent one-row extension Counter({'tested additions': 3009106, 'leaves': 33135, 'distinct signatures': 29})
+PASS RootSearch49
+REJECT RootSearch49 cover49 4 F U changed to cover49 3 F U
+REJECT RootSearch49 8<=?nth t S 0 changed to 9<=?nth t S 0
+REJECT RootSearch49 if supports49 S F then true changed to if supports49 S F then false
+PASS RootEnds49
+REJECT RootEnds49 if snd t then 1+k else 2+k changed to if snd t then 1+k else 1+k
