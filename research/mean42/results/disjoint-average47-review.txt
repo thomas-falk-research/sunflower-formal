@@ -1,0 +1,138 @@
+cert47
+     : forallb
+         (fun z : Labels =>
+          forallb (fun m : nat => forallb (edge_test47 z m) tuples) (seq 0 5))
+         labels = true
+Closed under the global context
+map_mark47
+     : forall (f g : nat -> nat) (F : list (list nat))
+         (R : list nat) (i : nat),
+       (forall x : nat, g (f x) = x) ->
+       In R F ->
+       In i R ->
+       marked F R i = true -> marked (rmapF f F) (rmap f R) (f i) = true
+Closed under the global context
+carry47
+     : forall (F : list (list nat)) (R S0 : list nat)
+         (n : nat) (f g : nat -> nat),
+       In R F ->
+       SetEq R root4 ->
+       flags47 F R S0 ->
+       (4 <= n)%nat ->
+       (forall i : nat, g (f i) = i) ->
+       (forall i : nat, (i < n)%nat -> f i = i) ->
+       flags47 (rmapF f F) (rmap f R) S0
+Closed under the global context
+align47
+     : forall (F : Family) (R : list nat) (a b c d : nat) (S0 : list nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       ((8 <= nth 0 S0 0)%nat -> marked F R a = true) ->
+       ((8 <= nth 1 S0 0)%nat -> marked F R b = true) ->
+       ((8 <= nth 2 S0 0)%nat -> marked F R c = true) ->
+       ((8 <= nth 3 S0 0)%nat -> marked F R d = true) ->
+       exists (L : Family) (Y : list nat),
+         marked49 L Y [s F R a; s F R b; s F R c; s F R d] /\
+         flags47 L Y S0 /\
+         ps F R a b c d = ps L Y 0 1 2 3 /\
+         length (Meeting Y L) = length (Meeting R F)
+Closed under the global context
+no_block47
+     : forall (F : Family) (R S0 A0 x y : list nat),
+       marked49 F R A0 ->
+       flags47 F R S0 ->
+       length S0 = 4%nat ->
+       present F x ->
+       wide_row49 x ->
+       present F y -> wide_row49 y -> blocked49 S0 x y = false
+Closed under the global context
+add_ok47
+     : forall (F : Family) (R S0 A0 : list nat) (n : nat)
+         (L B : list (list nat)),
+       marked49 F R A0 ->
+       flags47 F R S0 ->
+       length S0 = 4%nat ->
+       based49 F n B ->
+       SetNoDup L ->
+       (forall b : list nat,
+        In b L -> present F b /\ wide_row49 b /\ inside49 n b) ->
+       (forall x y : list nat, In x L -> In y B -> ~ SetEq x y) ->
+       exists G : list (list nat),
+         add49 S0 L B = Some G /\ based49 F n G /\ incl G (L ++ B)
+Closed under the global context
+read_cert47
+     : forall (z : Labels) (m : nat) (p : Counts),
+       compatible z m p ->
+       score z m p = 47%nat ->
+       complete47 (limits47 z m p) (tr z) (rev47 p) = true
+Closed under the global context
+walk_sound47
+     : forall (T : list nat) (ts : list (list nat * nat))
+         (F : Family) (R S0 : list nat) (n : nat)
+         (B : list (list nat)),
+       marked49 F R T ->
+       flags47 F R S0 ->
+       ((nth 0 S0 0 < 8)%nat -> nth 0 S0 0%nat = nth 0 T 0%nat) ->
+       (forall i : nat, (nth i S0 0 <= 8)%nat) ->
+       length S0 = 4%nat ->
+       based49 F n B ->
+       (4 <= n)%nat ->
+       valid49 ts = true ->
+       remaining49 F R B ts -> walk47 S0 ts n B = true -> False
+Closed under the global context
+root_total47
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       marked49 F R [a; b; c; d] ->
+       (1 + Profiles.pairs (ps F R 0 1 2 3) +
+        fold_right Nat.add 0 [a; b; c; d] + length (missing49 F R))%nat =
+       length (Meeting R F)
+Closed under the global context
+run47
+     : forall (F : Family) (R : list nat) (a b c d : nat)
+         (S0 : list nat) (h : nat),
+       marked49 F R [a; b; c; d] ->
+       flags47 F R S0 ->
+       ((nth 0 S0 0 < 8)%nat -> nth 0 S0 0%nat = a) ->
+       (forall i : nat, (nth i S0 0 <= 8)%nat) ->
+       length S0 = 4%nat ->
+       length (Meeting R F) =
+       (1 + Profiles.pairs (ps F R 0 1 2 3) + h + a + b + c + d)%nat ->
+       complete47 S0 h (ps F R 0 1 2 3) = true -> False
+Closed under the global context
+limit47
+     : forall (e : bool) (k : nat), (bound false e k < 8)%nat
+Closed under the global context
+low47
+     : forall (z : Labels) (m : nat) (p : Counts) (i : nat),
+       (nth i (limits47 z m p) 0 <= 8)%nat
+Closed under the global context
+reverse47
+     : forall (F : list (list nat)) (R : list nat) (a b c d : nat),
+       rev47 (ps F R a b c d) = ps F R d c b a
+Closed under the global context
+block_equal47
+     : forall (F : Family) (R : list nat) (a b c d m : nat) (z : Labels),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       Special.ordered F R a b c d m ->
+       let p := ps F R a b c d in
+       compatible z m p ->
+       length (Meeting R F) =
+       (1 + Profiles.pairs p + tr z + s F R a + s F R b + s F R c + s F R d)%nat ->
+       score z m p = 47%nat ->
+       ((3 <? m)%nat = false ->
+        s F R d = bound false (special z m p) (kd z p)) -> False
+Closed under the global context
+local47
+     : forall (F : Family) (R : list nat),
+       Regular 4 F -> In R F -> mass (Meeting R F) <= 47 + gain (weights F) R
+Closed under the global context
+average47
+     : forall F : Family,
+       Uniform 4 F ->
+       Distinct F ->
+       ~ ContainsKSunflower 3 F ->
+       tally (fun R : list nat => mass (Meeting R F)) F <= 47 * mass F
+Closed under the global context
