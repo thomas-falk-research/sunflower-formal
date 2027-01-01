@@ -1,0 +1,7 @@
+All rows agree with the Coq witness up to order
+Triple checks 18424 meetings [(26, 40), (28, 4), (39, 4), (49, 1)]
+Every two-coloring of the six points has a monochromatic triple
+One-row extensions rejected by direct sunflower tests Counter({'meeting': 3630, 'disjoint': 2517})
+PASS Lock49
+REJECT Lock49 (seq 8 6) changed to (seq 8 5)
+REJECT Lock49 (0::t) (1::u)) E) changed to (0::t) (0::u)) E)

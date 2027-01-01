@@ -1,6 +1,6 @@
 # The mean meeting problem at 69 rows
 
-**Unconditional bound.** [The Coq proof of g(4) ≤ 76](search/disjoint/Bound76.md) forces a three-petal sunflower among 77 distinct four-sets on arbitrary support. The [maximum of 49 meetings](search/disjoint/Meeting49.md) and [average of at most 47](search/disjoint/Average47.md) hold for all sunflower-free families of four-sets. Both counts include the row itself. The target of 68 remains open here.
+**Unconditional bound.** [The Coq proof of g(4) ≤ 76](search/disjoint/Bound76.md) forces a three-petal sunflower among 77 distinct four-sets on arbitrary support. The [maximum of 49 meetings](search/disjoint/Meeting49.md) and [average of at most 47](search/disjoint/Average47.md) hold for all sunflower-free families of four-sets. Both counts include the row itself. [A verified example](search/disjoint/Sharp49.md) attains 49 and cannot be enlarged. The target of 68 remains open here.
 
 **Order 77.** The new proof excludes an eight-position frame, forces five groups and rules out every size profile. The earlier [complete Wagner blow-up exclusion](search/disjoint/Wagner77.md) and [five-group classification](search/disjoint/Five77.md) describe special cases under weaker degree constraints. [Previous bound of 77](search/disjoint/Bound77.md) · [Five-group reduction at 78](search/disjoint/Wheel78.md) · [Earlier research assessment](search/disjoint/FieldCheck.md).
 

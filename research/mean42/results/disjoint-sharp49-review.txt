@@ -1,0 +1,92 @@
+witness_valid49
+     : Sunflower.Uniform 4 witness49 /\
+       Sunflower.Distinct witness49 /\
+       ~ Sunflower.ContainsKSunflower 3 witness49
+Closed under the global context
+witness_count49
+     : length witness49 = 49 /\
+       List.In (0 :: 1 :: 2 :: 3 :: nil)%list witness49 /\
+       length (LinkCombine.Meeting (0 :: 1 :: 2 :: 3 :: nil) witness49) = 49
+Closed under the global context
+necessary49
+     : forall k : nat, LinkCombine.MeetingBound 4 k -> 49 <= k
+Closed under the global context
+impossible48
+     : ~ LinkCombine.MeetingBound 4 48
+Closed under the global context
+forbidden49
+     : forall (F : Sunflower.Family) (a b c t : list nat),
+       ~ Sunflower.ContainsKSunflower 3 F ->
+       List.In a F ->
+       List.In b F ->
+       List.In c F ->
+       ~ Sets.SetEq a b ->
+       ~ Sets.SetEq a c ->
+       ~ Sets.SetEq b c ->
+       Sets.SetEq (Sets.inter a b) t ->
+       Sets.SetEq (Sets.inter a c) t ->
+       Sets.SetEq (Sets.inter b c) t -> False
+Closed under the global context
+escape49
+     : forall (F : Sunflower.Family) (a b : nat) (D : Sunflower.Family)
+         (W : list nat),
+       ~ Sunflower.ContainsKSunflower 3 F ->
+       List.In W F ->
+       a <> b ->
+       ~ List.In a W ->
+       ~ List.In b W ->
+       repeated49 F a b D ->
+       solid49 D -> exists t : list nat, List.In t D /\ Sets.Disjoint t W
+Closed under the global context
+twin49
+     : forall (F : Sunflower.Family) (a b c d : nat)
+         (D E : Sunflower.Family) (W : list nat),
+       ~ Sunflower.ContainsKSunflower 3 F ->
+       List.In W F ->
+       a <> b ->
+       c <> d ->
+       repeated49 F a b D ->
+       repeated49 F c d E ->
+       solid49 D ->
+       solid49 E ->
+       (forall t u : list nat,
+        List.In t D -> List.In u E -> Sets.Disjoint (a :: t) (c :: u)) ->
+       ~ Sets.Disjoint (a :: b :: c :: d :: nil) W
+Closed under the global context
+sub_in49
+     : forall (p : nat -> bool) (L : list nat),
+       List.In (List.filter p L) (sub49 L)
+Closed under the global context
+solid_correct49
+     : forall (D : list (list nat)) (L : list nat),
+       test_solid49 D L = true -> solid49 D
+Closed under the global context
+solid_ten49
+     : solid49 (design49 8) /\ solid49 (design49 14)
+Closed under the global context
+split_design49
+     : forall t u : list nat,
+       List.In t (design49 8) ->
+       List.In u (design49 14) -> Sets.Disjoint (0 :: t) (1 :: u)
+Closed under the global context
+repeats49
+     : forall (F : list (list nat)) (a b n : nat),
+       List.incl (copy49 a n) F ->
+       List.incl (copy49 b n) F ->
+       a < n -> b < n -> repeated49 F a b (design49 n)
+Closed under the global context
+locked49
+     : forall F : list (list nat),
+       List.incl witness49 F ->
+       ~ Sunflower.ContainsKSunflower 3 F ->
+       forall W : list nat,
+       List.In W F -> ~ Sets.Disjoint (0 :: 1 :: 2 :: 3 :: nil) W
+Closed under the global context
+size_lock49
+     : forall F : list (list nat),
+       LinkCombine.MeetingBound 4 49 ->
+       List.incl witness49 F ->
+       Sunflower.Uniform 4 F ->
+       Sunflower.Distinct F ->
+       ~ Sunflower.ContainsKSunflower 3 F -> length F <= 49
+Closed under the global context

@@ -5,6 +5,7 @@ For **any** finite family of distinct four-sets with no three-member
 sunflower, each member meets at most 49 members, itself included.
 Equivalently the disjointness graph on n rows has minimum degree
 at least n − 49. At 77 rows this gives 28. At 69 it gives 20.
+A [49-row example](Sharp49.md) attains the upper bound and rules out a universal cap of 48.
 
 ## Proof
 
