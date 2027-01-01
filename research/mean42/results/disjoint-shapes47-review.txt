@@ -1,0 +1,96 @@
+sizes_table47
+     : high_scores policy47 46 codes tuples = true
+Closed under the global context
+ready_via47
+     : forall (i j : bool) (P Q : list line49) (Z : list plan49_type),
+       orbit_check49 i j P Q Z = true ->
+       forallb (check_plan49 i j) Z = true ->
+       forallb (reversible49 i) P = true ->
+       forallb (reversible49 j) Q = true ->
+       forallb (clean_plan49 j) Z = true ->
+       forallb (lower47 i j) Z = true ->
+       forall t : line49, matching49 t -> ready47 i j t
+Closed under the global context
+ready_all47
+     : forall i j : bool,
+       (i = true -> j = true) ->
+       forall t : line49, matching49 t -> ready47 i j t
+Closed under the global context
+reject47
+     : forall (F : Family) (R : list nat) (a b c d : nat)
+         (i j : bool) (t : line49) (k : PairOrbit49.task49)
+         (C : list N) (f : nat -> nat),
+       Regular 4 F ->
+       In R F ->
+       (69 <= length F)%nat ->
+       Frame R a b c d ->
+       (9 <= s F R a)%nat ->
+       (need47 (s F R a) (s F R b) <= s F R c + s F R d + pair F R c d)%nat ->
+       (34 + overhead49 i j <= length (rest49 F a b))%nat ->
+       linked49 F R a b i j t f ->
+       s F R a = nine_ten49 i ->
+       s F R b = nine_ten49 j ->
+       check_plan49 i j (t, k, C) = true ->
+       fits47 i j (t, k, C) = true -> False
+Closed under the global context
+find_pair47_left
+     : forall (F : Family) (R : list nat) (q : policy),
+       finds_pair47 F R q -> finds_pair47 F R (left_swap q)
+Closed under the global context
+find_pair47_mid
+     : forall (F : Family) (R : list nat) (q : policy),
+       finds_pair47 F R q -> finds_pair47 F R (mid_swap q)
+Closed under the global context
+find_pair47_right
+     : forall (F : Family) (R : list nat) (q : policy),
+       finds_pair47 F R q -> finds_pair47 F R (right_swap q)
+Closed under the global context
+find_pair47_either
+     : forall (F : Family) (R : list nat) (q r : policy),
+       finds_pair47 F R q ->
+       finds_pair47 F R r -> finds_pair47 F R (either q r)
+Closed under the global context
+find_pair47_orders
+     : forall (F : Family) (R : list nat) (q : policy),
+       finds_pair47 F R q -> finds_pair47 F R (any_order q)
+Closed under the global context
+find_pair47_here
+     : forall (F : Family) (R : list nat),
+       finds_pair47 F R (either two_big47 match47)
+Closed under the global context
+two_sizes47
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       In R F -> length (Meeting R F) = 47%nat -> large_pair47 F R
+Closed under the global context
+paired47
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       In R F ->
+       (72 <= length F)%nat ->
+       length (Meeting R F) = 47%nat ->
+       Frame R a b c d ->
+       (9 <= s F R a)%nat ->
+       (s F R a <= s F R b)%nat ->
+       (s F R b <= 10)%nat ->
+       (need47 (s F R a) (s F R b) <= s F R c + s F R d + pair F R c d)%nat ->
+       False
+Closed under the global context
+shape_at47
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       In R F ->
+       (72 <= length F)%nat ->
+       length (Meeting R F) = 47%nat ->
+       exists a b c d : nat,
+         Frame R a b c d /\ In (root49 F R a b c d) shapes47
+Closed under the global context
+forced_shapes74
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 74%nat ->
+       exists (R : list nat) (a b c d : nat),
+         In R F /\
+         length (Meeting R F) = 47%nat /\
+         Frame R a b c d /\ In (root49 F R a b c d) shapes47
+Closed under the global context

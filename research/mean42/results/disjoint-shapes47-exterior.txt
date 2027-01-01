@@ -1,0 +1,4 @@
+Catalogue pairs 25 raw overlaps 430399 orbits 12147
+Bundled bases 15911 signatures 5875
+Covers by root index [(0, 5625), (1, 218), (2, 8)]
+Remaining shapes 18 pair exclusions [((7, 10), 12), ((8, 10), 10), ((9, 9), 2)]

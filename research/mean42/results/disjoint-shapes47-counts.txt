@@ -1,0 +1,7 @@
+(9, 9) plans 411 counts [('All49', 404), ('Rare49', 3), ('Short49', 4)] maxima [('All49', 33), ('Rare49', 2), ('Short49', 14)]
+(9, 10) plans 59 counts [('All49', 56), ('Rare49', 1), ('Short49', 2)] maxima [('All49', 31), ('Rare49', 1), ('Short49', 12)]
+(10, 10) plans 18 counts [('All49', 16), ('Rare49', 1), ('Short49', 1)] maxima [('All49', 30), ('Rare49', 0), ('Short49', 10)]
+Full to short [(9, 9, 39, 14), (9, 10, 37, 12), (10, 10, 35, 10)]
+Paired exclusions by first suitable pair [((9, 9), 17395), ((9, 10), 78500), ((10, 10), 79043)]
+Score 47 records 176100 remaining 1162 shapes 123
+Shapes by largest two sizes [((6, 6), 1), ((6, 9), 1), ((6, 10), 4), ((7, 10), 10), ((8, 9), 11), ((8, 10), 89), ((9, 9), 7)]
