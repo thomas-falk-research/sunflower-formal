@@ -1,0 +1,85 @@
+disjoint_cap34
+     : forall (F : Family) (r : list nat),
+       Regular 4 F -> In r F -> (num r F <= 34)%nat
+Closed under the global context
+g4_82
+     : IotaRate.GAtMost 4 82
+Closed under the global context
+surplus_range
+     : forall (F : Family) (v : list nat),
+       Regular 4 F -> length F = 81%nat -> In v F -> 0 <= surplus81 F v <= 3
+Closed under the global context
+surplus_total
+     : forall F : Family,
+       Regular 4 F -> length F = 81%nat -> 162 <= tally (surplus81 F) F
+Closed under the global context
+hits5_bound
+     : forall (F : Family) (a b c d e v : list nat),
+       Regular 4 F ->
+       In v F ->
+       circuit F a b c d e ->
+       hits5 a b c d e v <= 2 /\
+       (hits5 a b c d e v <= 1 \/
+        adj c v + adj d v = 2 \/
+        adj d v + adj e v = 2 \/
+        adj e v + adj a v = 2 \/
+        adj a v + adj b v = 2 \/ adj b v + adj c v = 2)
+Closed under the global context
+hits5_sum
+     : forall (F : list row) (a b c d e : row),
+       tally (hits5 a b c d e) F = level5 F a b c d e + 155
+Closed under the global context
+initial5
+     : forall F : Family, Regular 4 F -> length F = 81%nat -> ceiling5 F 7
+Closed under the global context
+replace5
+     : forall (F : Family) (v : list nat) (n : Z) (a b c d e : list nat),
+       Regular 4 F ->
+       ceiling5 F n ->
+       In v F ->
+       circuit F a b c d e ->
+       n <= level5 F a b c d e ->
+       adj c v + adj d v = 2 -> surplus81 F v <= surplus81 F a * room5 b e v
+Closed under the global context
+charge5_ok
+     : forall (F : Family) (n : Z) (a b c d e : list nat),
+       Regular 4 F ->
+       length F = 81%nat ->
+       ceiling5 F n ->
+       circuit F a b c d e ->
+       n <= level5 F a b c d e ->
+       forall v : list nat, In v F -> surplus81 F v <= charge5 F a b c d e v
+Closed under the global context
+room5_sum
+     : forall (F : list row) (b e : row),
+       tally (room5 b e) F = mass F - mass (miss b F) - mass (miss e F)
+Closed under the global context
+payment5
+     : forall (F : Family) (a b e : list nat),
+       Regular 4 F ->
+       length F = 81%nat ->
+       In a F ->
+       In b F ->
+       In e F ->
+       tally (fun v : row => surplus81 F a * room5 b e v) F <=
+       19 * surplus81 F a
+Closed under the global context
+maximum5_total
+     : forall (F : Family) (n : Z) (a b c d e : list nat),
+       Regular 4 F ->
+       length F = 81%nat ->
+       ceiling5 F n ->
+       circuit F a b c d e ->
+       n <= level5 F a b c d e -> tally (surplus81 F) F <= 133
+Closed under the global context
+pentagon81
+     : forall F : Family,
+       Regular 4 F ->
+       length F = 81%nat -> exists a b c d e : list nat, circuit F a b c d e
+Closed under the global context
+exclude81
+     : forall F : Family, Regular 4 F -> length F = 81%nat -> False
+Closed under the global context
+g4_80
+     : IotaRate.GAtMost 4 80
+Closed under the global context

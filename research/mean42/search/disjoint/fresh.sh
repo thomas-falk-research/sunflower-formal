@@ -10,5 +10,16 @@ for mod in Parity Pressure Energy Lift Dual Blocks SplitCost Rebate Mean15 Spect
     coqc -Q ../../../coq Sunflower "$mod.v"
 done
 cd ..
-bash search/disjoint/check.sh
+if [[ ${1:-} == --bound ]]; then
+    cd search/disjoint
+    source <(grep "^roots=" check.sh)
+    for f in "${roots[@]}"; do
+        coqc -Q ../../proof "" -Q ../../../../coq Sunflower "$f.v"
+        if [[ $f == Coverage13 ]]; then break; fi
+    done
+    bash bound_review.sh
+    cd ../..
+else
+    bash search/disjoint/check.sh
+fi
 sha256sum -c --quiet SHA256SUMS

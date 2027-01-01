@@ -1,5 +1,7 @@
 # The mean meeting problem at 69 rows
 
+**Unconditional bound.** [The Coq proof of g(4) ≤ 80](search/disjoint/Eighty.md) uses the mean, maximum and intersecting bounds together. The target of 68 remains open here.
+
 [Ordered completion graphs](search/small/Pairs.md) · [Current results](search/graph/Proof.md) · [Exclusion of ten](search/zero/README.md) · [Verification record](Verification.md) · [Exceptional root classification](search/nine/README.md) · [Named model](Named.md) · [Previous session brief](CONTINUE.md) · [Historical experiment archive](https://github.com/thomas-falk-research/sunflower-formal/tree/1e81fd597df00f6fced3d58b421b8ed08e16264f/research/session-archive)
 
 **Status.** A sunflower-free family of 69 distinct four-sets on 18 support points with degrees from 13 through 16 needs **at least twelve exceptional links**. [Twelve.graph_budget](search/graph/Twelve.v) gives the general inequality 728 |F| − 2550 |support| ≤ 391 e in this degree band. The mean bound of 42 follows in the band for at most eleven exceptions or at least 19 support points. It also holds when all degrees are at most 15.
