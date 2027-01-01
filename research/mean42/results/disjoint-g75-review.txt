@@ -1,0 +1,362 @@
+mask_same49
+     : forall t : line49, mask49 t = rowmask t
+Closed under the global context
+bit_in49
+     : forall (t : line49) (i : nat), In i (bits (mask49 t)) <-> In i t
+Closed under the global context
+mask_subset49
+     : forall a b : N, within49 a b = true <-> Subset (bits a) (bits b)
+Closed under the global context
+bit_count49
+     : forall t : N, incl (bits t) (seq 0 12) -> number49 t = length (bits t)
+Closed under the global context
+all_small49
+     : forall (p : nat -> bool) (L : list nat) (k : nat),
+       (length (filter p L) <= k)%nat ->
+       In (mask49 (filter p L)) (small_sets49 k L)
+Closed under the global context
+projected49
+     : forall (f : nat -> nat) (L W : list nat) (x : nat),
+       In x (bits (project49 f L W)) <-> In x L /\ In (f x) W
+Closed under the global context
+local_nd49
+     : forall (f : nat -> nat) (L : list nat),
+       inject49 f L ->
+       forall t : list nat, incl t L -> NoDup t -> NoDup (rmap f t)
+Closed under the global context
+projected_size49
+     : forall (f : nat -> nat) (L W : list nat),
+       inject49 f L ->
+       NoDup L ->
+       incl L (seq 0 12) ->
+       number49 (project49 f L W) = length (inter (rmap f L) W)
+Closed under the global context
+small_project49
+     : forall (f : nat -> nat) (L W : list nat),
+       inject49 f L ->
+       NoDup L ->
+       NoDup W -> length W = 4%nat -> In (project49 f L W) (small_sets49 4 L)
+Closed under the global context
+full_project49
+     : forall (f : nat -> nat) (L : list nat) (W R : row),
+       inject49 f L ->
+       NoDup L ->
+       incl L (seq 0 12) ->
+       Disjoint R (rmap f L) ->
+       ~ Disjoint R W ->
+       length W = 4%nat -> (number49 (project49 f L W) <= 3)%nat
+Closed under the global context
+meets_project49
+     : forall (f : nat -> nat) (L W : list nat),
+       ~ Disjoint (rmap f L) W -> negb (project49 f L W =? 0)%N = true
+Closed under the global context
+inter_project49
+     : forall (f : nat -> nat) (L : list nat) (t : N) (W : list nat),
+       inject49 f L ->
+       incl (bits t) L ->
+       SetEq (inter (rmap f (bits t)) W)
+         (rmap f (bits (N.land t (project49 f L W))))
+Closed under the global context
+image_proj49
+     : forall (f : nat -> nat) (L : list nat) (t : N),
+       inject49 f L -> incl (bits t) L -> project49 f L (rmap f (bits t)) = t
+Closed under the global context
+some_in49
+     : forall (p : ?A -> bool) (G : list ?A),
+       some49 p G = true <-> (exists t : ?A, In t G /\ p t = true)
+where
+?A : [ |- Type]
+Closed under the global context
+project_out49
+     : forall (R : list nat) (f : nat -> nat) (L W : list nat),
+       Disjoint R (rmap f L) ->
+       project49 f L (setminus W R) = project49 f L W
+Closed under the global context
+no_collision49
+     : forall (F : Family) (R : list nat) (a b : nat)
+         (f : nat -> nat) (L : list nat) (g h : list N)
+         (W : list nat),
+       Regular 4 F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       coords49 R f L ->
+       represents49 F R a f L g ->
+       represents49 F R b f L h ->
+       In W (rest49 F a b) -> clashes49 g h (project49 f L W) = false
+Closed under the global context
+used49
+     : forall (F : Family) (R : list nat) (a : nat)
+         (f : nat -> nat) (L : list nat) (g : list N)
+         (r : N),
+       In a R ->
+       coords49 R f L ->
+       represents49 F R a f L g ->
+       (length (filter (within49 r) g) <=
+        length (filter (containsb (rmap f (bits r))) (cell F R [a])))%nat
+Closed under the global context
+good_ticket49
+     : forall (R : list nat) (f : nat -> nat) (L : list nat) (t : N),
+       coords49 R f L ->
+       negb (t =? 0)%N && within49 t (mask49 L) && (number49 t <=? 4)%nat =
+       true ->
+       NoDup (rmap f (bits t)) /\
+       (1 <= length (rmap f (bits t)) <= 4)%nat /\
+       rate23 (rmap f (bits t)) = rate_pair49 t
+Closed under the global context
+price_map49
+     : forall (F : Family) (R : list nat) (a b : nat)
+         (f : nat -> nat) (L : list nat) (g h C : list N),
+       In a R ->
+       In b R ->
+       coords49 R f L ->
+       represents49 F R a f L g ->
+       represents49 F R b f L h ->
+       masks_ok49 L C = true ->
+       (cost_pair49 F R a b (mapped49 f C) <=
+        fold_right Nat.add 0 (map (pay_pair49 g h) C))%nat
+Closed under the global context
+concrete49
+     : forall (F : Family) (R : row) (a b : nat) (f : nat -> nat)
+         (L : row) (g h : list N) (k : PairOrbit49.task49)
+         (C : list N),
+       Regular 4 F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       coords49 R f L ->
+       represents49 F R a f L g ->
+       represents49 F R b f L h ->
+       witness_test49 g h k C L = true ->
+       forall W : list nat,
+       In W (rest49 F a b) ->
+       applies49 k (project49 f L W) = true ->
+       enough49 k C (project49 f L W) = true
+Closed under the global context
+apply_paid49
+     : forall (F : Family) (R : row) (a b : nat) (f : nat -> nat)
+         (L : row) (g h : list N) (k : PairOrbit49.task49)
+         (C : list N),
+       Regular 4 F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       coords49 R f L ->
+       represents49 F R a f L g ->
+       represents49 F R b f L h ->
+       witness_test49 g h k C L = true ->
+       forall (P : list (list nat)) (n : nat),
+       masks_ok49 L C = true ->
+       (fold_right Nat.add 0 (map (pay_pair49 g h) C) <= n)%nat ->
+       incl P (rest49 F a b) ->
+       (forall W : list nat, In W P -> applies49 k (project49 f L W) = true) ->
+       paid_pair49 F R a b P n
+Closed under the global context
+execute49
+     : forall (F : Family) (R : list nat) (a b : nat)
+         (i j : bool) (t : line49) (k : PairOrbit49.task49)
+         (C : list N) (f : nat -> nat),
+       Regular 4 F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       linked49 F R a b i j t f ->
+       target49 i j Short49 = pair_need49 (s F R a) (s F R b) ->
+       check_plan49 i j (t, k, C) = true ->
+       exhausted49 F R a b (rmap f (points_pair49 t))
+Closed under the global context
+pick_named49
+     : forall K : list N,
+       In K catalogue ->
+       (9 <= length K)%nat ->
+       K = pick49 (10 <=? length K)%nat /\
+       length K = nine_ten49 (10 <=? length K)%nat
+Closed under the global context
+pick_support49
+     : forall i : bool, SetEq (points (fam (pick49 i))) six49
+Closed under the global context
+in_six49
+     : forall x : nat, In x six49 <-> (x < 6)%nat
+Closed under the global context
+ready_via49
+     : forall (i j : bool) (P Q : list line49) (Z : list plan49_type),
+       orbit_check49 i j P Q Z = true ->
+       forallb (check_plan49 i j) Z = true ->
+       forallb (reversible49 i) P = true ->
+       forallb (reversible49 j) Q = true ->
+       forallb (clean_plan49 j) Z = true ->
+       forall t : line49, matching49 t -> ready49 i j t
+Closed under the global context
+ready_all49
+     : forall i j : bool,
+       (i = true -> j = true) ->
+       forall t : line49, matching49 t -> ready49 i j t
+Closed under the global context
+overlap_matching49
+     : forall h g : nat -> nat,
+       (forall x y : nat, h x = h y -> x = y) ->
+       (forall x y : nat, g x = g y -> x = y) -> matching49 (overlap49 h g)
+Closed under the global context
+inv_info49
+     : forall (i : bool) (p : list nat) (x : nat),
+       reversible49 i p = true ->
+       (x < 6)%nat ->
+       (side49 p x < 6)%nat /\
+       (prev49 p x < 6)%nat /\
+       side49 p (prev49 p x) = x /\ prev49 p (side49 p x) = x
+Closed under the global context
+inv_len49
+     : forall (i : bool) (p : list nat),
+       reversible49 i p = true -> length p = 6%nat
+Closed under the global context
+overlap_at49
+     : forall (h g : nat -> nat) (x : nat),
+       (x < 6)%nat -> side49 (overlap49 h g) x = Nat.min 6 (h (g x))
+Closed under the global context
+clean_side49
+     : forall (j : bool) (t : line49) (k : PairOrbit49.task49)
+         (C : list N) (y : nat),
+       clean_plan49 j (t, k, C) = true ->
+       (y < 6)%nat ->
+       (side49 t y <= 6)%nat /\ In (fresh49 t y) (points_pair49 t)
+Closed under the global context
+act_at49
+     : forall (p : line49) (q : list nat) (t : line49) (x : nat),
+       (x < length q)%nat ->
+       side49 (action49 p q t) x = side49 p (side49 t (side49 q x))
+Closed under the global context
+shared_index49
+     : forall (i j : bool) (p q t : line49) (k : PairOrbit49.task49)
+         (C : list N) (g h u : nat -> nat),
+       reversible49 i p = true ->
+       reversible49 j q = true ->
+       clean_plan49 j (t, k, C) = true ->
+       action49 p q t = overlap49 h u ->
+       (forall x : nat, h (g x) = x) ->
+       (forall x : nat, g (h x) = x) ->
+       forall x y : nat,
+       (x < 6)%nat ->
+       (y < 6)%nat -> g (side49 p x) = u (prev49 q y) <-> side49 t y = x
+Closed under the global context
+joint_first49
+     : forall (p q : line49) (g u : nat -> nat) (x : nat),
+       (x < 6)%nat -> joint49 p q g u x = g (side49 p x)
+Closed under the global context
+joint_second49
+     : forall (i j : bool) (p q t : line49) (k : PairOrbit49.task49)
+         (C : list N) (g h u : nat -> nat),
+       reversible49 i p = true ->
+       reversible49 j q = true ->
+       clean_plan49 j (t, k, C) = true ->
+       action49 p q t = overlap49 h u ->
+       (forall x : nat, h (g x) = x) ->
+       (forall x : nat, g (h x) = x) ->
+       forall y : nat,
+       (y < 6)%nat -> joint49 p q g u (fresh49 t y) = u (prev49 q y)
+Closed under the global context
+union_labels49
+     : forall (j : bool) (t : line49) (k : PairOrbit49.task49) (C : list N),
+       clean_plan49 j (t, k, C) = true ->
+       forall z : nat,
+       In z (points_pair49 t) ->
+       (z < 6)%nat \/
+       (exists y : nat, (y < 6)%nat /\ z = (6 + y)%nat /\ side49 t y = 6%nat)
+Closed under the global context
+separate49
+     : forall (i j : bool) (p q t : line49) (k : PairOrbit49.task49)
+         (C : list N) (g h u : nat -> nat),
+       reversible49 i p = true ->
+       reversible49 j q = true ->
+       clean_plan49 j (t, k, C) = true ->
+       action49 p q t = overlap49 h u ->
+       (forall x : nat, h (g x) = x) ->
+       (forall x : nat, g (h x) = x) ->
+       forall x y : nat,
+       (x < 6)%nat ->
+       (y < 6)%nat ->
+       side49 t y = 6%nat -> joint49 p q g u x <> joint49 p q g u (6 + y)
+Closed under the global context
+simultaneous49
+     : forall (i j : bool) (p q t : line49) (k : PairOrbit49.task49)
+         (C : list N) (g h u v : nat -> nat),
+       reversible49 i p = true ->
+       reversible49 j q = true ->
+       clean_plan49 j (t, k, C) = true ->
+       action49 p q t = overlap49 h u ->
+       (forall x : nat, h (g x) = x) ->
+       (forall x : nat, g (h x) = x) ->
+       (forall x : nat, v (u x) = x) ->
+       inject49 (joint49 p q g u) (points_pair49 t)
+Closed under the global context
+nodup_masks49
+     : forall g : list N, distinct_masks49 g = true -> NoDup g
+Closed under the global context
+in_design49
+     : forall (b : bool) (r : line49), In r (design_pair49 b) -> incl r six49
+Closed under the global context
+rep_from49
+     : forall (F : Family) (R : list nat) (a : nat)
+         (L : list nat) (f : nat -> nat) (b : bool)
+         (g h src idx : nat -> nat),
+       Tolls.names (singletons F R a) (pick49 b) g h ->
+       forallb
+         (fun r : list nat => existsb (seteqf (map idx r)) (fam (pick49 b)))
+         (design_pair49 b) = true ->
+       (forall x : nat, (x < 6)%nat -> In (src x) L) ->
+       (forall x : nat, (x < 6)%nat -> f (src x) = g (idx x)) ->
+       NoDup (images49 src (design_pair49 b)) ->
+       represents49 F R a f L (images49 src (design_pair49 b))
+Closed under the global context
+named_external49
+     : forall (F : Family) (R : list nat) (a : nat)
+         (i : bool) (g h : nat -> nat),
+       Tolls.names (singletons F R a) (pick49 i) g h ->
+       (forall x : nat, (x < 6)%nat -> ~ In (g x) R) /\
+       incl (supp F R a) (rmap g six49)
+Closed under the global context
+clean_detail49
+     : forall (j : bool) (t : line49) (k : PairOrbit49.task49) (C : list N),
+       clean_plan49 j (t, k, C) = true ->
+       NoDup (points_pair49 t) /\
+       incl (points_pair49 t) (seq 0 12) /\ NoDup (rhs49 j t)
+Closed under the global context
+assembled49
+     : forall (F : Family) (R : list nat) (a b : nat)
+         (i j : bool) (g h u v : nat -> nat) (p q : list nat)
+         (t : line49) (k : PairOrbit49.task49) (C : list N),
+       Tolls.names (singletons F R a) (pick49 i) g h ->
+       Tolls.names (singletons F R b) (pick49 j) u v ->
+       reversible49 i p = true ->
+       reversible49 j q = true ->
+       action49 p q t = overlap49 h u ->
+       clean_plan49 j (t, k, C) = true ->
+       linked49 F R a b i j t (joint49 p q g u)
+Closed under the global context
+named_large49
+     : forall (F : Family) (R : list nat) (a : nat),
+       large F R a ->
+       exists g h : nat -> nat,
+         Tolls.names (singletons F R a) (pick49 (10 <=? s F R a)%nat) g h /\
+         s F R a = nine_ten49 (10 <=? s F R a)%nat
+Closed under the global context
+no_large_root49
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       In R F ->
+       (75 <= length F)%nat -> length (Meeting R F) = 49%nat -> False
+Closed under the global context
+cap_at75
+     : forall F : Family,
+       Regular 4 F ->
+       (75 <= length F)%nat ->
+       forall R : list nat, In R F -> (length (Meeting R F) <= 48)%nat
+Closed under the global context
+exclude76
+     : forall F : Family, Regular 4 F -> length F = 76%nat -> False
+Closed under the global context
+g4_75
+     : IotaRate.GAtMost 4 75
+Closed under the global context
+upper_bound_4_3_76
+     : UpperBound 4 3 76
+Closed under the global context

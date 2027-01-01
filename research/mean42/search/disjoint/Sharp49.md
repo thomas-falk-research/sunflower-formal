@@ -55,13 +55,9 @@ distinct fresh points since intersections with old rows depend only
 on the trace. Direct checks find a sunflower for all 2,517 disjoint
 and 3,630 meeting extensions.
 
-This settles the universal maximum-meeting question. It leaves open
-whether *some other* 49-meeting configuration can occur in a family
-of 76 rows. Ruling that out would raise the minimum disjoint degree
-at order 76 from 27 to 28. In the [arithmetic tests](g76.py) this
-higher floor alone eliminates all 1,190 eligible five-group profiles
-at that order. No such restriction is used in the [proof of the
-bound of 76](Bound76.md).
+This settles the universal maximum-meeting question. A separate
+[argument with two large singleton groups](Bound75.md) now rules out
+every 49-meeting configuration in families of size at least 75.
 
 ## Reproduction
 

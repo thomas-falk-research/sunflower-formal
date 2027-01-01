@@ -1,0 +1,10 @@
+PASS LiftOrbit49
+REJECT LiftOrbit49 nth 70 catalogue changed to nth 69 catalogue
+REJECT LiftOrbit49 prev49 p (side49 p x)=?x changed to prev49 p (side49 p x)=?0
+PASS SharedNames49
+REJECT SharedNames49 then g (side49 p x) else changed to then g (side49 p 0) else
+REJECT SharedNames49 x-6 changed to x-5
+PASS SeventyFive
+REJECT SeventyFive In R F -> 75<=length F changed to In R F -> 74<=length F
+REJECT SeventyFive length (Meeting R F)<=48 changed to length (Meeting R F)<=47
+REJECT SeventyFive GAtMost 4 75 changed to GAtMost 4 74

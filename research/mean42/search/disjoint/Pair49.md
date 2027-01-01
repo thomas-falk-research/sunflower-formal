@@ -1,6 +1,9 @@
 # Two large singleton groups at order 76
 
-## Status at this checkpoint
+## Status at 86fc3e35
+
+**Update.** [The proof of the bound of 75](Bound75.md) now includes the
+transport step described below. The following records the earlier split.
 
 The [unconditional Coq bound](Bound76.md) is 76. Two results point
 toward 75.
