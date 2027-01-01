@@ -1,0 +1,47 @@
+Unrestricted exclusion of 79 distinct four-sets without a three-petal sunflower
+
+Coq 8.18.0, OCaml 4.14.1, Python 3.12.14. Exact integers throughout.
+Prior bound 23caf1c2f0ee30cb5d271c4b8131e798e0a9a1fb
+All-eleven cut 8c2d5ed09dbc961c01550e007ac5aa94f706acd3
+Source paths and checksums are recorded under research/mean42/SHA256SUMS.
+
+In-place and directory-local builds
+  disjoint-g79-objects.csv extends the previous inventory of 283 objects by
+  eleven. disjoint-g79-kernel.log.gz is a recursive coqchk run on SeventyEight
+  without -norec or an admission list, with -bytecode-compiler yes. All eleven
+  new modules were rebuilt over the earlier clean dependency build. All 187
+  project sources and objects in the closure matched the working build byte
+  for byte. 402 libraries in all. About 472 seconds for this kernel run.
+  The remaining 107 inventoried modules are outside the closure. Their prior
+  records are checked through review_triangles.py and review_bounds.py.
+
+  disjoint-g79-review.txt contains the Check and Print Assumptions reports
+  on the 71 new lemmas, corollaries and theorems, including the previous
+  17 on the all-eleven cut. All closed under the global context. Trailing
+  whitespace removed. Raw SHA-256 before trimming
+  d72ed182e0da3d0c0c32823026614522be96443d0e98b5279cd1a405e15df0c6
+
+  disjoint-g79-joined.txt.gz is a separate integration test of all 603
+  Check commands in the context of all 206 disjointness graph imports.
+  Print Assumptions closed for both SeventyEight.g4_78 and
+  SeventyEight.upper_bound_4_3_79 in that context too.
+
+  disjoint-g79-tests.txt records the independent enumeration and four
+  positive/negative Coq controls. disjoint-eleven-tests.txt has two more
+  pairs. disjoint-g79-options.json contains every ordered size and cover
+  combination before applying the four-choice argument. Python is not an
+  input to the final proof. No solver, sampling or external certificate.
+
+Replay from the repository root
+  bash research/mean42/search/disjoint/fresh.sh --bound
+To include all graph modules omit --bound. For the archived reports alone
+  cd research/mean42/search/disjoint
+  python3 review_triangles.py
+  python3 review_bounds.py
+  python3 review_g79.py
+  python3 eleven.py
+  python3 g79.py
+
+The hypothesis of a 79-row counterexample is discharged. The proof needs
+no meeting bound of 49 or ι(4) bound of 27. Neither the target of 68 nor
+a general-rank improvement follows here.

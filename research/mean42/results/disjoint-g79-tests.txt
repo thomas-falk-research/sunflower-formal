@@ -1,0 +1,9 @@
+Checked all 256 frame masks, including all eight replacements
+Size profiles, then (profile,cover) pairs {'sum': 8725, 'degrees': 780, 'average': 780, 'covered_pairs': 935, 'local_pairs': 20}
+Every remaining pair supplies a path. Fixed orientation [(12, 18, 15, 15, 19), (12, 18, 16, 14, 19), (15, 18, 12, 19, 15), (16, 18, 12, 19, 14)]
+Four choices force at least 42 incidences against capacity 40
+Order 78 graph control (16, 16, 16, 15, 15) (12, 0, 11, 11, 0) minimum degree 29 directed degree sum 2364
+PASS original and REJECT mutation change the middle sizes
+PASS original and REJECT mutation suppress the reflected option
+PASS original and REJECT mutation one meeting versus two
+PASS original and REJECT mutation lose a second incidence

@@ -1,0 +1,481 @@
+pair_cover
+     : forall (G : Family) (H : list (list nat)) (u v : nat),
+       Regular 2 G ->
+       meet_across G H ->
+       In [u; v] H ->
+       (length G <= length (starF u G) + length (starF v G))%nat
+Closed under the global context
+cross_four
+     : forall G H : Family,
+       Regular 2 G ->
+       Regular 2 H ->
+       meet_across G H -> (4 <= length G)%nat -> (length H <= 2)%nat
+Closed under the global context
+cross_six
+     : forall G H : Family,
+       Regular 2 G ->
+       Regular 2 H -> meet_across G H -> (length G + length H <= 6)%nat
+Closed under the global context
+tails_count
+     : forall (F : list (list nat)) (S : list nat) (a b : nat),
+       length (tails22 F S a b) = mult80 F S a b
+Closed under the global context
+tails_regular
+     : forall (F : Family) (S0 : list nat) (a b : nat),
+       Regular 4 F -> a <> b -> Regular 2 (tails22 F S0 a b)
+Closed under the global context
+tails_cross
+     : forall (F : Family) (S : list nat) (a b c d : nat),
+       Intersecting F ->
+       side_two F S ->
+       NoDup [a; b; c; d] -> meet_across (tails22 F S a b) (tails22 F S c d)
+Closed under the global context
+complementary_six
+     : forall (F : Family) (S0 : list nat) (a b c d : nat),
+       Regular 4 F ->
+       Intersecting F ->
+       side_two F S0 ->
+       NoDup [a; b; c; d] -> (mult80 F S0 a b + mult80 F S0 c d <= 6)%nat
+Closed under the global context
+split_ge11
+     : forall (P A B : list (list nat)) (S0 : list nat),
+       joined80 P A ->
+       joined80 A B ->
+       (11 <= length P)%nat ->
+       (11 <= length B)%nat ->
+       Disjoint (points P) (points B) ->
+       (forall t : nat, In t S0 <-> In t (points A) /\ In t (points B)) ->
+       side_two A S0
+Closed under the global context
+skips_ge21
+     : forall (L : Family) (x : nat),
+       Regular 4 L ->
+       (21 <= length L)%nat -> exists r : list nat, In r L /\ ~ In x r
+Closed under the global context
+no_star_ge21
+     : forall (L : Family) (S0 : list nat),
+       NoDup S0 ->
+       Regular 4 L ->
+       (21 <= length L)%nat ->
+       side_two L S0 ->
+       incl S0 (points L) ->
+       Intersecting (PathProjection.projected L S0) -> (length S0 <= 4)%nat
+Closed under the global context
+shared_support_cap
+     : forall (A B : list (list nat)) (S0 : list nat),
+       joined80 A B ->
+       side_two A S0 ->
+       side_two B S0 ->
+       NoDup S0 ->
+       (forall t : nat, In t S0 <-> In t (points A) /\ In t (points B)) ->
+       (length A + length B <= 20)%nat
+Closed under the global context
+no_path_ge11
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       (11 <= length P)%nat ->
+       (11 <= length A)%nat ->
+       (11 <= length B)%nat ->
+       (11 <= length Q)%nat ->
+       Disjoint (points P) (points B) ->
+       Disjoint (points Q) (points A) -> False
+Closed under the global context
+no_path_11_11_12_11
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       length P = 11%nat ->
+       length A = 11%nat ->
+       length B = 12%nat ->
+       length Q = 11%nat ->
+       Disjoint (points P) (points B) ->
+       Disjoint (points Q) (points A) -> False
+Closed under the global context
+upper_bound_4_3_80
+     : UpperBound 4 3 80
+Closed under the global context
+clean11
+     : forall A B : Family,
+       Regular 4 A ->
+       Regular 4 B ->
+       room22 A B ->
+       exists X Y : Family,
+         part80 X A /\
+         part80 Y B /\
+         length X = 11%nat /\
+         length Y = 11%nat /\ Disjoint (points X) (points Y)
+Closed under the global context
+path11
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B -> joined80 B Q -> room22 P B -> room22 A Q -> False
+Closed under the global context
+circuit_cut11
+     : forall (F : Family) (a b c d e : list nat),
+       Regular 4 F ->
+       circuit F a b c d e ->
+       cut11 (corners F c d) (corners F d e) (corners F e a) (corners F a b)
+Closed under the global context
+deg29
+     : forall (F : Family) (v : list nat),
+       at79 F -> In v F -> 29 <= mass (miss v F)
+Closed under the global context
+total79
+     : forall F : Family,
+       at79 F -> 2449 <= tally (fun v : list nat => mass (miss v F)) F
+Closed under the global context
+order79
+     : forall F : Family, at79 F -> mass F = 79
+Closed under the global context
+independent79
+     : forall (F : Family) (X : list (list nat)),
+       at79 F -> incl X F -> NoDup X -> Intersecting X -> mass X <= 34
+Closed under the global context
+link79
+     : forall (F : Family) (a b : list nat),
+       at79 F -> In a F -> In b F -> Disjoint a b -> apart80 F a b
+Closed under the global context
+corner8
+     : forall (F : Family) (a b : list nat),
+       at79 F ->
+       In a F -> In b F -> ~ apart80 F a b -> 8 <= mass (corners F a b)
+Closed under the global context
+no3_79
+     : forall (F : Family) (a b c : list nat),
+       at79 F ->
+       In a F ->
+       In b F ->
+       In c F -> apart80 F a b -> apart80 F b c -> apart80 F a c -> False
+Closed under the global context
+gain79_range
+     : forall (F : Family) (v : list nat),
+       at79 F -> In v F -> 0 <= gain79 F v <= 5
+Closed under the global context
+gain79_total
+     : forall F : Family, at79 F -> 158 <= tally (gain79 F) F
+Closed under the global context
+hits8_bound
+     : forall (F : list row) (a b c d x y z t : row),
+       frame8 F a b c d x y z t ->
+       forall v : row, In v F -> eight_hits a b c d x y z t v <= 3
+Closed under the global context
+hits8_sum
+     : forall (F : list row) (a b c d x y z t : row),
+       tally (eight_hits a b c d x y z t) F = 232 + gain8 F a b c d x y z t
+Closed under the global context
+gain8_min
+     : forall (F : Family) (a b c d x y z t : row),
+       at79 F -> frame8 F a b c d x y z t -> 0 <= gain8 F a b c d x y z t
+Closed under the global context
+start8
+     : forall F : Family, at79 F -> cap8 F 5
+Closed under the global context
+close8
+     : forall (F : Family) (a b c d x y z t : row),
+       at79 F ->
+       frame8 F a b c d x y z t ->
+       ~ apart80 F a d -> exists u : row, full8 F a b c d x u z t
+Closed under the global context
+pay_pos
+     : forall (F : Family) (a b : list nat) (c d : row) (v : list nat),
+       at79 F ->
+       In v F -> In a F -> In b F -> apart80 F c d -> 0 <= pay79 F a b c d v
+Closed under the global context
+pay_sum
+     : forall (F : Family) (a b c d : list nat),
+       at79 F ->
+       In a F ->
+       In b F ->
+       In c F ->
+       In d F -> tally (pay79 F a b c d) F <= 21 * (gain79 F a + gain79 F b)
+Closed under the global context
+cost79_ok
+     : forall (F : Family) (n : Z) (a b c d x y z t : row),
+       at79 F ->
+       cap8 F n ->
+       full8 F a b c d x y z t ->
+       n <= gain8 F a b c d x y z t ->
+       forall v : list nat,
+       In v F -> gain79 F v <= cost79 F a b c d x y z t v
+Closed under the global context
+cost79_total
+     : forall (F : Family) (n : Z) (a b c d x y z t : row),
+       at79 F ->
+       cap8 F n ->
+       full8 F a b c d x y z t ->
+       n <= gain8 F a b c d x y z t -> tally (gain79 F) F <= 105
+Closed under the global context
+no_full8
+     : forall (F : Family) (a b c d x y z t : row),
+       at79 F -> full8 F a b c d x y z t -> False
+Closed under the global context
+opposite79
+     : forall (F : Family) (a b c d : list nat),
+       at79 F ->
+       In a F ->
+       In b F ->
+       In c F ->
+       In d F ->
+       apart80 F a b ->
+       apart80 F c d ->
+       ~ apart80 F a c ->
+       ~ apart80 F a d ->
+       ~ apart80 F b c ->
+       ~ apart80 F b d ->
+       forall x t : list nat,
+       In x (corners F a c) -> In t (corners F b d) -> ~ Disjoint x t
+Closed under the global context
+no2K2
+     : forall (F : Family) (a b c d : list nat),
+       at79 F ->
+       In a F ->
+       In b F ->
+       In c F ->
+       In d F ->
+       apart80 F a b ->
+       apart80 F c d ->
+       ~ apart80 F a c ->
+       ~ apart80 F a d -> ~ apart80 F b c -> ~ apart80 F b d -> False
+Closed under the global context
+hconf79
+     : forall (F : Family) (a b v : list nat),
+       at79 F ->
+       In a F ->
+       In b F ->
+       In v F ->
+       Disjoint a b -> Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) <= 1
+Closed under the global context
+hedge79
+     : forall (F : Family) (a b v w : list nat),
+       at79 F ->
+       In a F ->
+       In b F ->
+       In v F ->
+       In w F ->
+       Disjoint a b ->
+       apart80 F v w ->
+       1 <=
+       Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) +
+       Pentagon.bit (hb F a w) + Pentagon.bit (hb F b w)
+Closed under the global context
+hpair79
+     : forall (F : Family) (a b c d e v : list nat),
+       at79 F ->
+       circuit F a b c d e ->
+       In v F ->
+       Pentagon.bit (hb F a v) <=
+       Pentagon.bit (hb F b v) + Pentagon.bit (hb F e v)
+Closed under the global context
+htotal79
+     : forall (F : Family) (a b c d e v : list nat),
+       at79 F ->
+       circuit F a b c d e ->
+       In v F ->
+       2 <=
+       Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) +
+       Pentagon.bit (hb F c v) + Pentagon.bit (hb F d v) +
+       Pentagon.bit (hb F e v)
+Closed under the global context
+partition79
+     : forall (F : Family) (a b c d e : list nat),
+       at79 F ->
+       circuit F a b c d e ->
+       Permutation F
+         (group F c d ++
+          group F d e ++ group F e a ++ group F a b ++ group F b c)
+Closed under the global context
+pair79
+     : forall (F : Family) (a b c : list nat),
+       at79 F -> In b F -> Intersecting (group F a b ++ group F b c)
+Closed under the global context
+occupied79
+     : forall (F : Family) (a b c d e : list nat),
+       at79 F -> circuit F a b c d e -> group F c d <> []
+Closed under the global context
+groups79
+     : forall F : Family,
+       at79 F -> exists A B C D E : list (list nat), five_groups F A B C D E
+Closed under the global context
+self79
+     : forall A : Family, Regular 4 A -> part80 A A
+Closed under the global context
+subfilter79
+     : forall (A : Family) (f : row -> bool),
+       Regular 4 A -> part80 (filter f A) A
+Closed under the global context
+ten79
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       (11 <= length P)%nat ->
+       length B = 10%nat ->
+       (11 <= length Q)%nat ->
+       Disjoint (points P) (points B) ->
+       Disjoint (points Q) (points A) ->
+       (length (filter (twice79 B) A) <= 10)%nat
+Closed under the global context
+one79
+     : forall (v : row) (x : nat), (length v < 2)%nat -> In x v -> incl v [x]
+Closed under the global context
+vary79
+     : forall (A B L : list (list nat)) (r s : list nat),
+       joined80 A B ->
+       length L = 9%nat ->
+       part80 (r :: s :: L) B ->
+       forall a : list nat,
+       In a A -> twice79 (r :: L) a = true \/ twice79 (s :: L) a = true
+Closed under the global context
+tally_four79
+     : forall (f g h i : row -> bool) (A : Family),
+       (forall a : list nat, In a A -> f a = true \/ g a = true) ->
+       (forall a : list nat, In a A -> f a = true \/ h a = true) ->
+       (forall a : list nat, In a A -> f a = true \/ i a = true) ->
+       (forall a : list nat, In a A -> g a = true \/ h a = true) ->
+       (forall a : list nat, In a A -> g a = true \/ i a = true) ->
+       (forall a : list nat, In a A -> h a = true \/ i a = true) ->
+       (3 * length A <=
+        length (filter f A) + length (filter g A) + length (filter h A) +
+        length (filter i A))%nat
+Closed under the global context
+cheap_count
+     : forall (P : Family) (B : list (list nat)),
+       2 * mass B <= mass (cheap79 P B) + mass (isolated B P) + lack B P
+Closed under the global context
+choose79
+     : forall X L : Family,
+       NoDup X -> mass L < mass X -> exists r : list nat, In r X /\ ~ In r L
+Closed under the global context
+extend79
+     : forall (P A B Q : list (list nat)) (L : Family) (r : list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       12 <= mass P ->
+       11 <= mass Q ->
+       Disjoint (points Q) (points A) ->
+       part80 L (isolated B P) ->
+       mass L = 9 ->
+       In r (cheap79 P B) ->
+       ~ In r L -> (length (filter (twice79 (r :: L)) A) <= 10)%nat
+Closed under the global context
+four_extensions
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       12 <= mass P ->
+       14 <= mass A ->
+       14 <= mass B ->
+       11 <= mass Q ->
+       lack B P <= mass B - 9 -> Disjoint (points Q) (points A) -> False
+Closed under the global context
+table79
+     : forallb
+         (fun x : Z =>
+          forallb
+            (fun y : Z =>
+             forallb
+               (fun z : Z =>
+                forallb (fun t : Z => forallb (check79 x y z t) span79)
+                  span79) span79) span79) span79 = true
+Closed under the global context
+span79_in
+     : forall x : Z, 29 <= x <= 34 -> In x span79
+Closed under the global context
+five79
+     : forall a b c d e : Z,
+       a + b + c + d + e = 79 ->
+       29 <= c + d <= 34 ->
+       29 <= d + e <= 34 ->
+       29 <= e + a <= 34 ->
+       29 <= a + b <= 34 ->
+       29 <= b + c <= 34 ->
+       possible79 a b c d e = true -> cases79 a b c d e = true
+Closed under the global context
+option_count79
+     : forall a b c d e r j s w k : Z,
+       a + b + c + d + e = 79 ->
+       29 <= c + d <= 34 ->
+       29 <= d + e <= 34 ->
+       29 <= e + a <= 34 ->
+       29 <= a + b <= 34 ->
+       29 <= b + c <= 34 ->
+       a + c - 21 <= r ->
+       c + e - 21 <= s ->
+       d + a - 21 <= w ->
+       0 <= j ->
+       0 <= k ->
+       r + w <= a * (c + d - 29) ->
+       r + s <= c * (e + a - 29) ->
+       w + j <= d * (a + b - 29) ->
+       s + k <= e * (b + c - 29) ->
+       2449 + 2 * (r + j + s + w + k) <=
+       a * (c + d) + b * (d + e) + c * (e + a) + d * (a + b) + e * (b + c) ->
+       option79 a b c d r j \/ option79 c b a e r k
+Closed under the global context
+cover79
+     : forall x y z t u : Z,
+       0 <= x \/ 0 <= y ->
+       0 <= y \/ 0 <= z ->
+       0 <= z \/ 0 <= t ->
+       0 <= t \/ 0 <= u ->
+       0 <= u \/ 0 <= x ->
+       0 <= x /\ 0 <= z /\ 0 <= t \/
+       0 <= y /\ 0 <= t /\ 0 <= u \/
+       0 <= z /\ 0 <= u /\ 0 <= x \/
+       0 <= t /\ 0 <= x /\ 0 <= y \/ 0 <= u /\ 0 <= y /\ 0 <= z
+Closed under the global context
+use79
+     : forall P A B Q : list (list nat),
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       option79 (mass P) (mass A) (mass B) (mass Q) (lack P B) (lack A Q) ->
+       False
+Closed under the global context
+segment79
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at79 F ->
+       five_groups F A B C D E -> joined80 A B /\ mass A + mass B <= 34
+Closed under the global context
+gap79
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at79 F ->
+       five_groups F A B C D E ->
+       29 <= mass C + mass D <= 34 /\
+       lack A C + lack D A <= mass A * (mass C + mass D - 29)
+Closed under the global context
+wheel_length79
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at79 F ->
+       five_groups F A B C D E ->
+       mass A + mass B + mass C + mass D + mass E = 79
+Closed under the global context
+adjacent79
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at79 F ->
+       five_groups F A B C D E -> 0 <= diff79 A C \/ 0 <= diff79 B D
+Closed under the global context
+selected79
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at79 F ->
+       five_groups F A B C D E ->
+       0 <= diff79 A C -> 0 <= diff79 C E -> 0 <= diff79 D A -> False
+Closed under the global context
+no_wheel79
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at79 F -> five_groups F A B C D E -> False
+Closed under the global context
+exclude79
+     : forall F : Family, Regular 4 F -> length F = 79%nat -> False
+Closed under the global context
+g4_78
+     : IotaRate.GAtMost 4 78
+Closed under the global context
+upper_bound_4_3_79
+     : UpperBound 4 3 79
+Closed under the global context
