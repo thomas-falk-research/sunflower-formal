@@ -1,0 +1,43 @@
+The Coq Proof Assistant, version 8.18.0
+compiled with OCaml 4.14.1
+Python 3.12.14
+Rebuilt SeventyEight and NinePath closures 402 403 libraries
+All 12 reports closed. Both bounds and path20_26 closed with all 207 graph imports
+All 188 clean project sources and compiled objects match
+404 libraries in SparsePath closure, 6 reports closed and 4 assumption checks in all 208 graph imports
+The final SparsePath source and object also match
+Exact new source and object matches through Wheel78
+410 libraries checked through Wheel78 56 new closed reports
+Legal four-edge graphs on six labelled points by number of covers [(0, 60), (1, 450), (2, 45)]
+Minimum missing edges for (14, 14, 14, 14, 13) old / two asymmetric / symmetric cuts [16, 19, 19]
+Graph only (0, 7, 6, 0, 6) passes every cycle cut. Directed degree sum 1866
+Checked all 256 frame masks, including all eight replacements
+Size profiles, then (profile,cover) pairs {'sum': 8725, 'degrees': 780, 'average': 780, 'covered_pairs': 935, 'local_pairs': 20}
+Every remaining pair supplies a path. Fixed orientation [(12, 18, 15, 15, 19), (12, 18, 16, 14, 19), (15, 18, 12, 19, 15), (16, 18, 12, 19, 14)]
+Four choices force at least 42 incidences against capacity 40
+Order 78 graph control (16, 16, 16, 15, 15) (12, 0, 11, 11, 0) minimum degree 29 directed degree sum 2364
+Graph (16, 16, 16, 15, 15) missing (13, 0, 12, 12, 0) minimum degree 29 directed sum 2358
+Excluded (12, 0, 11, 11, 0) unique repair by at most three extra deletions (13, 0, 12, 12, 0)
+Graph (14, 17, 15, 15, 17) missing (0, 13, 13, 0, 14) minimum degree 30 directed sum 2358
+Degree floor 28 profiles 1420 orbits 154 survive by stage [1280, 1280, 1280] final orbits 138 strict cost increases [215, 525]
+Degree floor 29 profiles 735 orbits 81 survive by stage [410, 410, 410] final orbits 45 strict cost increases [30, 350]
+Degree floor 30 profiles 185 orbits 23 survive by stage [5, 5, 5] final orbits 1 strict cost increases [0, 5]
+All three matching graphs violate sparse_path on all five full paths
+Degree floor 28 sparse total / row / trimmed [1235, 1150, 1080] orbits [133, 123, 115] strict increases [620, 250, 1075]
+Degree floor 29 sparse total / row / trimmed [410, 325, 270] orbits [45, 35, 29] strict increases [360, 0, 270]
+Degree floor 30 sparse total / row / trimmed [5, 0, 0] orbits [1, 0, 0] strict increases [5, 0, 0]
+69-row control, minimum in coupled relaxation 26 minimizers [(0, 10, 0, 10, 6), (0, 10, 8, 0, 8), (10, 0, 6, 10, 0), (10, 0, 8, 0, 8)]
+Coupled degree floor 28 ordered 955 orbits 102
+Coupled degree floor 29 ordered 220 orbits 24
+Coupled degree floor 30 ordered 0 orbits 0
+Wagner example: order 78, degree range 28..34, directed sum 2344, alpha 34, no map to C5
+All 256 masks checked, including the eight allowed triples and the inverse identity
+42438 capped surplus vectors, maximum 160, 24 ordered survivors of the surplus test
+69-row control 26 [(0, 10, 0, 10, 6), (0, 10, 8, 0, 8), (10, 0, 6, 10, 0), (10, 0, 8, 0, 8)]
+Degree floors 28, 29 and 30 (ordered, orbits) [(285, 32), (10, 2), (0, 0)]
+PASS MixedPath
+REJECT MixedPath mass F < 3 * delta changed to mass F <= 3 * delta
+REJECT MixedPath 11 + 3 * k <= mass P -> In r changed to 10 + 3 * k <= mass P -> In r
+PASS Wagner
+REJECT Wagner at78 F -> budget8 F 10. changed to at78 F -> budget8 F 9.
+REJECT Wagner 0<=credit8 a b c d x y z t v. changed to 1<=credit8 a b c d x y z t v.

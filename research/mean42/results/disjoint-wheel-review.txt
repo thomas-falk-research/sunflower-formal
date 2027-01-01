@@ -1,0 +1,380 @@
+cheap_k_point
+     : forall (k : Z) (B P : Family) (x : nat),
+       In x (points (cheap_k k P B)) ->
+       exists b : list nat, In x b /\ mass (Meeting b P) <= k
+Closed under the global context
+sparse_upper_k
+     : forall (k : Z) (P A : list (list nat)) (B : Family) (r : list nat),
+       0 <= k ->
+       joined80 P A ->
+       11 + 3 * k <= mass P ->
+       In r A -> (length (inter r (points (cheap_k k P B))) <= 2)%nat
+Closed under the global context
+sparse_side_k
+     : forall (k : Z) (P A : list (list nat)) (B : Family)
+         (C : list (list nat)) (S : list nat),
+       0 <= k ->
+       joined80 P A ->
+       11 + 3 * k <= mass P ->
+       incl C A ->
+       joined80 C (cheap_k k P B) ->
+       11 <= mass (cheap_k k P B) ->
+       (forall t : nat,
+        In t S <-> In t (points C) /\ In t (points (cheap_k k P B))) ->
+       side_two C S
+Closed under the global context
+sparse_path_k
+     : forall (kP kQ : Z) (P A B Q : list (list nat)),
+       0 <= kP ->
+       0 <= kQ ->
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       11 + 3 * kP <= mass P ->
+       11 + 3 * kQ <= mass Q ->
+       11 <= mass (cheap_k kQ Q A) -> 11 <= mass (cheap_k kP P B) -> False
+Closed under the global context
+k_meetings
+     : forall (k : Z) (P : Family) (B : list (list nat)),
+       0 <= k -> (k + 1) * (mass B - mass (cheap_k k P B)) <= lack B P
+Closed under the global context
+sparse_cut_k
+     : forall (kP kQ : Z) (P A B Q : list (list nat)),
+       0 <= kP ->
+       0 <= kQ ->
+       joined80 P A ->
+       joined80 A B ->
+       joined80 B Q ->
+       11 + 3 * kP <= mass P ->
+       11 + 3 * kQ <= mass Q ->
+       (kP + 1) * (mass B - 10) <= lack P B \/
+       (kQ + 1) * (mass A - 10) <= lack A Q
+Closed under the global context
+no_independent_corners
+     : forall (F : Family) (delta : Z) (a b c d : list nat),
+       Regular 4 F ->
+       (forall v : list nat, In v F -> delta <= mass (miss v F)) ->
+       mass F < 3 * delta ->
+       In a F ->
+       In b F ->
+       In c F ->
+       In d F ->
+       apart80 F a b ->
+       apart80 F c d ->
+       ~ apart80 F a c ->
+       ~ apart80 F b d -> ~ Intersecting (filter (inside4 a b c d) F)
+Closed under the global context
+deg28
+     : forall (F : Family) (v : list nat),
+       at78 F -> In v F -> 28 <= mass (miss v F)
+Closed under the global context
+total78
+     : forall F : Family,
+       at78 F -> 2340 <= tally (fun v : list nat => mass (miss v F)) F
+Closed under the global context
+order78
+     : forall F : Family, at78 F -> mass F = 78
+Closed under the global context
+link78
+     : forall (F : Family) (a b : list nat),
+       at78 F -> In a F -> In b F -> Disjoint a b -> apart80 F a b
+Closed under the global context
+corner6
+     : forall (F : Family) (a b : list nat),
+       at78 F ->
+       In a F -> In b F -> ~ apart80 F a b -> 6 <= mass (corners F a b)
+Closed under the global context
+no3_78
+     : forall (F : Family) (a b c : list nat),
+       at78 F ->
+       In a F ->
+       In b F ->
+       In c F -> apart80 F a b -> apart80 F b c -> apart80 F a c -> False
+Closed under the global context
+gain78_range
+     : forall (F : Family) (v : list nat),
+       at78 F -> In v F -> 0 <= gain78 F v <= 6
+Closed under the global context
+gain78_total
+     : forall F : Family, at78 F -> 156 <= tally (gain78 F) F
+Closed under the global context
+hits_sum78
+     : forall (F : list row) (a b c d x y z t : row),
+       tally (eight_hits a b c d x y z t) F = 224 + profit8 F a b c d x y z t
+Closed under the global context
+profit8_min
+     : forall (F : Family) (a b c d x y z t : row),
+       at78 F -> frame8 F a b c d x y z t -> 0 <= profit8 F a b c d x y z t
+Closed under the global context
+start78
+     : forall F : Family, at78 F -> budget8 F 10
+Closed under the global context
+complete78
+     : forall (F : Family) (a b c d x y z t : row),
+       at78 F ->
+       frame8 F a b c d x y z t ->
+       In y (corners F a d) ->
+       In z (corners F b c) ->
+       ~ apart80 F a d ->
+       ~ apart80 F b c -> exists u v : row, full8 F a b c d x u v t
+Closed under the global context
+rotate8
+     : forall (F : list row) (a b c d x y z t : row),
+       full8 F a b c d x y z t -> full8 F x t z y c a b d
+Closed under the global context
+reflect8
+     : forall (F : list row) (a b c d x y z t : row),
+       full8 F a b c d x y z t -> full8 F a b d c y x t z
+Closed under the global context
+credit_pos
+     : forall (F : list row) (a b c d x y z t : row),
+       full8 F a b c d x y z t ->
+       forall v : row, In v F -> 0 <= credit8 a b c d x y z t v
+Closed under the global context
+bill_pos
+     : forall (F : Family) (a b c d x y z t : row),
+       at78 F ->
+       full8 F a b c d x y z t ->
+       forall v : list nat, In v F -> 0 <= bill8 F a b c d x y z t v
+Closed under the global context
+bill_sum
+     : forall (F : Family) (a : list nat) (b c d x y z t : row),
+       at78 F ->
+       tally (bill8 F a b c d x y z t) F =
+       gain78 F a *
+       (16 -
+        (profit8 F a b c d x y z t - gain78 F a - gain78 F x - gain78 F y))
+Closed under the global context
+replace8
+     : forall (F : Family) (a b c d x y z t : row) (v : list nat) (n : Z),
+       at78 F ->
+       budget8 F n ->
+       full8 F a b c d x y z t ->
+       n <= profit8 F a b c d x y z t ->
+       In v F ->
+       adj b v = 1 -> adj x v = 1 -> adj y v = 1 -> gain78 F v <= gain78 F a
+Closed under the global context
+credit_hit
+     : forall (F : Family) (a b c d x y z t : row),
+       at78 F ->
+       full8 F a b c d x y z t ->
+       forall v : list nat,
+       In v F ->
+       adj b v = 1 ->
+       adj x v = 1 -> adj y v = 1 -> gain78 F a <= bill8 F a b c d x y z t v
+Closed under the global context
+charge78
+     : forall (F : Family) (n : Z) (a b c d x y z t : row),
+       at78 F ->
+       budget8 F n ->
+       full8 F a b c d x y z t ->
+       n <= profit8 F a b c d x y z t ->
+       forall v : list nat, In v F -> gain78 F v <= cost8 F a b c d x y z t v
+Closed under the global context
+cost_sum78
+     : forall (F : Family) (a b c d x y z t : row),
+       at78 F ->
+       tally (cost8 F a b c d x y z t) F =
+       60 + 10 * profit8 F a b c d x y z t -
+       loss8 (gain78 F a) (gain78 F b) (gain78 F c)
+         (gain78 F d) (gain78 F x) (gain78 F y) (gain78 F z)
+         (gain78 F t)
+Closed under the global context
+pays8
+     : forall s u : Z,
+       0 <= s -> 0 <= u -> 0 <= s * u /\ (1 <= u -> s <= s * u)
+Closed under the global context
+sharp8
+     : forall a b c d x y z t : Z,
+       0 <= a ->
+       0 <= b ->
+       0 <= c ->
+       0 <= d ->
+       0 <= x ->
+       0 <= y ->
+       0 <= z ->
+       0 <= t ->
+       a + b + c + d + x + y + z + t <= 10 ->
+       156 <=
+       60 + 10 * (a + b + c + d + x + y + z + t) - loss8 a b c d x y z t ->
+       a + b + c + d + x + y + z + t = 10 /\
+       loss8 a b c d x y z t <= 4 /\
+       (a + x + y = 10 \/
+        x + c + a = 10 \/
+        c + z + x = 10 \/
+        z + b + c = 10 \/
+        b + t + z = 10 \/ t + d + b = 10 \/ d + y + t = 10 \/ y + a + d = 10)
+Closed under the global context
+turn78
+     : forall (F : list row) (a b c d x y z t : row),
+       tight78 F a b c d x y z t -> tight78 F x t z y c a b d
+Closed under the global context
+mirror78
+     : forall (F : list row) (a b c d x y z t : row),
+       tight78 F a b c d x y z t -> tight78 F a b d c y x t z
+Closed under the global context
+WagnerPeak.pair78
+     : forall (F : list row) (a b c d x y z t : row),
+       tight78 F a b c d x y z t -> gain78 F a + gain78 F x = 10 -> peak78 F
+Closed under the global context
+focus78
+     : forall (F : Family) (a b c d x y z t : row),
+       at78 F ->
+       tight78 F a b c d x y z t ->
+       gain78 F a + gain78 F x + gain78 F y = 10 -> peak78 F
+Closed under the global context
+attain78
+     : forall (F : Family) (n : Z) (a b c d x y z t : row),
+       at78 F ->
+       budget8 F n ->
+       full8 F a b c d x y z t -> n <= profit8 F a b c d x y z t -> peak78 F
+Closed under the global context
+maximum78
+     : forall (F : Family) (a b c d x y z t : row),
+       at78 F -> full8 F a b c d x y z t -> ~ ~ peak78 F
+Closed under the global context
+tight_hits
+     : forall (F : Family) (a b c d x y z t : row),
+       at78 F ->
+       tight78 F a b c d x y z t ->
+       forall v : list nat, In v F -> eight_hits a b c d x y z t v = 3
+Closed under the global context
+corners_flip
+     : forall (F : list (list nat)) (x y : list nat),
+       corners F x y = corners F y x
+Closed under the global context
+join_corner78
+     : forall (F : Family) (u : list nat) (i j : row),
+       at78 F ->
+       In u F -> apart80 F i j -> joined80 (corners F i u) (corners F u j)
+Closed under the global context
+three_count
+     : forall (F : Family) (a x y : row),
+       at78 F ->
+       apart80 F a x ->
+       apart80 F a y ->
+       6 + gain78 F a + gain78 F x + gain78 F y <= mass (corners F x y)
+Closed under the global context
+wide_middle
+     : forall (F : Family) (a b c d x y z t : row),
+       at78 F ->
+       tight78 F a b c d x y z t ->
+       10 <= mass (corners F x d) /\
+       22 - gain78 F a - gain78 F y <= mass (corners F x d)
+Closed under the global context
+dominate78
+     : forall (F : Family) (a b c d x y z t : row) (v : list nat),
+       at78 F ->
+       tight78 F a b c d x y z t ->
+       In v (corners F x y) -> incl (miss v F) (miss a F)
+Closed under the global context
+deficit78
+     : forall (F : Family) (a b c d x y z t : row)
+         (v : list nat) (B : list (list nat)),
+       at78 F ->
+       tight78 F a b c d x y z t ->
+       In v (corners F x y) ->
+       incl B (miss a F) ->
+       NoDup B -> gain78 F v + mass (Meeting v B) <= gain78 F a
+Closed under the global context
+metering78
+     : forall (p : row -> bool) (B : Family) (F : list row),
+       tally (fun v : row => if p v then mass (Meeting v B) else 0) F =
+       lack (filter p F) B
+Closed under the global context
+missing78
+     : forall (F : Family) (a b c d x y z t : row) (B : list (list nat)),
+       at78 F ->
+       tight78 F a b c d x y z t ->
+       incl B (miss a F) -> NoDup B -> lack (corners F x y) B <= 4
+Closed under the global context
+no_peak78
+     : forall F : Family, at78 F -> ~ peak78 F
+Closed under the global context
+opposite78
+     : forall (F : Family) (a b c d : list nat),
+       at78 F ->
+       In a F ->
+       In b F ->
+       In c F ->
+       In d F ->
+       apart80 F a b ->
+       apart80 F c d ->
+       ~ apart80 F a c ->
+       ~ apart80 F a d ->
+       ~ apart80 F b c ->
+       ~ apart80 F b d ->
+       forall x t : list nat,
+       In x (corners F a c) -> In t (corners F b d) -> ~ Disjoint x t
+Closed under the global context
+no2K2_78
+     : forall (F : Family) (a b c d : list nat),
+       at78 F ->
+       In a F ->
+       In b F ->
+       In c F ->
+       In d F ->
+       apart80 F a b ->
+       apart80 F c d ->
+       ~ apart80 F a c ->
+       ~ apart80 F a d -> ~ apart80 F b c -> ~ apart80 F b d -> False
+Closed under the global context
+hconf78
+     : forall (F : Family) (a b v : list nat),
+       at78 F ->
+       In a F ->
+       In b F ->
+       In v F ->
+       Disjoint a b -> Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) <= 1
+Closed under the global context
+hedge78
+     : forall (F : Family) (a b v w : list nat),
+       at78 F ->
+       In a F ->
+       In b F ->
+       In v F ->
+       In w F ->
+       Disjoint a b ->
+       apart80 F v w ->
+       1 <=
+       Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) +
+       Pentagon.bit (hb F a w) + Pentagon.bit (hb F b w)
+Closed under the global context
+hpair78
+     : forall (F : Family) (a b c d e v : list nat),
+       at78 F ->
+       circuit F a b c d e ->
+       In v F ->
+       Pentagon.bit (hb F a v) <=
+       Pentagon.bit (hb F b v) + Pentagon.bit (hb F e v)
+Closed under the global context
+htotal78
+     : forall (F : Family) (a b c d e v : list nat),
+       at78 F ->
+       circuit F a b c d e ->
+       In v F ->
+       2 <=
+       Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) +
+       Pentagon.bit (hb F c v) + Pentagon.bit (hb F d v) +
+       Pentagon.bit (hb F e v)
+Closed under the global context
+partition78
+     : forall (F : Family) (a b c d e : list nat),
+       at78 F ->
+       circuit F a b c d e ->
+       Permutation F
+         (group F c d ++
+          group F d e ++ group F e a ++ group F a b ++ group F b c)
+Closed under the global context
+pair78
+     : forall (F : Family) (a b c : list nat),
+       at78 F -> In b F -> Intersecting (group F a b ++ group F b c)
+Closed under the global context
+occupied78
+     : forall (F : Family) (a b c d e : list nat),
+       at78 F -> circuit F a b c d e -> group F c d <> []
+Closed under the global context
+groups78
+     : forall F : Family,
+       at78 F -> exists A B C D E : list (list nat), five_groups F A B C D E
+Closed under the global context

@@ -74,14 +74,10 @@ row, the remaining five orientations before the capacity test come from
 At minimum degree 30 every row in either group loses at most one edge.
 The adjacent path with group sizes (17,15,15,17) violates sparse_path.
 
-Only d = 28 follows here from meeting50 at order 78. The five-group
-hypothesis itself remains open at that order. For example the elementary
-corner union estimate gives 4·28 − 78 = 34, consistent with the current
-independence bound. The first task on the graph side is to handle that
-equality and the larger deficit in a partial frame. On the set side,
-the numerical model discards which specific rows meet on each diagonal.
-A useful next step is to enforce the same row degrees and point witnesses
-in adjacent paths, starting with the classes left by the combined test below.
+Only d = 28 follows here from meeting50 at order 78. The subsequent
+[five-group proof](Wheel78.md) handles the equality 4·28 − 78 = 34
+and the larger deficit in a partial frame. The numerical model still
+discards which specific rows meet on each diagonal.
 
 ## Charging the same rows to both tests
 
