@@ -117,3 +117,5 @@ previous SeventySeven check, 113 of 220 graph modules belong to the
 107 graph modules outside that check. For WBound the corresponding
 overlap is 118 of 225. The joint import used existing objects for the
 older graph modules outside the kernel check.
+
+[Further work on missing edges and five-group partitions](Five77.md) gives a separate conditional classification at 77.

@@ -1,0 +1,28 @@
+PASS Relay
+REJECT Relay 7 <= length P -> universal78 P x changed to 6 <= length P -> universal78 P x
+PASS PairLock
+REJECT PairLock 19<=length P+length X changed to 18<=length P+length X
+REJECT PairLock 9<=length P /\ joined80 changed to 8<=length P /\ joined80
+PASS WTable
+REJECT WTable 19<=?a+c changed to 21<=?a+c
+REJECT WTable 7<=?e changed to 9<=?e
+PASS Reverse77
+REJECT Reverse77 limited78 k P B -> 11+k<=mass P changed to limited78 k P B -> 10+k<=mass P
+REJECT Reverse77 Z.max 11 (c (Z.of_nat t)) changed to Z.max 10 (c (Z.of_nat t))
+PASS Five77
+REJECT Five77 assert (X:27<=directed changed to assert (X:28<=directed
+PASS Count77
+REJECT Count77 length codes77=133%nat changed to length codes77=132%nat
+Vectors before sum test, ordered survivors, orbits 143088 94304 5954
+Broader path and propagation diagnostic Counter({'path11': 5084, 'propagation': 848, 'residual': 22}) minimum degree 28 subset Counter({'path11': 62, 'propagation': 7})
+Patterns in the proof, priority large, double, path, relay Counter({'large': 5901, 'double': 27, 'path': 24, 'relay': 2})
+Exact match with Coq for 1250 profiles and 133 codes
+delta,mean,alpha 27 48 34 profiles 2380 1480 1415 1250 classes 252 157 150 133
+delta,mean,alpha 27 47 34 profiles 2380 240 240 240 classes 252 25 25 25
+delta,mean,alpha 27 48 33 profiles 1015 790 780 730 classes 109 85 84 79
+delta,mean,alpha 28 48 34 profiles 1420 40 30 15 classes 154 5 4 2
+  remaining [(14, 15, 16, 14, 18), (15, 15, 16, 15, 16)]
+delta,mean,alpha 28 47 34 profiles 1420 0 0 0 classes 154 0 0 0
+  remaining []
+Frame expression at threshold 155, total, surviving, maximum 438834 362547 273
+Three hits per row, templates allowing missing edges Counter({'path': 4622, 'unresolved': 1015, 'packing': 317})

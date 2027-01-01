@@ -1,0 +1,195 @@
+private_pair77
+     : forall (k : Z) (P A B : list (list nat)) (r : list nat),
+       joined80 A P ->
+       In r A ->
+       limited78 k P B ->
+       11 + k <= mass P ->
+       (length (inter r (points P)) <= 2)%nat ->
+       Disjoint (inter r (points P)) (points B)
+Closed under the global context
+reverse_upper77
+     : forall (k l : Z) (P A B : list (list nat)) (r : list nat),
+       joined80 A P ->
+       joined80 A B ->
+       In r A ->
+       limited78 k P B ->
+       limited78 l B P ->
+       0 <= k ->
+       11 + k <= mass P ->
+       3 * k < mass P ->
+       11 + 2 * l <= mass B ->
+       4 * l < mass B -> (length (inter r (points B)) <= 2)%nat
+Closed under the global context
+reverse_cap77
+     : forall (k l : Z) (P A B : list (list nat)),
+       joined80 P A ->
+       joined80 A B ->
+       ~ offer78 A B ->
+       limited78 l B P ->
+       0 <= k ->
+       11 + k <= mass P ->
+       3 * k < mass P ->
+       mass (cheap_k k P B) <= Z.max 10 (Z.max (10 + 2 * l) (4 * l))
+Closed under the global context
+cheap_bound77
+     : forall (k l : Z) (P A B : list (list nat)),
+       joined80 P A ->
+       joined80 A B ->
+       ~ offer78 A B ->
+       limited78 l B P ->
+       0 <= k -> mass (cheap_k k P B) <= ceiling77 (mass P) (mass B) l k
+Closed under the global context
+tail_base77
+     : forall (n : nat) (c : Z -> Z), tail77 n c 11 = 0
+Closed under the global context
+tail_step77
+     : forall (n : nat) (c : Z -> Z) (b m : Z),
+       0 <= m ->
+       (forall k : Z, m <= k -> b <= c k) ->
+       tail77 n c b <= tail77 n c (b - 1) + Z.min (Z.of_nat n) m
+Closed under the global context
+max_row77
+     : forall (f : list nat -> Z) (L : Family),
+       L <> [] ->
+       exists r : list nat,
+         In r L /\ (forall v : list nat, In v L -> f v <= f r)
+Closed under the global context
+peel_all77
+     : forall (P A B : list (list nat)) (n : nat) (c : Z -> Z),
+       joined80 P A ->
+       joined80 A B ->
+       ~ offer78 A B ->
+       11 <= mass B ->
+       (forall k : Z, 0 <= k -> mass (cheap_k k P B) <= c k) ->
+       mass P - 10 + tail77 n c (mass B) <= lack B P
+Closed under the global context
+price_paid77
+     : forall (P A B : list (list nat)) (l h : Z),
+       joined80 P A ->
+       joined80 A B ->
+       11 <= mass B ->
+       limited78 l B P ->
+       limited78 h P B ->
+       ~ offer78 A B ->
+       let cap := ceiling77 (mass P) (mass B) l in
+       mass B <= cap h /\
+       mass P - 10 + tail77 (Z.to_nat h) cap (mass B) <= lack P B
+Closed under the global context
+price_floor77
+     : forall (P A B : list (list nat)) (l h : Z),
+       joined80 P A ->
+       joined80 A B ->
+       11 <= mass B ->
+       limited78 l B P ->
+       limited78 h P B ->
+       ~ offer78 A B -> price77 (mass P) (mass B) l h <= lack P B
+Closed under the global context
+path_choices77
+     : forall (A B C D : list (list nat)) (E : Family),
+       joined80 A B ->
+       joined80 B C ->
+       joined80 C D ->
+       limited78 (mass C + mass D - 27) C A ->
+       limited78 (mass E + mass A - 27) A C ->
+       limited78 (mass A + mass B - 27) B D ->
+       limited78 (mass D + mass E - 27) D B ->
+       meets_price77 (mass A) (mass B) (mass C) (mass D)
+         (mass E) (lack A C) (lack B D)
+Closed under the global context
+to_table77
+     : forall a b c d e r s t u v : Z,
+       a + b + c + d + e = 77 ->
+       27 <= c + d <= 34 ->
+       27 <= d + e <= 34 ->
+       27 <= e + a <= 34 ->
+       27 <= a + b <= 34 ->
+       27 <= b + c <= 34 ->
+       meets_price77 a b c d e r s ->
+       meets_price77 b c d e a s t ->
+       meets_price77 c d e a b t u ->
+       meets_price77 d e a b c u v ->
+       meets_price77 e a b c d v r ->
+       r + u <= a * (c + d - 27) ->
+       s + v <= b * (d + e - 27) ->
+       t + r <= c * (e + a - 27) ->
+       u + s <= d * (a + b - 27) ->
+       v + t <= e * (b + c - 27) ->
+       2233 + 2 * (r + s + t + u + v) <=
+       a * (c + d) + b * (d + e) + c * (e + a) + d * (a + b) + e * (b + c) ->
+       viable77 a b c d e = true
+Closed under the global context
+deg27
+     : forall (F : Family) (v : list nat),
+       at77 F -> In v F -> 27 <= mass (miss v F)
+Closed under the global context
+total77
+     : forall F : Family,
+       at77 F -> 2233 <= tally (fun v : list nat => mass (miss v F)) F
+Closed under the global context
+segment77
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at77 F ->
+       five_groups F A B C D E -> joined80 A B /\ mass A + mass B <= 34
+Closed under the global context
+losses77
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at77 F ->
+       five_groups F A B C D E ->
+       limited78 (mass C + mass D - 27) C A /\
+       limited78 (mass C + mass D - 27) D A
+Closed under the global context
+gap77
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at77 F ->
+       five_groups F A B C D E ->
+       27 <= mass C + mass D <= 34 /\
+       lack A C + lack D A <= mass A * (mass C + mass D - 27)
+Closed under the global context
+obligation77
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at77 F ->
+       five_groups F A B C D E ->
+       meets_price77 (mass A) (mass B) (mass C) (mass D)
+         (mass E) (lack A C) (lack B D)
+Closed under the global context
+sizes77
+     : forall (F : Family) (A B C D E : list (list nat)),
+       at77 F ->
+       five_groups F A B C D E ->
+       mass A + mass B + mass C + mass D + mass E = 77 /\
+       27 <= mass C + mass D <= 34 /\
+       27 <= mass D + mass E <= 34 /\
+       27 <= mass E + mass A <= 34 /\
+       27 <= mass A + mass B <= 34 /\
+       27 <= mass B + mass C <= 34 /\
+       viable77 (mass A) (mass B) (mass C) (mass D) (mass E) = true
+Closed under the global context
+counts77
+     : length profiles77 = 1250%nat /\ length codes77 = 133%nat
+Closed under the global context
+span77_in
+     : forall x : Z, 27 <= x <= 34 -> In x span77
+Closed under the global context
+entry77
+     : forall (s : list Z) (a b c d e : Z),
+       s = span77 ->
+       a + b + c + d + e = 77 ->
+       27 <= c + d <= 34 ->
+       27 <= d + e <= 34 ->
+       27 <= e + a <= 34 ->
+       27 <= a + b <= 34 ->
+       27 <= b + c <= 34 ->
+       viable77 a b c d e = true -> In [a; b; c; d; e] (range5_77 s)
+Closed under the global context
+code_mem77
+     : forall (v : list Z) (l : list (list Z)),
+       In v l -> In (code77 v) (nodup Z.eq_dec (map code77 l))
+Closed under the global context
+classify77
+     : forall (F : Family) (A B C D E : list (list nat)),
+       Regular 4 F ->
+       length F = 77%nat ->
+       five_groups F A B C D E ->
+       let v := [mass A; mass B; mass C; mass D; mass E] in
+       In v profiles77 /\ In (code77 v) codes77
+Closed under the global context

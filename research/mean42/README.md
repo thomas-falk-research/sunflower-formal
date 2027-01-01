@@ -2,7 +2,7 @@
 
 **Unconditional bound.** [The Coq proof of g(4) ≤ 77](search/disjoint/Bound77.md) forces a three-petal sunflower among 78 distinct four-sets on arbitrary support. The [all-eleven path cut](search/disjoint/Eleven.md) also applies at 69. The target of 68 remains open here. [Five-group reduction at 78](search/disjoint/Wheel78.md) · [Previous bound of 78](search/disjoint/Bound78.md) · [Earlier research assessment](search/disjoint/FieldCheck.md).
 
-[Order-77 obstruction](search/disjoint/Wagner77.md). The complete Wagner blow-up case is now excluded on arbitrary support. The unrestricted order-77 case remains open.
+**Order 77.** [Complete Wagner blow-ups](search/disjoint/Wagner77.md) are excluded on arbitrary support. A [five-group partition](search/disjoint/Five77.md) would have one of 133 size classes up to symmetry. The unrestricted order-77 case remains open.
 
 [Ordered completion graphs](search/small/Pairs.md) · [Current results](search/graph/Proof.md) · [Exclusion of ten](search/zero/README.md) · [Verification record](Verification.md) · [Exceptional root classification](search/nine/README.md) · [Named model](Named.md) · [Previous session brief](CONTINUE.md) · [Historical experiment archive](https://github.com/thomas-falk-research/sunflower-formal/tree/1e81fd597df00f6fced3d58b421b8ed08e16264f/research/session-archive)
 
