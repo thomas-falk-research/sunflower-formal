@@ -7,9 +7,7 @@ earlier reduction and its external tests.
 The [proved graph reduction](Frontier74.md) forces a meeting score of at
 least 46 in any 73-row sunflower-free family of distinct four-sets.
 [Meeting49](Meeting49.md) bounds it above by 49. The experiment below
-finds no surviving record at those four scores. **The unconditional Coq
-bound remains [74](Bound74.md).** The new calculations do not appear in
-its dependencies.
+finds no surviving record at those four scores. The [unconditional Coq bound of 73](Bound73.md) uses a smaller set of pair certificates checked in Coq. The 73-row exclusion below remains an external result.
 
 ## Starting data and projection
 

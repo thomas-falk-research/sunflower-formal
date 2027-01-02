@@ -1,0 +1,10 @@
+Coq data 15 pairs 272823 overlaps 3926 plans 748839 traces
+Covers [('All73', 3866), ('Rare73', 20), ('Short73', 31), ('Tiny73', 9)]
+Rejected five corrupted plans and one omitted orbit
+Six (5, 6, 6, 10) (3, 3, 2, 3, 2, 2) bundles 0 signatures 0
+Six (6, 6, 6, 6) (3, 3, 3, 3, 3, 3) bundles 1446 signatures 192
+Six (6, 6, 6, 9) (3, 3, 2, 3, 2, 2) bundles 0 signatures 0
+Six (6, 6, 6, 10) (2, 3, 2, 3, 2, 2) bundles 0 signatures 0
+Six (6, 6, 6, 10) (3, 3, 1, 3, 2, 2) bundles 0 signatures 0
+Six (6, 6, 6, 10) (3, 3, 2, 3, 2, 2) bundles 8 signatures 6
+Six totals [('attempts', 286441), ('bundles', 1454), ('signatures', 198)]

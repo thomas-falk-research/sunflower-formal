@@ -4,11 +4,11 @@
 48 and 49 meetings at this order in Coq. The text below describes the
 earlier reduction and its external tests.
 
-The unconditional [bound is 74](Bound74.md). If a sunflower-free family of
+At the [previous bound of 74](Bound74.md), the question was whether a family of 74 could exist. If a sunflower-free family of
 74 distinct four-sets exists, some member meets **47, 48 or 49** rows,
 counting itself. The graph reduction and the [maximum of 49](Meeting49.md)
 are Coq theorems. The search below gives candidate exclusions for all three
-scores. The transfer from those computations to arbitrary families is open.
+scores. The [subsequent proof of 73](Bound73.md) closes this order with a different split.
 
 ## Proved in Coq
 
@@ -105,12 +105,7 @@ cells. Before identifying states, the checker reconstructs the full row
 set from these multisets. For each saved cover it tries every exterior
 triple on the used labels and three fresh ones.
 
-**Remaining proof obligations.** Formalize the score split through 47,
-the enlarged placement test including seven- and eight-triple types, and
-the exterior cases. Prove that actual groups can be named simultaneously
-in the enlarged domain, then transfer each cover and the two-label
-obstruction to the original rows. A successful external replay alone
-does not supply the premise of `g4_73_of_cap46`.
+**Proof status.** [Shapes47](Shapes47.md) and [Bound73](Bound73.md) give the later formal argument. It uses six exterior cases and a new pair test with shared coordinates. The experiments on this page remain independently reproducible.
 
 ## Reproduction
 

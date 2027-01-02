@@ -1,0 +1,28 @@
+PASS Six47
+REJECT Six47 ([5;6;6;10],cnt 3 3 2 3 2 2) changed to ([5;6;6;10],cnt 4 3 2 3 2 2)
+PASS PairGoal47
+REJECT PairGoal47 15<=?a+b+t changed to 16<=?a+b+t
+PASS PairOrbit73
+PASS OrbitData73
+REJECT OrbitData73 autos73_59 : list line73 := [[0;1;2;3;4;5;6] changed to autos73_59 : list line73 := [[0;1;2;3;4;5;5]
+REJECT OrbitData73 ([7;7;7;7;7;7],All73,[3%N;17%N;13%N;22%N;26%N;28%N;896%N; changed to ([7;7;7;7;7;7],All73,[0%N;17%N;13%N;22%N;26%N;28%N;896%N;
+PASS OrbitSound73
+REJECT OrbitSound73 width73 i<=7. changed to width73 i<=6.
+PASS MaskTransfer73
+REJECT MaskTransfer73 number73 (project73 f L W)<=3. changed to number73 (project73 f L W)<=2.
+PASS MapTickets73
+REJECT MapTickets73 1<=length (rmap f (bits t))<=4 changed to 1<=length (rmap f (bits t))<=3
+PASS LiftOrbit73
+REJECT LiftOrbit73 x<?13 changed to x<?12
+PASS SharedNames73
+REJECT SharedNames73 then n else 7. changed to then n else 6.
+PASS Representation73
+REJECT Representation73 seq 59 13 changed to seq 59 12
+PASS ApplyPlan73
+REJECT ApplyPlan73 number73 (project73 f L W)<=2 changed to number73 (project73 f L W)<=1
+PASS TwoGroups73
+REJECT TwoGroups73 length F=74 -> changed to length F=73 ->
+REJECT TwoGroups73 1<=pair F R c d changed to 0<=pair F R c d
+PASS SeventyThree
+REJECT SeventyThree GAtMost 4 73 changed to GAtMost 4 72
+REJECT SeventyThree UpperBound 4 3 74 changed to UpperBound 4 3 73

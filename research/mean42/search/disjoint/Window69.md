@@ -22,7 +22,7 @@ No entry asserts existence. In particular, `exact47_at74` produces a root
 of score 47 under the 74-row hypothesis. The theorems
 `g4_73_of_no47` and `g4_68_of_window69` have explicit premises. They ask
 respectively for exclusion of 47 at order 74 and of 44 through 47 at
-order 69. The [unconditional bound](Bound74.md) remains 74.
+order 69. [The subsequent proof](Bound73.md) closes the order-74 premise and proves the unconditional bound of 73.
 
 ## Two changes to the large-pair argument
 

@@ -1,0 +1,6 @@
+(7, 10) shapes 10 raw 130922 orbits 965 covers [('full', 949), ('nonempty', 5), ('short', 7), ('two', 4)] maxima [('full', 41), ('nonempty', 3), ('short', 14), ('two', 0)]
+(8, 9) shapes 11 raw 64287 orbits 2257 covers [('full', 2225), ('nonempty', 10), ('short', 17), ('two', 5)] maxima [('full', 41), ('nonempty', 3), ('short', 14), ('two', 0)]
+(8, 10) shapes 89 raw 64287 orbits 293 covers [('full', 287), ('nonempty', 2), ('short', 4)] maxima [('full', 39), ('nonempty', 2), ('short', 13)]
+(9, 9) shapes 7 raw 13327 orbits 411 covers [('full', 405), ('nonempty', 3), ('short', 3)] maxima [('full', 39), ('nonempty', 2), ('short', 13)]
+All 15 type pairs, 272823 raw overlaps, 3926 orbits, 117 shapes
+Rejected three boundary corruptions

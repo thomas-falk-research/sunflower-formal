@@ -1,0 +1,572 @@
+valid_all47
+     : forallb
+         (fun q : list nat * Counts =>
+          forallb (fun H : list nat => valid49 (plan49 (snd q) H))
+            (subs_le 4 root4)) six_shapes47 = true
+Closed under the global context
+Six47.root_total47
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       marked49 F R [a; b; c; d] ->
+       length (Meeting R F) = 47%nat ->
+       (1 + Profiles.pairs (ps F R 0 1 2 3) +
+        fold_right Nat.add 0 [a; b; c; d] + length (missing49 F R))%nat =
+       47%nat
+Closed under the global context
+direct47
+     : forallb (fun q : list nat * Counts => try47 (fst q) (snd q))
+         six_shapes47 = true
+Closed under the global context
+choose_step47
+     : forall (S0 : list nat) (p : Counts) (H : list nat),
+       In (S0, p) six_shapes47 ->
+       In H (subs_le 4 root4) ->
+       (1 + Profiles.pairs p + fold_right Nat.add 0 S0 + length H)%nat =
+       47%nat ->
+       valid49 (plan49 p H) = true /\ walk49 S0 (plan49 p H) 4 [root4] = true
+Closed under the global context
+run_root47
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       marked49 F R [a; b; c; d] ->
+       length (Meeting R F) = 47%nat ->
+       In ([a; b; c; d], ps F R 0 1 2 3) six_shapes47 -> False
+Closed under the global context
+all_goals47
+     : forallb fits_goal47 shapes47 = true
+Closed under the global context
+two_demands47
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       In R F ->
+       (72 <= length F)%nat ->
+       length (Meeting R F) = 47%nat ->
+       exists a b c d : nat,
+         Frame R a b c d /\
+         In (root49 F R a b c d) shapes47 /\ pair_goal47 F R a b c d
+Closed under the global context
+g4_73_of_two_demands
+     : (forall (F : Family) (R : list nat) (a b c d : nat),
+        Regular 4 F ->
+        length F = 74%nat ->
+        In R F ->
+        length (Meeting R F) = 47%nat ->
+        Frame R a b c d -> pair_goal47 F R a b c d -> False) ->
+       IotaRate.GAtMost 4 73
+Closed under the global context
+orbits73_59_71
+     : orbit_check73 59 71 autos73_59 autos73_71 plans73_59_71 = true
+Closed under the global context
+finite73_59_71
+     : forallb (check_plan73 59 71) plans73_59_71 = true
+Closed under the global context
+orbits73_60_71
+     : orbit_check73 60 71 autos73_60 autos73_71 plans73_60_71 = true
+Closed under the global context
+finite73_60_71
+     : forallb (check_plan73 60 71) plans73_60_71 = true
+Closed under the global context
+orbits73_61_71
+     : orbit_check73 61 71 autos73_61 autos73_71 plans73_61_71 = true
+Closed under the global context
+finite73_61_71
+     : forallb (check_plan73 61 71) plans73_61_71 = true
+Closed under the global context
+orbits73_62_71
+     : orbit_check73 62 71 autos73_62 autos73_71 plans73_62_71 = true
+Closed under the global context
+finite73_62_71
+     : forallb (check_plan73 62 71) plans73_62_71 = true
+Closed under the global context
+orbits73_63_71
+     : orbit_check73 63 71 autos73_63 autos73_71 plans73_63_71 = true
+Closed under the global context
+finite73_63_71
+     : forallb (check_plan73 63 71) plans73_63_71 = true
+Closed under the global context
+orbits73_64_71
+     : orbit_check73 64 71 autos73_64 autos73_71 plans73_64_71 = true
+Closed under the global context
+finite73_64_71
+     : forallb (check_plan73 64 71) plans73_64_71 = true
+Closed under the global context
+orbits73_65_71
+     : orbit_check73 65 71 autos73_65 autos73_71 plans73_65_71 = true
+Closed under the global context
+finite73_65_71
+     : forallb (check_plan73 65 71) plans73_65_71 = true
+Closed under the global context
+orbits73_66_71
+     : orbit_check73 66 71 autos73_66 autos73_71 plans73_66_71 = true
+Closed under the global context
+finite73_66_71
+     : forallb (check_plan73 66 71) plans73_66_71 = true
+Closed under the global context
+orbits73_67_70
+     : orbit_check73 67 70 autos73_67 autos73_70 plans73_67_70 = true
+Closed under the global context
+finite73_67_70
+     : forallb (check_plan73 67 70) plans73_67_70 = true
+Closed under the global context
+orbits73_67_71
+     : orbit_check73 67 71 autos73_67 autos73_71 plans73_67_71 = true
+Closed under the global context
+finite73_67_71
+     : forallb (check_plan73 67 71) plans73_67_71 = true
+Closed under the global context
+orbits73_68_70
+     : orbit_check73 68 70 autos73_68 autos73_70 plans73_68_70 = true
+Closed under the global context
+finite73_68_70
+     : forallb (check_plan73 68 70) plans73_68_70 = true
+Closed under the global context
+orbits73_68_71
+     : orbit_check73 68 71 autos73_68 autos73_71 plans73_68_71 = true
+Closed under the global context
+finite73_68_71
+     : forallb (check_plan73 68 71) plans73_68_71 = true
+Closed under the global context
+orbits73_69_70
+     : orbit_check73 69 70 autos73_69 autos73_70 plans73_69_70 = true
+Closed under the global context
+finite73_69_70
+     : forallb (check_plan73 69 70) plans73_69_70 = true
+Closed under the global context
+orbits73_69_71
+     : orbit_check73 69 71 autos73_69 autos73_71 plans73_69_71 = true
+Closed under the global context
+finite73_69_71
+     : forallb (check_plan73 69 71) plans73_69_71 = true
+Closed under the global context
+orbits73_70_70
+     : orbit_check73 70 70 autos73_70 autos73_70 plans73_70_70 = true
+Closed under the global context
+finite73_70_70
+     : forallb (check_plan73 70 70) plans73_70_70 = true
+Closed under the global context
+width_bound73
+     : forall i : nat, (width73 i <= 7)%nat
+Closed under the global context
+in_base73
+     : forall x i : nat, In x (base73 i) <-> (x < width73 i)%nat
+Closed under the global context
+match_in73
+     : forall (i : nat) (t : line73),
+       matching73 i t -> In t (partial73 6 (base73 i))
+Closed under the global context
+branch_spec73
+     : forall (x : nat) (y : list nat) (V : list line73),
+       In y (branch73 x V) <->
+       (exists z : line73, In z V /\ hd 8%nat z = x /\ tl z = y)
+Closed under the global context
+cover_sound73
+     : forall (n : nat) (W V : list line73),
+       covered73 n W V = true ->
+       (forall v : line73, In v V -> length v = n) ->
+       forall t : line73,
+       In t W ->
+       length t = n -> (forall x : nat, In x t -> (x <= 7)%nat) -> In t V
+Closed under the global context
+mask_same73
+     : forall t : line73, mask73 t = rowmask t
+Closed under the global context
+bit_in73
+     : forall (t : line73) (i : nat), In i (bits (mask73 t)) <-> In i t
+Closed under the global context
+mask_subset73
+     : forall a b : N, within73 a b = true <-> Subset (bits a) (bits b)
+Closed under the global context
+bit_count73
+     : forall t : N, incl (bits t) (seq 0 13) -> number73 t = length (bits t)
+Closed under the global context
+all_small73
+     : forall (p : nat -> bool) (L : list nat) (k : nat),
+       (length (filter p L) <= k)%nat ->
+       In (mask73 (filter p L)) (small_sets73 k L)
+Closed under the global context
+projected73
+     : forall (f : nat -> nat) (L W : list nat) (x : nat),
+       In x (bits (project73 f L W)) <-> In x L /\ In (f x) W
+Closed under the global context
+local_nd73
+     : forall (f : nat -> nat) (L : list nat),
+       inject73 f L ->
+       forall t : list nat, incl t L -> NoDup t -> NoDup (rmap f t)
+Closed under the global context
+projected_size73
+     : forall (f : nat -> nat) (L W : list nat),
+       inject73 f L ->
+       NoDup L ->
+       incl L (seq 0 13) ->
+       number73 (project73 f L W) = length (inter (rmap f L) W)
+Closed under the global context
+small_project73
+     : forall (f : nat -> nat) (L W : list nat),
+       inject73 f L ->
+       NoDup L ->
+       NoDup W -> length W = 4%nat -> In (project73 f L W) (small_sets73 4 L)
+Closed under the global context
+full_project73
+     : forall (f : nat -> nat) (L : list nat) (W R : row),
+       inject73 f L ->
+       NoDup L ->
+       incl L (seq 0 13) ->
+       Disjoint R (rmap f L) ->
+       ~ Disjoint R W ->
+       length W = 4%nat -> (number73 (project73 f L W) <= 3)%nat
+Closed under the global context
+meets_project73
+     : forall (f : nat -> nat) (L W : list nat),
+       ~ Disjoint (rmap f L) W -> negb (project73 f L W =? 0)%N = true
+Closed under the global context
+inter_project73
+     : forall (f : nat -> nat) (L : list nat) (t : N) (W : list nat),
+       inject73 f L ->
+       incl (bits t) L ->
+       SetEq (inter (rmap f (bits t)) W)
+         (rmap f (bits (N.land t (project73 f L W))))
+Closed under the global context
+image_proj73
+     : forall (f : nat -> nat) (L : list nat) (t : N),
+       inject73 f L -> incl (bits t) L -> project73 f L (rmap f (bits t)) = t
+Closed under the global context
+some_in73
+     : forall (p : ?A -> bool) (G : list ?A),
+       some73 p G = true <-> (exists t : ?A, In t G /\ p t = true)
+where
+?A : [ |- Type]
+Closed under the global context
+project_out73
+     : forall (R : list nat) (f : nat -> nat) (L W : list nat),
+       Disjoint R (rmap f L) ->
+       project73 f L (setminus W R) = project73 f L W
+Closed under the global context
+no_collision73
+     : forall (F : Family) (R : list nat) (a b : nat)
+         (f : nat -> nat) (L : list nat) (g h : list N)
+         (W : list nat),
+       Regular 4 F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       coords73 R f L ->
+       represents73 F R a f L g ->
+       represents73 F R b f L h ->
+       In W (rest49 F a b) -> clashes73 g h (project73 f L W) = false
+Closed under the global context
+used73
+     : forall (F : Family) (R : list nat) (a : nat)
+         (f : nat -> nat) (L : list nat) (g : list N)
+         (r : N),
+       In a R ->
+       coords73 R f L ->
+       represents73 F R a f L g ->
+       (length (filter (within73 r) g) <=
+        length (filter (containsb (rmap f (bits r))) (cell F R [a])))%nat
+Closed under the global context
+good_ticket73
+     : forall (R : list nat) (f : nat -> nat) (L : list nat) (t : N),
+       coords73 R f L ->
+       negb (t =? 0)%N && within73 t (mask73 L) && (number73 t <=? 4)%nat =
+       true ->
+       NoDup (rmap f (bits t)) /\
+       (1 <= length (rmap f (bits t)) <= 4)%nat /\
+       rate23 (rmap f (bits t)) = rate_pair73 t
+Closed under the global context
+price_map73
+     : forall (F : Family) (R : list nat) (a b : nat)
+         (f : nat -> nat) (L : list nat) (g h C : list N),
+       In a R ->
+       In b R ->
+       coords73 R f L ->
+       represents73 F R a f L g ->
+       represents73 F R b f L h ->
+       masks_ok73 L C = true ->
+       (cost_pair49 F R a b (mapped73 f C) <=
+        fold_right Nat.add 0 (map (pay_pair73 g h) C))%nat
+Closed under the global context
+concrete73
+     : forall (F : Family) (R : row) (a b : nat) (f : nat -> nat)
+         (L : row) (g h : list N) (k : task73) (C : list N),
+       Regular 4 F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       coords73 R f L ->
+       represents73 F R a f L g ->
+       represents73 F R b f L h ->
+       witness_test73 g h k C L = true ->
+       forall W : list nat,
+       In W (rest49 F a b) ->
+       applies73 k (project73 f L W) = true ->
+       enough73 k C (project73 f L W) = true
+Closed under the global context
+apply_paid73
+     : forall (F : Family) (R : row) (a b : nat) (f : nat -> nat)
+         (L : row) (g h : list N) (k : task73) (C : list N),
+       Regular 4 F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       coords73 R f L ->
+       represents73 F R a f L g ->
+       represents73 F R b f L h ->
+       witness_test73 g h k C L = true ->
+       forall (P : list (list nat)) (n : nat),
+       masks_ok73 L C = true ->
+       (fold_right Nat.add 0 (map (pay_pair73 g h) C) <= n)%nat ->
+       incl P (rest49 F a b) ->
+       (forall W : list nat, In W P -> applies73 k (project73 f L W) = true) ->
+       paid_pair49 F R a b P n
+Closed under the global context
+pick_support73
+     : forall i : nat,
+       valid_index73 i -> SetEq (points (fam (pick73 i))) (base73 i)
+Closed under the global context
+in_six73
+     : forall x : nat, In x six73 <-> (x < 6)%nat
+Closed under the global context
+ready_via73
+     : forall (i j : nat) (P Q : list line73) (Z : list plan73_type),
+       orbit_check73 i j P Q Z = true ->
+       forallb (check_plan73 i j) Z = true ->
+       forallb (reversible73 i) P = true ->
+       forallb (reversible73 j) Q = true ->
+       forallb (clean_plan73 i j) Z = true ->
+       width73 j = 6%nat ->
+       forall t : line73, matching73 i t -> ready73 i j t
+Closed under the global context
+ready_all73
+     : forall i j : nat,
+       In (i, j) kinds73 ->
+       forall t : line73, matching73 i t -> ready73 i j t
+Closed under the global context
+mark_ok73
+     : forall i n : nat,
+       mark73 i n = n /\ (n < width73 i)%nat \/
+       mark73 i n = 7%nat /\ (width73 i <= n)%nat
+Closed under the global context
+overlap_matching73
+     : forall (i : nat) (h g : nat -> nat),
+       (forall x y : nat, h x = h y -> x = y) ->
+       (forall x y : nat, g x = g y -> x = y) ->
+       matching73 i (overlap73 i h g)
+Closed under the global context
+inv_info73
+     : forall (i : nat) (p : list nat) (x : nat),
+       reversible73 i p = true ->
+       (x < width73 i)%nat ->
+       (side73 p x < width73 i)%nat /\
+       (prev73 p x < width73 i)%nat /\
+       side73 p (prev73 p x) = x /\ prev73 p (side73 p x) = x
+Closed under the global context
+inv_len73
+     : forall (i : nat) (p : list nat),
+       reversible73 i p = true -> length p = width73 i
+Closed under the global context
+overlap_at73
+     : forall (i : nat) (h g : nat -> nat) (x : nat),
+       (x < 6)%nat -> side73 (overlap73 i h g) x = mark73 i (h (g x))
+Closed under the global context
+clean_side73
+     : forall (i j : nat) (t : line73) (k : task73) (C : list N) (y : nat),
+       clean_plan73 i j (t, k, C) = true ->
+       (y < 6)%nat ->
+       ((side73 t y < width73 i)%nat \/ side73 t y = 7%nat) /\
+       In (fresh73 t y) (points_pair73 i t)
+Closed under the global context
+act_at73
+     : forall (p : line73) (q : list nat) (t : line73) (x : nat),
+       (x < length q)%nat ->
+       side73 (action73 p q t) x = side73 p (side73 t (side73 q x))
+Closed under the global context
+shared_index73
+     : forall (i j : nat) (p q t : line73) (k : task73)
+         (C : list N) (g h u : nat -> nat),
+       width73 j = 6%nat ->
+       reversible73 i p = true ->
+       reversible73 j q = true ->
+       clean_plan73 i j (t, k, C) = true ->
+       action73 p q t = overlap73 i h u ->
+       (forall x : nat, h (g x) = x) ->
+       (forall x : nat, g (h x) = x) ->
+       forall x y : nat,
+       (x < width73 i)%nat ->
+       (y < 6)%nat -> g (side73 p x) = u (prev73 q y) <-> side73 t y = x
+Closed under the global context
+joint_first73
+     : forall (i j : nat) (p q : line73) (g u : nat -> nat),
+       width73 j = 6%nat ->
+       forall x : nat,
+       (x < width73 i)%nat -> joint73 p q g u x = g (side73 p x)
+Closed under the global context
+joint_second73
+     : forall (i j : nat) (p q t : line73) (k : task73)
+         (C : list N) (g h u : nat -> nat),
+       width73 j = 6%nat ->
+       reversible73 i p = true ->
+       reversible73 j q = true ->
+       clean_plan73 i j (t, k, C) = true ->
+       action73 p q t = overlap73 i h u ->
+       (forall x : nat, h (g x) = x) ->
+       (forall x : nat, g (h x) = x) ->
+       forall y : nat,
+       (y < 6)%nat -> joint73 p q g u (fresh73 t y) = u (prev73 q y)
+Closed under the global context
+union_labels73
+     : forall (i j : nat) (t : line73) (k : task73) (C : list N),
+       width73 j = 6%nat ->
+       clean_plan73 i j (t, k, C) = true ->
+       forall z : nat,
+       In z (points_pair73 i t) ->
+       (z < width73 i)%nat \/
+       (exists y : nat, (y < 6)%nat /\ z = (7 + y)%nat /\ side73 t y = 7%nat)
+Closed under the global context
+separate73
+     : forall (i j : nat) (p q t : line73) (k : task73)
+         (C : list N) (g h u : nat -> nat),
+       width73 j = 6%nat ->
+       reversible73 i p = true ->
+       reversible73 j q = true ->
+       clean_plan73 i j (t, k, C) = true ->
+       action73 p q t = overlap73 i h u ->
+       (forall x : nat, h (g x) = x) ->
+       (forall x : nat, g (h x) = x) ->
+       forall x y : nat,
+       (x < width73 i)%nat ->
+       (y < 6)%nat ->
+       side73 t y = 7%nat -> joint73 p q g u x <> joint73 p q g u (7 + y)
+Closed under the global context
+simultaneous73
+     : forall (i j : nat) (p q t : line73) (k : task73)
+         (C : list N) (g h u v : nat -> nat),
+       width73 j = 6%nat ->
+       reversible73 i p = true ->
+       reversible73 j q = true ->
+       clean_plan73 i j (t, k, C) = true ->
+       action73 p q t = overlap73 i h u ->
+       (forall x : nat, h (g x) = x) ->
+       (forall x : nat, g (h x) = x) ->
+       (forall x : nat, v (u x) = x) ->
+       inject73 (joint73 p q g u) (points_pair73 i t)
+Closed under the global context
+nodup_masks73
+     : forall g : list N, distinct_masks73 g = true -> NoDup g
+Closed under the global context
+in_design73
+     : forall (b : nat) (r : list nat),
+       valid_index73 b -> In r (design_pair73 b) -> incl r (base73 b)
+Closed under the global context
+distinct_lhs73
+     : forall i : nat, valid_index73 i -> NoDup (lhs73 i)
+Closed under the global context
+rep_from73
+     : forall (F : Family) (R : list nat) (a : nat)
+         (L : list nat) (f : nat -> nat) (b : nat)
+         (g h src idx : nat -> nat),
+       valid_index73 b ->
+       Tolls.names (singletons F R a) (pick73 b) g h ->
+       forallb
+         (fun r : list nat => existsb (seteqf (map idx r)) (fam (pick73 b)))
+         (design_pair73 b) = true ->
+       (forall x : nat, (x < width73 b)%nat -> In (src x) L) ->
+       (forall x : nat, (x < width73 b)%nat -> f (src x) = g (idx x)) ->
+       NoDup (images73 src (design_pair73 b)) ->
+       represents73 F R a f L (images73 src (design_pair73 b))
+Closed under the global context
+named_external73
+     : forall (F : Family) (R : list nat) (a i : nat) (g h : nat -> nat),
+       valid_index73 i ->
+       Tolls.names (singletons F R a) (pick73 i) g h ->
+       (forall x : nat, (x < width73 i)%nat -> ~ In (g x) R) /\
+       incl (supp F R a) (rmap g (base73 i))
+Closed under the global context
+clean_detail73
+     : forall (i j : nat) (t : line73) (k : task73) (C : list N),
+       clean_plan73 i j (t, k, C) = true ->
+       NoDup (points_pair73 i t) /\
+       incl (points_pair73 i t) (seq 0 13) /\ NoDup (rhs73 j t)
+Closed under the global context
+assembled73
+     : forall (F : Family) (R : list nat) (a b i j : nat)
+         (g h u v : nat -> nat) (p q : list nat) (t : line73)
+         (k : task73) (C : list N),
+       valid_index73 i ->
+       valid_index73 j ->
+       width73 j = 6%nat ->
+       Tolls.names (singletons F R a) (pick73 i) g h ->
+       Tolls.names (singletons F R b) (pick73 j) u v ->
+       reversible73 i p = true ->
+       reversible73 j q = true ->
+       action73 p q t = overlap73 i h u ->
+       clean_plan73 i j (t, k, C) = true ->
+       linked73 F R a b i j t (joint73 p q g u)
+Closed under the global context
+one_single73
+     : forall (F : Family) (R : list nat) (a : nat) (S0 : list nat),
+       (7 <= s F R a)%nat ->
+       incl (supp F R a) S0 ->
+       exists X : list nat,
+         In X F /\ (forall t : nat, In t X -> t = a \/ In t S0)
+Closed under the global context
+pair_project73
+     : forall (F : Family) (R : list nat) (a b c d : nat)
+         (f : nat -> nat) (L : list nat),
+       Regular 4 F ->
+       Frame R a b c d ->
+       coords73 R f L ->
+       incl (cell F R [c; d]) (rest49 F a b) /\
+       (forall W : list nat,
+        In W (cell F R [c; d]) -> (number73 (project73 f L W) <= 2)%nat)
+Closed under the global context
+reject73
+     : forall (F : Family) (R : list nat) (a b c d i j : nat)
+         (t : line73) (k : task73) (C : list N) (f : nat -> nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       (7 <= s F R a)%nat ->
+       (target73 i j All73 <= length (rest49 F a b))%nat ->
+       (target73 i j Short73 <= s F R c + s F R d + pair F R c d)%nat ->
+       (target73 i j Tiny73 <= pair F R c d)%nat ->
+       linked73 F R a b i j t f -> check_plan73 i j (t, k, C) = true -> False
+Closed under the global context
+identify73
+     : forall K H : list N,
+       In K catalogue ->
+       In H catalogue ->
+       (7 <= length K)%nat ->
+       (length K <= length H)%nat ->
+       (length H <= 10)%nat ->
+       (length K + length H)%nat = 17%nat \/
+       (length K + length H)%nat = 18%nat ->
+       exists i j : nat, In (i, j) kinds73 /\ K = pick73 i /\ H = pick73 j
+Closed under the global context
+indices73
+     : forall i j : nat,
+       In (i, j) kinds73 ->
+       valid_index73 i /\ valid_index73 j /\ width73 j = 6%nat
+Closed under the global context
+two_groups73
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       length F = 74%nat ->
+       In R F ->
+       length (Meeting R F) = 47%nat ->
+       Frame R a b c d ->
+       (7 <= s F R a)%nat ->
+       (s F R a <= s F R b)%nat ->
+       (s F R b <= 10)%nat ->
+       (s F R a + s F R b)%nat = 17%nat /\
+       (15 <= s F R c + s F R d + pair F R c d)%nat /\
+       (1 <= pair F R c d)%nat \/
+       (s F R a + s F R b)%nat = 18%nat /\
+       (14 <= s F R c + s F R d + pair F R c d)%nat -> False
+Closed under the global context
+exclude74
+     : forall F : Family, Regular 4 F -> length F = 74%nat -> False
+Closed under the global context
+g4_73
+     : IotaRate.GAtMost 4 73
+Closed under the global context
+upper_bound_4_3_74
+     : UpperBound 4 3 74
+Closed under the global context
