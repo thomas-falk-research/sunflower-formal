@@ -1,0 +1,10 @@
+PASS MixedCover46
+REJECT MixedCover46 s F R i<=6.
+Proof.
+ intros U I NP changed to s F R i<=5.
+Proof.
+ intros U I NP
+REJECT MixedCover46 In A F -> In D F -> A<>D -> changed to In A F -> In D F -> A=A ->
+PASS LocalBases46
+REJECT LocalBases46 [0;1;7;8];[0;1;7;9]; changed to [0;1;7;9];
+REJECT LocalBases46 [0;3;4;5];[0;3;4;6] changed to [0;3;4;5];[0;3;4;5]

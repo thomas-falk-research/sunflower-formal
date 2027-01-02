@@ -1,5 +1,7 @@
 # Order 72 with the correct outside count
 
+**Later local proof.** [Three small configurations](Local46.md) suffice for every case that required assigning labels to the base in the experiment below. Coq checks the local bounds. The coverage calculation is still external.
+
 [ThresholdNine.large_meeting72](ThresholdNine.v) forces at least one
 score of 46 or more at order 72. [Cap69.cap47_at69](Cap69.v) rules out
 every score above 47 at this order. The external search below tests both

@@ -1,0 +1,62 @@
+mixed_count46
+     : forall (F : Family) (R : list nat) (i : nat) (P Q A D : list nat),
+       Regular 4 F ->
+       In i R ->
+       NoDup P ->
+       length P = 2%nat ->
+       NoDup Q ->
+       length Q = 3%nat ->
+       In A F ->
+       In D F ->
+       A <> D ->
+       ~ In A (cell F R [i]) ->
+       ~ In D (cell F R [i]) ->
+       Subset P A ->
+       Subset P D ->
+       (forall X : list nat, In X (cell F R [i]) -> Subset P X \/ Subset Q X) ->
+       (s F R i <= 6)%nat
+Closed under the global context
+local_lift46
+     : forall (F : Family) (R : list nat) (n : nat)
+         (B : list (list nat)) (i x y z : nat),
+       Regular 4 F ->
+       SetEq R root4 ->
+       based49 F n B ->
+       (i < 4)%nat ->
+       local_test46 n B i x y z = true ->
+       forall X : list nat,
+       In X (cell F R [i]) -> Subset [i; x] X \/ Subset [i; y; z] X
+Closed under the global context
+outside_cell46
+     : forall (F : list (list nat)) (R : list nat)
+         (n : nat) (B : list (list nat)) (i : nat)
+         (u A : list nat),
+       SetEq R root4 ->
+       based49 F n B -> In u B -> SetEq u A -> ~ In A (cell F R [i])
+Closed under the global context
+mixed_sound46
+     : forall (F : Family) (R : list nat) (n : nat)
+         (B : list (list nat)) (i x y z : nat),
+       Regular 4 F ->
+       SetEq R root4 ->
+       based49 F n B -> mixed_test46 n B i x y z = true -> (s F R i <= 6)%nat
+Closed under the global context
+bases_checked46
+     : forallb check_base46 local_bases46 = true
+Closed under the global context
+return46
+     : forall L b : list nat,
+       NoDup L ->
+       (forall t : nat, In t b -> (t < length L)%nat) ->
+       map (pack49 L) (map (name46 L) b) = b
+Closed under the global context
+three_local_caps46
+     : forall (F : Family) (R L : list nat) (n : nat) (B : Family),
+       Regular 4 F ->
+       NoDup L ->
+       length L = n ->
+       SetEq R (map (name46 L) root4) ->
+       In (n, B) local_bases46 ->
+       (forall b : list nat, In b B -> present F (map (name46 L) b)) ->
+       (s F R (name46 L 0) <= 6)%nat
+Closed under the global context

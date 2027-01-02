@@ -1,0 +1,27 @@
+Verified three local obstructions and rejected all 19 single-row deletions
+Catalogue pairs 25 raw overlaps 430399 orbits 12147
+Order 73
+Coq catalogue 72 inputs through 46 31532
+Score 49 records 33088 exterior records 0 shapes 0
+Score 48 records 80895 exterior records 4 shapes 1
+Score 47 records 176100 exterior records 77 shapes 8
+Score 46 records 350235 exterior records 662 shapes 55
+Local 1 [7, 7, 7, 9] [2, 3, 2, 3, 2, 2] names (2, 0, 1, 3, 10, 8, 9, 4, 5, 6)
+Local 1 [7, 7, 7, 9] [3, 3, 2, 3, 2, 2] names (0, 1, 2, 3, 7, 8, 9, 4, 5, 6)
+Local 2 [7, 7, 8, 9] [0, 2, 2, 2, 2, 2] names (0, 1, 2, 3, 5, 4, 6)
+Local 3 [7, 7, 8, 9] [0, 3, 3, 3, 3, 0] names (0, 1, 2, 3, 7, 4, 5, 6)
+Exterior replay [('bases', 28450), ('covers', 7234), ('reported insertions', 36271508), ('shared cases', 4), ('shared placements', 0), ('signatures', 7238)]
+Order 73 all signatures locally covered 7238 including mixed covers [(1, 2), (2, 1), (3, 1)]
+Order 72
+Coq catalogue 72 inputs through 46 31532
+Score 49 records 33088 exterior records 0 shapes 0
+Score 48 records 80895 exterior records 4 shapes 1
+Score 47 records 176100 exterior records 119 shapes 16
+Score 46 records 350235 exterior records 1097 shapes 80
+Local 1 [6, 6, 7, 10] [3, 3, 2, 3, 2, 2] names (2, 0, 1, 3, 10, 8, 9, 4, 5, 6)
+Local 1 [7, 7, 7, 9] [2, 3, 2, 3, 2, 2] names (2, 0, 1, 3, 10, 8, 9, 4, 5, 6)
+Local 1 [7, 7, 7, 9] [3, 3, 2, 3, 2, 2] names (0, 1, 2, 3, 7, 8, 9, 4, 5, 6)
+Local 2 [7, 7, 8, 9] [0, 2, 2, 2, 2, 2] names (0, 1, 2, 3, 5, 4, 6)
+Local 3 [7, 7, 8, 9] [0, 3, 3, 3, 3, 0] names (0, 1, 2, 3, 7, 4, 5, 6)
+Exterior replay [('bases', 51303), ('covers', 16834), ('reported insertions', 75395244), ('shared cases', 5), ('shared placements', 0), ('signatures', 16839)]
+Order 72 all signatures locally covered 16839 including mixed covers [(1, 3), (2, 1), (3, 1)]

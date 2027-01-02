@@ -29,7 +29,7 @@ def verify(build):
                        'g4_73_of_no47\n', 'length (Meeting R F) <> 47',
                        'g4_68_of_window69\n', '44 <= length (Meeting R F) <= 47'):
             assert phrase in report, phrase
-    print('Joint statements match, the bounds 73 and 68 retain explicit premises')
+    print('Window69 implications match their explicit premises. See SeventyThree for the unconditional bound.')
 
 
 if __name__ == '__main__':

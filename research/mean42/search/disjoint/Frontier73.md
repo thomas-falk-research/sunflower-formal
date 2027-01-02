@@ -1,5 +1,7 @@
 # External test of the 73-row case
 
+**Later local proof.** [Three small configurations](Local46.md) suffice for every case that required assigning labels to the base in the experiment below. Coq checks the local bounds. The coverage calculation is still external.
+
 **Subsequent proof.** The [size-dependent bound](Window69.md) excludes
 48 and 49 meetings at this order in Coq. [Exact46](Exact46.md) excludes
 47, leaving the score-46 line of the table below. The text records the
