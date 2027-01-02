@@ -1,6 +1,6 @@
 # The maximum meeting count at order 73 would be 46
 
-[Exact46.v](Exact46.v) proves that in any family of 73 distinct four-sets without a three-petal sunflower every member meets at most 46 members, and some member meets exactly 46. Counts include the member itself. These are implications under the 73-row hypothesis. The unconditional upper bound is [73](Bound73.md).
+[Exact46.v](Exact46.v) proves that in any family of 73 distinct four-sets without a three-petal sunflower every member meets at most 46 members, and some member meets exactly 46. Counts include the member itself. These are implications under the 73-row hypothesis. The [subsequent graph proof](Bound72.md) uses the upper half of this result to exclude order 73.
 
 ## The missing outside row
 
@@ -20,7 +20,7 @@ The last two shapes have sizes (6, 6, 7, 10) and pair counts (3, 2, 2, 2, 2, 2) 
 
 ## What is left
 
-The statement `g4_72_of_no46` still requires a proof excluding a root of score 46 at order 73. [The earlier computational test](Frontier73.md) has 350,235 labelled records at that score, 662 after the pair filter and 55 shapes. The [local pair and triple covers](Local46.md) now give a simpler obstruction for the four hardest signatures. Coverage across those 55 shapes remains external. There is no corresponding unconditional Coq bound of 72 here.
+The statement `g4_72_of_no46` still requires a proof excluding a root of score 46 at order 73. [The earlier computational test](Frontier73.md) has 350,235 labelled records at that score, 662 after the pair filter and 55 shapes. The [local pair and triple covers](Local46.md) now give a simpler obstruction for the four hardest signatures. Coverage across those 55 shapes remains external. The graph proof of 72 bypasses those shapes.
 
 ## Checks
 

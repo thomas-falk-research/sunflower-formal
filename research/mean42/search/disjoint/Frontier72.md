@@ -48,7 +48,7 @@ signatures and uses a different construction order.
 
 **Proof boundary.** This leaves no computational survivor. The transfer
 of all these searches to arbitrary families remains open in Coq. The
-unconditional upper bound is [73](Bound73.md).
+unconditional upper bound is [72](Bound72.md).
 
 For reproduction use the directory printed by
 `bash source_window69.sh` as BUILD. From this directory run

@@ -1,0 +1,17 @@
+PASS NearFrame
+REJECT NearFrame 3*k-mass F<=mass (corners changed to 3*k-mass F+1<=mass (corners
+PASS FrameCells
+REJECT FrameCells a+b+c+d+x+y+z+t=3. changed to a+b+c+d+x+y+z+t=4.
+PASS FrameWings
+REJECT FrameWings 14<=mass Q -> changed to 13<=mass Q ->
+PASS FrameLocks
+REJECT FrameLocks a+b+c+d+e+f+g+h=3 -> changed to a+b+c+d+e+f+g+h=4 ->
+REJECT FrameLocks 19<=?size_atH changed to 20<=?size_atH
+PASS FrameGroups
+REJECT FrameGroups 3*mass F-8*k<2*(3*k-mass F) -> changed to 3*mass F-8*k<=2*(3*k-mass F) ->
+PASS FrameCost
+REJECT FrameCost then negb (passes9 changed to then (passes9
+PASS SeventyTwo
+REJECT SeventyTwo length F=73 -> changed to length F=72 ->
+REJECT SeventyTwo GAtMost 4 72. changed to GAtMost 4 71.
+REJECT SeventyTwo UpperBound 4 3 73. changed to UpperBound 4 3 72.

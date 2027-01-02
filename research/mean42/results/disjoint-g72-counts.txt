@@ -1,0 +1,7 @@
+Checked 256 masks, maximal independent sets are the eight neighborhoods
+All 120 ordered surplus patterns by big and double bonds [((False, True), 80), ((True, False), 24), ((True, True), 16)]
+Order 73 floor 27 ordered 1190 survivors 0 surviving classes 0
+Order 72 floor 26 ordered 2430 survivors 325 surviving classes 37
+Order 71 floor 26 ordered 1645 survivors 95 surviving classes 11
+Order 70 floor 26 ordered 976 survivors 36 surviving classes 5
+Order 69 floor 25 ordered 2205 survivors 600 surviving classes 65

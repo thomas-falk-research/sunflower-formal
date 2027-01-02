@@ -1,0 +1,402 @@
+near_floor
+     : forall (F : Family) (k : Z) (v : list nat),
+       basic_floorH F k -> In v F -> k <= mass (miss v F)
+Closed under the global context
+near_triangle
+     : forall (F : Family) (k : Z) (a b c : list nat),
+       basic_floorH F k ->
+       In a F ->
+       In b F ->
+       In c F -> apart80 F a b -> apart80 F b c -> apart80 F a c -> False
+Closed under the global context
+near_corner
+     : forall (F : Family) (k : Z) (a b : list nat),
+       basic_floorH F k ->
+       In a F ->
+       In b F -> ~ apart80 F a b -> 3 * k - mass F <= mass (corners F a b)
+Closed under the global context
+near_loss
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       basic_floorH F k ->
+       frame8 F a b c d x y z t ->
+       tally (fun v : row => 3 - eight_hits a b c d x y z t v) F <=
+       3 * mass F - 8 * k
+Closed under the global context
+swapH
+     : forall (F : list row) (a b c d x y z t v : row),
+       full8 F a b c d x y z t -> placeH F b x y v -> full8 F v b c d x y z t
+Closed under the global context
+neighborH
+     : forall (F : Family) (k : Z) (a b c d x y z t v : row) (r : list nat),
+       dense_frame F k ->
+       full8 F a b c d x y z t ->
+       placeH F b x y v -> In r F -> apart80 F v r -> apart80 F a r
+Closed under the global context
+markH_one
+     : forall (F : list (list nat)) (r a : list nat),
+       markH F r a = 1 <-> apart80 F a r
+Closed under the global context
+clashH
+     : forall (F : Family) (k : Z) (a b v : list nat),
+       dense_frame F k ->
+       In a F ->
+       In b F -> In v F -> apart80 F a b -> markH F v a + markH F v b <= 1
+Closed under the global context
+dominateH
+     : forall (F : Family) (k : Z) (a b c d x y z t : row) (r : list nat),
+       dense_frame F k ->
+       full8 F a b c d x y z t ->
+       In r F -> 1 <= markH F r a + markH F r b + markH F r x + markH F r y
+Closed under the global context
+memberH
+     : forall (F : list (list nat)) (b x y v : list nat),
+       In v (cellH F b x y) <->
+       In v F /\ markH F v b = 1 /\ markH F v x = 1 /\ markH F v y = 1
+Closed under the global context
+maximalH
+     : forall a b c d x y z t : Z,
+       0 <= a <= 1 ->
+       0 <= b <= 1 ->
+       0 <= c <= 1 ->
+       0 <= d <= 1 ->
+       0 <= x <= 1 ->
+       0 <= y <= 1 ->
+       0 <= z <= 1 ->
+       0 <= t <= 1 ->
+       a + b <= 1 ->
+       c + d <= 1 ->
+       a + x <= 1 ->
+       a + y <= 1 ->
+       b + z <= 1 ->
+       b + t <= 1 ->
+       c + x <= 1 ->
+       c + z <= 1 ->
+       d + y <= 1 ->
+       d + t <= 1 ->
+       x + t <= 1 ->
+       y + z <= 1 ->
+       1 <= a + b + x + y ->
+       1 <= x + t + c + a ->
+       1 <= c + d + z + x ->
+       1 <= z + y + b + c ->
+       1 <= b + a + t + z ->
+       1 <= t + x + d + b ->
+       1 <= d + c + y + t ->
+       1 <= y + z + a + d -> a + b + c + d + x + y + z + t = 3
+Closed under the global context
+exactH
+     : forall (F : Family) (k : Z) (a b c d x y z t : row) (v : list nat),
+       dense_frame F k ->
+       full8 F a b c d x y z t ->
+       In v F ->
+       markH F v a + markH F v b + markH F v c + markH F v d + markH F v x +
+       markH F v y + markH F v z + markH F v t = 3
+Closed under the global context
+sizeH
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       dense_frame F k ->
+       full8 F a b c d x y z t ->
+       mass (cellH F b x y) =
+       mass (zoneH F a) + mass (zoneH F x) + mass (zoneH F y) - mass F
+Closed under the global context
+totalH
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       dense_frame F k ->
+       full8 F a b c d x y z t ->
+       extraH F k a + extraH F k x + extraH F k c + extraH F k z +
+       extraH F k b + extraH F k t + extraH F k d +
+       extraH F k y = 3 * mass F - 8 * k
+Closed under the global context
+blockH
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       dense_frame F k ->
+       full8 F a b c d x y z t ->
+       joined80 (cellH F b x y) (cellH F d z x ++ cellH F x d b)
+Closed under the global context
+allowH
+     : forall (F : Family) (k : Z) (a b c d x y z t : row)
+         (L : list (list nat)),
+       dense_frame F k ->
+       full8 F a b c d x y z t ->
+       NoDup L ->
+       incl L (zoneH F a) -> limited78 (extraH F k a) L (cellH F b x y)
+Closed under the global context
+turnH
+     : forall A B C D E F G H : postH,
+       bandsH A B C D E F G H -> bandsH B C D E F G H A
+Closed under the global context
+wingsH
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       dense_frame F k ->
+       3 * k - mass F = 8 ->
+       full8 F a b c d x y z t ->
+       wingH (atH F k a b x y) (atH F k x t c a) (atH F k c d z x)
+         (atH F k z y b c) (atH F k b a t z) (atH F k t x d b)
+         (atH F k d c y t) (atH F k y z a d)
+Closed under the global context
+get_bandsH
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       dense_frame F k ->
+       3 * k - mass F = 8 ->
+       full8 F a b c d x y z t ->
+       bandsH (atH F k a b x y) (atH F k x t c a)
+         (atH F k c d z x) (atH F k z y b c) (atH F k b a t z)
+         (atH F k t x d b) (atH F k d c y t) (atH F k y z a d)
+Closed under the global context
+traceH
+     : forall (k : Z) (A B : list (list nat)) (Q : Family),
+       0 <= k <= 1 ->
+       limited78 k Q A -> joined80 B Q -> 14 <= mass Q -> small_trace77 B A
+Closed under the global context
+separateH
+     : forall (k : Z) (A B C : list (list nat)),
+       limited78 k (B ++ C) A -> k = 0 -> sep77 A C
+Closed under the global context
+bothH
+     : forall A B C D E F G H : postH,
+       bandsH A B C D E F G H ->
+       eligibleH (costH H) (costH A) (costH B) (costH C) (costH G) = true ->
+       locked77 A C /\ locked77 A G /\ sep77 C G
+Closed under the global context
+forceH
+     : forall A B C D E F G H : postH,
+       bandsH A B C D E F G H ->
+       strongH (costH A) (costH B) (costH C) (costH D)
+         (costH E) (costH F) (costH G) (costH H) = true ->
+       ~ ~ bond77 A C
+Closed under the global context
+cannotH
+     : forall A B C D E F G H : postH,
+       bandsH A B C D E F G H ->
+       badH (costH A) (costH B) (costH C) (costH D)
+         (costH E) (costH F) (costH G) (costH H) = false
+Closed under the global context
+tableH
+     : forallb
+         (fun a : Z =>
+          forallb
+            (fun b : Z =>
+             forallb
+               (fun c : Z =>
+                forallb
+                  (fun d : Z =>
+                   forallb
+                     (fun e : Z =>
+                      forallb
+                        (fun f : Z =>
+                         forallb
+                           (fun g : Z =>
+                            let h := 3 - (a + b + c + d + e + f + g) in
+                            if h <? 0 then true else someH a b c d e f g h)
+                           rangeH) rangeH) rangeH) rangeH) rangeH) rangeH)
+         rangeH = true
+Closed under the global context
+surplusH
+     : forall a b c d e f g h : Z,
+       0 <= a ->
+       0 <= b ->
+       0 <= c ->
+       0 <= d ->
+       0 <= e ->
+       0 <= f ->
+       0 <= g ->
+       0 <= h ->
+       a + b + c + d + e + f + g + h = 3 -> someH a b c d e f g h = true
+Closed under the global context
+no_bandsH
+     : forall A B C D E F G H : postH,
+       bandsH A B C D E F G H ->
+       costH A + costH B + costH C + costH D + costH E + costH F + costH G +
+       costH H = 3 -> False
+Closed under the global context
+no_fullH
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       dense_frame F k ->
+       mass F = 73 -> k = 27 -> full8 F a b c d x y z t -> False
+Closed under the global context
+completeH
+     : forall (F : Family) (k : Z) (a b c d x y z t : row),
+       basic_floorH F k ->
+       3 * mass F - 8 * k < 2 * (3 * k - mass F) ->
+       frame8 F a b c d x y z t ->
+       In y (corners F a d) ->
+       In z (corners F b c) ->
+       ~ apart80 F a d ->
+       ~ apart80 F b c -> exists u v : row, full8 F a b c d x u v t
+Closed under the global context
+budgetH
+     : forall (F : Family) (k : Z), noWagnerH F k -> 69 <= mass F < 3 * k
+Closed under the global context
+oppositeH
+     : forall (F : Family) (k : Z) (a b c d : list nat),
+       noWagnerH F k ->
+       In a F ->
+       In b F ->
+       In c F ->
+       In d F ->
+       apart80 F a b ->
+       apart80 F c d ->
+       ~ apart80 F a c ->
+       ~ apart80 F a d ->
+       ~ apart80 F b c ->
+       ~ apart80 F b d ->
+       forall x t : list nat,
+       In x (corners F a c) -> In t (corners F b d) -> ~ Disjoint x t
+Closed under the global context
+no2K2_H
+     : forall (F : Family) (k : Z) (a b c d : list nat),
+       noWagnerH F k ->
+       In a F ->
+       In b F ->
+       In c F ->
+       In d F ->
+       apart80 F a b ->
+       apart80 F c d ->
+       ~ apart80 F a c ->
+       ~ apart80 F a d -> ~ apart80 F b c -> ~ apart80 F b d -> False
+Closed under the global context
+hconfH
+     : forall (F : Family) (k : Z) (a b v : list nat),
+       noWagnerH F k ->
+       In a F ->
+       In b F ->
+       In v F ->
+       Disjoint a b -> Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) <= 1
+Closed under the global context
+hedgeH
+     : forall (F : Family) (k : Z) (a b v w : list nat),
+       noWagnerH F k ->
+       In a F ->
+       In b F ->
+       In v F ->
+       In w F ->
+       Disjoint a b ->
+       apart80 F v w ->
+       1 <=
+       Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) +
+       Pentagon.bit (hb F a w) + Pentagon.bit (hb F b w)
+Closed under the global context
+hpairH
+     : forall (F : Family) (k : Z) (a b c d e v : list nat),
+       noWagnerH F k ->
+       circuit F a b c d e ->
+       In v F ->
+       Pentagon.bit (hb F a v) <=
+       Pentagon.bit (hb F b v) + Pentagon.bit (hb F e v)
+Closed under the global context
+htotalH
+     : forall (F : Family) (k : Z) (a b c d e v : list nat),
+       noWagnerH F k ->
+       circuit F a b c d e ->
+       In v F ->
+       2 <=
+       Pentagon.bit (hb F a v) + Pentagon.bit (hb F b v) +
+       Pentagon.bit (hb F c v) + Pentagon.bit (hb F d v) +
+       Pentagon.bit (hb F e v)
+Closed under the global context
+partitionH
+     : forall (F : Family) (k : Z) (a b c d e : list nat),
+       noWagnerH F k ->
+       circuit F a b c d e ->
+       Permutation F
+         (group F c d ++
+          group F d e ++ group F e a ++ group F a b ++ group F b c)
+Closed under the global context
+pairH
+     : forall (F : Family) (k : Z) (a b c : list nat),
+       noWagnerH F k -> In b F -> Intersecting (group F a b ++ group F b c)
+Closed under the global context
+occupiedH
+     : forall (F : Family) (k : Z) (a b c d e : list nat),
+       noWagnerH F k -> circuit F a b c d e -> group F c d <> []
+Closed under the global context
+groupsH
+     : forall (F : Family) (k : Z),
+       noWagnerH F k ->
+       exists A B C D E : list (list nat), five_groups F A B C D E
+Closed under the global context
+price_witnessH
+     : forall k a b c d e r s t u v : Z,
+       k <= c + d <= 34 ->
+       k <= d + e <= 34 ->
+       k <= e + a <= 34 ->
+       k <= a + b <= 34 ->
+       k <= b + c <= 34 ->
+       meets9 k a b c d e r s ->
+       meets9 k b c d e a s t ->
+       meets9 k c d e a b t u ->
+       meets9 k d e a b c u v ->
+       meets9 k e a b c d v r ->
+       r + u <= a * (c + d - k) ->
+       s + v <= b * (d + e - k) ->
+       t + r <= c * (e + a - k) ->
+       u + s <= d * (a + b - k) ->
+       v + t <= e * (b + c - k) -> passes9 k a b c d e = true
+Closed under the global context
+segmentH
+     : forall (F : Family) (k : Z) (A B C D E : list (list nat)),
+       basic_floorH F k ->
+       five_groups F A B C D E -> joined80 A B /\ mass A + mass B <= 34
+Closed under the global context
+loss_limitH
+     : forall (F : Family) (k : Z) (A B C D E : list (list nat)),
+       basic_floorH F k ->
+       five_groups F A B C D E ->
+       limited78 (mass C + mass D - k) C A /\
+       limited78 (mass C + mass D - k) D A
+Closed under the global context
+capacityH
+     : forall (F : Family) (k : Z) (A B C D E : list (list nat)),
+       basic_floorH F k ->
+       five_groups F A B C D E ->
+       k <= mass C + mass D <= 34 /\
+       lack A C + lack D A <= mass A * (mass C + mass D - k)
+Closed under the global context
+path_limitH
+     : forall (F : Family) (k : Z) (A B C D E : list (list nat)),
+       basic_floorH F k ->
+       five_groups F A B C D E ->
+       meets9 k (mass A) (mass B) (mass C) (mass D)
+         (mass E) (lack A C) (lack B D)
+Closed under the global context
+passesH
+     : forall (F : Family) (k : Z) (A B C D E : list (list nat)),
+       basic_floorH F k ->
+       five_groups F A B C D E ->
+       let a := mass A in
+       let b := mass B in
+       let c := mass C in
+       let d := mass D in
+       let e := mass E in
+       a + b + c + d + e = mass F /\
+       k <= c + d <= 34 /\
+       k <= d + e <= 34 /\
+       k <= e + a <= 34 /\
+       k <= a + b <= 34 /\ k <= b + c <= 34 /\ passes9 k a b c d e = true
+Closed under the global context
+emptyH
+     : forallb
+         (fun x : Z =>
+          forallb
+            (fun y : Z =>
+             forallb
+               (fun z : Z =>
+                forallb (fun t : Z => forallb (testH x y z t) span9) span9)
+               span9) span9) span9 = true
+Closed under the global context
+no_groupsH
+     : forall (F : Family) (A B C D E : list (list nat)),
+       basic_floorH F 27 -> mass F = 73 -> five_groups F A B C D E -> False
+Closed under the global context
+exclude_graph73
+     : forall F : Family, basic_floorH F 27 -> mass F = 73 -> False
+Closed under the global context
+exclude73
+     : forall F : Family, Regular 4 F -> length F = 73%nat -> False
+Closed under the global context
+g4_72
+     : IotaRate.GAtMost 4 72
+Closed under the global context
+upper_bound_4_3_73
+     : UpperBound 4 3 73
+Closed under the global context
