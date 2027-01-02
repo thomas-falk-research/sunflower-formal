@@ -6,6 +6,8 @@
 
 **Order 73.** [The exact score reduction](search/disjoint/Exact46.md) proves that every member would meet at most 46 rows, and one would meet exactly 46. The resulting degree floor of 27 [excludes the family](search/disjoint/Bound72.md) by a frame argument and a five-group calculation. Run `bash search/disjoint/source_g72.sh` to rebuild this proof.
 
+**Order 72.** [Intersecting four-point tickets](search/disjoint/Score72.md) exclude score 47 at this order. The maximum meeting count would be exactly 46.
+
 **External checks.** The computational tests at [74](search/disjoint/Frontier74.md), [73](search/disjoint/Frontier73.md) and [72](search/disjoint/Frontier72.md) use the outside-row count for each order separately. A [pair and a triple](search/disjoint/Local46.md) now suffice for the four and five cases that previously needed a joint assignment of the base labels at orders 73 and 72. Coq proves the local obstruction for arbitrary names. The external coverage of all 7,238 and 16,839 signatures respectively still needs formalization.
 
 **Order 75.** [The order-75 proof](search/disjoint/Bound74.md) first rules out a root meeting 48 rows in a hypothetical family of this size. It uses the one remaining unit of incidence deficit to recover a complete Wagner blow-up from any full frame. Two incompatible common points exclude that blow-up. The five-group calculation rejects all 826 ordered size profiles.

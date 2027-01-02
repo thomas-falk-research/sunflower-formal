@@ -1,0 +1,16 @@
+Retest 59 71 (2, 5, 6, 7, 7, 7) price 40 after intersection 40 need 40 used Short73
+Retest 60 71 (5, 7, 7, 7, 7, 7) price 41 after intersection 37 need 40 used Intersect
+Retest 60 71 (1, 5, 7, 7, 7, 7) price 40 after intersection 40 need 40 used Short73
+Retest 61 71 (5, 7, 7, 7, 7, 7) price 41 after intersection 39 need 40 used Intersect
+Retest 61 71 (1, 5, 7, 7, 7, 7) price 40 after intersection 40 need 40 used Tiny73
+Retest 62 71 (4, 7, 7, 7, 7, 7) price 40 after intersection 36 need 40 used Intersect
+Retest 67 70 (1, 5, 7, 7, 7, 7) price 41 after intersection 41 need 40 used Short73
+Retest 67 70 (5, 6, 7, 7, 1, 7) price 41 after intersection 41 need 40 used Short73
+Retest 67 70 (1, 7, 5, 6, 7, 7) price 41 after intersection 41 need 40 used Short73
+Retest 68 70 (7, 5, 7, 7, 7, 7) price 41 after intersection 37 need 40 used Intersect
+Retest 68 71 (5, 7, 7, 7, 7, 7) price 39 after intersection 35 need 39 used Intersect
+Retest 69 70 (7, 0, 7, 7, 7, 7) price 40 after intersection 36 need 40 used Intersect
+Retest 69 70 (7, 2, 7, 7, 7, 7) price 40 after intersection 40 need 40 used Tiny73
+Retest 70 70 (7, 1, 7, 7, 7, 7) price 39 after intersection 35 need 39 used Intersect
+Original full plans over or at the cap 14 after the order-73 changes 10
+Replayed 3926 plans 748839 traces [('All73', 3852), ('Intersect', 7), ('Rare73', 20), ('Short73', 36), ('Tiny73', 11)]

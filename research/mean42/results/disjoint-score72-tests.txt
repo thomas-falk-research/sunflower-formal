@@ -1,0 +1,11 @@
+PASS IntersectTickets
+REJECT IntersectTickets number73 t=4 -> In W changed to number73 t=3 -> In W
+REJECT IntersectTickets length (rest49 F a b)<n. changed to length (rest49 F a b)+1<n.
+PASS Reprice72
+REJECT Reprice72 then 40 else 39 changed to then 39 else 39
+REJECT Reprice72 else star72 g h C n changed to else false
+PASS Score72
+REJECT Score72 length F=72 -> In R F ->
+ length (Meeting R F)=47 -> Frame changed to length F=71 -> In R F ->
+ length (Meeting R F)=47 -> Frame
+REJECT Score72 length (Meeting R F)<=46. changed to length (Meeting R F)<=45.

@@ -1,5 +1,7 @@
 # Order 72 with the correct outside count
 
+**Later reduction.** [Intersecting four-point tickets](Score72.md) exclude score 47 at order 72. Only score 46 remains.
+
 **Later local proof.** [Three small configurations](Local46.md) suffice for every case that required assigning labels to the base in the experiment below. Coq checks the local bounds. The coverage calculation is still external.
 
 [ThresholdNine.large_meeting72](ThresholdNine.v) forces at least one
