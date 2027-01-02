@@ -1,5 +1,7 @@
 # A maximum of 47 meetings at every order from 69 onward
 
+**Later results.** [The bound of 71](Bound71.md) excludes orders 72 and above. [The cap of 46](Cap46.md) removes score 47 at all remaining orders in this table.
+
 [Cap69.cap47_at69](Cap69.v) proves in Coq that for any family of at
 least 69 distinct four-sets with no three-petal sunflower, each member
 meets at most 47 rows including itself. The hypothesis on family size

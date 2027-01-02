@@ -1,0 +1,10 @@
+PASS PriceAt69
+REJECT PriceAt69 33+amount72 g h C <? 22+z changed to 34+amount72 g h C <? 22+z
+PASS SecondGroup
+REJECT SecondGroup length (rest49 F a b)+1<=34+ changed to length (rest49 F a b)+2<=34+
+PASS DemandAt69
+REJECT DemandAt69 22+load69 i j<=length changed to 21+load69 i j<=length
+REJECT DemandAt69 two_groups_at69 F R a b c d : Regular 4 F -> 69<=length F changed to two_groups_at69 F R a b c d : Regular 4 F -> 68<=length F
+PASS Cap46
+REJECT Cap46 32<=s F R a+s F R b+ changed to 31<=s F R a+s F R b+
+REJECT Cap46 forall R,In R F -> length (Meeting R F)<=46. changed to forall R,In R F -> length (Meeting R F)<=45.

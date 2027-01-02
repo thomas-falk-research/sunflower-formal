@@ -1,0 +1,6 @@
+Score 47 records 176100 by first sufficient demand [(('large', 9, 9), 48044), (('large', 9, 10), 72611), (('large', 10, 10), 54283), (('ordinary', 7, 10), 606), (('ordinary', 8, 9), 72), (('ordinary', 8, 10), 405), (('ordinary', 9, 9), 14)]
+Residual records 65 shapes 6
+Coq data 15 pairs 272823 overlaps 3926 plans 748839 traces
+Covers [('All73', 3866), ('Rare73', 20), ('Short73', 31), ('Tiny73', 9)]
+Rechecked 42 alternative plans 10403 traces [('All73', 10), ('Short73', 16), ('Tiny73', 16)]
+Use third witness in this ordering 7 rare cases needing one extra miss 20

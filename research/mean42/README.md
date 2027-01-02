@@ -2,6 +2,8 @@
 
 **Unconditional bound.** [The Coq proof of g(4) ≤ 71](search/disjoint/Bound71.md) forces a three-petal sunflower among 72 distinct four-sets on arbitrary support. The [maximum of 49 meetings](search/disjoint/Meeting49.md) and [average of at most 47](search/disjoint/Average47.md) hold for all sunflower-free families of four-sets. Both counts include the row itself. [A verified example](search/disjoint/Sharp49.md) attains 49 and cannot be enlarged. The target of 68 remains open here.
 
+**Orders 69 to 71.** [The cap of 46 meetings](search/disjoint/Cap46.md) leaves 44 through 46 as possible maximum scores at orders 69 and 70, and 45 or 46 at order 71.
+
 **Orders 69 through 74.** [The size-dependent cap](search/disjoint/Window69.md) rules out scores 48 and 49 in any family of at least 69 rows. The [nine-row argument](search/disjoint/ThresholdNine.md) and the [degree-28 reduction](search/disjoint/Frontier74.md) give lower bounds of 44, 44, 45, 46, 46 and 47 on the largest meeting count at the six respective orders. Thus any counterexample at order 74 needs a member meeting exactly 47 rows. [The reduction to 123 shapes](search/disjoint/Shapes47.md) and [two complementary counts](search/disjoint/Bound73.md) exclude this last score in Coq. Run `bash search/disjoint/source_g73.sh` for the dedicated proof build.
 
 **Order 73.** [The exact score reduction](search/disjoint/Exact46.md) proves that every member would meet at most 46 rows, and one would meet exactly 46. The resulting degree floor of 27 [excludes the family](search/disjoint/Bound72.md) by a frame argument and a five-group calculation. Run `bash search/disjoint/source_g72.sh` to rebuild this proof.

@@ -1,0 +1,187 @@
+route_checked69
+     : high_scores route69 46 codes tuples = true
+Closed under the global context
+certified69
+     : forall (i j : nat) (t : line73) (k : task73) (C : list N),
+       check_plan73 i j (t, k, C) = true ->
+       retest69 i j (t, k, C) = true ->
+       exists (l : task73) (D : list N), valid69 i j t l D = true
+Closed under the global context
+via69
+     : forall (i j : nat) (P Q : list line73) (Z : list plan73_type),
+       orbit_check73 i j P Q Z = true ->
+       forallb (check_plan73 i j) Z = true ->
+       forallb (reversible73 i) P = true ->
+       forallb (reversible73 j) Q = true ->
+       forallb (clean_plan73 i j) Z = true ->
+       forallb (retest69 i j) Z = true ->
+       width73 j = 6%nat ->
+       forall t : line73, matching73 i t -> PriceAt69.ready69 i j t
+Closed under the global context
+all_plans69
+     : forall i j : nat,
+       In (i, j) kinds73 ->
+       forall t : line73, matching73 i t -> PriceAt69.ready69 i j t
+Closed under the global context
+extra_row37
+     : forall (F : Family) (R : list nat) (a b : nat),
+       Regular 4 F ->
+       In R F ->
+       In a R ->
+       In b R ->
+       (69 <= length F)%nat ->
+       (length (rest49 F a b) <= 37)%nat ->
+       exists W : list nat,
+         In W F /\ In b W /\ ~ In a W /\ (length (setminus W R) <= 2)%nat
+Closed under the global context
+extra_miss37
+     : forall (F : Family) (R : list nat) (a b : nat) (S0 : list nat),
+       Regular 4 F ->
+       In R F ->
+       In a R ->
+       In b R ->
+       (69 <= length F)%nat ->
+       (9 <= s F R a)%nat ->
+       incl (supp F R a) S0 ->
+       (length (rest49 F a b) <= 37)%nat ->
+       (length (rest49 F a b) + 1 <= 34 + length (Meeting S0 (rest49 F a b)))%nat
+Closed under the global context
+other_support69
+     : forall (F : Family) (R : list nat) (a b i j : nat)
+         (g h u v : nat -> nat) (p q : list nat) (t : line73)
+         (k : task73) (C : list N),
+       valid_index73 i ->
+       valid_index73 j ->
+       width73 j = 6%nat ->
+       Tolls.names (singletons F R a) (pick73 i) g h ->
+       Tolls.names (singletons F R b) (pick73 j) u v ->
+       reversible73 i p = true ->
+       reversible73 j q = true ->
+       action73 p q t = overlap73 i h u ->
+       clean_plan73 i j (t, k, C) = true ->
+       incl (supp F R b) (rmap (joint73 p q g u) (points_pair73 i t))
+Closed under the global context
+rest_flip69
+     : forall (F : list (list nat)) (a b : nat), rest49 F a b = rest49 F b a
+Closed under the global context
+reject_at69
+     : forall (F : Family) (R : list nat) (a b c d i j : nat)
+         (t : line73) (k : task73) (C : list N) (f : nat -> nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       (69 <= length F)%nat ->
+       (9 <= s F R b)%nat ->
+       (load69 i j <= 15)%nat ->
+       (22 + load69 i j <= length (rest49 F a b))%nat ->
+       (load69 i j <= s F R c + s F R d + pair F R c d)%nat ->
+       (slim73 i j = true -> (1 <= pair F R c d)%nat) ->
+       linked73 F R a b i j t f ->
+       incl (supp F R b) (rmap f (points_pair73 i t)) ->
+       valid69 i j t k C = true -> False
+Closed under the global context
+two_groups_at69
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       (69 <= length F)%nat ->
+       In R F ->
+       length (Meeting R F) = 47%nat ->
+       Frame R a b c d ->
+       (7 <= s F R a)%nat ->
+       (s F R a <= s F R b)%nat ->
+       (s F R b <= 10)%nat ->
+       (s F R a + s F R b)%nat = 17%nat /\
+       (15 <= s F R c + s F R d + pair F R c d)%nat /\
+       (1 <= pair F R c d)%nat \/
+       (s F R a + s F R b)%nat = 18%nat /\
+       (14 <= s F R c + s F R d + pair F R c d)%nat -> False
+Closed under the global context
+big_pair_at69
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       In R F ->
+       (69 <= length F)%nat ->
+       length (Meeting R F) = 47%nat ->
+       Frame R a b c d ->
+       (9 <= s F R a)%nat ->
+       (s F R a <= s F R b)%nat ->
+       (s F R b <= 10)%nat ->
+       (need47 (s F R a) (s F R b) <= s F R c + s F R d + pair F R c d)%nat ->
+       (32 <= s F R a + s F R b + (s F R c + s F R d + pair F R c d))%nat ->
+       False
+Closed under the global context
+avoid69_left
+     : forall (F : Family) (R : list nat) (q : policy),
+       avoids69 F R q -> avoids69 F R (left_swap q)
+Closed under the global context
+avoid69_mid
+     : forall (F : Family) (R : list nat) (q : policy),
+       avoids69 F R q -> avoids69 F R (mid_swap q)
+Closed under the global context
+avoid69_right
+     : forall (F : Family) (R : list nat) (q : policy),
+       avoids69 F R q -> avoids69 F R (right_swap q)
+Closed under the global context
+avoid69_either
+     : forall (F : Family) (R : list nat) (q r : policy),
+       avoids69 F R q -> avoids69 F R r -> avoids69 F R (either q r)
+Closed under the global context
+avoid69_orders
+     : forall (F : Family) (R : list nat) (q : policy),
+       avoids69 F R q -> avoids69 F R (any_order q)
+Closed under the global context
+avoid69_big
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       In R F ->
+       (69 <= length F)%nat ->
+       length (Meeting R F) = 47%nat -> avoids69 F R big69
+Closed under the global context
+avoid69_demands
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       In R F ->
+       (69 <= length F)%nat ->
+       length (Meeting R F) = 47%nat ->
+       avoids69 F R
+         (fun (a b c d : nat) (p : Counts) => demands47 a b c d (i p))
+Closed under the global context
+avoid69_six
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       In R F ->
+       length (Meeting R F) = 47%nat ->
+       avoids69 F R
+         (fun (a b c d : nat) (p : Counts) =>
+          if (a <=? b)%nat && (b <=? c)%nat && (c <=? d)%nat
+          then small_six47 ([a; b; c; d], p)
+          else false)
+Closed under the global context
+exclude47_at69
+     : forall (F : Family) (R : list nat),
+       Regular 4 F ->
+       In R F ->
+       (69 <= length F)%nat -> length (Meeting R F) = 47%nat -> False
+Closed under the global context
+cap46_at69
+     : forall F : Family,
+       Regular 4 F ->
+       (69 <= length F)%nat ->
+       forall R : list nat, In R F -> (length (Meeting R F) <= 46)%nat
+Closed under the global context
+remaining_window69
+     : forall F : Family,
+       Regular 4 F ->
+       (69 <= length F <= 71)%nat ->
+       exists R : list nat,
+         In R F /\
+         (44 <= length (Meeting R F) <= 46)%nat /\
+         (length F <= length (Meeting R F) + 26)%nat
+Closed under the global context
+g4_68_of_three_scores
+     : (forall (F : Family) (R : list nat),
+        Regular 4 F ->
+        length F = 69%nat ->
+        In R F -> (44 <= length (Meeting R F) <= 46)%nat -> False) ->
+       IotaRate.GAtMost 4 68
+Closed under the global context
