@@ -1,0 +1,9 @@
+After the 7+9 cut 7 shapes [('earlier_signatures', 1639), ('labelled', 233)]
+(5, 6, 6, 6) (3, 3, 3, 3, 3, 3) order (1, 0, 2, 3) three cells bundles 18 signatures 6
+(6, 6, 6, 6) (2, 3, 3, 3, 3, 3) order (2, 0, 1, 3) three cells bundles 18 signatures 6
+(6, 6, 6, 6) (3, 3, 3, 3, 3, 3) order (0, 1, 2, 3) three cells bundles 18 signatures 6
+(6, 6, 6, 10) (2, 2, 2, 3, 2, 2) order (1, 0, 2, 3) all cells bundles 2 signatures 2
+(6, 6, 6, 10) (2, 3, 2, 3, 2, 2) order (0, 1, 2, 3) all cells bundles 66 signatures 34
+(6, 6, 6, 10) (3, 3, 0, 3, 3, 3) order (1, 0, 2, 3) three cells bundles 18 signatures 6
+(6, 6, 6, 10) (3, 3, 2, 3, 2, 2) order (0, 1, 2, 3) all cells bundles 46 signatures 30
+Totals over the seven tests [('bundles', 186), ('signatures', 90)]

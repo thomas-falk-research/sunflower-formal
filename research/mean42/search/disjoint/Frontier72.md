@@ -1,6 +1,6 @@
 # Order 72 with the correct outside count
 
-**Later reduction.** [Intersecting four-point tickets](Score72.md) exclude score 47 at order 72. Only score 46 remains.
+**Later reduction.** [Intersecting four-point tickets](Score72.md) exclude score 47 at order 72. The [unconditional bound of 71](Bound71.md) excludes score 46 by a different reduction.
 
 **Later local proof.** [Three small configurations](Local46.md) suffice for every case that required assigning labels to the base in the experiment below. Coq checks the local bounds. The coverage calculation is still external.
 
@@ -48,9 +48,7 @@ every recorded cover and runs both positive and corrupted controls.
 The 75,395,244 figure records the generator's work. The replay compares
 signatures and uses a different construction order.
 
-**Proof boundary.** This leaves no computational survivor. The transfer
-of all these searches to arbitrary families remains open in Coq. The
-unconditional upper bound is [72](Bound72.md).
+**Proof boundary.** This leaves no computational survivor. Coq uses a separate coverage proof for the [bound of 71](Bound71.md). The signature totals here describe the external search.
 
 For reproduction use the directory printed by
 `bash source_window69.sh` as BUILD. From this directory run

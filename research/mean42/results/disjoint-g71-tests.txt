@@ -1,0 +1,15 @@
+PASS Shapes46
+REJECT Shapes46 length (Meeting R F)=46 -> Frame R a b c d -> 9 changed to length (Meeting R F)=50 -> Frame R a b c d -> 9
+PASS Remaining46
+REJECT Remaining46 length remaining46=46 changed to length remaining46=45
+PASS TwentySix
+REJECT TwentySix length last26=26 changed to length last26=25
+REJECT TwentySix GAtMost 4 71. changed to GAtMost 4 70.
+PASS Sixteen
+REJECT Sixteen length last16=16 changed to length last16=15
+PASS SevenLeft
+REJECT SevenLeft length last7=7 changed to length last7=6
+PASS SeventyOne
+REJECT SeventyOne length F=72 -> changed to length F=71 ->
+REJECT SeventyOne GAtMost 4 71. changed to GAtMost 4 70.
+REJECT SeventyOne UpperBound 4 3 72. changed to UpperBound 4 3 71.

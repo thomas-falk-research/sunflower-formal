@@ -3,8 +3,7 @@
 [Score72.v](Score72.v) excludes a row meeting 47 rows at order 72.
 Combining that exclusion with [Window69](Window69.md) gives
 `cap46_at72` and `exact46_at72`. Every row would have at least 26
-disjoint neighbors and some row would have exactly 26. The
-[unconditional bound](Bound72.md) remains 72.
+disjoint neighbors and some row would have exactly 26. The [score-46 proof](Bound71.md) then excludes order 72.
 
 ## Intersecting tickets
 
@@ -52,4 +51,4 @@ loads 494 libraries from the bound at identical paths and checks
 [three additional modules](../../results/disjoint-score72-objects.csv).
 [Eleven closed statements](../../results/disjoint-score72-review.txt)
 and [six rejected changes](../../results/disjoint-score72-tests.txt)
-complete the record. Excluding score 46 at this order remains open.
+complete the record.

@@ -4,7 +4,7 @@
 `upper_bound_4_3_73 : UpperBound 4 3 73`. The ground set can have arbitrary
 size. The three pairwise intersections can all be empty. The theorem
 improves the [previous bound in this repository](Bound73.md) by one.
-It leaves orders 69 through 72 between this result and the target of 68.
+The [next bound](Bound71.md) excludes order 72 as well.
 
 The external review of commit `b9f34b80` proposed the order-73 surplus
 argument, its two pair-lock tests and the five-group calculation. The
