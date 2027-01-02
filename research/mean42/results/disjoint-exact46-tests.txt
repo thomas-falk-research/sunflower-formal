@@ -1,0 +1,10 @@
+PASS LastTwo47
+REJECT LastTwo47 ([6;6;7;10],cnt 3 2 2 2 2 2) changed to ([6;6;7;10],cnt 4 2 2 2 2 2)
+PASS Reprice73
+REJECT Reprice73 then 42 else 41 else 40. changed to then 41 else 41 else 40.
+PASS Tight73
+REJECT Tight73 s F R a=7 -> 16<= changed to s F R a=7 -> 15<=
+REJECT Tight73 length F=73 -> changed to length F=72 ->
+PASS Exact46
+REJECT Exact46 16<=?a+c+Profiles.j p changed to 17<=?a+c+Profiles.j p
+REJECT Exact46 GAtMost 4 72. changed to GAtMost 4 71.

@@ -1,0 +1,12 @@
+Price 41 60 71 (5, 7, 7, 7, 7, 7) All73 41
+Price 41 61 71 (5, 7, 7, 7, 7, 7) All73 41
+Price 41 67 70 (1, 5, 7, 7, 7, 7) Short73 8
+Price 41 67 70 (5, 6, 7, 7, 1, 7) Short73 7
+Price 41 67 70 (1, 7, 5, 6, 7, 7) Short73 8
+Price 41 68 70 (7, 5, 7, 7, 7, 7) Tiny73 0
+Retested 3926 [('All73', 3862), ('Rare73', 20), ('Short73', 34), ('Tiny73', 10)]
+Change pair (7, 7, 7, 10) (1, 2, 2, 2, 2, 2) new load 16
+Shapes [('change pair', 1), ('direct', 114), ('local', 2), ('previous six', 6)]
+Local (6, 6, 7, 10) (3, 2, 2, 2, 2, 2) bundles 2 signatures 2
+Local (6, 6, 7, 10) (3, 3, 3, 3, 3, 0) bundles 60 signatures 16
+Local totals [('attempts', 92252), ('bundles', 62), ('signatures', 18)]

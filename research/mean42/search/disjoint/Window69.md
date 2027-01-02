@@ -24,6 +24,8 @@ of score 47 under the 74-row hypothesis. The theorems
 respectively for exclusion of 47 at order 74 and of 44 through 47 at
 order 69. [The subsequent proof](Bound73.md) closes the order-74 premise and proves the unconditional bound of 73.
 
+[Exact46](Exact46.md) further reduces the order-73 window to the single value 46.
+
 ## Two changes to the large-pair argument
 
 Fix a member R with score m equal to 48 or 49. Write sₐ for the number of

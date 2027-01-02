@@ -1,8 +1,9 @@
 # External test of the 73-row case
 
 **Subsequent proof.** The [size-dependent bound](Window69.md) excludes
-48 and 49 meetings at this order in Coq. The text below describes the
-earlier reduction and its external tests.
+48 and 49 meetings at this order in Coq. [Exact46](Exact46.md) excludes
+47, leaving the score-46 line of the table below. The text records the
+earlier external computation for all four scores.
 
 The [proved graph reduction](Frontier74.md) forces a meeting score of at
 least 46 in any 73-row sunflower-free family of distinct four-sets.
