@@ -1,0 +1,14 @@
+PASS MatchedTickets
+REJECT MatchedTickets then max x y else x+y changed to then 0 else x+y
+PASS TicketData46
+PASS Reprice46
+REJECT Reprice46 31-(length changed to 30-(length
+PASS StrongPair46
+REJECT StrongPair46 31<=s F R a changed to 30<=s F R a
+PASS ClashPrice
+PASS ClashSound
+REJECT ClashSound number73 t=4 -> live72 changed to number73 t=3 -> live72
+PASS ClashData
+PASS SevenNine
+REJECT SevenNine length F=72 -> changed to length F=71 ->
+REJECT SevenNine 15<=s F R c+s F R d+pair F R c d -> 1<=pair changed to 14<=s F R c+s F R d+pair F R c d -> 1<=pair

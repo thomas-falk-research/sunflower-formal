@@ -1,0 +1,4 @@
+Overlaps 286150 plans 3985 traces 757752 [('All73', 3892), ('Rare73', 21), ('Short73', 54), ('Tiny73', 18)]
+Plans with discounts 116 that need the discount 15 replacements 24
+Seven plus nine overlaps 130922 plans 8144 traces 1491722 [('All73', 8049), ('Rare73', 27), ('Short73', 10), ('Tiny73', 58)]
+Need discounts 29 using a singleton row as third witness 24

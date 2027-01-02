@@ -1,0 +1,269 @@
+pack46
+     : forall (F : Family) (R : row) (a b : nat) (f : nat -> nat)
+         (L : row) (g h : list N),
+       Regular 4 F ->
+       In R F ->
+       a <> b ->
+       coords73 R f L ->
+       forall C : list N,
+       exists P : list N,
+         incl P C /\
+         (amount72 g h P <= matched46 g h C)%nat /\
+         (forall t : N, In t C -> live72 F a b f L t -> In t P)
+Closed under the global context
+matched_bound46
+     : forall (F : Family) (R : row) (a b : nat) (f : nat -> nat)
+         (L : row) (g h C : list N),
+       Regular 4 F ->
+       In R F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       coords73 R f L ->
+       represents73 F R a f L g ->
+       represents73 F R b f L h ->
+       masks_ok73 L C = true ->
+       witness_test73 g h All73 C L = true ->
+       forall n : nat,
+       (matched46 g h C < n)%nat -> (length (rest49 F a b) < n)%nat
+Closed under the global context
+orbits46_70_71
+     : orbit_check73 70 71 autos73_70 autos73_71 plans46_70_71 = true
+Closed under the global context
+finite46_70_71
+     : forallb (check_plan73 70 71) plans46_70_71 = true
+Closed under the global context
+certified46
+     : forall (i j : nat) (t : line73) (k : task73) (C : list N),
+       check_plan73 i j (t, k, C) = true ->
+       retest46 i j (t, k, C) = true ->
+       exists (l : task73) (D : list N), valid46 i j t l D = true
+Closed under the global context
+via46
+     : forall (i j : nat) (P Q : list line73) (Z : list plan73_type),
+       orbit_check73 i j P Q Z = true ->
+       forallb (check_plan73 i j) Z = true ->
+       forallb (reversible73 i) P = true ->
+       forallb (reversible73 j) Q = true ->
+       forallb (clean_plan73 i j) Z = true ->
+       forallb (retest46 i j) Z = true ->
+       width73 j = 6%nat ->
+       forall t : line73, matching73 i t -> ready46 i j t
+Closed under the global context
+all_plans46
+     : forall i j : nat,
+       In (i, j) kinds46 ->
+       forall t : line73, matching73 i t -> ready46 i j t
+Closed under the global context
+reject_matched46
+     : forall (F : Family) (R : list nat) (a b c d i j : nat)
+         (t : line73) (k : task73) (C : list N) (f : nat -> nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       (7 <= s F R a)%nat ->
+       (26 + load46 i j <= length (rest49 F a b))%nat ->
+       (load46 i j <= s F R c + s F R d + pair F R c d)%nat ->
+       (slim73 i j = true -> (1 <= pair F R c d)%nat) ->
+       linked73 F R a b i j t f -> valid46 i j t k C = true -> False
+Closed under the global context
+identify46
+     : forall K H : list N,
+       In K catalogue ->
+       In H catalogue ->
+       (7 <= length K)%nat ->
+       (length K <= length H)%nat ->
+       (length H <= 10)%nat ->
+       (17 <= length K + length H <= 19)%nat ->
+       exists i j : nat, In (i, j) kinds46 /\ K = pick73 i /\ H = pick73 j
+Closed under the global context
+indices46
+     : forall i j : nat,
+       In (i, j) kinds46 ->
+       valid_index73 i /\ valid_index73 j /\ width73 j = 6%nat
+Closed under the global context
+strong_pair46
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       length F = 72%nat ->
+       In R F ->
+       length (Meeting R F) = 46%nat ->
+       Frame R a b c d ->
+       (7 <= s F R a)%nat ->
+       (s F R a <= s F R b)%nat ->
+       (s F R b <= 10)%nat ->
+       (17 <= s F R a + s F R b <= 19)%nat ->
+       (31 <= s F R a + s F R b + (s F R c + s F R d + pair F R c d))%nat ->
+       ((s F R a + s F R b)%nat = 17%nat -> (1 <= pair F R c d)%nat) -> False
+Closed under the global context
+realized79
+     : forall (F : Family) (R : row) (a b : nat) (f : nat -> nat) (L : row),
+       Regular 4 F ->
+       a <> b ->
+       coords73 R f L ->
+       forall t : N,
+       number73 t = 4%nat ->
+       live72 F a b f L t ->
+       exists W : list nat,
+         In W F /\
+         Disjoint R W /\
+         project73 f L W = t /\ incl (bits t) L /\ SetEq W (rmap f (bits t))
+Closed under the global context
+triple79
+     : forall (F : Family) (R : row) (a b : nat) (f : nat -> nat)
+         (L : row) (g h : list N),
+       Regular 4 F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       coords73 R f L ->
+       represents73 F R a f L g ->
+       represents73 F R b f L h ->
+       forall t r : N,
+       number73 t = 4%nat ->
+       number73 r = 4%nat ->
+       live72 F a b f L t ->
+       live72 F a b f L r -> triple_cut46 g h t r = true -> False
+Closed under the global context
+no_both79
+     : forall (F : Family) (R : row) (a b : nat) (f : nat -> nat)
+         (L : row) (g h : list N),
+       Regular 4 F ->
+       In R F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       coords73 R f L ->
+       represents73 F R a f L g ->
+       represents73 F R b f L h ->
+       forall t r : N,
+       block46 g h t r = true ->
+       live72 F a b f L t -> live72 F a b f L r -> False
+Closed under the global context
+pack79
+     : forall (F : Family) (R : row) (a b : nat) (f : nat -> nat)
+         (L : row) (g h : list N),
+       Regular 4 F ->
+       In R F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       coords73 R f L ->
+       represents73 F R a f L g ->
+       represents73 F R b f L h ->
+       forall C : list N,
+       exists P : list N,
+         incl P C /\
+         (amount72 g h P <= clash_price46 g h C)%nat /\
+         (forall t : N, In t C -> live72 F a b f L t -> In t P)
+Closed under the global context
+clash_bound79
+     : forall (F : Family) (R : row) (a b : nat) (f : nat -> nat)
+         (L : row) (g h C : list N),
+       Regular 4 F ->
+       In R F ->
+       In a R ->
+       In b R ->
+       a <> b ->
+       coords73 R f L ->
+       represents73 F R a f L g ->
+       represents73 F R b f L h ->
+       masks_ok73 L C = true ->
+       witness_test73 g h All73 C L = true ->
+       forall n : nat,
+       (clash_price46 g h C < n)%nat -> (length (rest49 F a b) < n)%nat
+Closed under the global context
+orbits79_59
+     : orbit_check73 59 70 autos73_59 autos73_70 seven_nine_59 = true
+Closed under the global context
+finite79_59
+     : forallb (checked79 59) seven_nine_59 = true
+Closed under the global context
+orbits79_60
+     : orbit_check73 60 70 autos73_60 autos73_70 seven_nine_60 = true
+Closed under the global context
+finite79_60
+     : forallb (checked79 60) seven_nine_60 = true
+Closed under the global context
+orbits79_61
+     : orbit_check73 61 70 autos73_61 autos73_70 seven_nine_61 = true
+Closed under the global context
+finite79_61
+     : forallb (checked79 61) seven_nine_61 = true
+Closed under the global context
+orbits79_62
+     : orbit_check73 62 70 autos73_62 autos73_70 seven_nine_62 = true
+Closed under the global context
+finite79_62
+     : forallb (checked79 62) seven_nine_62 = true
+Closed under the global context
+orbits79_63
+     : orbit_check73 63 70 autos73_63 autos73_70 seven_nine_63 = true
+Closed under the global context
+finite79_63
+     : forallb (checked79 63) seven_nine_63 = true
+Closed under the global context
+orbits79_64
+     : orbit_check73 64 70 autos73_64 autos73_70 seven_nine_64 = true
+Closed under the global context
+finite79_64
+     : forallb (checked79 64) seven_nine_64 = true
+Closed under the global context
+orbits79_65
+     : orbit_check73 65 70 autos73_65 autos73_70 seven_nine_65 = true
+Closed under the global context
+finite79_65
+     : forallb (checked79 65) seven_nine_65 = true
+Closed under the global context
+orbits79_66
+     : orbit_check73 66 70 autos73_66 autos73_70 seven_nine_66 = true
+Closed under the global context
+finite79_66
+     : forallb (checked79 66) seven_nine_66 = true
+Closed under the global context
+via79
+     : forall (i : nat) (P Q : list line73) (Z : list plan73_type),
+       orbit_check73 i 70 P Q Z = true ->
+       forallb (checked79 i) Z = true ->
+       forallb (reversible73 i) P = true ->
+       forallb (reversible73 70) Q = true ->
+       forallb (clean_plan73 i 70) Z = true ->
+       width73 70 = 6%nat ->
+       forall t : line73, matching73 i t -> reached79 i t
+Closed under the global context
+covered79
+     : forall i : nat,
+       In i seven79 -> forall t : line73, matching73 i t -> reached79 i t
+Closed under the global context
+catalog79
+     : forall K H : list N,
+       In K catalogue ->
+       In H catalogue ->
+       length K = 7%nat ->
+       length H = 9%nat ->
+       exists i : nat, In i seven79 /\ K = pick73 i /\ H = pick73 70
+Closed under the global context
+reject79
+     : forall (F : Family) (R : list nat) (a b c d i : nat)
+         (t : line73) (k : task73) (C : list N) (f : nat -> nat),
+       Regular 4 F ->
+       In R F ->
+       Frame R a b c d ->
+       (7 <= s F R a)%nat ->
+       (41 <= length (rest49 F a b))%nat ->
+       (15 <= s F R c + s F R d + pair F R c d)%nat ->
+       (1 <= pair F R c d)%nat ->
+       linked73 F R a b i 70 t f -> checked79 i (t, k, C) = true -> False
+Closed under the global context
+seven_nine46
+     : forall (F : Family) (R : list nat) (a b c d : nat),
+       Regular 4 F ->
+       length F = 72%nat ->
+       In R F ->
+       length (Meeting R F) = 46%nat ->
+       Frame R a b c d ->
+       s F R a = 7%nat ->
+       s F R b = 9%nat ->
+       (15 <= s F R c + s F R d + pair F R c d)%nat ->
+       (1 <= pair F R c d)%nat -> False
+Closed under the global context
