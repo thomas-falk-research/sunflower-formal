@@ -1,0 +1,3 @@
+Score 46 at order 71, 25 disjoint rows, plans 12129 traces 2250929
+Final covers [('All73', 11946), ('Rare73', 48), ('Short73', 60), ('Tiny73', 75)]
+Changed plans 20 [((7, 9, 'All73'), 4), ((7, 10, 'All73'), 2), ((7, 10, 'Tiny73'), 5), ((8, 9, 'All73'), 1), ((8, 9, 'Short73'), 1), ((8, 9, 'Tiny73'), 3), ((8, 10, 'All73'), 2), ((9, 9, 'All73'), 2)]

@@ -1,0 +1,10 @@
+PASS Reprice71
+REJECT Reprice71 clash_price46 g h C <? 25+z changed to clash_price46 g h C <? 24+z
+PASS Groups71
+REJECT Groups71 25+load46 i j<=length changed to 24+load46 i j<=length
+PASS Shapes71
+REJECT Shapes71 two_groups71 F R a b c d : Regular 4 F -> length F=71 changed to two_groups71 F R a b c d : Regular 4 F -> length F=70
+PASS Exact45
+REJECT Exact45 length (Meeting R F)<=45. changed to length (Meeting R F)<=44.
+REJECT Exact45 length (Meeting R F)=45. changed to length (Meeting R F)=44.
+REJECT Exact45 GAtMost 4 70. changed to GAtMost 4 69.

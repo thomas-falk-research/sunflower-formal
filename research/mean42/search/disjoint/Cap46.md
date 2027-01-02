@@ -15,7 +15,8 @@ has a row of score 49.
 The upper bound on the family size is [71](Bound71.md).
 `g4_68_of_three_scores` is conditional. Its premise still requires
 excluding the three indicated scores at order 69. The table gives
-necessary conditions only.
+necessary conditions only. The [next reduction](Exact45.md) excludes
+score 46 at order 71.
 
 ## How the score-47 proof works at 69
 

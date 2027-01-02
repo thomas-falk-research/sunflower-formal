@@ -2,7 +2,7 @@
 
 **Unconditional bound.** [The Coq proof of g(4) ≤ 71](Bound71.md) excludes 72 rows on arbitrary support. The [four-group inequality](PathCut.v) also applies at 69. The target of 68 remains open here. [Research assessment](FieldCheck.md).
 
-**Orders 69 to 71.** [The cap of 46 meetings](Cap46.md) leaves 44 through 46 as possible maximum scores at orders 69 and 70, and 45 or 46 at order 71.
+**Orders 69 to 71.** [The cap of 46 meetings](Cap46.md) leaves 44 through 46 as possible maximum scores at orders 69 and 70. At order 71 the maximum [must be 45](Exact45.md). Run `bash source_exact45.sh` for the proof build.
 
 **Cycle analysis.** The order-specific cap and [IotaAtMost 4 34](Coverage.md) give disjoint degrees between 23 and 34 at order 69. The [four-row proof](Three.md) reduces the [previous five choices](Five.md) to **11111, 11112 or 11212** in Coq. The [trace cuts](TraceCuts.md) and the [four-row computation](Bundles.md) are certified. The [global label tests](Global.md) record additional experiments. The [exterior triangle bounds](Triangles.md) give at most 12 width-two rows for selected 11111 and seven for selected 11112. The [common-neighbor search](Heavy.md) covers seven edge classes. The unrestricted bound of 68 remains open. The sections below record the arguments in the order developed.
 
